@@ -8,12 +8,17 @@ use rig_agent::run::patch::RequestPatch;
 use rig_core::message::AssistantContent;
 
 use crate::state::SharedState;
-use crate::{NEXT_STEP, REENTER_STEP, prompt};
+use crate::{ASK_USER, NEXT_STEP, REENTER_STEP, prompt};
+
+/// Why the hook stops a run that called `ask_user`; the session turns that
+/// stop into a paused [`RunOutput`](crate::RunOutput).
+pub const PAUSED: &str = "paused for the user's answer";
 
 /// Before every model call: replaces the system prompt with the base
-/// preamble plus the current step, advertises only the step's tools (and
-/// `next_step` unless the step is final), and enforces the step's
-/// `max_turns`. After every model turn: sends a plain-text answer back with
+/// preamble plus the current step, advertises only the step's tools (plus
+/// `next_step` and `ask_user` unless the step is final), and enforces the
+/// step's `max_turns`. Once `ask_user` was called, it stops the run instead,
+/// so the run pauses with the question. After every model turn: sends a plain-text answer back with
 /// a reminder if the run is not at a final step yet.
 ///
 /// While a follow-up rests at the earlier final step, the system prompt asks
@@ -41,6 +46,9 @@ impl StepHook {
             .state
             .lock()
             .map_err(|_| "run state is unavailable".to_owned())?;
+        if state.asked.is_some() {
+            return Err(PAUSED.to_owned());
+        }
         if state.resting {
             let system = format!(
                 "{}\n\n{}",
@@ -51,6 +59,7 @@ impl StepHook {
                 .preamble(system)
                 .active_tools(vec![REENTER_STEP.to_owned()]));
         }
+        let answer = state.open_answer().map(prompt::render_answer);
         let walk = &mut state.walk;
         let turns = walk.record_turn();
         let step = walk.current();
@@ -74,12 +83,17 @@ impl StepHook {
         };
         if !step.is_terminal() {
             active.push(NEXT_STEP.to_owned());
+            active.push(ASK_USER.to_owned());
         }
-        let system = format!(
+        let mut system = format!(
             "{}\n\n{}",
             self.preamble.trim_end(),
             prompt::render_step(walk)
         );
+        if let Some(answer) = answer {
+            system.push('\n');
+            system.push_str(&answer);
+        }
         Ok(RequestPatch::new().preamble(system).active_tools(active))
     }
 }
@@ -122,7 +136,9 @@ impl AgentHook for StepHook {
         let ids: Vec<&str> = walk.current().next.iter().map(|t| t.to.as_str()).collect();
         ModelTurnAction::retry_with_feedback(format!(
             "You are at step `{}`, which is not a final step, so the task is not finished. Keep \
-             working on it, and call `{NEXT_STEP}` with one of: {} when its condition is met.",
+             working on it, and call `{NEXT_STEP}` with one of: {} when its condition is met. If \
+             you need something only the user can tell you, call `{ASK_USER}` instead of \
+             answering.",
             walk.current_id(),
             ids.join(", ")
         ))

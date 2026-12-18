@@ -7,6 +7,7 @@ use std::task::{Context, Poll};
 
 use futures::{Stream, StreamExt};
 use rig_agent::agent::{MultiTurnStreamItem, StreamingResult};
+use rig_agent::completion::Usage;
 use rig_agent::run::{PromptError, PromptResponse};
 use rig_agent::streaming::{Item, StreamEvent};
 use rig_core::message::Message;
@@ -19,14 +20,20 @@ use crate::{GraphAgent, NEXT_STEP, REENTER_STEP, RunError, RunOutput};
 #[derive(Debug, Default, Clone)]
 struct Conversation {
     history: Vec<Message>,
-    /// Steps visited by every finished run so far; empty before the first.
+    /// Steps visited by every finished or paused run so far; empty before
+    /// the first.
     path: Vec<String>,
+    /// The question the last run paused on, asked at `path`'s last step.
+    question: Option<String>,
 }
 
 /// A conversation with a [`GraphAgent`]. The first message walks the graph
-/// from its start step. Each later message is a follow-up: the model either
-/// answers it from the conversation, or calls `reenter_step` to go back to
-/// the step it chooses and walks the graph from there to a final step.
+/// from its start step. A run that calls `ask_user` pauses with a question
+/// ([`RunOutput::question`]); the next message is the answer, and its run
+/// continues the walk at the step that asked. Any other later message is a
+/// follow-up: the model either answers it from the conversation, or calls
+/// `reenter_step` to go back to the step it chooses and walks the graph from
+/// there to a final step.
 ///
 /// Send one message at a time: a message sent while another run of the same
 /// session is going sees the conversation as it was before that run.
@@ -51,16 +58,22 @@ impl Session {
 
     /// Whether the next message is a follow-up to a finished run.
     pub fn is_follow_up(&self) -> bool {
-        !self.conversation().path.is_empty()
+        let conversation = self.conversation();
+        !conversation.path.is_empty() && conversation.question.is_none()
     }
 
-    /// Every step finished runs visited, in order.
+    /// The question the last run paused on: the next message answers it.
+    pub fn pending_question(&self) -> Option<String> {
+        self.conversation().question.clone()
+    }
+
+    /// Every step finished and paused runs visited, in order.
     pub fn path(&self) -> Vec<String> {
         self.conversation().path.clone()
     }
 
-    /// The conversation so far: each finished run's prompt, turns and tool
-    /// results.
+    /// The conversation so far: each finished or paused run's prompt, turns
+    /// and tool results.
     pub fn history(&self) -> Vec<Message> {
         self.conversation().history.clone()
     }
@@ -70,17 +83,28 @@ impl Session {
     }
 
     /// Send `prompt` and stream the run. Nothing happens until the stream is
-    /// polled; dropping it cancels the run. Only a run that finishes is kept
-    /// in the conversation.
+    /// polled; dropping it cancels the run. Only a run that finishes or
+    /// pauses is kept in the conversation; after a failed one, the next
+    /// message is sent as if it had not happened (so a pending question
+    /// stays pending).
     ///
     /// `prompt` is text, or a user [`Message`] with several parts, such as
     /// text and images for a model that reads them.
     pub fn send(&self, prompt: impl Into<Message>) -> RunStream {
         let cfg = &self.agent.inner;
-        let Conversation { history, path } = self.conversation().clone();
+        let Conversation {
+            history,
+            path,
+            question,
+        } = self.conversation().clone();
+        let history_len = history.len();
 
         let mut pending = VecDeque::new();
-        let state = if path.is_empty() {
+        let resumed = question.and_then(|q| cfg.graph.resume(&path).ok().zip(Some(q)));
+        let state = if let Some((walk, question)) = resumed {
+            pending.push_back(step_event(&walk));
+            RunState::answering(walk, question)
+        } else if path.is_empty() {
             let walk = cfg.graph.walk();
             pending.push_back(step_event(&walk));
             RunState::walking(walk)
@@ -110,6 +134,7 @@ impl Session {
             inner,
             state,
             conversation: self.conversation.clone(),
+            history_len,
             pending,
             end: End::Running,
         }
@@ -133,6 +158,8 @@ pub struct RunStream {
     inner: StreamingResult,
     state: SharedState,
     conversation: Arc<Mutex<Conversation>>,
+    /// Messages the conversation held when the run started.
+    history_len: usize,
     pending: VecDeque<RunEvent>,
     end: End,
 }
@@ -208,8 +235,38 @@ impl RunStream {
             .history
             .extend(response.messages().iter().cloned());
         conversation.path.clone_from(&path);
+        conversation.question = None;
         Ok(RunOutput {
             answer,
+            question: None,
+            path,
+            reentered: state.reentered.clone(),
+            response,
+        })
+    }
+
+    /// The run stopped. If it called `ask_user`, that is a pause: keep its
+    /// history and return the question. Otherwise it failed.
+    #[allow(clippy::result_large_err)] // `RunError` is the crate's error type.
+    fn stopped(&self, error: PromptError) -> Result<RunOutput, RunError> {
+        let state = lock(&self.state);
+        let (Some(question), PromptError::Cancelled { chat_history, .. }) = (&state.asked, &error)
+        else {
+            return Err(RunError::Prompt(error));
+        };
+        let path = state.walk.path().to_vec();
+        let mut response = PromptResponse::new(question.clone(), Usage::default());
+        response.messages = chat_history
+            .get(self.history_len..)
+            .unwrap_or_default()
+            .to_vec();
+        let mut conversation = self.conversation.lock().unwrap_or_else(|p| p.into_inner());
+        conversation.history.clone_from(chat_history);
+        conversation.path.clone_from(&path);
+        conversation.question = Some(question.clone());
+        Ok(RunOutput {
+            answer: question.clone(),
+            question: Some(question.clone()),
             path,
             reentered: state.reentered.clone(),
             response,
@@ -234,7 +291,7 @@ impl Stream for RunStream {
             let result = match self.inner.poll_next_unpin(cx) {
                 Poll::Pending => return Poll::Pending,
                 Poll::Ready(None) => Some(Err(cancelled("the run ended without an answer"))),
-                Poll::Ready(Some(Err(e))) => Some(Err(RunError::Prompt(e))),
+                Poll::Ready(Some(Err(e))) => Some(self.stopped(e)),
                 Poll::Ready(Some(Ok(item))) => self.on_item(item),
             };
             if let Some(result) = result {

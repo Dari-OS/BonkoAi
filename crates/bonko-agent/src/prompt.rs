@@ -4,7 +4,7 @@ use std::collections::{BTreeSet, VecDeque};
 
 use bonko_graph::{Graph, Walk};
 
-use crate::{NEXT_STEP, REENTER_STEP};
+use crate::{ASK_USER, NEXT_STEP, REENTER_STEP};
 
 /// Default system prompt placed before the step section.
 pub const DEFAULT_PREAMBLE: &str = "\
@@ -12,8 +12,10 @@ You work through a task as a sequence of steps. The section `Current step` below
 which step you are at and what to do there, and lists the steps that may follow it with the \
 condition for taking each one. Do the current step's work with the tools available, then move \
 on by calling the `next_step` tool as soon as one condition is met. Only the tools for the \
-current step are available. When you reach a final step, finish its work and give your final \
-answer as plain text.";
+current step are available. When a step cannot go on without something only the user knows \
+(a fact about them, a decision, a document), call `ask_user` with one clear question: the task \
+pauses and continues at the same step with their answer. When you reach a final step, finish \
+its work and give your final answer as plain text.";
 
 /// The per-turn section describing where the run is in the graph.
 pub fn render_step(walk: &Walk) -> String {
@@ -54,6 +56,17 @@ pub fn render_step(walk: &Walk) -> String {
         out.push_str(&format!("\nSteps so far: {}\n", walk.path().join(" → ")));
     }
     out
+}
+
+/// The note added to the current step while the run continues from the
+/// user's answer to `question`.
+pub fn render_answer(question: &str) -> String {
+    format!(
+        "## The user's answer\n\nAt this step you asked the user (with `{ASK_USER}`):\n\n> {}\n\n\
+         Their latest message is the answer. Use it and continue this step. If it does not \
+         answer the question, work with what it does say, or ask again.\n",
+        question.trim().replace('\n', "\n> ")
+    )
 }
 
 /// The section shown instead of the current step while a follow-up rests at

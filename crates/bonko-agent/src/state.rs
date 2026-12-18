@@ -14,6 +14,12 @@ pub struct RunState {
     pub resting: bool,
     /// The step a follow-up re-entered the graph at, if it did.
     pub reentered: Option<String>,
+    /// The question this run asked with `ask_user`; once set, the run
+    /// pauses before its next model call.
+    pub asked: Option<String>,
+    /// The question an earlier run paused on and the step it was asked at:
+    /// this run's prompt is the user's answer.
+    pub answering: Option<(String, String)>,
 }
 
 impl RunState {
@@ -23,15 +29,26 @@ impl RunState {
             walk,
             resting: false,
             reentered: None,
+            asked: None,
+            answering: None,
         }
     }
 
     /// A follow-up resting at the final step `walk` stands on.
     pub fn resting(walk: Walk) -> Self {
         Self {
-            walk,
             resting: true,
-            reentered: None,
+            ..Self::walking(walk)
+        }
+    }
+
+    /// A run whose prompt answers `question`, asked at the step `walk`
+    /// stands on, which it continues from.
+    pub fn answering(walk: Walk, question: String) -> Self {
+        let step = walk.current_id().to_owned();
+        Self {
+            answering: Some((step, question)),
+            ..Self::walking(walk)
         }
     }
 
@@ -39,6 +56,15 @@ impl RunState {
     /// any final step.
     pub fn can_finish(&self) -> bool {
         self.resting || self.walk.current().is_terminal()
+    }
+
+    /// The question being answered, while the run is still at the step that
+    /// asked it.
+    pub fn open_answer(&self) -> Option<&str> {
+        self.answering
+            .as_ref()
+            .filter(|(step, _)| step == self.walk.current_id())
+            .map(|(_, question)| question.as_str())
     }
 }
 

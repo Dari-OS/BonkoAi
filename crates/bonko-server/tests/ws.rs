@@ -179,7 +179,7 @@ async fn run_then_follow_ups() {
     let ready = c.recv().await;
     assert_eq!(ready["type"], "ready");
     assert_eq!(ready["spec"]["start"], "gather");
-    assert_eq!(ready["protocol"], 1);
+    assert_eq!(ready["protocol"], 2);
 
     // A first run walks the graph.
     c.send(json!({ "type": "message", "text": "What is it?" }))
@@ -232,6 +232,51 @@ async fn run_then_follow_ups() {
         .map(|f| &f["id"])
         .collect();
     assert_eq!(steps, [&json!("gather"), &json!("answer")]);
+}
+
+#[tokio::test]
+async fn a_question_pauses_the_run_and_the_answer_resumes_it() {
+    let addr = serve(
+        vec![
+            call("1", "ask_user", json!({ "question": "Which city?" })),
+            call("2", "next_step", json!({ "to": "answer" })),
+            text("Vienna."),
+        ],
+        Vec::new(),
+    )
+    .await;
+    let mut c = Client::connect(&addr).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.until("ready").await;
+
+    c.send(json!({ "type": "message", "text": "Plan it." }))
+        .await;
+    let frames = c.until("run_paused").await;
+    assert_eq!(
+        types(&frames),
+        [
+            "run_started",
+            "step",
+            "tool_start",
+            "tool_end",
+            "run_paused"
+        ]
+    );
+    assert_eq!(frames[0]["answer"], false);
+    let paused = frames.last().unwrap();
+    assert_eq!(paused["question"], "Which city?");
+    assert_eq!(paused["path"], json!(["gather"]));
+
+    c.send(json!({ "type": "message", "text": "Vienna" })).await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(frames[0]["type"], "run_started");
+    assert_eq!(frames[0]["answer"], true);
+    assert_eq!(frames[0]["follow_up"], false);
+    assert_eq!(frames[1]["type"], "step");
+    assert_eq!(frames[1]["id"], "gather");
+    let done = frames.last().unwrap();
+    assert_eq!(done["answer"], "Vienna.");
+    assert_eq!(done["path"], json!(["gather", "answer"]));
 }
 
 #[tokio::test]

@@ -55,13 +55,26 @@ that was not registered.
 
 1. Before each model call, a hook rewrites the system prompt as your preamble plus a
    **Current step** section (instructions, next steps and their conditions, path so far). It also
-   narrows the advertised tools to the step's `tools` plus `next_step`.
+   narrows the advertised tools to the step's `tools` plus `next_step` and `ask_user`
+   (a final step gets neither).
 2. The model calls `next_step { "to": "<id>", "reason": "..." }`. A move that isn't an edge
    is refused, and the model is told the valid ids.
 3. If the model gives a plain answer before reaching a final step, it is sent back with a
    reminder to continue.
 4. The run ends when the model answers at a final step. `RunOutput` holds the answer, the
    path of steps, and rig's full response (transcript, usage).
+
+### Asking the user
+
+When a step can't go on without something only the user knows (a fact, a decision, a
+document), the model calls `ask_user { "question": "..." }`. The run then **pauses**: it ends
+before the next model call, and `RunOutput::question` holds the question (`path` ends at the
+step that asked). The session keeps the paused run, and its next message is the answer: that
+run continues at the same step, with the question shown next to the step's instructions
+until the model moves on. Graphs ask for this in their instructions ("frage mit `ask_user`
+nach …"); `ask_user` is built in, so it isn't listed in a step's `tools`. One question per
+pause: a second call in the same run is refused, as is a call at a final step or from a
+resting follow-up. If the answer's run fails, the question stays pending.
 
 ### Follow-ups
 
@@ -72,6 +85,9 @@ ended at: the model sees the conversation, a list of all steps, and one tool,
 the result, a clarification), or calls `reenter_step` with the earliest step that has to be
 redone, from where it walks the graph to a final step again. `RunOutput::reentered` says
 which it chose. A run that fails or is cancelled is not kept in the conversation.
+
+`Session::pending_question()` returns the question the session waits on, and
+`is_follow_up()` is false while one is pending.
 
 `Session::send` returns a `RunStream` of `RunItem::Event(RunEvent)` (`step`, `text_delta`,
 `tool_start`, `tool_end`, `retry`) ending with `RunItem::Done(result)`; dropping it cancels
@@ -232,21 +248,22 @@ Client → server:
 | `type` | Fields | |
 |---|---|---|
 | `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
-| `message` | `text`, `documents`? | The first task, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
+| `message` | `text`, `documents`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
 | `cancel` | | Stop the run in progress. |
 
 Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`1`) | The conversation is open; `spec` is the graph. |
-| `run_started` | `run`, `follow_up` | `run` numbers the connection's runs from 1. |
+| `ready` | `graph`, `spec`, `protocol` (`2`) | The conversation is open; `spec` is the graph. |
+| `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
-| `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step` and `reenter_step` included). |
+| `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
 | `tool_end` | `run`, `id`, `name`, `ok`, `output`, `truncated` | Its result, cut to 4 kB. |
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
+| `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
 | `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
 | `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
@@ -260,6 +277,7 @@ ws.onmessage = ({ data }) => {
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
+  if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
 };
 ```
 
@@ -271,8 +289,9 @@ cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien 
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
 
-Steps and tool calls go to stderr, the answer to stdout. After an answer, type follow-ups at
-the `>` prompt; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
+Steps and tool calls go to stderr, the answer to stdout. When the agent asks something
+(`? …`), type the answer at the `>` prompt and the run continues; after an answer, type
+follow-ups there; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
 `--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
 server has one graph. `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
 at the prompt, `/attach PATH` attaches one to the next message.

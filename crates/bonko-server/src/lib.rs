@@ -463,11 +463,13 @@ impl Connection {
         };
         self.runs += 1;
         let follow_up = open.session.is_follow_up();
+        let answer = open.session.pending_question().is_some();
         let prompt = message_with(&text, &docs);
         self.run = Some((self.runs, open.session.send(prompt)));
         ServerMsg::RunStarted {
             run: self.runs,
             follow_up,
+            answer,
         }
     }
 

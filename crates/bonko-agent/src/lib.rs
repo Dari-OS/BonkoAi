@@ -3,7 +3,9 @@
 //! Every model call sees its current step: what to do there, which tools it
 //! may use, and which steps may follow with the condition for each. The model
 //! moves on by calling the `next_step` tool; the run ends when the model
-//! answers at a final step.
+//! answers at a final step. When a step needs something only the user knows,
+//! the model calls `ask_user`: the run pauses with that question, and the
+//! session's next message, the answer, continues the walk at the same step.
 //!
 //! The model defaults to Grok on xAI ([`model::DEFAULT_MODEL`], key from
 //! `XAI_API_KEY`); pass any rig model to [`GraphAgent::builder`] to use another.
@@ -26,6 +28,7 @@
 //! # }
 //! ```
 
+pub mod ask_user;
 pub mod event;
 pub mod hook;
 pub mod model;
@@ -44,6 +47,8 @@ use rig_agent::run::PromptError;
 use rig_core::DynModel;
 use rig_core::operation::Completion;
 use rig_core::tool::Tool;
+
+pub use ask_user::AskUser;
 
 pub use bonko_graph;
 pub use event::RunEvent;
@@ -66,6 +71,9 @@ pub const NEXT_STEP: &str = "next_step";
 /// Name of the tool that takes a follow-up back into the graph.
 pub const REENTER_STEP: &str = "reenter_step";
 
+/// Name of the tool that pauses the run with a question for the user.
+pub const ASK_USER: &str = "ask_user";
+
 type AddTool = Arc<dyn Fn(AgentBuilder) -> AgentBuilder + Send + Sync>;
 
 /// Why a [`GraphAgent`] could not be built.
@@ -79,9 +87,11 @@ pub enum BuildError {
         /// The unregistered tool.
         tool: String,
     },
-    /// Two tools share a name, or a tool is named `next_step` or
-    /// `reenter_step`.
-    #[error("tool name `{0}` is used twice (`next_step` and `reenter_step` are reserved)")]
+    /// Two tools share a name, or a tool is named `next_step`,
+    /// `reenter_step` or `ask_user`.
+    #[error(
+        "tool name `{0}` is used twice (`next_step`, `reenter_step` and `ask_user` are reserved)"
+    )]
     DuplicateTool(String),
 }
 
@@ -104,18 +114,25 @@ pub enum RunError {
     },
 }
 
-/// A finished run.
+/// A finished or paused run.
 #[derive(Debug, Clone)]
 pub struct RunOutput {
-    /// The model's final answer, given at a final step.
+    /// The model's final answer, given at a final step. For a paused run,
+    /// the question (as in [`question`](Self::question)).
     pub answer: String,
-    /// Every step visited, in order, from the start step to the final one.
+    /// Set when the run paused with `ask_user` instead of finishing: the
+    /// question for the user. The session's next message is taken as the
+    /// answer and continues the run at the step in `path`'s last entry.
+    pub question: Option<String>,
+    /// Every step visited, in order, from the start step to the final one
+    /// (or, for a paused run, to the step that asked).
     /// In a [`Session`] it includes the steps of earlier runs.
     pub path: Vec<String>,
     /// For a follow-up: the step the model went back to, or `None` when it
     /// answered from the conversation. `None` for a first run.
     pub reentered: Option<String>,
-    /// The full rig response: transcript, usage, per-call details.
+    /// The full rig response: transcript, usage, per-call details. A paused
+    /// run's response holds its transcript and answer but no usage.
     pub response: rig_agent::run::PromptResponse,
 }
 
@@ -161,7 +178,7 @@ impl GraphAgentBuilder {
 
     /// Check the tools against the graph and build the agent.
     pub fn build(self) -> Result<GraphAgent, BuildError> {
-        let mut seen = BTreeSet::from([NEXT_STEP, REENTER_STEP]);
+        let mut seen = BTreeSet::from([NEXT_STEP, REENTER_STEP, ASK_USER]);
         for name in &self.tool_names {
             if !seen.insert(name.as_str()) {
                 return Err(BuildError::DuplicateTool(name.clone()));
@@ -214,7 +231,9 @@ impl GraphAgent {
         &self.inner.graph
     }
 
-    /// Run the graph from its start step with `prompt` as the task.
+    /// Run the graph from its start step with `prompt` as the task. A run
+    /// that pauses with a question returns it in [`RunOutput::question`];
+    /// use a [`Session`] to answer it.
     pub async fn run(
         &self,
         prompt: impl Into<rig_core::message::Message>,
@@ -223,7 +242,8 @@ impl GraphAgent {
     }
 
     /// A new conversation: its first message walks the graph from the start
-    /// step, later ones are follow-ups (see [`Session`]).
+    /// step, later ones answer a pending question or are follow-ups (see
+    /// [`Session`]).
     pub fn session(&self) -> Session {
         Session::new(self.clone())
     }
@@ -237,7 +257,8 @@ impl GraphAgent {
         }
         builder
             .tool(NextStep::new(state.clone()))
-            .tool(ReenterStep::new(state))
+            .tool(ReenterStep::new(state.clone()))
+            .tool(AskUser::new(state))
             .build()
     }
 }

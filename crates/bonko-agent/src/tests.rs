@@ -194,14 +194,14 @@ async fn walks_the_graph_and_narrows_tools_per_step() {
     );
     assert_eq!(
         seen[0].tools,
-        ["echo", "next_step"],
+        ["echo", "next_step", "ask_user"],
         "`other` is not allowed at gather"
     );
     assert!(seen[2].system.contains("# Current step: `answer`"));
     assert!(seen[2].system.contains("This is a final step"));
     assert!(
         seen[2].tools.is_empty(),
-        "final step allows no tools, and no next_step"
+        "final step allows no tools, and no next_step or ask_user"
     );
 }
 
@@ -450,7 +450,7 @@ async fn follow_up_reenters_and_walks_to_the_end() {
 
     let seen = model.seen();
     assert!(seen[3].system.contains("# Current step: `gather`"));
-    assert_eq!(seen[3].tools, ["echo", "next_step"]);
+    assert_eq!(seen[3].tools, ["echo", "next_step", "ask_user"]);
     assert_eq!(session.path(), ["gather", "answer", "gather", "answer"]);
 }
 
@@ -508,4 +508,110 @@ fn build_rejects_reserved_tool_name() {
         .err()
         .unwrap();
     assert!(matches!(err, BuildError::DuplicateTool(ref n) if n == "reenter_step"));
+}
+
+#[tokio::test]
+async fn ask_user_pauses_and_the_answer_resumes_the_step() {
+    let model = Scripted::new(vec![
+        call("1", "echo", json!({ "fact": 1 })),
+        call("2", "ask_user", json!({ "question": "Which city?" })),
+        // After the answer: still at `gather`.
+        call("3", "next_step", json!({ "to": "answer" })),
+        text("Vienna it is."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+
+    let (events, result) = collect(session.send("Plan my trip.")).await;
+    let paused = result.unwrap();
+    assert_eq!(paused.question.as_deref(), Some("Which city?"));
+    assert_eq!(paused.answer, "Which city?");
+    assert_eq!(paused.path, ["gather"]);
+    assert_eq!(step_ids(&events), ["gather"]);
+    assert_eq!(model.seen().len(), 2, "no model call after the question");
+    assert_eq!(session.pending_question().as_deref(), Some("Which city?"));
+    assert!(!session.is_follow_up());
+    assert_eq!(session.path(), ["gather"]);
+    assert!(
+        !paused.response.messages.is_empty(),
+        "the paused run's transcript is kept"
+    );
+
+    let (events, result) = collect(session.send("Vienna")).await;
+    let run = result.unwrap();
+    assert_eq!(run.answer, "Vienna it is.");
+    assert_eq!(run.question, None);
+    assert_eq!(run.path, ["gather", "answer"]);
+    assert_eq!(step_ids(&events), ["gather", "answer"]);
+    assert_eq!(session.pending_question(), None);
+    assert!(session.is_follow_up());
+
+    let seen = model.seen();
+    let resumed = &seen[2];
+    assert!(resumed.system.contains("# Current step: `gather`"));
+    assert!(resumed.system.contains("## The user's answer"));
+    assert!(resumed.system.contains("> Which city?"));
+    assert_eq!(resumed.tools, ["echo", "next_step", "ask_user"]);
+    assert!(has_feedback(&resumed.history, "Plan my trip."));
+    assert!(has_feedback(&resumed.history, "Vienna"));
+    assert!(
+        has_feedback(&resumed.history, "run pauses now"),
+        "the ask_user result stays in the history"
+    );
+    assert!(
+        !seen[3].system.contains("## The user's answer"),
+        "the note goes once the step changes"
+    );
+}
+
+#[tokio::test]
+async fn a_failed_answer_run_keeps_the_question_pending() {
+    let model = Scripted::new(vec![call(
+        "1",
+        "ask_user",
+        json!({ "question": "Which city?" }),
+    )]);
+    let session = agent(&model, graph(None)).session();
+    session.send("Plan my trip.").finish().await.unwrap();
+    // The script is out of replies, so the answer's run fails.
+    session.send("Vienna").finish().await.unwrap_err();
+    assert_eq!(session.pending_question().as_deref(), Some("Which city?"));
+    assert_eq!(session.path(), ["gather"]);
+}
+
+#[test]
+fn ask_user_refuses_outside_a_walk_and_a_second_question() {
+    let walk = graph(None).walk();
+    let ask = AskUser::new(Arc::new(Mutex::new(RunState::walking(walk.clone()))));
+    ask.ask("First?").unwrap();
+    assert!(matches!(
+        ask.ask("Second?"),
+        Err(ask_user::AskError::AlreadyAsked)
+    ));
+    assert!(matches!(ask.ask("  "), Err(ask_user::AskError::Empty)));
+
+    let mut done = walk.clone();
+    done.advance("answer").unwrap();
+    let at_final = AskUser::new(Arc::new(Mutex::new(RunState::walking(done.clone()))));
+    assert!(matches!(
+        at_final.ask("Why?"),
+        Err(ask_user::AskError::Final)
+    ));
+    let resting = AskUser::new(Arc::new(Mutex::new(RunState::resting(done))));
+    assert!(matches!(
+        resting.ask("Why?"),
+        Err(ask_user::AskError::Resting)
+    ));
+}
+
+#[tokio::test]
+async fn ask_user_is_not_offered_to_a_resting_follow_up() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("42."),
+        text("Because."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+    session.send("go").finish().await.unwrap();
+    session.send("explain").finish().await.unwrap();
+    assert_eq!(model.seen()[2].tools, ["reenter_step"]);
 }
