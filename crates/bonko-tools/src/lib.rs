@@ -4,7 +4,7 @@
 //! | Feature      | Tool                          | Name         |
 //! |--------------|-------------------------------|--------------|
 //! | `fs`         | [`ReadFile`]                  | `read_file`  |
-//! | `web-search` | [`WebSearch`] (+ [`BraveSearch`]) | `web_search` |
+//! | `web-search` | [`WebSearch`] (+ [`TavilySearch`], [`BraveSearch`]) | `web_search` |
 //! | `browser`    | [`Browser`]                   | `browser`    |
 //! | `js`         | [`RunJs`]                     | `run_js`     |
 //!
@@ -27,7 +27,7 @@ pub use fs::ReadFile;
 #[cfg(feature = "js")]
 pub use js::RunJs;
 #[cfg(feature = "web-search")]
-pub use web_search::{BraveSearch, SearchBackend, SearchResult, WebSearch};
+pub use web_search::{BraveSearch, SearchBackend, SearchResult, TavilySearch, WebSearch};
 
 /// Cut `text` to at most `max` bytes on a character boundary, saying how much
 /// was dropped.
