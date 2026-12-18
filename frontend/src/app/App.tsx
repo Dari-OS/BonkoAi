@@ -210,6 +210,18 @@ function WorkspaceController() {
     })),
   );
 
+  const inputs = useMediaStore(state => state.audioInputs);
+  const muted = useMediaStore(state => state.micMuted);
+  const meter = React.useRef<HTMLMeterElement>(null);
+  const [micError, setMicError] = React.useState('');
+  React.useEffect(() => {
+    if (!isConnected || useMocks || muted) return;
+    const samples = new Float32Array(1024);
+    const timer = window.setInterval(() => {
+      if (meter.current) meter.current.value = audioAnalyser.microphoneLevel(samples);
+    }, 80);
+    return () => window.clearInterval(timer);
+  }, [audioAnalyser, isConnected, muted, useMocks]);
   const [speakerStatus, setSpeakerStatus] = React.useState("");
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
@@ -506,13 +518,14 @@ function WorkspaceController() {
 
   const handleSwitchDevice = React.useCallback(
     async (kind: MediaDeviceKind, deviceId: string) => {
-      selectDevice(kind, deviceId);
+      if (kind === 'audioinput') setMicError('');
       if (kind === 'audiooutput') {
         await remoteAudioPlayer.setOutputDevice(deviceId);
       }
       if (isConnected) {
         await realtimeAdapter.switchDevice(kind, deviceId);
       }
+      selectDevice(kind, deviceId);
     },
     [isConnected, realtimeAdapter, remoteAudioPlayer, selectDevice],
   );
@@ -551,9 +564,13 @@ function WorkspaceController() {
   );
 
   const handleHold = React.useCallback((pressed: boolean) => {
+    if (pressed) {
+      setMicError('');
+      void audioAnalyser.ensureAudioContextRunning();
+    }
     void realtimeAdapter.holdSpeech?.(pressed, selectedDeviceIds.audioinput ?? undefined)
-      .catch(() => useMediaStore.getState().setHardwareWarning('voice:status.hardwareLost'));
-  }, [realtimeAdapter, selectedDeviceIds.audioinput]);
+      .catch(error => setMicError(error instanceof Error ? error.message : 'Audio failed'));
+  }, [audioAnalyser, realtimeAdapter, selectedDeviceIds.audioinput]);
 
   const sessionBlockingModalOpen =
     connectionStatus === 'requestingPermissions' ||
@@ -621,7 +638,19 @@ function WorkspaceController() {
           textInputSlot={
             useMocks ? <TextComposerInput
               attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
-            /> : <div className="flex items-center gap-3 text-xs">
+            /> : <div className="flex flex-wrap items-center gap-2 text-xs">
+              <select aria-label="Mikrofon / Microphone" className="max-w-56 rounded border bg-surface-rail p-2"
+                value={selectedDeviceIds.audioinput ?? 'default'}
+                onChange={event => {
+                  void audioAnalyser.ensureAudioContextRunning();
+                  void handleSwitchDevice('audioinput', event.target.value)
+                    .catch(error => setMicError(error instanceof Error ? error.message : 'Microphone unavailable'));
+                }}>
+                {!inputs.some(d => d.deviceId === 'default') && <option value="default">System-Mikrofon</option>}
+                {inputs.filter(d => d.deviceId).map(d => <option key={d.deviceId} value={d.deviceId}>{d.label}</option>)}
+              </select>
+              {isConnected && !muted && <meter ref={meter} aria-label="Mic level" min={0} max={1} className="w-24" />}
+              {micError && <span role="alert">{micError}</span>}
               <button type="button" className="rounded border px-3 py-2" onClick={() => {
                 void remoteAudioPlayer.testSpeaker().then(
                   () => setSpeakerStatus('System audio active · Systemausgabe aktiv'),

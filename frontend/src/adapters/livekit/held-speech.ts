@@ -39,6 +39,13 @@ export class HeldSpeech {
       if (this.cancelled || !chunks.length) return;
       const buffer = await this.context.decodeAudioData(await new Blob(chunks).arrayBuffer());
       if (this.cancelled || buffer.duration < 0.18) return;
+      // Boost quiet headsets locally without changing system input volume.
+      const samples = buffer.getChannelData(0);
+      let peak = 0;
+      for (const value of samples) peak = Math.max(peak, Math.abs(value));
+      if (peak < 0.0001) throw new Error('Kein Signal / No signal – Mikrofon wechseln');
+      const gain = Math.min(6, 0.75 / peak);
+      if (gain > 1) for (let i = 0; i < samples.length; i++) samples[i] = samples[i]! * gain;
       const dest = this.context.createMediaStreamDestination();
       output = dest.stream.getAudioTracks()[0]!;
       const source = this.source = this.context.createBufferSource();

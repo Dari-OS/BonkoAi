@@ -337,6 +337,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
         throw new DOMException('Session ended', 'AbortError');
       }
       this.input = stream;
+      this.emit('localAudioTrackChanged', { stream, muted: true });
       return stream;
     };
     this.inputRequest = capture().finally(() => {
@@ -412,7 +413,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
         echoCancellation: true,
         noiseSuppression: true,
         autoGainControl: false,
-        ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+        ...(deviceId ? { deviceId: { ideal: deviceId } } : {}),
       });
       capturedTrack = track;
       if (this.room !== room || this.expectedDisconnect) {
@@ -636,7 +637,11 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       await this.prepareInput(room, deviceId);
       return;
     }
-    await room.switchActiveDevice(kind, deviceId);
+    if (kind === 'audioinput' && this.localAudioTrack) {
+      await this.localAudioTrack.setDeviceId({ exact: deviceId });
+    } else {
+      await room.switchActiveDevice(kind, deviceId);
+    }
 
     if (kind === 'audioinput' && this.localAudioTrack) {
       this.localAudioStream = wrapTrackInMediaStream(this.localAudioTrack.mediaStreamTrack);

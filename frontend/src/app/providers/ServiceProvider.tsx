@@ -596,6 +596,10 @@ export function ServiceProvider({
 
           const audioTrack = stream?.getAudioTracks?.()[0];
           if (audioTrack) {
+            if (useMediaStore.getState().hardwareWarningKey === 'voice:status.hardwareLost') {
+              useMediaStore.getState().setHardwareWarning(null);
+            }
+            if (!muted) void syncMediaDevicesIntoStore();
             localAudioLifecycleCleanup = bindTrackLifecycle(audioTrack, {
               onEnded: () => {
                 useMediaStore

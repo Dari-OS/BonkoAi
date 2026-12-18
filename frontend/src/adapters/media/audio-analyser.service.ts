@@ -316,6 +316,14 @@ export class AudioAnalyserService {
     return ctx.state as ExtendedAudioContextState;
   }
 
+  microphoneLevel(samples: Float32Array<ArrayBuffer>): number {
+    if (!this.localNodes) return 0;
+    this.localNodes.analyser.getFloatTimeDomainData(samples);
+    let peak = 0;
+    for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+    return Math.min(1, Math.sqrt(peak * 4));
+  }
+
   hasLocalStream(): boolean {
     return this.localNodes !== null;
   }
