@@ -1,0 +1,168 @@
+"""LiveKit worker: Percept-1 voice + founding MockEngine/HttpEngine."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from pathlib import Path
+from typing import Any
+
+from dotenv import load_dotenv
+from livekit import agents, rtc
+from livekit.agents import AgentServer, JobContext, cli, function_tool
+from livekit.plugins import mazed
+
+from bonkoai_voice.contract import COMMAND_TOPIC, TREE_TOPIC
+from bonkoai_voice.engine import Engine, EngineError, from_env
+
+logger = logging.getLogger("bonkoai")
+
+INSTRUCTIONS = """
+You are Bonkoai, an English-speaking guide for registering an Austrian sole
+proprietorship (Einzelunternehmen, freies Gewerbe). You are not a Steuerberater.
+Offer guidance and draft checklists only. The founder files GISA, NeuFöG,
+Verf24/FinanzOnline, and SVS themselves.
+
+Follow the current step from the founding engine. Use record_answer for facts,
+prepare_documents when the path is done, and go_back only if the founder wants
+to change an earlier answer. Keep answers short. Speak English only.
+""".strip()
+
+_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(_ROOT / ".env.local")
+load_dotenv(_ROOT / ".env")
+
+AGENT_NAME = os.environ.get("AGENT_NAME", "bonkoai").strip() or "bonkoai"
+
+
+async def _publish_tree(room: rtc.Room, state: dict[str, Any]) -> None:
+    payload = json.dumps(state, default=str)
+    await room.local_participant.send_text(payload, topic=TREE_TOPIC)
+
+
+def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
+    @function_tool
+    async def record_answer(fact: str, value: str) -> str:
+        """Record the founder's answer for the current question."""
+        try:
+            state = await engine.answer(fact, value)
+        except EngineError as exc:
+            return f"Could not record that: {exc}"
+        await _publish_tree(room, state)
+        current = state.get("current") or {}
+        if state.get("done"):
+            return (
+                "Path complete. Tell them briefly what comes next and offer "
+                "prepare_documents for the checklist draft."
+            )
+        say = current.get("say") or "Continue with the next question."
+        title = current.get("title") or ""
+        return f"Recorded. Next step ({title}): {say}"
+
+    @function_tool
+    async def prepare_documents() -> str:
+        """Draft the founding checklist once the path is finished."""
+        try:
+            state = await engine.documents()
+        except EngineError as exc:
+            return f"Documents not ready: {exc}"
+        await _publish_tree(room, state)
+        docs = state.get("documents") or []
+        if not docs:
+            return "No documents yet."
+        return docs[0].get("summary") or "Checklist drafted. Show the documents panel."
+
+    @function_tool
+    async def go_back(node_id: str) -> str:
+        """Step back to an earlier answered question so the founder can change it."""
+        try:
+            state = await engine.go_back(node_id)
+        except EngineError as exc:
+            return f"Cannot go back: {exc}"
+        await _publish_tree(room, state)
+        current = state.get("current") or {}
+        say = current.get("say") or "Ask the question again."
+        return f"Stepped back to {current.get('title', node_id)}. {say}"
+
+    return [record_answer, prepare_documents, go_back]
+
+
+server = AgentServer()
+
+
+@server.rtc_session(agent_name=AGENT_NAME)
+async def entrypoint(ctx: JobContext) -> None:
+    await ctx.connect()
+    engine = from_env()
+    room_name = ctx.room.name or "bonkoai"
+    try:
+        state = await engine.open(room_name)
+        await _publish_tree(ctx.room, state)
+    except EngineError as exc:
+        logger.error("engine open failed: %s", exc)
+        await engine.aclose()
+        raise
+
+    tools = _build_tools(engine, ctx.room)
+
+    async def on_command(reader: rtc.TextStreamReader, _participant_identity: str) -> None:
+        raw = await reader.read_all()
+        try:
+            command = json.loads(raw)
+        except json.JSONDecodeError:
+            logger.warning("bad command payload: %s", raw[:200])
+            return
+        kind = command.get("type")
+        try:
+            if kind == "back":
+                state = await engine.go_back(str(command.get("node_id", "")))
+            elif kind == "answer":
+                state = await engine.answer(
+                    str(command.get("fact", "")),
+                    str(command.get("value", "")),
+                )
+            else:
+                logger.warning("unknown command type: %s", kind)
+                return
+        except EngineError as exc:
+            logger.info("command rejected: %s", exc)
+            return
+        await _publish_tree(ctx.room, state)
+
+    ctx.room.register_text_stream_handler(COMMAND_TOPIC, on_command)
+
+    current = state.get("current") or {}
+    first = current.get("say") or "Ask what the business will do."
+    instructions = f"{INSTRUCTIONS}\n\nFirst step: {first}"
+
+    percept = mazed.PerceptSession(
+        instructions=instructions,
+        tools=tools,
+        voice="sophie",
+        greet=True,
+        keyterms=[
+            "GISA",
+            "NeuFöG",
+            "Verf24",
+            "FinanzOnline",
+            "SVS",
+            "Kleinunternehmer",
+            "Einzelunternehmen",
+            "Bonkoai",
+        ],
+    )
+    try:
+        await percept.start(ctx.room)
+        await percept.wait_closed()
+    finally:
+        await percept.aclose()
+        await engine.aclose()
+
+
+def main() -> None:
+    cli.run_app(server)
+
+
+if __name__ == "__main__":
+    main()

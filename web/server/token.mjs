@@ -1,0 +1,152 @@
+import http from 'node:http'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { config as loadEnv } from 'dotenv'
+import { RoomAgentDispatch, RoomConfiguration } from '@livekit/protocol'
+import { AccessToken } from 'livekit-server-sdk'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const webRoot = path.resolve(__dirname, '..')
+
+loadEnv({ path: path.join(webRoot, '.env.local') })
+loadEnv({ path: path.join(webRoot, '.env') })
+
+const PORT = Number(process.env.TOKEN_PORT || 8788)
+const AGENT_NAME = process.env.LIVEKIT_AGENT_NAME || 'bonkoai'
+
+function cors(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+}
+
+function sendJson(res, status, body) {
+  cors(res)
+  const payload = JSON.stringify(body)
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(payload),
+  })
+  res.end(payload)
+}
+
+function readQuery(req) {
+  const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`)
+  return {
+    pathname: url.pathname,
+    room: (url.searchParams.get('room') || '').trim(),
+    identity: (url.searchParams.get('identity') || '').trim(),
+    name: (url.searchParams.get('name') || '').trim(),
+  }
+}
+
+async function mintToken({ room, identity, name }) {
+  const apiKey = process.env.LIVEKIT_API_KEY
+  const apiSecret = process.env.LIVEKIT_API_SECRET
+  const livekitUrl = process.env.LIVEKIT_URL
+
+  if (!apiKey || !apiSecret || !livekitUrl) {
+    const missing = [
+      !livekitUrl && 'LIVEKIT_URL',
+      !apiKey && 'LIVEKIT_API_KEY',
+      !apiSecret && 'LIVEKIT_API_SECRET',
+    ].filter(Boolean)
+    const error = `Missing LiveKit env: ${missing.join(', ')}. Copy web/.env.example to web/.env.local.`
+    const err = new Error(error)
+    err.status = 503
+    throw err
+  }
+
+  if (!room) {
+    const err = new Error('Query param "room" is required.')
+    err.status = 400
+    throw err
+  }
+  if (!identity) {
+    const err = new Error('Query param "identity" is required.')
+    err.status = 400
+    throw err
+  }
+
+  const at = new AccessToken(apiKey, apiSecret, {
+    identity,
+    name: name || identity,
+    ttl: '2h',
+  })
+  at.addGrant({
+    roomJoin: true,
+    room,
+    canPublish: true,
+    canSubscribe: true,
+    canPublishData: true,
+  })
+  at.roomConfig = new RoomConfiguration({
+    agents: [new RoomAgentDispatch({ agentName: AGENT_NAME })],
+  })
+
+  const token = await at.toJwt()
+  return { token, url: livekitUrl }
+}
+
+const server = http.createServer(async (req, res) => {
+  const method = (req.method || 'GET').toUpperCase()
+
+  if (method === 'OPTIONS') {
+    cors(res)
+    res.writeHead(204)
+    res.end()
+    return
+  }
+
+  const { pathname, room, identity, name } = readQuery(req)
+
+  if (pathname === '/health' || pathname === '/api/health') {
+    sendJson(res, 200, {
+      ok: true,
+      agent: AGENT_NAME,
+      configured: Boolean(
+        process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
+      ),
+    })
+    return
+  }
+
+  if (pathname !== '/api/token' && pathname !== '/token') {
+    sendJson(res, 404, { error: 'Not found' })
+    return
+  }
+
+  if (method !== 'GET' && method !== 'POST') {
+    sendJson(res, 405, { error: 'Method not allowed' })
+    return
+  }
+
+  try {
+    const body = await mintToken({ room, identity, name })
+    sendJson(res, 200, body)
+  } catch (err) {
+    const status = typeof err?.status === 'number' ? err.status : 500
+    const message = err instanceof Error ? err.message : 'Token mint failed'
+    console.error('[token]', message)
+    sendJson(res, status, { error: message })
+  }
+})
+
+server.listen(PORT, '127.0.0.1', () => {
+  const configured = Boolean(
+    process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
+  )
+  console.log(
+    `[token] listening on http://127.0.0.1:${PORT} (agent=${AGENT_NAME}, configured=${configured})`,
+  )
+  if (!configured) {
+    console.warn(
+      '[token] LIVEKIT_URL / LIVEKIT_API_KEY / LIVEKIT_API_SECRET missing — server is up; /api/token will return 503 until .env.local is filled.',
+    )
+  }
+})
+
+server.on('error', (err) => {
+  console.error('[token] failed to start:', err.message)
+  process.exit(1)
+})
