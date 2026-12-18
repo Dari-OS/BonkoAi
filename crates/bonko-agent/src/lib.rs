@@ -52,6 +52,8 @@ pub use model::{DEFAULT_MODEL, default_model};
 pub use next_step::NextStep;
 pub use prompt::DEFAULT_PREAMBLE;
 pub use reenter::ReenterStep;
+/// rig's message types, for [`Session::send`] with images.
+pub use rig_core::message;
 pub use session::{RunItem, RunStream, Session};
 pub use state::{RunState, SharedState};
 
@@ -213,7 +215,10 @@ impl GraphAgent {
     }
 
     /// Run the graph from its start step with `prompt` as the task.
-    pub async fn run(&self, prompt: impl Into<String>) -> Result<RunOutput, RunError> {
+    pub async fn run(
+        &self,
+        prompt: impl Into<rig_core::message::Message>,
+    ) -> Result<RunOutput, RunError> {
         self.session().send(prompt).finish().await
     }
 
