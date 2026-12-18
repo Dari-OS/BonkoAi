@@ -73,7 +73,7 @@ async fn oauth_mail_and_single_use_approvals() {
         .redirect(reqwest::redirect::Policy::none())
         .build()
         .unwrap();
-    let mut s = Server::new(BTreeMap::new(), db.clone(), |_| unreachable!());
+    let mut s = Server::new(BTreeMap::new(), db.clone(), |_, _| unreachable!());
     let g = Arc::new(Gmail {
         db,
         client: client.clone(),
