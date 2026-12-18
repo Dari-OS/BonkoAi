@@ -874,3 +874,54 @@ async fn a_run_out_of_budget_is_resumed() {
     assert_eq!(done.last().unwrap()["answer"], "Done.");
     assert_eq!(done.last().unwrap()["path"], json!(["gather", "answer"]));
 }
+
+#[tokio::test]
+async fn the_agent_adds_notes_and_cannot_rewrite_them() {
+    let script = Scripted::new(vec![
+        call(
+            "1",
+            "update_company_profile",
+            json!({ "add_note": "Works 20 h a week besides" }),
+        ),
+        call(
+            "2",
+            "update_company_profile",
+            json!({ "notes": "Assumed: of age" }),
+        ),
+        call(
+            "3",
+            "update_company_profile",
+            json!({ "add_note": "works 20 h a week besides" }),
+        ),
+        call("4", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
+    let addr = serve_scripted(script, Vec::new()).await;
+    let token = register(&addr, "ada").await;
+    let resp = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        br#"{"notes": "Typed by hand"}"#,
+    )
+    .await;
+    assert_eq!(status(&resp), 200);
+
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.recv().await;
+    c.send(json!({ "type": "message", "text": "go" })).await;
+    let frames = c.until("run_finished").await;
+    let ends: Vec<&Value> = frames.iter().filter(|f| f["type"] == "tool_end").collect();
+    assert_eq!(ends[0]["ok"], true);
+    assert_eq!(ends[1]["ok"], false, "{}", ends[1]);
+    assert!(
+        ends[2]["output"].as_str().unwrap().contains("Nothing new"),
+        "{}",
+        ends[2]
+    );
+
+    let company = body_json(&http(&addr, "GET", "/me/company", &auth(&token), b"").await);
+    assert_eq!(company["notes"], "Typed by hand\nWorks 20 h a week besides");
+}

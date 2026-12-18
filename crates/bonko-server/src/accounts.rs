@@ -289,6 +289,17 @@ impl Accounts {
         user: UserId,
         patch: &Map<String, Value>,
     ) -> Result<CompanyProfile, AccountError> {
+        Ok(self.update_company_and_note(user, patch, None)?.0)
+    }
+
+    /// Changes the fields in `patch` and adds `note` to the notes (see
+    /// [`CompanyProfile::with_note`]). Also says whether anything changed.
+    pub fn update_company_and_note(
+        &self,
+        user: UserId,
+        patch: &Map<String, Value>,
+        note: Option<&str>,
+    ) -> Result<(CompanyProfile, bool), AccountError> {
         // One lock for read and write, so concurrent patches do not lose
         // each other's fields.
         let conn = self.conn();
@@ -301,14 +312,20 @@ impl Accounts {
             .optional()?
             .and_then(|j| serde_json::from_str(&j).ok())
             .unwrap_or_default();
-        let next = current.patched(patch)?;
+        let mut next = current.patched(patch)?;
+        if let Some(note) = note {
+            next = next.with_note(note)?;
+        }
+        if next == current {
+            return Ok((next, false));
+        }
         let json = serde_json::to_string(&next).map_err(|e| InvalidProfile(e.to_string()))?;
         conn.execute(
             "INSERT INTO companies (user_id, profile, updated_at) VALUES (?1, ?2, ?3) \
              ON CONFLICT(user_id) DO UPDATE SET profile = ?2, updated_at = ?3",
             params![user, json, now()],
         )?;
-        Ok(next)
+        Ok((next, true))
     }
 }
 

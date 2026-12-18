@@ -262,6 +262,33 @@ impl CompanyProfile {
         Self::from_json(Value::Object(fields))
     }
 
+    /// This profile with `note` added to `notes` as a line of its own. A
+    /// note already there (ignoring case and surrounding space) is not added
+    /// again; notes that would grow past [`MAX_NOTES`] are refused.
+    pub fn with_note(mut self, note: &str) -> Result<Self, InvalidProfile> {
+        let note = note.trim().replace('\n', " ");
+        if note.is_empty() {
+            return Ok(self);
+        }
+        let notes = self.notes.take().unwrap_or_default();
+        let known = notes
+            .lines()
+            .any(|line| line.trim().eq_ignore_ascii_case(&note));
+        let notes = if known || notes.is_empty() {
+            if notes.is_empty() { note } else { notes }
+        } else {
+            format!("{notes}\n{note}")
+        };
+        if notes.len() > MAX_NOTES {
+            return Err(InvalidProfile(format!(
+                "the notes are full ({MAX_NOTES} bytes); save a fact in its own field where \
+                 one fits, and leave out what later conversations do not need"
+            )));
+        }
+        self.notes = Some(notes);
+        Ok(self)
+    }
+
     /// The known fields as `- Label: value` lines.
     pub fn lines(&self) -> String {
         let Value::Object(fields) = serde_json::to_value(self).unwrap_or_default() else {
@@ -302,8 +329,10 @@ pub fn render_context(profile: &CompanyProfile, creating: bool) -> String {
     out.push_str(&format!(
         "\nWhen the user tells you a fact about their company that is new or has changed, or \
          decides one (such as the business name, the location or the Kleinunternehmer option), \
-         save it with `{UPDATE_COMPANY_PROFILE}`. Save only what the user stated or decided, not \
-         your own assumptions.\n"
+         save it with `{UPDATE_COMPANY_PROFILE}`, once. Save only what the user stated or \
+         decided: never your assumptions or defaults, research results, deadlines or plans; \
+         those belong in your answer. A stated fact with no field of its own goes in `add_note` \
+         as one short line.\n"
     ));
     if creating {
         out.push_str(
@@ -336,20 +365,32 @@ impl Tool for UpdateCompanyProfile {
     type Error = ToolExecutionError;
 
     fn description(&self) -> String {
-        "Save facts about the user's company so later conversations know them. Pass only the \
-         fields that are new or changed; `null` clears a field. Returns the saved profile."
+        "Save facts about the user's company that the user stated or decided, so later \
+         conversations know them. Pass only the fields that are new or changed; `null` clears a \
+         field. A stated fact with no field of its own goes in `add_note`. Never save \
+         assumptions, research results or plans. Returns the saved profile."
             .to_owned()
     }
 
     fn parameters(&self) -> Value {
-        let properties: Map<String, Value> = FIELDS
+        let mut properties: Map<String, Value> = FIELDS
             .iter()
+            .filter(|f| f.key != "notes")
             .map(|f| {
                 let mut schema = (f.schema)();
                 schema["description"] = f.label.into();
                 (f.key.to_owned(), schema)
             })
             .collect();
+        properties.insert(
+            "add_note".to_owned(),
+            json!({
+                "type": "string",
+                "description": "One short line with a fact the user stated that has no field of \
+                    its own, such as \"works 20 hours a week as an employee besides\". Added to \
+                    the notes; the notes are never rewritten."
+            }),
+        );
         json!({
             "type": "object",
             "properties": properties,
@@ -360,21 +401,35 @@ impl Tool for UpdateCompanyProfile {
     async fn call(
         &self,
         _ctx: &mut ToolContext,
-        patch: Self::Args,
+        mut patch: Self::Args,
     ) -> Result<String, ToolExecutionError> {
-        if patch.is_empty() {
-            return Err(ToolExecutionError::new(
-                ToolErrorKind::InvalidArgs,
-                "pass at least one field",
+        let refuse = |why: &str| ToolExecutionError::new(ToolErrorKind::InvalidArgs, why);
+        if patch.contains_key("notes") {
+            return Err(refuse(
+                "`notes` cannot be set here; pass one new fact as `add_note`",
             ));
+        }
+        let note = match patch.remove("add_note") {
+            None | Some(Value::Null) => None,
+            Some(Value::String(note)) => Some(note),
+            Some(_) => return Err(refuse("`add_note` is one line of text")),
+        };
+        if patch.is_empty() && note.is_none() {
+            return Err(refuse("pass at least one field, or `add_note`"));
         }
         let accounts = self.accounts.clone();
         let user = self.user;
-        let saved = tokio::task::spawn_blocking(move || accounts.update_company(user, &patch))
-            .await
-            .map_err(|e| ToolExecutionError::new(ToolErrorKind::Other, e.to_string()))?;
+        let saved = tokio::task::spawn_blocking(move || {
+            accounts.update_company_and_note(user, &patch, note.as_deref())
+        })
+        .await
+        .map_err(|e| ToolExecutionError::new(ToolErrorKind::Other, e.to_string()))?;
         match saved {
-            Ok(profile) => Ok(format!(
+            Ok((_, false)) => Ok(
+                "Nothing new: the profile already holds these facts. Do not save them again."
+                    .to_owned(),
+            ),
+            Ok((profile, true)) => Ok(format!(
                 "Saved. The company profile now reads:\n\n{}",
                 profile.lines()
             )),
@@ -445,6 +500,34 @@ mod tests {
         for key in all.keys() {
             assert!(keys.contains(&key.as_str()), "{key}");
         }
+    }
+
+    #[test]
+    fn notes_grow_by_lines_once() {
+        let p = CompanyProfile::default()
+            .with_note("Works 20 h a week besides")
+            .unwrap()
+            .with_note("  works 20 H a week besides ")
+            .unwrap()
+            .with_note("Has ID Austria")
+            .unwrap();
+        assert_eq!(
+            p.notes.as_deref(),
+            Some("Works 20 h a week besides\nHas ID Austria")
+        );
+        let full = CompanyProfile {
+            notes: Some("x".repeat(MAX_NOTES - 5)),
+            ..Default::default()
+        };
+        assert!(full.with_note("one more fact").is_err());
+    }
+
+    #[test]
+    fn the_tool_cannot_rewrite_notes() {
+        let tool = UpdateCompanyProfile::new(Accounts::in_memory().unwrap(), 1);
+        let schema = tool.parameters();
+        assert!(schema["properties"].get("notes").is_none());
+        assert!(schema["properties"].get("add_note").is_some());
     }
 
     #[test]

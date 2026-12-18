@@ -208,8 +208,11 @@ It gets filled in two ways:
 
 - **By hand**, for users who already have a company: `PUT`/`PATCH /me/company` from a form.
 - **In a chat**: every graph offers the agent the tool `update_company_profile`, at every step
-  and in follow-ups. The agent saves what the user states or decides; the client gets a
-  `company_updated` frame. In the creation graph (`creation_graph` in `GET /me`, marked
+  and in follow-ups. The agent saves only what the user states or decides, never its own
+  assumptions or research; the client gets a `company_updated` frame. The tool cannot rewrite
+  `notes`: a stated fact with no field of its own is added as one line (`add_note`), a line
+  already there is not added twice, and full notes (4000 bytes) are refused. Only the user edits
+  or clears notes, in the form. In the creation graph (`creation_graph` in `GET /me`, marked
   `creates_company` in `GET /graphs`) the agent is told to save each fact of the new company as
   soon as it is settled, with `stage: planned`.
 
