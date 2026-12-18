@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const out = '/tmp/claude-1000/s/145783495620/scratchpad/shots';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on('pageerror', e => console.log('ERR', e.message));
+await p.goto('http://127.0.0.1:5174/');
+await p.waitForTimeout(2500);
+await p.screenshot({ path: `${out}/probe.png` });
+console.log((await p.locator('[data-testid]').evaluateAll(es => es.map(e => e.dataset.testid))).join(' '));
+await b.close();

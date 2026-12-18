@@ -1,0 +1,14 @@
+import { chromium } from '@playwright/test';
+const out = '/tmp/claude-1000/s/145783495620/scratchpad/shots';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, storageState: '/tmp/claude-1000/s/145783495620/scratchpad/state.json' });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:5174/'); await p.waitForTimeout(2000);
+await p.screenshot({ path: `${out}/landing.png` });
+await p.locator('[data-testid=landing-theme-toggle]').click(); await p.waitForTimeout(800);
+await p.screenshot({ path: `${out}/landing_dark.png` });
+await p.locator('[data-testid=landing-theme-toggle]').click(); await p.waitForTimeout(500);
+await p.goto('http://127.0.0.1:5174/?view=import'); await p.waitForTimeout(4000);
+await p.screenshot({ path: `${out}/import.png` });
+console.log((await p.locator('[role=dialog] [data-testid]').evaluateAll(es => es.map(e => e.dataset.testid))).join(' '));
+await b.close();
