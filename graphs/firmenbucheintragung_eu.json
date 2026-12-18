@@ -1,0 +1,652 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage erfassen: Wer will oder muss ins Firmenbuch?",
+      "instructions": "Ziel dieses Abschnitts: klären, ob die Eintragung als eingetragener Unternehmer/eingetragene Unternehmerin (e.U.) PFLICHT ist (§ 8 Abs. 1 Satz 1 UGB i. V. m. § 189 UGB), FREIWILLIG gewünscht wird (§ 8 Abs. 1 Satz 2 UGB: 'Andere Einzelunternehmer sind dazu berechtigt') oder gar nicht nötig ist. Frage die Person in EINER Nachricht (nicht einzeln nachhaken, fehlende Punkte mit Annahme füllen): 1) Besteht das Einzelunternehmen schon (Gewerbe im GISA angemeldet bzw. Tätigkeit begonnen, seit wann)? Default bei 'weiß nicht': noch nicht gegründet. 2) Welche Tätigkeit genau (Gewerbe, freier Beruf/Kammerberuf wie Arzt, Rechtsanwalt, Ziviltechniker, Psychotherapeut, Neue Selbständige ohne Gewerbe, Land- und Forstwirtschaft, nur Vermietung/Kapitalvermögen)? 3) Umsatzerlöse (netto) je Betrieb der letzten zwei abgeschlossenen Geschäftsjahre und Prognose für das laufende Jahr; Geschäftsjahr = Kalenderjahr? Default: Kalenderjahr, Umsätze unter 700.000 €. 4) Wird ein bestehender Betrieb übernommen (Kauf, Schenkung, Erbschaft, Pacht) und war der Vorgänger im Firmenbuch eingetragen bzw. rechnungslegungspflichtig? 5) Warum Eintragung: Fantasie-/Sachname als Firma, Prokura, Glaubwürdigkeit gegenüber Banken/Großkunden, Firmenfortführung bei Übernahme, oder 'weil man es angeblich muss'? 6) Ist ID Austria mit Vollfunktion vorhanden? Halte alle Antworten und Annahmen fest; sie werden in den folgenden Schritten und im Zeitplan verwendet. Wartezeiten in diesem Schritt: keine.",
+      "next": [
+        {
+          "to": "s0_gruendung_verweis",
+          "when": "Das Einzelunternehmen besteht noch nicht (keine Gewerbeanmeldung, Tätigkeit noch nicht begonnen) oder die Person weiß es nicht"
+        },
+        {
+          "to": "s0_ausnahmen_pruefen",
+          "when": "Das Einzelunternehmen besteht bereits oder wird gerade durch Übernahme eines bestehenden Betriebs erworben"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_gruendung_verweis": {
+      "title": "Noch kein Unternehmen: Gründung parallel erledigen",
+      "instructions": "Die Firmenbucheintragung setzt ein Unternehmen voraus (§ 1 UGB: unternehmerische Tätigkeit), aber KEINE abgeschlossene Gründung: Gewerbeanmeldung (GISA), SVS, Finanzamt und Firmenbuch können parallel laufen; die Eintragung ist keine Voraussetzung, um zu arbeiten oder Rechnungen zu stellen. Erkläre der Person: Die eigentlichen Gründungsschritte (Gewerbeanmeldung bei BH/Magistrat bzw. über USP/GISA, Meldungen an Finanzamt und SVS) laufen über den eigenen Leitfaden 'Gründung Einzelunternehmen'; dieser Leitfaden behandelt nur das Firmenbuch. Bei einer echten Neugründung ist eine e.U.-Eintragung praktisch immer FREIWILLIG, weil die Rechnungslegungspflicht nach § 189 UGB frühestens ab dem Geschäftsjahr nach einem Jahr mit mindestens 1.000.000 € Umsatz entsteht (Ausnahme: Übernahme eines rechnungslegungspflichtigen Betriebs). Wichtig für die Kosten: Wer im Zuge der Neugründung einträgt, kann mit dem Formular NeuFö2 (Neugründungs-Förderungsgesetz) die Gerichtsgebühren für die Firmenbucheintragung sparen; die Beratung dafür (WKO-Gründerservice bzw. zuständige Kammer) gleich mit der Gründung einplanen (Details im Schritt s0_id_austria_neufoe). Durch die bloße Gewerbeanmeldung oder Firmenbucheintragung entsteht nach WKO noch keine Neugründung; maßgeblich ist der Kalendermonat, in dem die Leistungen erstmals am Markt angeboten werden. Für den Zeitplan festhalten: Gründungsschritte laufen parallel; die Firmenbucheintragung liegt nicht auf dem kritischen Pfad zum Arbeitsbeginn. Bis zur Eintragung tritt die Person unter Vor- und Zunamen auf. Quelle: wko.at, 'Neugründungs-Förderungsgesetz für Neugründer' (Stand 01.01.2026).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_ausnahmen_pruefen",
+          "when": "Immer (die Person hat verstanden, dass die Gründung parallel läuft)"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s0_ausnahmen_pruefen": {
+      "title": "Ausnahmen: freie Berufe, Land- und Forstwirte, Überschussrechner",
+      "instructions": "Prüfe mit web_search im RIS (ris.bka.gv.at, UGB §§ 4 und 189) den aktuellen Wortlaut. Stand 18.12.2026 (§ 189 UGB zuletzt geändert durch BGBl. I Nr. 6/2026): Nach § 189 Abs. 4 UGB ist das Dritte Buch (Rechnungslegung) NICHT anzuwenden auf Angehörige der freien Berufe, Land- und Forstwirte und Unternehmer mit Überschusseinkünften (§ 2 Abs. 4 Z 2 EStG 1988, z. B. reine Vermietung). Für sie entsteht auch über jeder Umsatzschwelle KEINE Eintragungspflicht nach § 8 Abs. 1 UGB. Freiwillige Eintragung: § 4 Abs. 2 UGB erlaubt Angehörigen der freien Berufe, sich durch Eintragung freiwillig dem Ersten Buch zu unterwerfen, SOFERN berufsrechtliche Vorschriften nicht entgegenstehen; § 4 Abs. 3 UGB erlaubt Land- und Forstwirten die Eintragung ihres Betriebs oder Nebengewerbes. Bei Kammerberufen (z. B. Rechtsanwalt, Notar, Arzt, Zahnarzt, Ziviltechniker, Wirtschaftstreuhänder, Tierarzt, Apotheker) prüfe per web_search im jeweiligen Berufsrecht bzw. bei der Kammer, ob eine Firma/e.U.-Bezeichnung zulässig ist; bei mehreren dieser Berufe regelt das Berufsrecht die Bezeichnung abschließend (z. B. Ordinations- oder Kanzleibezeichnung), dann ist die e.U.-Eintragung praktisch ausgeschlossen. Im Zweifel: Person bei ihrer Kammer nachfragen lassen (Schätzung: Antwort einige Tage); bis dahin als 'nicht eintragungsfähig, ungeklärt' festhalten. Neue Selbständige ohne Gewerbe (z. B. Vortragende, Journalistinnen) sind meist entweder freie Berufe im Sinne des UGB oder sonstige Unternehmer; eine freiwillige Eintragung ist in der Regel möglich (nicht amtlich bestätigt, beim Firmenbuchgericht bzw. WKO-Gründerservice verifizieren). Gewerbetreibende fallen nie unter diese Ausnahme. Wartezeiten für den Zeitplan: ggf. Rückfrage bei der Kammer (Schätzung: einige Tage), läuft parallel zur Vorbereitung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_schwelle_pruefen",
+          "when": "Die Person fällt NICHT unter § 189 Abs. 4 UGB (Gewerbetreibende oder sonstige Unternehmer)"
+        },
+        {
+          "to": "s0_freiwillig_pruefen",
+          "when": "Die Person fällt unter § 189 Abs. 4 UGB (freier Beruf, Land- und Forstwirt, Überschussrechner) und ihr Berufsrecht steht einer Eintragung nicht entgegen oder das ist noch ungeklärt"
+        },
+        {
+          "to": "s0_abbruch_keine_eintragung",
+          "when": "Das Berufsrecht verbietet eine Firmenbucheintragung als e.U. eindeutig"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_schwelle_pruefen": {
+      "title": "Pflicht nach § 189 UGB berechnen (inkl. Stand der Anhebung 2027)",
+      "instructions": "1) Gesetzesstand prüfen (web_search auf ris.bka.gv.at und parlament.gv.at): Stand 18.12.2026 gilt § 189 Abs. 1 Z 3 UGB idF BGBl. I Nr. 6/2026: Schwelle 700.000 € Umsatzerlöse je einheitlichem Betrieb im Geschäftsjahr. Das BMF kündigte am 16.04.2026 die Anhebung auf 1.000.000 € an; laut Stand der Recherche hat der Nationalrat am 09.12.2026 die Anhebung beschlossen (geplant: 1.000.000 €, bei einmaliger Überschreitung 1.500.000 €, ab 1.1.2027), der Bundesrat hat am 16.12.2026 keinen Einspruch erhoben (parlament.gv.at, XXVIII/I/745); offen war nur noch die Kundmachung im BGBl. Prüfe, ob inzwischen kundgemacht und ab welchem Geschäftsjahr sowie mit welcher Übergangsregel (Schlussbestimmungen §§ 906 ff. UGB: zählen die Vorjahre 2025/2026 schon nach neuer Schwelle?). Ist es kundgemacht, rechne mit den neuen Werten; sonst mit den alten und halte den Stand als offenen Punkt fest. 2) Regel nach geltendem Recht (§ 189 Abs. 2 UGB), mit run_js nachrechnen: a) Schwelle in ZWEI aufeinanderfolgenden Geschäftsjahren überschritten -> Rechnungslegungspflicht ab dem ZWEITFOLGENDEN Geschäftsjahr (Beispiel: 2025 und 2026 je über 700.000 € -> Pflicht ab GJ 2028). b) Überschreitung um mindestens 300.000 € (also mindestens 1.000.000 €) in EINEM Jahr -> schon ab dem FOLGENDEN Geschäftsjahr (2026 mit 1,1 Mio. € -> Pflicht ab GJ 2027). c) Gesamt- oder Einzelrechtsnachfolge in einen Betrieb/Teilbetrieb, dessen Vorgänger rechnungslegungspflichtig war -> ab dem FOLGENDEN Geschäftsjahr, außer der übernommene Betrieb hat die Schwelle in den letzten zwei Geschäftsjahren nicht erreicht. Korrektur zur Annahme 'sofort': Auch bei Übernahme beginnt die Pflicht erst mit dem folgenden Geschäftsjahr. d) Ein einmaliges Jahr zwischen 700.000 € und 1.000.000 € löst allein NICHT aus. Umsatzerlöse = netto ohne USt, je Betrieb getrennt (mehrere unterschiedliche Betriebe werden nicht zusammengezählt). 3) Ende: Die Pflicht entfällt ab dem folgenden Geschäftsjahr, wenn die Schwelle in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird (§ 189 Abs. 2 Z 1 UGB). Fehlen Umsatzangaben: annehmen 'keine Pflicht' und als offenen Punkt festhalten, dass die Schwelle jährlich nach Jahresabschluss zu prüfen ist. Hinweis: Steuerlich gibt es eine eigene Buchführungsgrenze (§ 125 BAO), die mit der Steuerberatung zu klären ist. Wartezeiten: keine; Stichtag für den Zeitplan = Beginn des Geschäftsjahres, ab dem die Rechnungslegungspflicht gilt.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s0_pflicht_frist",
+          "when": "Rechnungslegungspflicht nach § 189 UGB besteht bereits oder tritt mit einem bestimmten künftigen Geschäftsjahr ein"
+        },
+        {
+          "to": "s0_freiwillig_pruefen",
+          "when": "Keine Rechnungslegungspflicht (auch bei fehlenden Angaben, mit festgehaltener Annahme)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_pflicht_frist": {
+      "title": "Pflichteintragung: Zeitpunkt, Folgen und Sanktionen",
+      "instructions": "Die Person MUSS sich eintragen lassen (§ 8 Abs. 1 UGB). Eine konkrete Frist in Tagen nennt das Gesetz nicht; die Anmeldung ist einzubringen, sobald die Person der Rechnungslegungspflicht unterliegt, also spätestens zu Beginn des Geschäftsjahres, ab dem § 189 UGB greift. Empfehlung: Antrag gleich nach Feststehen der Umsätze (Jahresabschluss des auslösenden Jahres) stellen, damit Firma, Briefpapier und Buchhaltung zum Stichtag passen. Sanktion: Das Firmenbuchgericht kann nach § 24 FBG Zwangsstrafen bis 3.600 € verhängen, nach vorheriger Aufforderung; wird binnen zwei Monaten nach Rechtskraft nicht erfüllt, folgen weitere Zwangsstrafen bis 3.600 €, wiederholt zulässig, ab der zweiten Verhängung mit Veröffentlichung (Quelle: RIS, § 24 FBG, in Kraft seit 01.01.2011). Betrag per web_search im RIS bestätigen. Folgen, die die Person JETZT einplanen muss (Details in späteren Abschnitten): doppelte Buchführung mit Eröffnungsbilanz zum Stichtag, Gewinnermittlung nach § 5 EStG, Übergangsgewinn/-verlust beim Wechsel von der Einnahmen-Ausgaben-Rechnung, Jahresabschluss; Steuerberatung frühzeitig beauftragen (Schätzung: Erstgespräch 1 bis 3 Wochen Vorlauf). Eine Pflichteintragung kann nicht auf eigenen Wunsch gelöscht werden, solange die Pflicht besteht (§ 8 Abs. 1 Satz 3 UGB erlaubt die Löschung nur bei freiwilliger Eintragung). Bei Übernahme eines eingetragenen Betriebs mit Firmenfortführung: § 38 UGB (Haftung für Altschulden, Haftungsausschluss nur wirksam, wenn eingetragen oder mitgeteilt) mit der Steuerberatung/Notar besprechen. Wartezeiten für den Zeitplan: Stichtag Rechnungslegungspflicht (Beginn GJ), Antrag spätestens bis dahin; Steuerberatung parallel.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_id_austria_neufoe",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_freiwillig_pruefen": {
+      "title": "Freiwillige Eintragung: lohnt sie sich?",
+      "instructions": "Keine Pflicht. Eine freiwillige Eintragung ist jederzeit möglich (§ 8 Abs. 1 Satz 2 UGB; freie Berufe/Land- und Forstwirte nach § 4 Abs. 2 bzw. 3 UGB) und auf Antrag wieder löschbar (§ 8 Abs. 1 Satz 3 UGB). Wäge mit der Person ab: VORTEILE: eigene Firma mit Fantasie- oder Sachbezeichnung (ohne Eintragung muss im Geschäftsverkehr unter Vor- und Zunamen aufgetreten werden; eine Geschäftsbezeichnung darf nicht wie eine Firma wirken), Prokura möglich, Firmenbuchnummer schafft Vertrauen bei Banken/Großkunden, Firmenfortführung bei Übernahme (§ 22 UGB). NACHTEILE: Gerichtsgebühren (befreit nur mit NeuFö2 bei Neugründung bzw. Betriebsübertragung), Pflichtangaben nach § 14 UGB auf Geschäftspapier, Website und Rechnungen (Firma, Rechtsform, Sitz, Firmenbuchnummer, Firmenbuchgericht), Änderungen (Sitz, Geschäftsanschrift) müssen gemeldet werden, Stellung als Unternehmer bleibt, Haftung bleibt unbeschränkt persönlich (keine Haftungsbeschränkung durch e.U.). Die freiwillige Eintragung allein macht nicht rechnungslegungspflichtig; die Einnahmen-Ausgaben-Rechnung bleibt grundsätzlich möglich (mit Steuerberatung verifizieren, § 5 EStG). Bei unbekannter Präferenz nicht drängen: Default ist 'keine Eintragung'. Wartezeiten: keine.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_id_austria_neufoe",
+          "when": "Die Person will sich freiwillig eintragen lassen"
+        },
+        {
+          "to": "s0_abbruch_keine_eintragung",
+          "when": "Die Person will sich nicht eintragen lassen oder hat keinen konkreten Grund"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_id_austria_neufoe": {
+      "title": "Voraussetzungen: ID Austria und NeuFö2",
+      "instructions": "1) ID Austria: Der einfachste Weg ist der Online-Antrag über USP bzw. JustizOnline; laut USP (Stand 1.8.2026) für Einzelunternehmer vollständig online und ohne Beglaubigung möglich (in Abschnitt 2 erneut verifizieren). Dafür braucht die Person ID Austria mit Vollfunktion. Fehlt sie: Aktivierung bei einer Registrierungsbehörde (z. B. Passbehörde bei BH/Magistrat, Finanzamt; Liste und Online-Terminbuchung auf oesterreich.gv.at/id-austria per web_search prüfen). Dauer: Termin je nach Behörde sofort bis etwa 2 Wochen (Schätzung), die Aktivierung selbst am selben Tag. Alternative ohne ID Austria: Papierantrag mit beglaubigter Unterschrift (Notar oder Gericht, Beglaubigungskosten nicht NeuFöG-befreit) oder Einreichung durch Notar (kostenpflichtig). 2) NeuFöG: Nur bei echter Neugründung (in den letzten 5 Jahren keine vergleichbare selbständige Tätigkeit als Betriebsinhaber, im In- oder Ausland) oder bei Betriebsübertragung (Inhaberwechsel, neuer Inhaber in den letzten 5 Jahren nicht vergleichbar tätig) entfallen die Gerichtsgebühren für die Firmenbucheintragungen, die unmittelbar mit der Neugründung/Übertragung zusammenhängen. Formular für BEIDE Fälle: NeuFö2 (Bestätigung bzw. verpflichtende Beratung durch die gesetzliche Berufsvertretung, bei WKO-Mitgliedern Gründerservice/Bezirksstelle/Fachorganisation; bei eGründung über USP Beratung telefonisch/Video möglich). Das Formular im Original vorlegen; beim Firmenbuch kann es bis 14 Tage nach Antragstellung nachgereicht werden, wenn die Befreiung im Antrag geltend gemacht wurde; eine Rückerstattung bereits bezahlter Gebühren ist grundsätzlich nicht möglich (Quelle: wko.at, NeuFöG für Neugründer/Übernehmer, Stand 01.01.2026). Nicht befreit: Beglaubigungsgebühren (TP 11 GGG), Notarhonorar. Eine freiwillige Eintragung eines schon länger bestehenden Unternehmens ist in der Regel NICHT mehr begünstigt (fehlender unmittelbarer Zusammenhang mit der Neugründung; die WKO-FAQ nennt einen Zeitraum von Gründungsmonat plus 35 Kalendermonaten, dessen Bezug auf Firmenbuchgebühren unklar ist): im Zweifel beim WKO-Gründerservice nachfragen. Achtung: Wechselt die Betriebsinhaberschaft innerhalb von 2 Jahren an eine 'vorbelastete' Person, fällt die Begünstigung rückwirkend weg. Wartezeiten für den Zeitplan: ID-Austria-Termin (Schätzung 0 bis 14 Tage), NeuFö2-Beratung (Schätzung: Termin binnen weniger Tage, telefonisch oft sofort); beide parallel zur Wahl des Firmenwortlauts in Abschnitt 1.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer (ID-Austria- und NeuFö2-Status sind festgehalten)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_abbruch_keine_eintragung": {
+      "title": "Keine Firmenbucheintragung nötig",
+      "instructions": "Schreibe die Abschlussantwort auf Deutsch: 1) Kurzes Ergebnis: keine Eintragungspflicht (mit Begründung: Umsätze unter der Schwelle des § 189 UGB, bzw. Ausnahme nach § 189 Abs. 4 UGB, bzw. Berufsrecht verbietet die Eintragung) und kein Wunsch nach freiwilliger Eintragung. 2) Was das bedeutet: Auftritt im Geschäftsverkehr unter Vor- und Zunamen (ggf. mit Geschäftsbezeichnung, die nicht wie eine Firma wirkt, z. B. kein Rechtsformzusatz), Einnahmen-Ausgaben-Rechnung bleibt möglich (steuerliche Buchführungsgrenze § 125 BAO separat mit Steuerberatung prüfen). 3) Alternativen: spätere freiwillige Eintragung jederzeit (ohne NeuFöG-Befreiung, wenn sie nicht mehr mit der Neugründung zusammenhängt); Wortbildmarke beim Patentamt zum Namensschutz; GmbH/FlexKapG, falls Haftungsbeschränkung das eigentliche Ziel ist (e.U. beschränkt die Haftung nicht). 4) Jährliche Prüfung: nach jedem Geschäftsjahr die Umsatzerlöse gegen die dann geltende Schwelle (700.000 € bzw. nach Inkrafttreten der Anhebung 1.000.000 €; einmalig 1.000.000 € bzw. künftig 1.500.000 €) prüfen; bei Übernahme eines rechnungslegungspflichtigen Betriebs neu bewerten. 5) Offene Punkte (z. B. Gesetzesstand der Anhebung 2027, Antwort der Kammer) und Quellen (RIS §§ 4, 8, 189 UGB; wko.at NeuFöG). Kein Zeitplan nötig außer dem Termin der nächsten Schwellenprüfung.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 2
+    },
+    "s1_start": {
+      "title": "Firmenwortlaut: Ausgangslage klären",
+      "instructions": "Ziel dieses Abschnitts: einen eintragungsfähigen Firmenwortlaut und die übrigen Pflichtangaben für den Antrag festlegen. Frage die Person (nur, was noch nicht bekannt ist): 1) Welcher Name schwebt vor? Soll es eine Personenfirma (z. B. 'Maria Huber e.U.'), eine Sachfirma (Tätigkeit + Unterscheidungsmerkmal, z. B. 'Huber Holzbau e.U.'), eine Fantasiefirma (z. B. 'Lumora e.U.') oder eine Mischform sein? Seit dem UGB (in Kraft 1.1.2007) muss der Name der Inhaberin/des Inhabers NICHT in der Firma stehen. 2) Wird ein bestehendes Unternehmen samt Firma übernommen (Kauf, Erbschaft, Schenkung)? Dann darf die bisherige Firma nach § 22 UGB mit ausdrücklicher Einwilligung des Vorgängers oder der Erben fortgeführt werden (Nachfolgezusatz möglich, Rechtsformzusatz 'e.U.' muss trotzdem stimmen); die Einwilligung schriftlich einholen und für den Antrag in Abschnitt 2 bereithalten. 3) Gibt es schon eine Marke, Domain, Website oder Logo unter dem Wunschnamen? 4) In welcher Gemeinde liegt der Unternehmenssitz (Hauptniederlassung)? Wenn die Person keinen Namen hat: Personenfirma 'Vorname Nachname e.U.' als sichere Standardannahme vorschlagen (praktisch immer unterscheidungskräftig; Ausnahme siehe § 29 Abs. 2 UGB im nächsten Schritt). Wartezeiten für den Zeitplan: keine (nur Entscheidung der Person).",
+      "next": [
+        {
+          "to": "s1_unternehmenserwerb",
+          "when": "Die Person übernimmt ein bestehendes Unternehmen und will dessen bisherige Firma fortführen"
+        },
+        {
+          "to": "s1_wortlaut_entwurf",
+          "when": "Sonst (neuer Firmenwortlaut, auch wenn noch kein Name feststeht)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_unternehmenserwerb": {
+      "title": "Fortführung einer bestehenden Firma (§ 22 UGB)",
+      "instructions": "Prüfe per web_search im RIS den aktuellen Text von § 22 UGB (Firmenfortführung bei Erwerb unter Lebenden oder von Todes wegen) und § 38 UGB (Haftung des Erwerbers). Erkläre: Die bisherige Firma darf nur mit ausdrücklicher Einwilligung des bisherigen Unternehmers bzw. seiner Erben fortgeführt werden; ein Nachfolgezusatz ist erlaubt, aber nicht nötig. Der Rechtsformzusatz muss der neuen Rechtsform entsprechen: Übernimmt eine Einzelperson z. B. eine GmbH-Firma, darf kein 'GmbH' bleiben, sondern es muss 'e.U.' bzw. 'eingetragene Unternehmerin/eingetragener Unternehmer' stehen (§ 19 Abs. 1 Z 1 UGB). Wichtig: Bei Fortführung des Unternehmens haftet der Erwerber nach § 38 UGB grundsätzlich für unternehmensbezogene Altverbindlichkeiten; ein abweichender Haftungsausschluss wirkt gegenüber Dritten nur, wenn er im Firmenbuch eingetragen, bekannt gemacht oder dem Dritten mitgeteilt wurde (Frist im Gesetz prüfen). Empfehle, das mit Notar/Rechtsanwalt oder WKO-Gründerservice abzuklären, und halte fest, ob ein Haftungsausschluss im Antrag (Abschnitt 2) mit eingetragen werden soll. Einwilligungserklärung (schriftlich) einholen; das ist der einzige Wartepunkt hier. Wartezeit für den Zeitplan: Einwilligung des Vorgängers/der Erben (Dauer abhängig von den Beteiligten; Schätzung wenige Tage; bei Verlassenschaft bis zur Einantwortung u. U. Wochen bis Monate). Ist die Einwilligung nicht zu bekommen, muss ein neuer Firmenwortlaut gewählt werden.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_kollision_firmenbuch",
+          "when": "Einwilligung liegt vor oder ist zugesagt; Firma (mit angepasstem Rechtsformzusatz) steht fest"
+        },
+        {
+          "to": "s1_wortlaut_entwurf",
+          "when": "Keine Einwilligung oder die Person will doch einen neuen Namen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_wortlaut_entwurf": {
+      "title": "Firmenwortlaut entwerfen und rechtlich prüfen",
+      "instructions": "Entwirf mit der Person 1 bis 3 Varianten und prüfe jede gegen das UGB (Stand per web_search im RIS bestätigen: § 17, § 18, § 19, § 29 UGB, Gesetzesnummer 10001702). Regeln: a) RECHTSFORMZUSATZ Pflicht (§ 19 Abs. 1 Z 1 UGB): 'eingetragener Unternehmer' / 'eingetragene Unternehmerin' oder eine allgemein verständliche Abkürzung, insbesondere 'e.U.'. Keine irreführenden Zusätze wie 'GmbH', 'AG', 'OG', '& Co' oder 'Gesellschaft', weil das eine Gesellschaft vortäuscht. b) KENNZEICHNUNG UND UNTERSCHEIDUNGSKRAFT (§ 18 Abs. 1 UGB: 'Die Firma muss zur Kennzeichnung des Unternehmers geeignet sein und Unterscheidungskraft besitzen'). Reine Branchen- oder Gattungsbezeichnungen wie 'Tischlerei e.U.', 'Reinigung e.U.' oder 'IT-Service e.U.' reichen in der Regel nicht. Sie brauchen ein unterscheidendes Element (Name, Fantasiewort, Ortsbezug mit Zusatz). Aussprechbare Wörter sind gut; bloße Buchstabenfolgen oder Sonderzeichen sind heikel, daher vorab klären. c) KEINE IRREFÜHRUNG (§ 18 Abs. 2 UGB): keine Angaben, die über wesentliche geschäftliche Verhältnisse täuschen. Das Firmenbuchgericht berücksichtigt das nur, wenn die Irreführung 'ersichtlich' ist; Mitbewerber können aber nach UWG und § 37 UGB klagen. Typische Fallen: Größen- oder Bedeutungsangaben ('Gruppe', 'Holding', 'Zentrale', 'International', 'Austria'/'Österreich'), wenn das Unternehmen dem nicht entspricht; geschützte Berufsbezeichnungen ohne Berechtigung (z. B. Rechtsanwalt, Steuerberater, Ziviltechniker, Apotheke, Bank – Bezeichnungsschutz nach den jeweiligen Berufs- bzw. Aufsichtsgesetzen); akademische Titel nur, wenn die Person sie führen darf; der Name einer anderen Person. d) GLEICHE NAMEN (§ 29 Abs. 2 UGB): Gibt es am selben Ort bzw. in derselben Gemeinde schon eine eingetragene Firma mit demselben Vor- und Familiennamen, braucht auch die Personenfirma einen unterscheidenden Zusatz. e) Firmenwortlaut kurz halten und exakt so schreiben, wie er im Antrag stehen soll (Groß-/Kleinschreibung, Bindestriche, 'e.U.' mit Punkten). f) Ein Unternehmen hat genau eine Firma; wer mehrere getrennte Unternehmen betreibt, klärt das mit dem Firmenbuchgericht bzw. WKO. Halte für die gewählte Variante fest, welche Regel geprüft ist und welche Restunsicherheit bleibt. Bis zur Eintragung darf die Person den Wortlaut mit 'e.U.' NICHT verwenden; bis dahin tritt sie unter Vor- und Zunamen auf. Wartezeiten für den Zeitplan: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_kollision_firmenbuch",
+          "when": "Mindestens eine Variante erfüllt die Regeln nach Einschätzung"
+        },
+        {
+          "to": "s1_start",
+          "when": "Keine Variante ist tragfähig und die Person braucht eine neue Namensidee"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_kollision_firmenbuch": {
+      "title": "Kollisionsprüfung im Firmenbuch",
+      "instructions": "Prüfe den Wunschwortlaut auf gleiche oder verwechselbar ähnliche Firmen. Maßgeblich für das Gericht ist § 29 Abs. 1 UGB: 'Jede neue Firma muß sich von allen an demselben Orte oder in derselben Gemeinde bereits bestehenden und in das Firmenbuch eingetragenen Firmen deutlich unterscheiden.' Vorgehen: 1) Firmenbuch-Namenssuche: über JustizOnline (justizonline.gv.at), USP (usp.gv.at, Firmenbuch-Abfrage) oder eine Firmenbuch-Verrechnungsstelle. Prüfe per web_search, welche Abfrage aktuell kostenlos ist: Die Namenssuche ist erfahrungsgemäß gratis, der Firmenbuchauszug kann je nach Weg eine geringe Gebühr kosten. Den Auszug brauchst du hier nicht. Kann der browser die Suche nicht bedienen, soll die Person selbst suchen und die Treffer nennen. 2) Ergänzend das WKO Firmen A–Z (firmen.wko.at) durchsuchen. Es zeigt auch nicht eingetragene Gewerbetreibende, die nach UWG bzw. Namensrecht Ansprüche haben können. 3) Nach exaktem Wortlaut, Wortstamm und Schreibvarianten suchen, zuerst in derselben Gemeinde, dann österreichweit. Bewertung: Ist ein Treffer in derselben Gemeinde gleich oder kaum unterscheidbar, lehnt das Gericht ab, also Wortlaut ändern. Ein ähnlicher Treffer in einer anderen Gemeinde ist firmenbuchrechtlich meist zulässig. Er kann aber zivilrechtlich riskant sein (§ 9 UWG Unternehmenskennzeichen, § 37 UGB, § 43 ABGB), besonders in derselben Branche, deshalb darauf hinweisen. Wartezeit für den Zeitplan: keine (Online-Abfrage sofort).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_kollision_marke",
+          "when": "Keine kritische Kollision im Firmenbuch/Firmen A–Z gefunden"
+        },
+        {
+          "to": "s1_wortlaut_entwurf",
+          "when": "Gleiche oder verwechselbare Firma in derselben Gemeinde oder in derselben Branche gefunden: Wortlaut anpassen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_kollision_marke": {
+      "title": "Marken- und Domainprüfung",
+      "instructions": "Eine Firmenbuch-Eintragung schützt NICHT vor Ansprüchen aus Markenrecht. Wer einen Fantasie- oder Sachnamen nutzt, der in eine fremde Marke für ähnliche Waren/Dienstleistungen eingreift, riskiert Unterlassung, Schadenersatz und eine teure Umfirmierung. Vorgehen: 1) Österreichisches Markenregister see.ip des Patentamts (seeip.patentamt.at; Selbstrecherche in den freien Datenbanken laut patentamt.at/marken/recherche kostenlos). 2) EU- und internationale Marken mit Wirkung in Österreich: TMview bzw. EUIPO eSearch plus und WIPO Global Brand Database (kostenlos). Nach identischen und ähnlich klingenden Zeichen in den Klassen der eigenen Tätigkeit suchen. 3) Bei einem wertvollen Fantasienamen die kostenpflichtigen Expertenrecherchen des Patentamts anbieten (Markenähnlichkeitsrecherche, 'Pre Check Marke'). Preis und Dauer veröffentlicht die Recherche-Seite nicht; per web_search bzw. browser auf patentamt.at (Gebühren/Recherche-Services) prüfen und als 'zu prüfen' angeben, falls nicht auffindbar. Eine eigene Markenanmeldung als optionalen späteren Schritt empfehlen; sie gehört nicht in diesen Graphen. 4) Domain: Verfügbarkeit der .at-Domain über die WHOIS-Abfrage von nic.at prüfen, ggf. auch .com und Social-Media-Handles. Kosten je nach Registrar, meist ein niedriger zweistelliger Eurobetrag pro Jahr (Schätzung). Die Domain ist rechtlich keine Voraussetzung. Bewertung: Ein identischer oder sehr ähnlicher Markentreffer in derselben oder einer ähnlichen Klasse ist ein K.-o.-Kriterium: Wortlaut ändern. Bei unklaren Treffern zu Vorabklärung bzw. Beratung (Patentanwalt) raten. Wartezeiten für den Zeitplan: Selbstrecherche sofort; eine beauftragte Patentamts-Recherche hat eine Dauer laut Patentamt (sonst Schätzung: einige Werktage). Sie kann parallel zur Vorbereitung von Abschnitt 2 laufen, der Antrag sollte aber erst nach dem Ergebnis abgeschickt werden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_vorabklaerung",
+          "when": "Restunsicherheit bei Zulässigkeit (Unterscheidungskraft, Irreführung, geschützte Bezeichnung) oder bei einem ähnlichen Treffer"
+        },
+        {
+          "to": "s1_wortlaut_entwurf",
+          "when": "Identischer/verwechselbarer Markentreffer in ähnlicher Branche: Wortlaut ändern"
+        },
+        {
+          "to": "s1_daten_festlegen",
+          "when": "Keine relevante Kollision und keine Zweifel an der Zulässigkeit"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_vorabklaerung": {
+      "title": "Optionale Vorabklärung des Wortlauts",
+      "instructions": "Eine verbindliche Namensreservierung gibt es im österreichischen Firmenbuch nach allgemeinem Kenntnisstand nicht; maßgeblich ist erst der Eintragungsbeschluss. Per web_search bestätigen und, falls nicht eindeutig, als offenen Punkt festhalten. Optionen bei Zweifel: a) WKO-Gründerservice der Landeskammer bzw. die zuständige Fachgruppe. Die WKO als gesetzliche Interessenvertretung beurteilt Firmenwortlaute für die Firmenbuchgerichte und gibt Gründerinnen und Gründern meist eine unverbindliche Einschätzung. Ob und zu welchen Kosten es eine formelle 'Firmenwortlautprüfung' gibt, per web_search auf wko.at prüfen (UNBESTÄTIGT). b) Telefonische oder persönliche Anfrage bei der Firmenbuchabteilung des zuständigen Firmenbuchgerichts (Landesgericht am Sitz, in Wien das Handelsgericht Wien) bzw. am Amtstag; auch das ist unverbindlich. c) Für Marken: Patentanwalt. Erkläre die Folgen einer Beanstandung im Verfahren: Das Gericht erteilt in der Regel einen Verbesserungsauftrag (Wortlaut ändern). Bei Abweisung ist ein Rekurs möglich; die Rekursfrist nach dem Außerstreitgesetz (14 Tage, § 46 AußStrG) per RIS verifizieren. Wartezeiten für den Zeitplan: Antwort der WKO bzw. des Gerichts (Schätzung, keine amtliche Frist: wenige Tage bis 2 Wochen). Läuft parallel zur Datensammlung in s1_daten_festlegen. Kommt nach 2 Wochen keine Antwort, nachfragen oder mit dem risikoärmeren Wortlaut weitermachen. Holt das Gericht im Eintragungsverfahren selbst eine Stellungnahme der WKO ein, verlängert das die Eintragungsdauer in Abschnitt 3 (Schätzung: einige Tage bis wenige Wochen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_daten_festlegen",
+          "when": "Wortlaut ist bestätigt oder die Person nimmt das Restrisiko bewusst in Kauf (festhalten)"
+        },
+        {
+          "to": "s1_wortlaut_entwurf",
+          "when": "Einschätzung negativ: Wortlaut ändern"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_daten_festlegen": {
+      "title": "Sitz, Geschäftsanschrift, Geschäftszweig festlegen",
+      "instructions": "Lege die übrigen Angaben fest, die im Firmenbuch eingetragen werden. Prüfe den aktuellen Katalog per web_search im RIS (Firmenbuchgesetz, § 3 FBG) bzw. auf usp.gv.at/justizonline.gv.at. 1) SITZ: die österreichische Gemeinde der Hauptniederlassung. Danach richten sich die Gerichtszuständigkeit und der Ortsbezug von § 29 UGB. 2) GESCHÄFTSANSCHRIFT: eine zustellfähige Adresse in Österreich (Straße, Hausnummer, Tür, PLZ, Ort). Die Wohnadresse ist zulässig. Sie wird öffentlich einsehbar und gehört später ins Impressum. Wer das nicht will, nutzt eine Geschäftsadresse (Büro, Coworking), an der Post tatsächlich zugestellt werden kann. 3) GESCHÄFTSZWEIG: eine kurze, sachliche Beschreibung der Tätigkeit (z. B. 'Handel mit Sportartikeln', 'Tischlerei'). Sie muss nicht wörtlich dem Gewerbewortlaut im GISA entsprechen, sollte ihm aber nicht widersprechen. 4) PERSONENDATEN der Inhaberin bzw. des Inhabers für den Antrag: Vor- und Familienname, Geburtsdatum, Wohnanschrift. 5) ZUSTÄNDIGES FIRMENBUCHGERICHT: das Landesgericht (in Graz/Linz usw. das Landesgericht für ZRS bzw. das jeweilige Landesgericht) am Sitz, in Wien das Handelsgericht Wien. Über die Gerichtssuche auf justiz.gv.at ermitteln (per Postleitzahl bzw. Gemeinde). 6) GISA-BEZUG: Ist bereits ein Gewerbe angemeldet, ändert sich durch die Eintragung nur die Bezeichnung des Gewerbeinhabers (Firma, FN), nicht die Gewerbeberechtigung. Ob die Firma automatisch aus dem Firmenbuch ins GISA übernommen wird oder der Gewerbebehörde gemeldet werden muss, per web_search auf usp.gv.at bzw. oesterreich.gv.at klären und als Aufgabe für Abschnitt 3 notieren (UNBESTÄTIGT). Sind Gewerbestandort und Sitz verschieden, beide notieren. Ohne Antwort der Person gelten als Standard: Sitz = Gemeinde des Gewerbestandorts, Geschäftsanschrift = Gewerbestandort, Geschäftszweig = Kurzform des Gewerbewortlauts. Wartezeiten für den Zeitplan: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_zusammenfassung",
+          "when": "Alle Angaben stehen fest (ggf. mit festgehaltenen Standardannahmen)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_zusammenfassung": {
+      "title": "Abschnitt 1 abschließen",
+      "instructions": "Fasse für den Antrag (Abschnitt 2) zusammen: endgültiger Firmenwortlaut, exakt geschrieben, mit 'e.U.' oder ausgeschriebenem Zusatz; Art der Firma (Personen-, Sach-, Fantasie- oder Mischfirma bzw. fortgeführte Firma mit Einwilligung nach § 22 UGB, ggf. gewünschter Haftungsausschluss); Sitz, Geschäftsanschrift, Geschäftszweig; zuständiges Firmenbuchgericht; Ergebnisse der Firmenbuch-, Marken- und Domainprüfung (mit Datum der Recherche); Restrisiken. Vermerke für den Zeitplan (Abschnitt 4): Recherche-Datum (Tag 0 bzw. Tag X); ggf. ausstehende Einwilligung, Patentamts-Recherche oder WKO-/Gerichtsantwort mit Schätzdauer; Hinweis, dass die Firma mit 'e.U.' erst ab Eintragung geführt werden darf und dass zwischen Recherche und Eintragung eine gleichlautende Firma eingetragen werden kann (keine Reservierung möglich), daher den Antrag zügig stellen. Offene Punkte: GISA-Meldung nach Eintragung; Domain sichern; ggf. Markenanmeldung.",
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s2_start": {
+      "title": "Antrag auf Neueintragung: Einreichweg wählen",
+      "instructions": "Ziel dieses Abschnitts: den Antrag auf Neueintragung des Einzelunternehmens als e.U. beim Firmenbuchgericht einbringen. Firmenwortlaut, Sitz, Geschäftsanschrift und Geschäftszweig sind aus Abschnitt 1 festgelegt; die Ergebnisse aus Abschnitt 0 (Pflicht oder freiwillig, ID Austria, NeuFö 2) übernehmen.\n\nEs gibt drei Wege. Wähle mit der Person einen aus:\n\nA) SELBST ONLINE über JustizOnline (justizonline.gv.at, Formular 'Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch', seit 1.12.2022). Login mit ID Austria bzw. EU-Login oder über das USP. Laut justiz.gv.at darf NUR die unternehmerisch tätige Person selbst das Formular nutzen, 'nicht aber eine von ihr bevollmächtigte Person'. KEINE Beglaubigung nötig, auch nicht für die Musterzeichnung. Das ist der billigste und schnellste Weg.\n\nB) PAPIERANTRAG an das Firmenbuchgericht. Die Anmeldung zur Neueintragung braucht dann eine beglaubigte Unterschrift (gerichtlich oder notariell); die vereinfachte Anmeldung ohne Beglaubigung nach § 11 FBG gilt nur für Änderungen wie Geschäftsanschrift oder Geschäftszweig, nicht für die Neueintragung. Dazu kommt ein Papierzuschlag auf die Eingabengebühr. Für Personen ohne ID Austria.\n\nC) ÜBER EINEN NOTAR ODER RECHTSANWALT, der elektronisch einreicht (ERV). Kostenpflichtig, aber mit Beratung; der einzige Weg, wenn jemand anderer den Antrag für die Person stellen soll (Vertretung).\n\nEntscheidungsregel:\n- Hat die Person eine aktivierte ID Austria (Abschnitt 0) und will es selbst machen: Weg A.\n- Keine ID Austria und keine Zeit oder keine Möglichkeit, sie zu aktivieren (Termin bei Behörde laut Abschnitt 0: sofort bis etwa 14 Tage, Schätzung): Weg B oder C. Hinweis: Oft ist es schneller und billiger, erst die ID Austria zu aktivieren und dann Weg A zu nehmen; das mit der Person abwägen.\n- Soll ein Steuerberater, Angehöriger oder sonst eine bevollmächtigte Person den Antrag stellen: Weg C (oder Weg B mit der beglaubigten Unterschrift der Person selbst). Ob ein Steuerberater selbst für ein e.U. beim Firmenbuch einreichen darf, ist nicht geklärt; im Zweifel Notar oder Rechtsanwalt.\n- Unsicher oder komplizierter Fall (Betriebsübernahme mit Firmenfortführung, Fremdsprache, Unklarheiten zum Wortlaut): Weg C empfehlen.\nWenn die Person nichts angibt: Weg A annehmen, falls ID Austria vorhanden ist, sonst Weg B.\n\nWartezeit dieses Schritts: keine. Für den Zeitplan festhalten: gewählter Weg und Tag X (geplanter Einreichtag).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s2_unterlagen",
+          "when": "Immer, nachdem ein Weg (A online selbst, B Papier, C Notar/Rechtsanwalt) gewählt ist"
+        }
+      ]
+    },
+    "s2_unterlagen": {
+      "title": "Daten und Beilagen zusammenstellen",
+      "instructions": "Stelle mit der Person alle Angaben und Beilagen zusammen, die für jeden Weg gebraucht werden.\n\nAngaben im Antrag (Prüfe die genaue Feldliste im JustizOnline-Formular; die Liste unten ist aus der Praxis abgeleitet, nicht amtlich bestätigt):\n- Firmenwortlaut mit Zusatz 'e.U.' bzw. 'eingetragener Unternehmer'/'eingetragene Unternehmerin' (§ 19 Abs. 1 Z 1 UGB), aus Abschnitt 1.\n- Sitz (politische Gemeinde) und für Zustellungen maßgebliche Geschäftsanschrift.\n- Geschäftszweig (kurz, z. B. 'Handel mit Fahrrädern').\n- Inhaber: Vor- und Zuname, Geburtsdatum, Wohnanschrift; gegebenenfalls akademischer Grad.\n- Optional: Website-Adresse, Prokura (Prokurist mit Geburtsdatum).\n- Hinweis, ob Pflicht- oder freiwillige Eintragung (nur zur Dokumentation).\n\nBeilagen:\n1) MUSTERZEICHNUNG (Musterzeichnungserklärung): Die Person zeichnet den Firmenwortlaut und ihre Unterschrift. Sie ist NICHT abgeschafft. Online wird sie als Datei hochgeladen und braucht KEINE Beglaubigung (justiz.gv.at). Auf Papier und über den Notar ist sie beglaubigt. Vorlagen gibt es beim WKO-Gründerservice bzw. auf justiz.gv.at.\n2) FORMULAR NEUFÖ 2, falls eine Befreiung nach NeuFöG besteht (Abschnitt 0). Es muss BEREITS BEIM ANTRAG beiliegen, weil es keine Rückerstattung bezahlter Gebühren gibt (§ 4 NeuFöG). Fehlt es noch, ist das der Engpass: erst die NeuFö-Beratung bei WKO oder SVS machen (meist wenige Tage bis etwa 2 Wochen, Schätzung), dann einreichen.\n3) Je nach Fall: Meldebestätigung, Heiratsurkunde (Namensänderung), Kaufvertrag bzw. Übergabevertrag (Betriebsübernahme mit Firmenfortführung, § 38 UGB). Ein GISA-Auszug ist laut justiz.gv.at nicht als Pflichtbeilage genannt, schadet aber nicht.\n\nGewerbeberechtigung: Die Eintragung setzt eine bestehende oder gleichzeitig gegründete unternehmerische Tätigkeit voraus. Der Geschäftszweig soll zur Gewerbeberechtigung passen.\n\nFragen an die Person, wenn unklar: Gibt es ein bestätigtes NeuFö 2? Wurde der Betrieb übernommen? Soll eine Prokura eingetragen werden? Standardannahme: Neugründung, keine Prokura, NeuFö 2 nur falls in Abschnitt 0 bestätigt.\n\nWartezeiten für den Zeitplan: Musterzeichnung sofort; NeuFö-2-Beratung, falls noch offen, wenige Tage bis etwa 2 Wochen (Schätzung); Urkunden besorgen, falls nötig, wenige Tage (Schätzung). Diese Wartezeiten liegen VOR dem Einreichtag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_online",
+          "when": "Weg A gewählt (selbst online mit ID Austria) und Unterlagen vollständig"
+        },
+        {
+          "to": "s2_papier",
+          "when": "Weg B gewählt (Papierantrag mit beglaubigter Unterschrift) und Unterlagen vollständig"
+        },
+        {
+          "to": "s2_notar",
+          "when": "Weg C gewählt (Notar oder Rechtsanwalt reicht ein)"
+        }
+      ]
+    },
+    "s2_online": {
+      "title": "Online-Antrag über JustizOnline einbringen",
+      "instructions": "Führe die Person durch die Online-Anmeldung. Prüfe den aktuellen Ablauf per browser oder web_search auf justiz.gv.at ('Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch') und justizonline.gv.at.\n\n1) justizonline.gv.at öffnen und mit ID Austria bzw. EU-Login anmelden (alternativ Login über das USP). Nur die Person selbst darf das Formular nutzen; ein Bevollmächtigter darf es nicht.\n2) Formular für Einzelunternehmer:innen wählen, Antragsart 'Gründung' (freiwillig oder verpflichtend). Das Formular gibt es in Deutsch und Englisch, rechtsverbindlich ist nur die deutsche Fassung.\n3) Daten aus s2_unterlagen eintragen. Die Musterzeichnungserklärung hochladen, unbeglaubigt. Das NeuFö 2 hochladen und die Gebührenbefreiung nach NeuFöG ausdrücklich geltend machen.\n4) Vor dem Absenden die technische Prüfung des Formulars ausführen. Laut justiz.gv.at kann dadurch 'unter Umständen ein gerichtlicher Verbesserungsauftrag vermieden werden'.\n5) Absenden. Das zuständige Firmenbuchgericht wird automatisch aus den Daten zugeordnet (Landesgericht am Sitz bzw. in Wien das Handelsgericht Wien, in Graz das Landesgericht für Zivilrechtssachen Graz).\n6) Per E-Mail kommt eine Eingangsbestätigung mit einer Übersicht der Daten. Diese aufbewahren; der Eingang ist Tag X für den Zeitplan.\n\nZahlung: Wie die Gerichtsgebühren beim Online-Antrag eingehoben werden (Zahlungsauftrag nach dem Antrag oder Zahlung im Formular), ist nicht bestätigt; im Formular bzw. auf justiz.gv.at nachsehen und der Person sagen, dass eine Zahlungsaufforderung des Gerichts kommen kann. Beträge siehe s2_gebuehren.\n\nProbleme:\n- Login klappt nicht oder die ID Austria hat keine Vollfunktion: Abschnitt 0 (ID Austria aktivieren) oder Weg B/C.\n- Technische Prüfung meldet Fehler: Felder korrigieren, nicht absenden, bis die Prüfung durchläuft.\n- Keine Eingangsbestätigung innerhalb eines Tages (Schätzung): Spam-Ordner prüfen, dann beim JustizOnline-Support oder beim Justiz-Servicecenter des Gerichts nachfragen.\n- Spätere Nachträge (Folgeantrag, z. B. auf einen Verbesserungsauftrag) brauchen die Aktenzahl aus dem Schreiben des Gerichts.\n\nWartezeit: Einreichen dauert etwa 30 bis 60 Minuten (Schätzung), die Eingangsbestätigung kommt sofort bis wenige Stunden (Schätzung). Die Entscheidung des Gerichts kommt in Abschnitt 3.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_gebuehren",
+          "when": "Antrag abgeschickt und Eingangsbestätigung erhalten (oder Absenden bestätigt)"
+        },
+        {
+          "to": "s2_start",
+          "when": "Online-Weg scheitert (kein Login möglich, Person will doch vertreten werden); dann anderen Weg wählen"
+        }
+      ]
+    },
+    "s2_papier": {
+      "title": "Papierantrag mit beglaubigter Unterschrift",
+      "instructions": "Erkläre den Papierweg für Personen ohne ID Austria.\n\n1) Antrag schriftlich verfassen. Vorlagen bzw. Ausfüllhilfen gibt es beim WKO-Gründerservice. Inhalt laut s2_unterlagen: Antrag auf Neueintragung des Einzelunternehmens, alle Angaben, Musterzeichnung, Beilagenverzeichnis, Geltendmachung der NeuFöG-Befreiung mit Original-NeuFö-2.\n2) Unterschrift auf der Anmeldung und die Musterzeichnung beglaubigen lassen, entweder:\n   - beim Gericht (Bezirksgericht bzw. Justiz-Servicecenter; Termin vorher telefonisch klären). Gerichtsgebühr nach GGG Tarifpost 11 je Unterschrift: Wertgebühr (ab 1.8.2026 4,59 € bei Bemessungsgrundlage bis 360 €) plus ein fixer Betrag (ab 1.8.2026 24 €, TP 11 Anm. 7a). Welche Bemessungsgrundlage beim Firmenbuchantrag gilt, ist nicht geklärt; rechne mit grob 25 bis 35 € pro Unterschrift (Schätzung) und prüfe es im RIS (GGG TP 11) oder beim Gericht.\n   - beim Notar. Die Kosten richten sich nach dem Notariatstarifgesetz; nicht verifizierte Schätzung: etwa 20 bis 50 € pro Unterschrift zuzüglich USt. Vorher erfragen.\n   Beglaubigungskosten sind NICHT nach NeuFöG befreit.\n3) Antrag samt Beilagen im Original per Post oder persönlich (Einlaufstelle) an das Firmenbuchgericht am Sitz schicken: das Landesgericht für den Sitz; in Wien das Handelsgericht Wien, in Graz das Landesgericht für Zivilrechtssachen Graz. Das zuständige Gericht über die Gerichtssuche auf justiz.gv.at bestätigen. NICHT per E-Mail oder Fax; das Gericht nimmt das nicht an.\n4) Eingeschrieben senden und Kopien behalten. Der Eingang beim Gericht ist Tag X.\n\nKosten: Zur Eingabengebühr kommt ein Papierzuschlag, ab 1.8.2026 24 € (GGG TP 10 Anm. 1a); Details in s2_gebuehren.\n\nWartezeiten für den Zeitplan: Beglaubigungstermin bei Gericht oder Notar meist wenige Tage bis 1 Woche (Schätzung); Postweg 1 bis 3 Werktage (Schätzung). Auf Papier ist die Bearbeitung später eher länger als online (siehe Abschnitt 3).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_gebuehren",
+          "when": "Papierantrag beglaubigt und an das Firmenbuchgericht geschickt"
+        }
+      ]
+    },
+    "s2_notar": {
+      "title": "Antrag über Notar oder Rechtsanwalt",
+      "instructions": "Erkläre den Weg über einen Notar oder Rechtsanwalt. Er ist sinnvoll, wenn jemand anderer den Antrag stellen soll, wenn die Person keine ID Austria hat und Beratung will, oder in komplexen Fällen (Betriebsübernahme mit Firmenfortführung, Prokura, Haftungsausschluss nach § 38 Abs. 4 UGB).\n\nAblauf:\n1) Termin vereinbaren; Notare findet man auf notar.at. Mitbringen: amtlichen Lichtbildausweis, Angaben aus s2_unterlagen, NeuFö 2 im Original, gegebenenfalls Verträge.\n2) Der Notar bzw. Rechtsanwalt erstellt den Antrag, beglaubigt die Unterschrift und die Musterzeichnung und reicht elektronisch über den Elektronischen Rechtsverkehr (ERV) beim Firmenbuchgericht ein. Die NeuFöG-Befreiung muss er ausdrücklich geltend machen; die Person soll das ansprechen.\n3) Kosten vorab schriftlich anbieten lassen. Nicht verifizierte Schätzung: etwa 150 bis 500 € inklusive Beglaubigungen, zuzüglich USt und Gerichtsgebühren. Honorar und Beglaubigung sind NICHT nach NeuFöG befreit; befreit sind nur die Gerichtsgebühren.\n\nWartezeiten für den Zeitplan: Termin beim Notar meist innerhalb weniger Tage bis 2 Wochen (Schätzung); Einreichung meist am Termin oder kurz danach (Schätzung). Den tatsächlichen Einreichtag (Tag X) beim Notar erfragen.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s2_gebuehren",
+          "when": "Notar oder Rechtsanwalt hat den Antrag eingereicht oder einen Einreichtermin genannt"
+        }
+      ]
+    },
+    "s2_gebuehren": {
+      "title": "Gerichtsgebühren und NeuFöG-Befreiung",
+      "instructions": "Berechne die Kosten mit run_js und prüfe die Beträge im RIS (Gerichtsgebührengesetz, Tarifpost 10 und 11) bzw. auf justiz.gv.at. Die Beträge werden nach § 31a GGG valorisiert; die letzten Erhöhungen waren am 1.4.2025 und 1.8.2026. Prüfe, ob für 2027 eine neue Valorisierung kundgemacht ist.\n\nStand 18.12.2026 (GGG in der Fassung BGBl. I Nr. 62/2026, Beträge ab 1.8.2026):\n- Eingabengebühr für den Antrag (TP 10 I lit. a Z 1, Einzelunternehmen): 24 €.\n- Papierzuschlag, wenn Antrag und Beilagen nicht elektronisch eingebracht werden (TP 10 Anm. 1a): plus 24 €.\n- Eintragungsgebühr für die Eintragung des Einzelunternehmers (TP 10 I lit. b Z 1): 78 €.\n- Summe: online bzw. über Notar oder Rechtsanwalt im ERV 102 €; auf Papier 126 €. Bei Prokura oder weiteren Eintragungen können zusätzliche Eintragungsgebühren anfallen (TP 10 prüfen).\n- Dazu bei Weg B oder C die Beglaubigungs- bzw. Notarkosten (s2_papier, s2_notar).\n\nNeuFöG-Befreiung (§ 1 NeuFöG): Die Gerichtsgebühren für die Eintragung ins Firmenbuch im Zuge einer Neugründung entfallen, wenn das bestätigte NeuFö 2 dem Antrag beiliegt. Ob davon nur die Eintragungsgebühr oder auch die Eingabengebühr erfasst ist, ist nicht bestätigt; im RIS (§ 1 NeuFöG) bzw. bei WKO oder Gericht prüfen. Die Befreiung muss im Antrag ausdrücklich geltend gemacht werden; dann kann das NeuFö 2 laut WKO (Stand 01.01.2026) binnen 14 Tagen nach Antragstellung nachgereicht werden. Wird sie nicht geltend gemacht oder fehlt das Formular danach, sind die Gebühren zu zahlen; eine Rückerstattung bereits bezahlter Gebühren gibt es nicht. Bei Betriebsübertragung gilt die eingeschränkte Befreiung nach § 5a NeuFöG; prüfen, ob sie die Firmenbuchgebühren umfasst. Bei freiwilliger Eintragung eines schon länger bestehenden Unternehmens gibt es in der Regel keine Befreiung mehr, weil die Eintragung nicht mehr unmittelbar durch die Gründung veranlasst ist; das prüfen und als offenen Punkt festhalten.\n\nZahlung: Das Gericht schreibt die Gebühren vor (z. B. durch Zahlungsauftrag bzw. Lastschrift im ERV); der genaue Zahlweg beim Online-Antrag ist nicht bestätigt. Rechtzeitig zahlen, sonst können Einhebungskosten dazukommen.\n\nFür den Zeitplan festhalten: Tag X (Einreichung), Weg, erwartete Kosten, ob die NeuFöG-Befreiung beantragt wurde, und als offenen Punkt die Zahlungsvorschreibung. Danach weiter mit dem Warten auf die Eintragung (Abschnitt 3; dort auch Verbesserungsauftrag).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer, nachdem Kosten, Befreiung und Einreichtag festgehalten sind"
+        }
+      ]
+    },
+    "s3_start": {
+      "title": "Warten auf den Eintragungsbeschluss",
+      "instructions": "Der Antrag (Abschnitt 2) ist eingebracht. Frage die Person: Wann und auf welchem Weg wurde eingereicht (USP/JustizOnline mit ID Austria, Papier mit beglaubigter Unterschrift, über Notar)? Ist schon Post oder eine elektronische Zustellung vom Firmenbuchgericht gekommen (Eintragungsbeschluss, Verbesserungsauftrag, Abweisung)? Wenn nichts bekannt ist, nimm an: eingereicht am heutigen Tag, noch keine Antwort.\n\nWARTEZEIT (für den Zeitplan festhalten): Eine amtliche Bearbeitungsdauer wird nicht veröffentlicht. SCHÄTZUNG: elektronisch eingereicht (online über USP/JustizOnline oder über Notar/Rechtsanwalt im ERV) meist wenige Tage bis etwa 2 Wochen, auf Papier eher 2 bis 4 Wochen, nach einem Verbesserungsauftrag zusätzlich 1 bis 2 Wochen ab Einlangen der Verbesserung. Diese Spannen sind Schätzungen, nicht amtlich; das so benennen. Um Weihnachten/Neujahr und im Sommer kann es länger dauern.\n\nZUSTELLUNG: Das Gericht entscheidet mit Beschluss (Eintragung, Verbesserungsauftrag oder Abweisung). Der Beschluss wird per Post (meist RSb) oder elektronisch zugestellt, je nachdem, ob die Person für elektronische Zustellung registriert ist (z. B. MeinPostkorb/USP-Postkorb) bzw. über ERV, wenn ein Notar eingereicht hat. Den genauen Weg nicht garantieren; per web_search auf justiz.gv.at bzw. usp.gv.at prüfen. Unabhängig davon ist die Eintragung ab dem Tag nach der Eintragung im Firmenbuch abfragbar und wird in der Ediktsdatei (edikte.justiz.gv.at, § 10 UGB) bekannt gemacht. Die Person kann also auch selbst nachsehen (Firmenwortlaut in der Ediktsdatei oder über JustizOnline/eine Firmenbuch-Abfrage suchen).\n\nPARALLEL möglich, während gewartet wird: Rechnungsvorlage, Website-Impressum und Briefpapier mit dem neuen Firmenwortlaut VORBEREITEN, aber noch NICHT verwenden (Firma mit Zusatz e.U. erst ab Eintragung führen); bei Pflicht-Eintragung mit Steuerberatung die Umstellung auf doppelte Buchhaltung vorbereiten. Die Eintragung ist nicht Voraussetzung, um weiter zu arbeiten und unter Vor- und Zunamen zu verrechnen.\n\nVERZÖGERUNG: Ist nach etwa 3 Wochen (elektronisch) bzw. 4 Wochen (Papier) nichts gekommen und ist in der Ediktsdatei nichts zu finden, beim zuständigen Firmenbuchgericht (Landesgericht am Sitz; Wien: Handelsgericht Wien) telefonisch oder per Eingabe nach dem Stand fragen; das Aktenzeichen (Fr-Zahl) aus der Eingangsbestätigung bereithalten. Bei Pflicht-Eintragung festhalten: Das Gericht kann die Anmeldung mit Zwangsstrafen erzwingen (§ 24 FBG), die Pflicht ist mit dem Antrag aber erfüllt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_eingetragen",
+          "when": "Der Eintragungsbeschluss ist da oder die Eintragung ist im Firmenbuch/in der Ediktsdatei sichtbar, ODER es ist noch keine Antwort da und die Person will trotzdem weiterplanen (dann Eintragung als ausstehend mit geschätztem Datum markieren)"
+        },
+        {
+          "to": "s3_verbesserung",
+          "when": "Das Gericht hat einen Verbesserungsauftrag geschickt oder den Antrag abgewiesen"
+        }
+      ]
+    },
+    "s3_verbesserung": {
+      "title": "Verbesserungsauftrag oder Abweisung bearbeiten",
+      "instructions": "Lass dir den Wortlaut des Beschlusses geben (was fehlt oder wird beanstandet, welche Frist wurde gesetzt). Typische Gründe: Firmenwortlaut nicht unterscheidungskräftig oder irreführend (§§ 18, 29 UGB), Zusatz 'e.U.'/'eingetragene Unternehmerin' fehlt (§ 19 Abs 1 Z 1 UGB), Geschäftszweig oder Geschäftsanschrift unklar, Unterschrift nicht beglaubigt (nur Papierweg), NeuFö-2-Formular fehlt oder ist unvollständig, Gebühr nicht bezahlt.\n\nVERBESSERUNGSAUFTRAG: Innerhalb der im Auftrag gesetzten Frist (steht im Beschluss; meist einige Wochen) auf demselben Weg nachreichen: online über USP/JustizOnline als Eingabe zum bestehenden Akt (Aktenzeichen angeben), sonst schriftlich ans Firmenbuchgericht. Wird nicht fristgerecht verbessert, weist das Gericht den Antrag in der Regel ab. Muss der Firmenwortlaut geändert werden, vorher erneut Kollision prüfen (Firmenbuch, Markenregister) wie in Abschnitt 1. Kann die Frist nicht eingehalten werden, rechtzeitig um Fristverlängerung ersuchen.\nWARTEZEIT (Zeitplan): ab Einlangen der Verbesserung erneut SCHÄTZUNG 1 bis 2 Wochen bis zum Beschluss.\n\nABWEISUNG: Gegen den Beschluss ist ein Rekurs möglich; die Rekursfrist im Außerstreitverfahren beträgt 14 Tage ab Zustellung (§ 46 AußStrG; Rechtsmittelbelehrung im Beschluss beachten, per web_search im RIS verifizieren). Häufig einfacher: Mangel beheben und einen neuen Antrag stellen (Gebühr fällt dann ggf. erneut an, NeuFö-Befreiung prüfen). Bei Pflicht-Eintragung (Rechnungslegungspflicht) MUSS ein neuer Antrag gestellt werden; nur bei freiwilliger Eintragung darf die Person auch darauf verzichten und unter Vor- und Zunamen weiterarbeiten. Bei rechtlich schwierigen Fällen (Firmenwortlaut, Rekurs) WKO-Gründerservice, Notar oder Rechtsanwalt empfehlen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Verbesserung oder neuer Antrag ist eingebracht bzw. Rekurs erhoben; erneut auf den Beschluss warten"
+        },
+        {
+          "to": "s3_abbruch_verzicht",
+          "when": "Eintragung war freiwillig und die Person verzichtet nach Verbesserungsauftrag oder Abweisung endgültig auf die Eintragung"
+        }
+      ]
+    },
+    "s3_abbruch_verzicht": {
+      "title": "Abbruch: Verzicht auf die freiwillige Eintragung",
+      "instructions": "Schreibe die Abschlussantwort auf Deutsch: Die Person verzichtet auf die freiwillige Firmenbuch-Eintragung. Erkläre: Ein offener Antrag sollte ausdrücklich zurückgezogen werden (formlose Eingabe ans Firmenbuchgericht mit Aktenzeichen), sonst weist das Gericht ihn ab; bereits bezahlte Gebühren werden in der Regel nicht erstattet (per web_search auf justiz.gv.at prüfen). Ohne Eintragung tritt die Person weiterhin unter Vor- und Zunamen auf; eine Geschäftsbezeichnung (z. B. 'Malerei Huber') darf zusätzlich verwendet werden, darf aber nicht wie eine Firma wirken und keinen Zusatz 'e.U.' enthalten. Keine Prokura möglich (§ 48 UGB). Vorbereitete Rechnungsvorlagen, Website und Briefpapier mit 'e.U.' NICHT verwenden. Alternativen: später erneut beantragen; bei Haftungs- oder Namensthemen eine GmbH (auch FlexCo) mit Steuerberatung prüfen. Offener Punkt: Umsatz jährlich gegen die Schwelle des § 189 UGB prüfen (derzeit 700.000 €, geplante Anhebung ab 2027 per web_search verifizieren); wird die Schwelle überschritten, wird die Eintragung zur Pflicht. Quellen nennen (RIS § 48, § 189 UGB; justiz.gv.at).",
+      "next": []
+    },
+    "s3_eingetragen": {
+      "title": "Eintragung prüfen: FN, Firmenwortlaut, ab wann die Firma gilt",
+      "instructions": "Ist die Eintragung erfolgt, lass dir aus dem Beschluss oder dem Firmenbuchauszug geben bzw. prüfe per browser: Firmenbuchnummer (FN, Format z. B. 'FN 123456 a'), exakter Firmenwortlaut mit Zusatz 'e.U.', Sitz, Geschäftsanschrift, Geschäftszweig, Firmenbuchgericht, Tag der Eintragung. Vergleiche Buchstabe für Buchstabe mit dem Antrag; Fehler des Gerichts formlos beim Firmenbuchgericht zur Berichtigung melden. Die Bekanntmachung ist in der Ediktsdatei (edikte.justiz.gv.at, § 10 UGB) kostenlos einsehbar. Ein Firmenbuchauszug kann über JustizOnline bzw. eine Firmenbuch-Verrechnungsstelle abgerufen werden; ob der Abruf kostenlos oder kostenpflichtig ist (Gebühr nach GGG), per web_search auf justiz.gv.at prüfen. Den Auszug als PDF für Bank und Verträge speichern.\n\nAB WANN: Bei freiwilliger Eintragung wird die Person erst durch die Eintragung Unternehmer kraft Eintragung (§ 8 UGB) und darf erst ab dann die Firma mit 'e.U.' führen. Bei Pflicht-Eintragung gilt die Rechnungslegungspflicht ab dem in § 189 Abs 2 UGB bestimmten Geschäftsjahr, unabhängig vom Eintragungstag. Ist noch keine Eintragung da (Weg über 'noch keine Antwort'), FN und Datum als AUSSTEHEND mit dem geschätzten Datum aus dem vorigen Schritt festhalten und alle folgenden Schritte als 'ab Eintragung' formulieren.\n\nGebühren: Die Eintragungsgebühr nach GGG (TP 10) wird bei elektronischer Einreichung in der Regel bei der Eingabe eingezogen bzw. danach vorgeschrieben; eine Zahlungsaufforderung des Gerichts fristgerecht bezahlen. Bei NeuFö-2-Befreiung prüfen, dass keine Gebühr vorgeschrieben wurde; sonst unter Hinweis auf das NeuFö-2-Formular Einwand erheben. Aktuelle Beträge per web_search (RIS: GGG TP 10; justiz.gv.at) prüfen.\n\nFür den Zeitplan festhalten: Tag der Eintragung (oder Schätzung), FN, ab diesem Tag: Firma führen, Pflichtangaben umstellen, Folgemeldungen (nächste Schritte).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_pflichtangaben",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_pflichtangaben": {
+      "title": "Pflichtangaben auf Geschäftspapieren, Rechnungen und Website",
+      "instructions": "Ab dem Tag der Eintragung umstellen (vorbereitete Vorlagen jetzt freigeben):\n1) § 14 Abs 1 UGB: Auf ALLEN Geschäftsbriefen (auch E-Mails), Bestellscheinen und Webseiten: Firma (exakter Wortlaut mit 'e.U.'), Rechtsform (eingetragene/r Unternehmer/in), Sitz, Firmenbuchnummer UND Firmenbuchgericht. Ausnahme nur für Mitteilungen in laufender Geschäftsverbindung mit üblichen Vordrucken, nie für Bestellscheine (§ 14 Abs 4 UGB). Verstöße erzwingt das Firmenbuchgericht mit Zwangsstrafen (§ 14 Abs 5 UGB i. V. m. § 24 FBG; Höhe je Strafe per web_search im RIS prüfen, nach bisherigem Stand bis 3.600 €, wiederholbar).\n2) Rechnungen: zusätzlich zu den Rechnungsmerkmalen nach § 11 UStG (Name und Anschrift von Lieferer und Empfänger, UID des Lieferers, fortlaufende Nummer, Datum, Leistung, Entgelt, Steuersatz, Steuerbetrag bzw. Hinweis auf Steuerbefreiung, z. B. Kleinunternehmerregelung) als Geschäftspapier auch die Angaben nach § 14 UGB (Firma, Rechtsform, Sitz, FN, Firmenbuchgericht). Rechnungsnummernkreis darf weiterlaufen.\n3) Website/Online-Shop/Social-Media-Profile: Impressum nach § 5 ECG (Name bzw. Firma, geografische Anschrift, E-Mail und rasche Kontaktmöglichkeit, Firmenbuchnummer und Firmenbuchgericht, Aufsichtsbehörde (bei Gewerben die Gewerbebehörde), Kammer/Fachgruppe (WKO), Berufsbezeichnung und Verleihungsstaat sowie Hinweis auf die Gewerbeordnung (ris.bka.gv.at), UID-Nummer falls vorhanden). Dazu Offenlegung nach § 25 MedienG (Medieninhaber, Unternehmensgegenstand, bei 'kleinen Websites' ohne meinungsbildenden Inhalt nur Name/Firma, Unternehmensgegenstand, Wohnort/Sitz). Strafen für fehlende Angaben nach ECG und MedienG per web_search im RIS prüfen (Verwaltungsstrafe nach § 26 ECG; Verwaltungsübertretung nach § 27 MedienG). Der WKO-Impressum-Generator (wko.at) hilft beim Erstellen.\n4) Briefpapier, Visitenkarten, E-Mail-Signatur, Angebots- und AGB-Vorlagen, Firmenschild, Google-Unternehmensprofil auf den neuen Wortlaut umstellen.\nWARTEZEIT: keine; Umstellung am Tag der Eintragung (Schätzung Aufwand: 1 bis 2 Tage). Fristen: sofort ab Eintragung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_folgemeldungen",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_folgemeldungen": {
+      "title": "Folgemeldungen: Finanzamt, Gewerbebehörde, SVS, Bank, Verträge",
+      "instructions": "Erkläre, wer die neue Firma und die FN erfahren muss, und prüfe per web_search auf usp.gv.at, bmf.gv.at, oesterreich.gv.at, gisa.gv.at, svs.at, was davon inzwischen automatisch über den Datenaustausch zwischen Firmenbuch und Unternehmensregister läuft; im Zweifel selbst melden (alle Meldungen sind kostenlos):\n- Finanzamt Österreich: Änderungen der für die Abgabenerhebung maßgeblichen Verhältnisse (hier Firmenwortlaut und Firmenbuchnummer) sind binnen EINEM MONAT anzuzeigen (§ 121 BAO). Weg: FinanzOnline (Eingaben, Anbringen bzw. Änderung der Stammdaten) oder formlos schriftlich; das aktuelle Formular (z. B. Verf26) per web_search auf bmf.gv.at prüfen. Steuernummer und UID-Nummer bleiben gleich; ändert sich nur der Name auf der UID-Bestätigung, ist keine neue UID nötig.\n- Gewerbebehörde (Magistrat/BH) bzw. GISA: Die Gewerbeberechtigung bleibt bestehen (gleiche natürliche Person, keine neue Anmeldung, GISA-Zahl bleibt). Ob Firmenwortlaut und FN automatisch aus dem Firmenbuch übernommen werden oder eine Änderungsanzeige an die Gewerbebehörde nötig ist, per web_search (gisa.gv.at, usp.gv.at, oesterreich.gv.at) prüfen; im Zweifel formlos über GISA/USP oder bei der Behörde anzeigen und einen aktualisierten GISA-Auszug abrufen. Ändert sich mit der Eintragung auch der Standort, ist das eine eigene Standortverlegung.\n- SVS: Die Versicherung hängt an der Person und der Gewerbeberechtigung, nicht an der Eintragung; Beiträge ändern sich nicht. Firmenwortlaut zur Information mitteilen (svs.at, Online-Service). Hat das e.U. Mitarbeiter: ÖGK über ELDA/WEBEKU Dienstgeberdaten aktualisieren.\n- WKO: Mitgliedschaft bleibt; Daten im WKO-Firmen-A-Z werden in der Regel aus dem Firmenbuch übernommen, sonst über das WKO-Mitgliederservice ändern.\n- Bank: Geschäftskonto auf den Firmenwortlaut umbenennen (Firmenbuchauszug vorlegen); Zahlungsempfänger-Name bei Kunden ändern lassen.\n- Verträge und Register: Mietvertrag, Versicherungen, Lieferanten, Kunden, Leasing, Domain-Inhaber, Zahlungsdienstleister, Online-Marktplätze, Markenregister (falls Marke auf die Person läuft, keine Änderung nötig, Inhaber bleibt dieselbe Person).\n- Unternehmensregister (UR): Die Daten aus dem Firmenbuch fließen automatisch ins Unternehmensregister; die Kennziffer des Unternehmensregisters (KUR) und eine GLN werden darüber verwaltet, keine eigene Meldung nötig (per web_search auf usp.gv.at verifizieren). War die Person im Ergänzungsregister, ersetzt die Firmenbuch-Eintragung diesen Eintrag.\nWARTEZEITEN (Zeitplan): Frist Finanzamt 1 Monat ab Eintragung (§ 121 BAO); übrige Meldungen ohne gesetzliche Frist, empfohlen innerhalb von 2 bis 4 Wochen; alles parallel möglich, Bestätigungen der Stellen meist binnen Tagen (Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_buchhaltung_pflicht",
+          "when": "Die Eintragung erfolgte aus Pflicht (Rechnungslegungspflicht nach § 189 UGB)"
+        },
+        {
+          "to": "s3_buchhaltung_freiwillig",
+          "when": "Die Eintragung erfolgte freiwillig (Schwelle nicht überschritten)"
+        }
+      ]
+    },
+    "s3_buchhaltung_pflicht": {
+      "title": "Pflicht-Eintragung: doppelte Buchhaltung und Bilanz",
+      "instructions": "Die Rechnungslegungspflicht folgt aus § 189 UGB, nicht aus der Eintragung. Geltende Schwelle (RIS, Fassung BGBl. I Nr. 6/2026): mehr als 700.000 € Umsatzerlöse je Betrieb in zwei aufeinanderfolgenden Geschäftsjahren, dann ab dem zweitfolgenden Geschäftsjahr; bei Überschreitung um mindestens 300.000 € schon ab dem folgenden Geschäftsjahr (§ 189 Abs 2 UGB). Den Stand der geplanten Anhebung ab 2027 per web_search (RIS, parlament.gv.at) prüfen und dieselbe Aussage wie in Abschnitt 0 verwenden. Steuerlich gilt parallel die Buchführungspflicht nach § 125 BAO (700.000 € in zwei aufeinanderfolgenden Kalenderjahren, ab dem zweitfolgenden Kalenderjahr; auf Antrag Aufhebung bei nur vorübergehender Überschreitung, § 125 Abs 4 BAO); auch hier eine allfällige Änderung ab 2027 prüfen.\nPflichten:\n1) Doppelte Buchführung ab Beginn des ersten rechnungslegungspflichtigen Geschäftsjahres (Bücher nach UGB, Inventar).\n2) Eröffnungsbilanz zum Beginn dieses Geschäftsjahres (§ 193 Abs 1 UGB); beim Wechsel von der Einnahmen-Ausgaben-Rechnung mit Steuerberatung erstellen (Forderungen, Verbindlichkeiten, Vorräte, Rückstellungen erfassen).\n3) Gewinnermittlung steuerlich nach § 5 Abs 1 EStG (rechnungslegungspflichtig nach § 189 UGB und Einkünfte aus Gewerbebetrieb). Beim Wechsel der Gewinnermittlungsart Übergangsgewinn bzw. Übergangsverlust nach § 4 Abs 10 EStG ermitteln; Regeln zur Verteilung eines Übergangsverlusts mit Steuerberatung bzw. per web_search (findok.bmf.gv.at, EStR) prüfen.\n4) Jahresabschluss (Bilanz und Gewinn- und Verlustrechnung) innerhalb der ersten 9 Monate des folgenden Geschäftsjahres aufstellen (§ 193 Abs 2 UGB). Eine Offenlegung beim Firmenbuch ist für Einzelunternehmer NICHT vorgesehen (§ 277 UGB betrifft Kapitalgesellschaften); der Abschluss geht mit der Steuererklärung (E 1 mit Beilagen) ans Finanzamt.\n5) Kosten: Steuerberatung bzw. Bilanzbuchhaltung einplanen (Angebote einholen; keine amtlichen Werte).\nFRISTEN für den Zeitplan: Beginn doppelte Buchhaltung = Beginn des pflichtigen Geschäftsjahres (bei Kalenderjahr: 1. Jänner); Eröffnungsbilanz zu diesem Stichtag; erster Jahresabschluss bis 30. September des Folgejahres (bei Kalenderjahr); Steuererklärung nach den Fristen der BAO (mit Steuerberatung Quotenregelung).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_kaufmann_folgen",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_buchhaltung_freiwillig": {
+      "title": "Freiwillige Eintragung: Gewinnermittlung bleibt wählbar",
+      "instructions": "Die freiwillige Eintragung macht die Person NICHT rechnungslegungspflichtig: § 189 UGB knüpft an die Umsatzschwelle an, nicht an die Eintragung. Steuerlich gilt § 5 Abs 1 EStG nur für Gewerbetreibende, die nach § 189 UGB rechnungslegungspflichtig sind (RIS, Fassung BGBl. I Nr. 110/2023). Unterhalb der Schwellen (§ 189 UGB und § 125 BAO, derzeit je 700.000 €; geplante Anhebung ab 2027 per web_search prüfen) darf die Person daher die Einnahmen-Ausgaben-Rechnung (§ 4 Abs 3 EStG) bzw. die Basispauschalierung behalten. Freiwillig doppelt zu buchen ist erlaubt (dann Gewinnermittlung nach § 4 Abs 1 EStG; beim Wechsel Übergangsgewinn/-verlust nach § 4 Abs 10 EStG). Auf Antrag kann ein früher Rechnungslegungspflichtiger weiter nach § 5 EStG ermitteln (§ 5 Abs 2 EStG); für Neugründer meist nicht relevant.\nEmpfehlung: das mit der Steuerberatung bestätigen lassen, besonders bei Umsatz nahe der Schwelle.\nOffener Punkt für den Zeitplan: Umsatz jährlich zum Jahresende gegen die Schwelle prüfen; wird sie in zwei Folgejahren überschritten (oder einmal um mindestens 300.000 €), beginnt die Rechnungslegungspflicht ab dem in § 189 Abs 2 UGB bestimmten Geschäftsjahr. Keine weiteren Wartezeiten in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_kaufmann_folgen",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_kaufmann_folgen": {
+      "title": "Rechtliche Folgen der Eintragung (UGB)",
+      "instructions": "Erkläre kurz, was sich rechtlich ändert und was nicht:\n- Die Person gilt als Unternehmer kraft Eintragung (§ 3 UGB bzw. § 8 UGB bei freiwilliger Eintragung); das gilt auch, wenn die Tätigkeit sonst kein Unternehmen wäre.\n- Prokura: Nur ein im Firmenbuch eingetragener Unternehmer kann Prokura erteilen (§ 48 Abs 1 UGB), ausdrücklich, und die Prokura ist zur Eintragung ins Firmenbuch anzumelden (§ 53 UGB; per web_search im RIS prüfen). Wenn gewünscht: Anmeldung über USP/JustizOnline bzw. Notar, eigene Gebühr nach GGG prüfen.\n- Unternehmensbezogene Geschäfte unter Unternehmern: Mängelrüge nach § 377 UGB (Ware unverzüglich prüfen und Mängel rügen, sonst Verlust von Gewährleistungsansprüchen), gesetzliche Verzugszinsen 9,2 Prozentpunkte über dem Basiszinssatz (§ 456 UGB; aktuellen Basiszinssatz der OeNB per web_search prüfen und mit run_js rechnen, falls gefragt). Diese Regeln gelten für alle Unternehmer nach UGB, die Eintragung macht sie aber unstreitig anwendbar.\n- Haftung: Die Eintragung ändert die Rechtsform NICHT. Die Person haftet weiterhin unbeschränkt mit dem Privatvermögen; das 'e.U.' ist keine Haftungsbeschränkung.\n- Laufende Pflichten im Firmenbuch: Änderungen (Firmenwortlaut, Geschäftsanschrift, Sitz, Geschäftszweig, Prokura) sind unverzüglich zur Eintragung anzumelden; das Gericht kann die Anmeldung mit Zwangsstrafen (§ 24 FBG) erzwingen. Kein jährlicher Bericht und keine Jahresabschluss-Offenlegung beim Firmenbuch.\n- Unternehmensübergang: Wer das Unternehmen später übernimmt und fortführt, haftet nach § 38 UGB grundsätzlich für die unternehmensbezogenen Verbindlichkeiten (Ausschluss nur durch Eintragung/Mitteilung); für eine spätere Übergabe vormerken.\nKeine Wartezeiten in diesem Schritt. Danach geht es in Abschnitt 4 um die Löschung bei Unterschreiten der Schwelle oder bei Betriebsende und um den Zeitplan.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Ausstieg aus dem Firmenbuch: jetzt relevant, nur Ausblick oder gar nicht?",
+      "instructions": "Kläre mit EINER kurzen Frage, ob der Ausstieg aus dem Firmenbuch für die Person jetzt ansteht oder nur als Ausblick interessant ist. Frag konkret: (1) Lagen die Umsatzerlöse des Betriebs in den letzten ZWEI aufeinanderfolgenden Geschäftsjahren jeweils höchstens beim Schwellenwert des § 189 UGB (derzeit 700.000 €; Stand der Anhebung auf 1.000.000 € ab 2027 aus Abschnitt 0 übernehmen)? (2) Will die Person den Betrieb einstellen, das Gewerbe zurücklegen oder den Betrieb übergeben bzw. verkaufen? Oder ist der Inhaber verstorben und fragt ein Angehöriger bzw. der Verlassenschaftsvertreter? (3) Oder will sie eine freiwillige Eintragung einfach wieder loswerden? Wurde die Person in den Abschnitten 0 bis 3 gerade erst eingetragen (Neueintragung, FN noch ausständig), trifft keiner dieser Fälle zu. Dann nicht weiter fragen, sondern nur den Ausblick geben. Annahme, wenn die Person nichts dazu sagt: aktuell kein Ausstieg, nur Ausblick. Für den Zeitplan festhalten: In diesem Schritt gibt es keine Wartezeit.",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_schwelle_unterschritten",
+          "when": "Die Person ist bisher wegen Rechnungslegungspflicht eingetragen und ihr Umsatz lag zwei aufeinanderfolgende Geschäftsjahre nicht über dem Schwellenwert, oder sie will eine freiwillige Eintragung löschen lassen, während der Betrieb weiterläuft"
+        },
+        {
+          "to": "s4_betriebsende",
+          "when": "Der Betrieb wird eingestellt, das Gewerbe zurückgelegt, der Betrieb übergeben bzw. verkauft, oder der Inhaber ist verstorben"
+        },
+        {
+          "to": "s4_ausblick",
+          "when": "Aktuell kein Ausstieg nötig, die Person (z. B. nach frischer Eintragung) will aber wissen, wie sie später wieder aus dem Firmenbuch kommt (das ist auch die Annahme, wenn nichts angegeben wird)"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Person will ausdrücklich nichts zum Ausstieg wissen"
+        }
+      ]
+    },
+    "s4_ausblick": {
+      "title": "Ausblick: Ende der Rechnungslegungspflicht und Löschung später",
+      "instructions": "Recherchiere nur, wenn die Person nachfragt. Gib einen kurzen Ausblick in 5 bis 8 Sätzen und übernimm ihn in die Abschlussantwort unter 'Laufende Termine/Ausblick'. Inhalt: 1) Die Rechnungslegungspflicht endet nach § 189 Abs. 2 Z 1 UGB ab dem folgenden Geschäftsjahr, wenn der Schwellenwert in zwei aufeinanderfolgenden Geschäftsjahren nicht mehr überschritten wird. Beispiel: Umsatz 2027 und 2028 je höchstens beim Schwellenwert, dann ab dem Geschäftsjahr 2029 keine Pflicht mehr. Sonderfall: Bei Aufgabe eines Teilbetriebs endet sie schon ab dem folgenden Jahr, wenn der Schwellenwert um mindestens die Hälfte unterschritten wird (§ 189 Abs. 2 Z 2 UGB). Den geltenden Schwellenwert (700.000 € oder ab 2027 ggf. 1.000.000 €) jedes Jahr im RIS prüfen. 2) Die Eintragung erlischt dadurch NICHT automatisch. Die Person kann eingetragen bleiben oder die Löschung beantragen (§ 8 Abs. 1 UGB: 'Eine freiwillige Eintragung ist auf Antrag wieder zu löschen'). 3) Wer freiwillig eingetragen ist, wird durch die Eintragung allein NICHT rechnungslegungspflichtig, denn die Pflicht hängt nur am Umsatz nach § 189 UGB. 4) Bei Betriebseinstellung, Übergabe oder Tod ist die Firma im Firmenbuch zu löschen bzw. zu ändern. 5) Der Wechsel von der Bilanz zurück zur Einnahmen-Ausgaben-Rechnung löst steuerlich einen Übergangsgewinn bzw. -verlust aus (§ 4 Abs. 10 EStG); dafür Steuerberatung beiziehen. Für den Zeitplan festhalten: 'jährlich nach Ende des Geschäftsjahres: Umsatz gegen Schwellenwert prüfen' als wiederkehrenden Eintrag; keine Wartezeit.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_schwelle_unterschritten": {
+      "title": "Schwelle unterschritten: Ende der Rechnungslegungspflicht und Entscheidung bleiben oder löschen",
+      "instructions": "Prüfe per web_search im RIS den aktuellen Wortlaut von § 189 UGB und den Stand der Anhebung des Schwellenwerts (parlament.gv.at, BGBl.; insbesondere ob es eine Übergangsbestimmung gibt, nach der für 2025/2026 schon der neue Wert von 1.000.000 € gilt). Erhebe von der Person: Umsatzerlöse je Geschäftsjahr der letzten drei Jahre (je Betrieb), das Geschäftsjahr (Kalenderjahr oder abweichend), ob sie Freiberufler, Land- und Forstwirt oder Überschussrechner ist (dann gilt § 189 ohnehin nicht, § 189 Abs. 4 UGB) und ob sie ursprünglich freiwillig oder wegen der Pflicht eingetragen wurde. 1) Ende der Pflicht nach geltendem Recht (§ 189 Abs. 2 Z 1 UGB, Fassung BGBl. I Nr. 6/2026): Die Rechtsfolgen 'entfallen ab dem folgenden Geschäftsjahr, wenn er in zwei aufeinanderfolgenden Geschäftsjahren nicht mehr überschritten wird'. Beispiel bei Kalenderjahr: Umsatz 2025 und 2026 je höchstens 700.000 €, dann ist ab dem Geschäftsjahr 2027 keine Rechnungslegungspflicht mehr gegeben. Für 2026 ist noch ein UGB-Jahresabschluss zu erstellen; Frist 9 Monate nach Ende des Geschäftsjahres (§ 193 Abs. 2 UGB), also bis 30.9.2027. Rechne die Jahre mit run_js, wenn die Umsätze gegeben sind. Ein einzelnes schwaches Jahr reicht NICHT. Ausnahme: Teilbetriebsaufgabe mit Unterschreiten um mindestens die Hälfte, dann schon ab dem folgenden Geschäftsjahr (§ 189 Abs. 2 Z 2 UGB). Gilt ab 2027 der neue Schwellenwert, ist offen, ob die Vorjahre schon nach dem neuen Wert beurteilt werden. Das als offenen Punkt festhalten und mit der Steuerberatung bzw. den Erläuterungen zur Regierungsvorlage klären. Kann die Pflicht nicht sicher beendet werden, gilt: weiter bilanzieren und eingetragen bleiben. 2) Die Eintragung bleibt bestehen, solange niemand die Löschung beantragt; sie erlischt nicht automatisch. Bleibt die Person eingetragen, behält sie Firma, 'e.U.', FN und Prokura-Möglichkeit, und die Angaben nach § 14 UGB bleiben Pflicht. Die Rechnungslegungspflicht entfällt trotzdem, weil sie nur am Umsatz hängt. 3) Löschen: Nach § 8 Abs. 1 UGB ist eine freiwillige Eintragung auf Antrag wieder zu löschen. War die Eintragung früher Pflicht, gilt sie nach Wegfall der Pflicht wie eine freiwillige Eintragung. Dass das Firmenbuchgericht dann ohne weiteres löscht, ist herrschende Praxis, aber nicht wörtlich im Gesetz geregelt; im Zweifel vorab beim Firmenbuchgericht nachfragen. Folgen einer Löschung: Die Firma (Fantasie- oder Sachname) und der Zusatz 'e.U.' dürfen nicht mehr verwendet werden; der Name wird für andere frei (ggf. vorher Marke anmelden). Eine Prokura erlischt bzw. muss ebenfalls gelöscht werden. Auftreten nur noch unter Vor- und Zunamen; eine Geschäftsbezeichnung darf nicht wie eine Firma wirken. Die Haftung bleibt unverändert unbeschränkt. 4) Frage die Person, ob sie eingetragen bleiben oder löschen will. Annahme, wenn sie unentschlossen ist: eingetragen bleiben, denn das ist reversibel, kostet nichts weiter und verpflichtet zu keiner Bilanz. Für den Zeitplan festhalten: Ende der Rechnungslegungspflicht ab [GJ]; letzter Jahresabschluss bis 9 Monate nach Ende des letzten Pflicht-Geschäftsjahres (gesetzliche Frist); keine Behördenwartezeit, denn das Ende tritt kraft Gesetzes ein, ohne Bescheid.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_steuer_wechsel",
+          "when": "Die Rechnungslegungspflicht endet bzw. die Person ist nur freiwillig eingetragen (egal, ob sie bleibt oder löscht)"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Pflicht endet (noch) nicht, z. B. weil erst ein Jahr unter dem Schwellenwert lag; dann bleibt alles wie bisher, Wiedervorlage nach dem nächsten Geschäftsjahr"
+        }
+      ]
+    },
+    "s4_steuer_wechsel": {
+      "title": "Steuerlich: zurück zur Einnahmen-Ausgaben-Rechnung oder weiter bilanzieren?",
+      "instructions": "Prüfe per web_search die aktuellen Fassungen von § 4 Abs. 10 und § 5 EStG im RIS sowie die EStR 2000 (findok.bmf.gv.at, Stichwort Wechsel der Gewinnermittlungsart, Übergangsgewinn). 1) Grundlage: Nach § 5 Abs. 1 EStG ermitteln Gewerbetreibende, die nach § 189 UGB rechnungslegungspflichtig sind, den Gewinn nach § 5 (Bilanz). Fällt die Rechnungslegungspflicht weg, fällt auch § 5 Abs. 1 weg, unabhängig davon, ob die Person im Firmenbuch eingetragen bleibt. Danach ist ab dem Geschäftsjahr ohne Pflicht grundsätzlich die Einnahmen-Ausgaben-Rechnung (§ 4 Abs. 3 EStG) möglich, sofern keine andere Buchführungspflicht besteht. Alternativ kann sie freiwillig weiter bilanzieren (§ 4 Abs. 1 EStG). 2) Option nach § 5 Abs. 2 EStG: Wer nicht mehr unter Abs. 1 fällt, kann beantragen, weiter als nach § 5 gewinnermittelnd behandelt zu werden. Der Antrag bindet, bis er für ein Wirtschaftsjahr widerrufen wird. Wann und wie der Antrag zu stellen ist (in der Steuererklärung des ersten betroffenen Jahres?), in den EStR verifizieren. 3) Übergangsgewinn/-verlust (§ 4 Abs. 10 Z 1 EStG): Beim Wechsel von der Bilanz zur Einnahmen-Ausgaben-Rechnung werden Zu- und Abschläge gerechnet (z. B. Forderungen, die nachher noch zufließen, und Verbindlichkeiten, die nachher noch bezahlt werden), damit nichts doppelt oder gar nicht erfasst wird. Ein Übergangsgewinn ist im ersten Gewinnermittlungszeitraum nach dem Wechsel zu versteuern. Ein Übergangsverlust ist ab dann zu je einem Siebentel auf sieben Jahre zu verteilen. Bei späterer Betriebsaufgabe oder -veräußerung wird der Rest im letzten Zeitraum davor angesetzt. Weise darauf hin, dass ein hoher Forderungsbestand zu einem spürbaren Übergangsgewinn im Wechseljahr führen kann. Rechne grob mit run_js, wenn die Person Forderungen, Verbindlichkeiten und Vorräte zum Stichtag nennt; sonst keine Zahl schätzen. 4) Eine gesetzliche Sperrfrist für einen späteren Rückwechsel enthalten § 4 Abs. 3 und Abs. 10 EStG nicht. Willkürliches Hin- und Herwechseln kann aber als Missbrauch beurteilt werden; mit Steuerberatung abklären. 5) Pauschalierung: Nach dem Wechsel kann ggf. die Basispauschalierung (§ 17 EStG) bzw. die Kleinunternehmerpauschalierung infrage kommen. Aktuelle Umsatzgrenzen für 2027 auf bmf.gv.at prüfen; bei Umsätzen um 700.000 € meist nicht anwendbar. 6) Aufbewahrung: Bücher und Belege weiterhin 7 Jahre aufbewahren (§ 132 BAO, § 212 UGB), auch nach Wechsel oder Löschung. Steuerberatung dringend empfehlen. Annahme, wenn die Person nichts sagt: Wechsel zur Einnahmen-Ausgaben-Rechnung ab dem ersten Geschäftsjahr ohne Pflicht. Für den Zeitplan festhalten: Wechseljahr = erstes Geschäftsjahr ohne Pflicht; Übergangsgewinn in der Einkommensteuererklärung für dieses Jahr (Frist: elektronisch bis 30.6. des Folgejahres, mit Steuerberatung länger; aktuelle Fristen prüfen); Übergangsverlust über 7 Jahre (wiederkehrend).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_loeschung_antrag",
+          "when": "Die Person will die Firma im Firmenbuch löschen lassen"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Person bleibt im Firmenbuch eingetragen"
+        }
+      ]
+    },
+    "s4_betriebsende": {
+      "title": "Betrieb endet: Einstellung, Übergabe oder Tod",
+      "instructions": "Kläre, welcher Fall vorliegt, und prüfe Details per web_search (usp.gv.at, oesterreich.gv.at, wko.at, ris.bka.gv.at, bmf.gv.at, svs.at). A) EINSTELLUNG des Betriebs: Die Firma eines e.U. erlischt mit der Einstellung des Unternehmens und ist zur Löschung im Firmenbuch anzumelden. Die genaue Rechtsgrundlage der Anmeldepflicht per web_search verifizieren; das Firmenbuchgericht kann sie mit Zwangsstrafen nach § 24 FBG durchsetzen. Parallel: a) Gewerbe zurücklegen (Zurücklegungsanzeige bei der Gewerbebehörde, online über USP bzw. GISA; die Zurücklegung wird mit Einlangen oder zum angegebenen späteren Tag wirksam). Alternative bei nur vorübergehender Pause: das Gewerbe bei der WKO ruhend melden. Dann aber eher NICHT im Firmenbuch löschen, denn der Betrieb besteht weiter. b) SVS: Ende der Pflichtversicherung. Bei Gewerbetreibenden kommt die Meldung meist über das GISA, trotzdem binnen 1 Monat selbst bestätigen; aktuelle Regel auf svs.at prüfen. c) Finanzamt: Betriebsaufgabe binnen 1 Monat anzeigen (§ 120 BAO, verifizieren), über FinanzOnline bzw. formlos. Steuer: Aufgabegewinn nach § 24 EStG (Aufgabebilanz, stille Reserven, Freibetrag bzw. Begünstigungen prüfen). Übergangsgewinne bzw. restliche Übergangsverluste sind im letzten Gewinnermittlungszeitraum anzusetzen (§ 4 Abs. 10 Z 1 EStG). Ist die UID nicht mehr nötig, mit der Aufgabe beenden. d) Bei Mitarbeitern: ÖGK-Abmeldungen und Endabrechnung. e) Aufbewahrung 7 Jahre (§ 132 BAO, § 212 UGB). B) ÜBERGABE bzw. VERKAUF: Übernimmt jemand den Betrieb, kann die Firma mit Einwilligung des bisherigen Inhabers fortgeführt werden (§ 22 UGB); dann gibt es statt einer Löschung einen Änderungsantrag (neuer Inhaber) beim Firmenbuchgericht. Haftung des Erwerbers nach § 38 UGB beachten (Ausschluss nur, wenn eingetragen und veröffentlicht oder mitgeteilt). Für den Übernehmer kann das NeuFö-3-Formular (Betriebsübertragung nach NeuFöG) Gebühren ersparen; Voraussetzungen und Frist auf usp.gv.at prüfen. Will der Erwerber die Firma nicht fortführen, löscht der bisherige Inhaber. C) TOD des Inhabers: Auf Antrag wird eingetragen, wer die Verlassenschaft vertreten darf (§ 32 Abs. 2 UGB). Danach führen die Erben fort (Fortführung der Firma bzw. Änderung) oder lassen löschen; Gewerbe ggf. durch Fortbetriebsrecht der Verlassenschaft (GewO, Anzeige bei der Gewerbebehörde). Den Angehörigen Notar bzw. Gerichtskommissär und Steuerberatung empfehlen. Annahme, wenn unklar: Einstellung ohne Nachfolger. Für den Zeitplan festhalten: Stichtag der Einstellung (Tag 0 dieses Abschnitts); Gewerbe-Zurücklegung wirkt mit Einlangen bzw. zum Wunschtag; Finanzamt- und SVS-Meldung binnen 1 Monat; Löschungsantrag Firmenbuch unverzüglich; Einkommensteuererklärung mit Aufgabegewinn im Folgejahr.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_loeschung_antrag",
+          "when": "Die Firma soll bzw. muss gelöscht werden (Einstellung, Erwerber führt die Firma nicht fort, Erben lassen löschen)"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Firma wird durch einen Übernehmer oder die Erben fortgeführt (Änderungsantrag statt Löschung) oder der Betrieb wird nur ruhend gemeldet"
+        }
+      ]
+    },
+    "s4_loeschung_antrag": {
+      "title": "Löschungsantrag beim Firmenbuchgericht",
+      "instructions": "Prüfe per web_search die aktuellen Wege und Gebühren (justiz.gv.at bzw. JustizOnline, usp.gv.at, RIS: GGG Tarifpost 10). 1) Zuständig ist das Firmenbuchgericht am Sitz: das Landesgericht, in Wien das Handelsgericht Wien, in Graz das Landesgericht für ZRS. 2) Wege: a) Selbst online über das Online-Formular der Justiz (JustizOnline, auch über USP verlinkt) mit ID Austria. Nach § 11 Abs. 3 UGB brauchen Anmeldungen einer natürlichen Person (§ 8 Abs. 1 UGB), die sie persönlich über das Online-Formular mit E-ID einreicht, KEINE beglaubigte Form. Ob das Formular den Fall 'Löschung Einzelunternehmen' direkt anbietet, auf JustizOnline bzw. usp.gv.at prüfen. b) Auf Papier: Löschungsantrag mit öffentlich beglaubigter Unterschrift (Notar oder Bezirksgericht, § 11 Abs. 1 UGB), per Post oder persönlich ans Firmenbuchgericht; nicht per E-Mail. c) Über Notar oder Rechtsanwalt (kostenpflichtig). Inhalt: FN, Firmenwortlaut, Antrag auf Löschung der Firma, Grund (Wegfall der Rechnungslegungspflicht bzw. freiwillige Eintragung nach § 8 Abs. 1 UGB, Einstellung des Betriebs, Nichtfortführung bei Übergabe), Datum. Bestehende Prokura mitlöschen. Bei Tod: Antrag durch die eingetragenen Verlassenschaftsvertreter bzw. Erben. 3) Kosten: Gerichtsgebühr nach GGG TP 10 (ob für die Löschung eine Eingabengebühr anfällt und wie hoch, im RIS prüfen; Papiereingaben sind teurer). Dazu ggf. Beglaubigungs- und Notarkosten. Keine Zahl ohne Quelle nennen. 4) Wartezeit: Es gibt keine amtliche Bearbeitungsdauer. SCHÄTZUNG: elektronisch wenige Tage bis 2 Wochen, auf Papier oder nach Verbesserungsauftrag 2 bis 4 Wochen. Die Löschung wird per Beschluss zugestellt und ist ab dem Folgetag im Firmenbuch abfragbar bzw. in der Ediktsdatei veröffentlicht. Bei mehr als 3 Wochen ohne Nachricht beim Firmenbuchgericht nachfragen. Bei einem Verbesserungsauftrag die Frist darin einhalten. 5) Bis zur Löschung bleibt die Firma eingetragen und die Pflichtangaben nach § 14 UGB gelten weiter. Für den Zeitplan festhalten: Antrag (Tag X), erwarteter Löschungsbeschluss (Schätzung Tag X+5 bis X+28), danach Umstellung (nächster Schritt).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_nach_loeschung",
+          "when": "Antrag ist gestellt oder vorbereitet (Löschungsbeschluss steht ggf. noch aus)"
+        }
+      ]
+    },
+    "s4_nach_loeschung": {
+      "title": "Nach der Löschung: Umstellen und Meldungen",
+      "instructions": "Erstelle eine Liste, was nach dem Löschungsbeschluss (nicht vorher!) umzustellen bzw. zu melden ist. Was automatisch weitergegeben wird, per web_search auf usp.gv.at, oesterreich.gv.at und bmf.gv.at verifizieren; im Zweifel selbst melden. A) Betrieb läuft weiter (nur Löschung der Firma): 1) Rechnungen, Website-Impressum (§ 5 ECG, § 25 MedienG), Briefpapier, E-Mail-Signatur, Stempel, AGB: Firma, 'e.U.', FN und Firmenbuchgericht entfernen. Name des Unternehmers mit Vor- und Zunamen und Anschrift angeben; die Pflichtangaben nach § 11 UStG bleiben. 2) GISA bzw. Gewerbebehörde: Firmenwortlaut im Gewerberegister anpassen lassen; prüfen, ob das automatisch geschieht. 3) Finanzamt: Namens- bzw. Bezeichnungsänderung über FinanzOnline mitteilen (falls nicht automatisch über das Unternehmensregister); Umstellung der Gewinnermittlung siehe vorheriger Schritt. 4) SVS, Bank (Kontobezeichnung), Versicherungen, Vertragspartner, Lieferanten, Domain und Marke informieren. 5) Schützt die Person den bisherigen Fantasienamen nicht als Marke, kann ihn nach der Löschung jemand anderer verwenden; Markenanmeldung beim Patentamt (see.ip) als Option nennen. B) Betrieb eingestellt: Prüfe nur noch, ob Gewerbe-Zurücklegung, SVS- und Finanzamt-Meldung (je binnen 1 Monat), UID-Beendigung, letzte Erklärungen und die 7-jährige Aufbewahrung (§ 132 BAO, § 212 UGB) erledigt bzw. eingeplant sind. Website und Impressum abschalten bzw. anpassen. Für den Zeitplan festhalten: Auslöser 'Löschungsbeschluss erhalten', danach Umstellungen sofort (Schätzung 1 bis 2 Wochen Aufwand); Meldungen an Finanzamt, SVS und GISA ohne gesetzliche Frist im Fortführungsfall (Empfehlung: binnen 1 Monat); im Einstellungsfall die Fristen aus dem vorigen Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Freigabezeitpunkte zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Tag der Entscheidung bzw. des Beginns (bei Neueintragung: Tag, an dem die Vorbereitung startet; bei Ausstieg: Stichtag der Einstellung bzw. Beginn des ersten Geschäftsjahres ohne Pflicht). Ist ein Datum bekannt, rechne echte Kalenderdaten aus; Fristen, die auf ein Wochenende oder einen Feiertag fallen, enden am nächsten Werktag. Sonst relative Angaben verwenden ('Tag 0', 'Woche 1–3'). Kategorien: (a) Vorbereitung (ID Austria aktivieren: sofort bis ca. 14 Tage für einen Termin; NeuFö-2- bzw. NeuFö-3-Formular; Firmenwortlaut- und Markenprüfung); (b) Aktion der Person mit Datum (Antrag auf Neueintragung, Löschung oder Änderung; Meldungen); (c) Wartezeit mit Spanne und Quelle bzw. 'Schätzung' (Eintragungsbeschluss mit FN bzw. Löschungsbeschluss: Schätzung wenige Tage bis ca. 2 Wochen elektronisch, 2 bis 4 Wochen auf Papier oder nach Verbesserungsauftrag; abfragbar ab dem Folgetag); (d) gesetzliche Frist (Eintragung bei Pflicht: mit Eintritt der Rechnungslegungspflicht, also ab Beginn des betreffenden Geschäftsjahres, § 189 Abs. 2 UGB; Jahresabschluss binnen 9 Monaten nach Geschäftsjahresende, § 193 Abs. 2 UGB; bei Einstellung Finanzamt und SVS binnen 1 Monat; Einkommensteuererklärung); (e) Freigabe ('Firmenname mit e.U. erst ab Eintragung', 'nach Löschung kein e.U. mehr verwenden', 'Einnahmen-Ausgaben-Rechnung ab GJ …'). Kennzeichne, was parallel laufen kann: Firmenbuchantrag, Gewerbe- bzw. GISA-Angelegenheiten, Finanzamt und SVS laufen unabhängig. Die Umstellung von Rechnungen, Website und Briefpapier wartet auf den Beschluss. Kritischer Pfad: bei Neueintragung ID Austria → Antrag → Eintragungsbeschluss (FN) → Firma auf Geschäftspapieren verwenden. Die Arbeit selbst hängt NICHT an der Eintragung. Bei Ausstieg: Ende der Rechnungslegungspflicht kraft Gesetzes (kein Bescheid) → letzter Jahresabschluss → Löschungsantrag → Löschungsbeschluss → Umstellung. Status je Eintrag: 'erledigt', 'jetzt zu tun', 'wartet auf Gericht/Behörde (noch offen)', 'wiederkehrend' (z. B. jährliche Schwellenprüfung, Übergangsverlust-Siebentel) oder 'nur falls zutreffend'. Nenne für jede Wartezeit ihren Auslöser und ab wann nachzufragen ist (wenn die obere Spanne überschritten ist).",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste, offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (0–4) zusammengeführt. Behaupte NICHT, alles sei erledigt, solange der Eintragungsbeschluss bzw. die FN, ein Löschungsbeschluss, eine Veröffentlichung oder Meldungen noch ausstehen. Formuliere z. B.: 'Der Antrag auf Eintragung als e.U. ist [gestellt/vorbereitet]; die Firma mit Zusatz e.U. darf erst ab Eintragung (erwartet: …) verwendet werden. Noch offen: …'. Aufbau: 1) Kurzfazit: Eintragung Pflicht oder freiwillig (mit Begründung, Schwellenwert und Stand der Anhebung 2027), gewählter Firmenwortlaut, Einreichweg, Gebührenbefreiung ja/nein, Folgen für die Buchhaltung (Bilanz oder Einnahmen-Ausgaben-Rechnung); ggf. Ausstieg: Ende der Rechnungslegungspflicht ab GJ …, bleiben oder löschen. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt, mit den Spalten Zeitpunkt/Zeitraum, Aufgabe/Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. 'Schätzung', Status. Danach in zwei, drei Sätzen: was parallel läuft, was kritisch ist und was bei Verzögerung zu tun ist. 3) Checkliste: jede Aufgabe mit Stelle (Firmenbuchgericht, JustizOnline/USP, Notar, GISA, FinanzOnline, SVS, Bank), Unterlagen, Kosten (nur mit Quelle) und Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen. 4) Noch offen: alles, worauf gewartet wird (FN bzw. Beschluss, Veröffentlichung, Rückmeldungen), mit erwartetem Eingang und nächstem Schritt. 5) Geschäftspapiere: Pflichtangaben nach § 14 UGB ab Eintragung bzw. deren Entfernung nach Löschung. 6) Wiederkehrend: jährliche Prüfung der Umsatzerlöse gegen den Schwellenwert (§ 189 Abs. 2 UGB: Eintritt nach zwei Jahren darüber bzw. sofort bei mindestens +300.000 €; Ende nach zwei Jahren nicht mehr darüber), Jahresabschluss binnen 9 Monaten bei Pflicht, Übergangsverlust-Siebentel. 7) Annahmen: jede fehlende Angabe und was angenommen wurde. 8) Offene Punkte und Unsicherheiten: geschätzte Bearbeitungsdauern, unverifizierte Gebühren (GGG TP 10), Stand und Übergangsregeln der Anhebung des Schwellenwerts ab 2027, ob eine ehemals verpflichtende Eintragung ohne Weiteres gelöscht wird, steuerliche Übergangsfolgen; Empfehlung für Steuerberatung, WKO-Gründerservice oder Notar. 9) Quellen-Links (RIS: §§ 8, 11, 14, 189, 193 UGB, §§ 4, 5 EStG; justiz.gv.at, usp.gv.at, oesterreich.gv.at, wko.at, bmf.gv.at). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "max_turns": 1,
+      "next": []
+    }
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage: welche Stammdaten ändern sich und für wen?",
+      "instructions": "Lies aus der Aufgabe heraus, welche Änderungen bei der Person anstehen oder schon passiert sind. Es können mehrere zugleich sein, z. B. Heirat plus Umzug. Halte jede Änderung mit Stichtag fest (Datum der Heirat oder Scheidung, Umzugsdatum, Datum der Kontoumstellung):\n(1) Name (Heirat, eingetragene Partnerschaft, Scheidung mit Rückkehr zum früheren Namen, behördliche Namensänderung nach dem Namensänderungsgesetz)\n(2) privater Hauptwohnsitz (gleiche Gemeinde, andere Gemeinde oder anderes Bundesland, oder ins Ausland)\n(3) Betriebsadresse bzw. Gewerbestandort (Unternehmensstandort, an dem die Tätigkeit ausgeübt wird; auch wenn Wohnung = Betrieb)\n(4) Bankkonto (neue IBAN)\n(5) E-Mail-Adresse, Telefonnummer oder Zustelladresse (Abgabestelle)\n\nHalte dazu die Fakten der Person fest. Steht etwas nicht in der Aufgabe, frage nach; weiß die Person es nicht, gilt die genannte Annahme (vermerken):\n- Ist es überhaupt ein Einzelunternehmen (eine natürliche Person als Inhaberin/Inhaber)? Bei GmbH, OG, KG oder Verein gelten andere Wege; dann Abbruch dieses Leitfadens.\n- Art der Tätigkeit: (a) Gewerbe mit GISA-Eintrag, (b) Neue Selbständige ohne Gewerbeschein, (c) Freiberuf mit eigener Kammer (Ärztekammer, Rechtsanwaltskammer usw.; die Kammer selbst informieren). Annahme bei Unklarheit: (a).\n- Im Firmenbuch als e.U. eingetragen (Firmenbuchnummer FN …)? Annahme: nein, wenn die Person keine FN kennt.\n- Mitarbeiterinnen oder Mitarbeiter bzw. Lehrlinge (dann ÖGK, Kommunalsteuer)? Annahme: nein.\n- Registrierkasse vorhanden? Annahme: nein.\n- Umsatzsteuer: Kleinunternehmerin/Kleinunternehmer oder UID-Nummer vorhanden? Annahme: Kleinunternehmerregelung.\n- Website, Onlineshop, Social-Media-Profile (Impressum)? Annahme: ja (häufig).\n- Betriebsanlage mit Genehmigung (Werkstatt, Lokal, Lager mit Maschinen)? Annahme: nein, bei Werkstatt oder Gastronomie aber nachfragen.\n- Staatsbürgerschaft und Ort des Ereignisses: Wurde die Heirat oder Scheidung in Österreich beurkundet? Annahme: ja. Ein im Ausland eingetretener Namenswechsel ist erst dann im Zentralen Personenstandsregister (ZPR), wenn er beim österreichischen Standesamt nachbeurkundet wurde; sonst laufen KEINE automatischen Datenflüsse (siehe nächster Schritt).\n- Ist die Änderung schon passiert oder erst geplant? Bei geplanten Umzügen gilt für den Gewerbestandort: Die Anzeige muss spätestens am Tag der Aufnahme der Tätigkeit am neuen Standort bei der Gewerbebehörde eingelangt sein (usp.gv.at, Standortverlegung, Stand 23.3.2026).\n\nLege für die Schlussantwort zwei Listen an: „Zeitplan“ (für jede Wartezeit oder Frist: was, Dauer bzw. Frist mit Quelle oder als Schätzung markiert, was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist) und „Annahmen“. Trage schon jetzt die gesetzlichen Fristen ein, die ab dem jeweiligen Stichtag laufen und hier schon feststehen:\n- Ummeldung des Hauptwohnsitzes: innerhalb von 3 Tagen nach Bezug der Unterkunft (§ 3 Meldegesetz), Abmeldung bei Wegzug ins Ausland ebenfalls binnen 3 Tagen (§ 4 Abs. 1 MeldeG).\n- Gewerbestandort: Anzeige spätestens am Tag der Aufnahme am neuen Standort.\n- Finanzamt: Änderung von Wohnsitz, Sitz oder Ort der Geschäftsleitung innerhalb eines Monats (§ 121 BAO; Standortverlegung: usp.gv.at „innerhalb eines Monats ab der Standortverlegung“).\n- Name gegenüber der Gewerbebehörde: innerhalb von 4 Wochen, aber NUR wenn die Änderung weder im ZPR noch im ZMR verzeichnet ist (§ 63 GewO; usp.gv.at, Namensänderungen).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_abbruch_kein_einzelunternehmen",
+          "when": "Die Inhaberin oder der Inhaber des Unternehmens ist keine natürliche Person, sondern eine Gesellschaft (GmbH, OG, KG, FlexCo, AG) oder ein Verein"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Es handelt sich um ein Einzelunternehmen (mit oder ohne Firmenbucheintrag) und mindestens eine der fünf Änderungen ist bekannt"
+        }
+      ]
+    },
+    "s0_id_austria": {
+      "title": "ID Austria prüfen (Zugang für FinanzOnline, USP, SVS, Firmenbuch)",
+      "instructions": "Fast alle Änderungen gehen online schneller, wenn die Person eine ID Austria mit Vollfunktion hat: elektronische Ummeldung auf oesterreich.gv.at, elektronische Standortverlegung im USP (dort ist die Anmeldung mit ID Austria verpflichtend, die dreiteilige USP-Kennung reicht nicht; usp.gv.at, Stand 23.3.2026), FinanzOnline, SVS-Portal „Meine SV“ und die vereinfachte Firmenbuch-Anmeldung der Geschäftsanschrift. Ohne ID Austria geht alles auch auf Papier oder persönlich; das ist kein Abbruchgrund. Ist unbekannt, ob eine ID Austria mit Vollfunktion vorhanden ist, nimm an: nein (sicherer Fall).\n\nFall A: Vollfunktion vorhanden. Prüfe, ob das Zertifikat noch gültig ist (die App „ID Austria“ zeigt das Ablaufdatum; Verlängerung rechtzeitig vor Ablauf, sonst Neuregistrierung). Die App heißt seit Juni 2025 nur noch „ID Austria“ (früher „Digitales Amt“).\n\nFall B: Basisfunktion oder alte Handy-Signatur: Upgrade auf Vollfunktion auf oesterreich.gv.at mit der Nummer eines gültigen österreichischen Reisepasses oder Personalausweises, sofern ursprünglich behördlich registriert; sonst wie Fall C.\n\nFall C: keine ID Austria: Registrierung bei einer Registrierungsbehörde (Passbehörde: BH bzw. Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste auf id-austria.gv.at). Mitnehmen: gültiger Lichtbildausweis, Smartphone mit App „ID Austria“, Handy für SMS-TAN. Kostenlos. Wartezeit auf einen Termin: keine offizielle Angabe, Schätzung 1 bis 4 Wochen (in Wien teils länger); mehrere Behörden vergleichen. Parallel: alle Papierwege (z. B. Meldezettel persönlich am Meldeamt) laufen ohne ID Austria weiter. Wartezeit in den Zeitplan eintragen.\n\nBesonderheit Namensänderung: Die ID Austria ist an die Person (Stammzahl) gebunden, nicht an den Namen; sie funktioniert nach der Heirat in der Regel weiter. Ob die angezeigten Personendaten (Name) automatisch aus ZMR/ZPR aktualisiert werden oder ob eine Neuregistrierung nötig ist, ist hier NICHT verifiziert: prüfe es per Websuche auf id-austria.gv.at (Hilfe/FAQ, Stichwort „Namensänderung“) bzw. oesterreich.gv.at. Praktischer Tipp: Wer ohnehin einen neuen Reisepass oder Personalausweis mit neuem Namen beantragt, kann bei der Passbehörde im selben Termin die ID Austria neu registrieren bzw. aktualisieren lassen. Der alte Ausweis bleibt bis zum Ablauf gültig, enthält aber den alten Namen; für die Identifikation bei Banken ist häufig zusätzlich die Heiratsurkunde vorzulegen.\n\nWohnsitzwechsel ins Ausland: Die ID Austria bleibt nutzbar (Schätzung; auf id-austria.gv.at verifizieren). Wer sie im Ausland verlängern oder neu registrieren muss, kann das nur bei bestimmten Vertretungsbehörden (Botschaften/Konsulate) tun; daher vor dem Wegzug Gültigkeit prüfen und gegebenenfalls noch in Österreich verlängern.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_datenfluesse",
+          "when": "Der Stand der ID Austria ist geklärt oder als Annahme vermerkt (mit oder ohne Vollfunktion)"
+        }
+      ]
+    },
+    "s0_datenfluesse": {
+      "title": "Überblick: was automatisch weitergegeben wird und was die Person selbst melden muss",
+      "instructions": "Erkläre der Person in einer Tabelle, welche Stelle welche Änderung automatisch erfährt und wo sie selbst melden muss. Zeige nur die Zeilen, die für ihre Änderungen gelten. Grundprinzip: Automatisch verteilt werden nur Personendaten der natürlichen Person (Name, Hauptwohnsitz), und zwar aus dem Zentralen Personenstandsregister (ZPR, Einträge der Standesämter) und dem Zentralen Melderegister (ZMR). Betriebsbezogene Daten (Gewerbestandort, Geschäftsanschrift im Firmenbuch, Firmenwortlaut, Bankkonto, E-Mail) fließen NICHT automatisch aus diesen Registern.\n\nBelegte Datenflüsse:\n- Name (Heirat oder Scheidung in Österreich beurkundet): Das Standesamt trägt die Namensänderung ins ZPR ein, das ZMR wird abgeglichen; eine eigene Meldung beim Meldeamt ist nicht nötig (oesterreich.gv.at, Namensänderung bei Eheschließung).\n- GISA (Gewerberegister): Die Gewerbebehörde bekommt Änderungen aus dem ZMR über den Änderungsdienst nach § 16c Meldegesetz (§ 365a Abs. 5 GewO, Fassung BGBl. I Nr. 130/2024). Namensänderungen sind der Gewerbebehörde nur dann binnen 4 Wochen zu melden, wenn sie weder im ZPR noch im ZMR verzeichnet sind (§ 63 GewO; usp.gv.at, Namensänderungen, Stand 3.3.2025; gebührenfrei). Die Wohnsitzadresse gehört zu den GISA-Daten (§ 365a Abs. 2 GewO) und wird ebenfalls über den ZMR-Änderungsdienst aktualisiert (Ableitung aus § 365a; keine ausdrückliche USP-Aussage gefunden).\n- Gewerbestandort: NICHT automatisch. Anzeige bei der Gewerbebehörde des neuen Standorts (BH, Magistrat; in Wien Magistratisches Bezirksamt oder MA 63), spätestens am Tag der Aufnahme am neuen Standort. Die Gewerbebehörde informiert danach WKO und SVS automatisch; USP empfiehlt trotzdem eine direkte Info an die SVS gegen Irrläufer (usp.gv.at, Standortverlegung, Stand 23.3.2026).\n- Elektronische Standortverlegung im USP (nur Einzelunternehmen, ID Austria nötig, kostenlos): meldet die neue Adresse in einem Schritt an Gewerbebehörde, Finanzamt und Gemeinde (usp.gv.at, Stand 23.3.2026). Firmenbuch, ÖGK, Lehrlingsstelle, Kfz-Zulassung und Förderstellen sind NICHT erfasst.\n- Finanzamt Österreich: Für natürliche Personen mit Hauptwohnsitz in Österreich gilt die Wohnsitzadresse aus dem ZMR; in FinanzOnline (Grunddaten) lässt sie sich nur ändern, wenn kein Hauptwohnsitz besteht (usp.gv.at, Adressänderung, Stand 21.10.2026). Den Unternehmensstandort („Adresse zur Steuernummer“) muss die Person selbst melden: FinanzOnline „Grunddaten“ oder USP-Standortverlegung, innerhalb eines Monats (§ 121 BAO). Name: Übernahme aus ZPR/ZMR (Schätzung, nicht amtlich bestätigt; in FinanzOnline unter Grunddaten kontrollieren). Bankverbindung und E-Mail selbst in FinanzOnline ändern.\n- SVS: Personendaten (Name, Wohnsitz) werden im Sozialversicherungssystem aus ZMR/ZPR übernommen (Schätzung, auf svs.at verifizieren). Standortverlegung erfährt sie über die Gewerbebehörde. Bankverbindung, Lastschriftmandat, E-Mail selbst ändern (SVS-Portal „Meine SV“ oder schriftlich).\n- ÖGK (nur mit Mitarbeitenden): selbst melden. Gleiches Bundesland: Änderungsmeldung; anderes Bundesland: Abmeldung bei der bisherigen und Anmeldung bei der neuen ÖGK-Landesstelle (usp.gv.at, Standortverlegung).\n- Gemeinde (Kommunalsteuer, nur mit Mitarbeitenden): alte und neue Gemeinde binnen eines Monats informieren (usp.gv.at); über die USP-Standortverlegung miterfasst.\n- Firmenbuch (nur e.U.): NIE automatisch. Geschäftsanschrift, Sitz (Ort der Hauptniederlassung) und Name der Inhaberin/des Inhabers selbst anmelden. Bleibt der Sitz in derselben Gemeinde: vereinfachte Anmeldung der Geschäftsanschrift online mit ID Austria ohne Notar; bei Sitzverlegung in eine andere Gemeinde gerichtlich oder notariell beglaubigte Unterschrift (usp.gv.at, Adressänderung, Stand 21.10.2026). Eine Änderung des Firmenwortlauts meldet das Firmenbuchgericht seinerseits der Gewerbebehörde (usp.gv.at, Namensänderungen).\n- WKO: Standort über Gewerbebehörde automatisch; E-Mail, Telefon, Bankverbindung für die Kammerumlage selbst im WKO-Mitgliederservice ändern; Lehrverträge an die Lehrlingsstelle melden.\n- Freiberufe mit eigener Kammer und Neue Selbständige ohne GISA-Eintrag: keine Gewerbebehörde; die eigene Kammer bzw. Finanzamt und SVS direkt informieren.\n- Ausnahme: Heirat oder Scheidung im Ausland und nicht in Österreich nachbeurkundet: Es läuft NICHTS automatisch; der Name ist dann überall selbst zu melden (Gewerbebehörde binnen 4 Wochen nach § 63 GewO). Empfiehl die Eintragung beim österreichischen Standesamt.\n- Private Verträge (Bank, Versicherungen, Vermieter, Lieferanten, Kundschaft, Domain, Plattformen): nie automatisch.\n\nPrüfe vor der Ausgabe per Websuche auf usp.gv.at, oesterreich.gv.at, bmf.gv.at und svs.at, ob sich an diesen Datenflüssen 2026/2027 etwas geändert hat (z. B. ein Ausbau der USP-Standortverlegung über die „erste Ausbaustufe“ hinaus oder ein zentraler USP-Änderungsdienst für Bankdaten); vermerke Abweichungen. Behaupte keine automatische Weitergabe, die du nicht belegen kannst; markiere unbelegte Zeilen als „Schätzung, selbst kontrollieren“.\n\nWartezeiten für den Zeitplan: Die automatischen Abgleiche haben keine amtlich genannte Dauer. Schätzung: wenige Tage bis 2 Wochen nach Eintrag im ZPR/ZMR. Auslöser für die Kontrolle: rund 2 Wochen nach dem Eintrag GISA-Auszug (gisa.gv.at, Abfrage) und FinanzOnline-Grunddaten prüfen. Ist dann noch der alte Stand eingetragen, formlos bei der Gewerbebehörde bzw. beim Finanzamt melden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_weiterleitung",
+          "when": "Die Tabelle ist der Person erklärt"
+        }
+      ]
+    },
+    "s0_weiterleitung": {
+      "title": "Weiterleitung zu den passenden Abschnitten",
+      "instructions": "Fasse kurz zusammen, welche der Änderungen (Name, Wohnsitz, Betriebsadresse, Bankkonto, E-Mail bzw. Zustelladresse) für die Person gelten, und gehe in den ersten passenden Abschnitt. Die Abschnitte prüfen beim Einstieg selbst, ob sie zutreffen, und springen sonst weiter; die Reihenfolge ist Name → Wohnsitz/Betriebsadresse → Bankkonto/E-Mail/Zustelladresse → Außenauftritt, Registrierkasse, Kammer und Zeitplan (immer zuletzt).\n\nReihenfolge-Hinweis für die Person bei mehreren Änderungen zugleich: Erst die Registereinträge (Standesamt bzw. Meldeamt), dann die Behördenmeldungen; die Namensänderung zuerst, damit Folgemeldungen (z. B. Firmenbuch, Bank) gleich mit dem neuen Namen erfolgen. Wohnsitz und Betriebsadresse, die zusammenfallen (Betrieb in der Wohnung), werden im selben Abschnitt gemeinsam erledigt.",
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Der Name der Person ändert sich oder hat sich geändert (unabhängig davon, ob weitere Änderungen dazukommen)"
+        },
+        {
+          "to": "s2_start",
+          "when": "Kein Namenswechsel, aber der Wohnsitz und/oder die Betriebsadresse ändert sich"
+        },
+        {
+          "to": "s3_start",
+          "when": "Weder Name noch Wohnsitz noch Betriebsadresse ändern sich, nur Bankkonto, E-Mail, Telefonnummer oder Zustelladresse"
+        },
+        {
+          "to": "s4_start",
+          "when": "Keine der behördlich zu meldenden Änderungen trifft zu, die Person will nur Außenauftritt, Registrierkasse oder Kammerdaten prüfen"
+        }
+      ]
+    },
+    "s0_abbruch_kein_einzelunternehmen": {
+      "title": "Abbruch: kein Einzelunternehmen",
+      "instructions": "Schreibe die Schlussantwort auf Deutsch: Dieser Leitfaden gilt nur für Einzelunternehmen (eine natürliche Person als Inhaberin/Inhaber, mit oder ohne e.U.-Eintrag). Bei Gesellschaften (GmbH, FlexCo, OG, KG, AG) und Vereinen laufen Änderungen anders: Die Gesellschaft selbst hat keinen Meldezettel; Sitz- und Anschriftsänderungen gehen über das Firmenbuch (bei Sitzänderung zuerst Gesellschaftsvertrag bzw. Satzung ändern und notariell beglaubigen), der Gesellschaftsstandort wird der Gewerbebehörde und dem Finanzamt gesondert gemeldet; die elektronische Standortverlegung im USP steht nur Einzelunternehmen offen (usp.gv.at, Stand 23.3.2026). Ändert sich nur der private Name oder Wohnsitz einer Gesellschafterin oder Geschäftsführerin, sind zusätzlich Firmenbuch und gegebenenfalls Gewerbebehörde (gewerberechtliche Geschäftsführung) zu prüfen. Nenne als Anlaufstellen usp.gv.at (Abschnitt Adressänderung bzw. Standortverlegung), das WKO-Gründerservice bzw. die Rechtsberatung der Landeskammer und eine Notarin/einen Notar für Firmenbuchanträge. Quellen angeben.",
+      "next": []
+    },
+    "s1_start": {
+      "title": "Namensänderung: betrifft sie die Person?",
+      "instructions": "Prüfe zuerst, ob in diesem Fall überhaupt eine Namensänderung vorliegt (aus den in Schritt 0 erfassten Änderungen). Ist das nicht der Fall, gehe ohne weitere Fragen direkt zu Abschnitt 2 (Wohnsitz und Betriebsadresse).\n\nLiegt eine Namensänderung vor, erfrage bzw. lies heraus und halte fest:\n1. Anlass: (a) Eheschließung oder eingetragene Partnerschaft (Namenserklärung beim Standesamt), (b) Scheidung, Aufhebung oder Nichtigerklärung der Ehe bzw. Auflösung der Partnerschaft (Wiederannahme eines früheren Namens durch Erklärung, § 93a ABGB), (c) behördliche Namensänderung nach dem Namensänderungsgesetz (NÄG, Bescheid von BH/Magistrat), (d) Namensänderung im Ausland (z. B. Heirat im Ausland) oder (e) sonstige (z. B. Änderung im Zusammenhang mit dem Geschlechtseintrag). Unbekannt: nimm (a) an und vermerke das.\n2. Stand: Ist der neue Name schon wirksam (Erklärung abgegeben bzw. Bescheid rechtskräftig) und im Zentralen Personenstandsregister (ZPR) eingetragen, oder ist die Änderung erst geplant? Unbekannt: nimm an, dass sie wirksam und eingetragen ist (Heirat in Österreich: Eintragung erfolgt sofort durch das Standesamt).\n3. Staatsbürgerschaft: Österreich oder nicht (wichtig für Fall d und für Ausweise). Unbekannt: österreichisch.\n4. Unternehmensform: im Firmenbuch eingetragen (e.U., mit Firmenbuchnummer FN) oder nicht. Wenn e.U.: Enthält der Firmenwortlaut den alten Familiennamen? Unbekannt: nicht eingetragen.\n5. Tätigkeit: Gewerbe (GISA), Neue Selbständige oder Freiberuf mit eigener Kammer (z. B. Ärztekammer, Rechtsanwaltskammer, Kammer der Steuerberater). Übernimm das aus Schritt 0.\n\nSage der Person gleich zu Beginn: Eine Namensänderung unterbricht die Gewerbeberechtigung, die Versicherung und die Steuernummer NICHT. Es ist dieselbe Person; Steuernummer, UID-Nummer, SVS-Versicherungsnummer, GISA-Zahl und ggf. Firmenbuchnummer bleiben gleich. Die Person darf ohne Unterbrechung weiterarbeiten.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Es liegt keine Namensänderung vor (weder erfolgt noch geplant)"
+        },
+        {
+          "to": "s1_personenstand",
+          "when": "Es liegt eine Namensänderung vor oder ist geplant"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_personenstand": {
+      "title": "Neuer Name: Wirksamkeit und Eintragung im ZPR/ZMR",
+      "instructions": "Kläre, ab wann der neue Name rechtlich gilt und ob er in den Registern angekommen ist. Erst ab Wirksamkeit darf (und soll) der neue Name im Geschäftsverkehr verwendet werden; bis dahin weiter unter dem bisherigen Namen auftreten.\n\nSo kommt der Name in die Register:\n- Die Personenstandsbehörde (Standesamt) trägt die Änderung im Zentralen Personenstandsregister (ZPR) ein und ändert über einen Änderungszugriff (§ 11 Abs. 1a MeldeG) direkt auch das Zentrale Melderegister (ZMR). Die Person bekommt dabei einen aktuellen Meldezettel bzw. ZMR-Auszug mit dem neuen Namen (§ 41 Abs. 3 PStG 2013, RIS). Eine eigene Meldung bei der Meldebehörde ist dafür NICHT nötig.\n- Fall (a) Heirat/Partnerschaft in Österreich: Die Namenserklärung wird vor oder bei der Eheschließung beim Standesamt abgegeben; der Name gilt ab der Eheschließung, die Eintragung erfolgt sofort. Keine Wartezeit.\n- Fall (b) nach Scheidung/Auflösung: Erklärung über die Wiederannahme eines früheren Namens (§ 93a ABGB) bei einer Personenstandsbehörde; mitbringen: Ausweis, rechtskräftiges Scheidungsurteil bzw. -beschluss. Wirksam mit Abgabe der Erklärung. Kosten (Bundesgebühren bzw. Verwaltungsabgaben) per web_search auf oesterreich.gv.at prüfen.\n- Fall (c) behördliche Namensänderung (NÄG): Antrag bei der Bezirkshauptmannschaft bzw. dem Magistrat (Wohnsitz); wirksam erst mit dem Bescheid. Wartezeit: gesetzliche Entscheidungsfrist höchstens 6 Monate (§ 73 AVG), in der Praxis oft wenige Wochen (Schätzung). Kosten: Antrags- und Bescheidgebühren nach Gebührengesetz plus ggf. Landesverwaltungsabgabe; aktuelle Beträge auf oesterreich.gv.at prüfen (ausdrücklich nach Werten 2027 suchen). Parallel möglich: alles, was nicht vom neuen Namen abhängt. Bei Verzögerung über 6 Monate: Säumnisbeschwerde möglich, vorher bei der Behörde nachfragen.\n- Fall (d) Änderung im Ausland: Österreichische Staatsangehörige müssen die Auslandsheirat bzw. -namensänderung bei einer österreichischen Personenstandsbehörde nachbeurkunden lassen (ausländische Urkunde, ggf. mit Apostille und Übersetzung). Erst danach stehen ZPR und ZMR richtig; Dauer Schätzung 2 bis 8 Wochen, bei der Personenstandsbehörde erfragen. Nicht-Österreicherinnen und Nicht-Österreicher: Die Namensänderung mit Nachweis (neuer Reisepass, Urkunde) bei der Meldebehörde berichtigen lassen; ohne Berichtigung bleibt im ZMR der alte Name und nichts wird automatisch weitergegeben.\n\nIst die Änderung erst geplant, halte das Datum der voraussichtlichen Wirksamkeit fest und erkläre die nächsten Schritte als Vorschau ('ab Wirksamkeit zu tun').\n\nFür den Zeitplan: Tag der Wirksamkeit = Tag 0 dieses Abschnitts; Wartezeit nur in Fall (c) und (d) (Werte oben, mit Quelle bzw. Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_datenfluss",
+          "when": "Weiter (immer)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_datenfluss": {
+      "title": "Was automatisch weitergegeben wird und was nicht",
+      "instructions": "Erkläre der Person in einer kurzen Tabelle, welche Stellen den neuen Namen automatisch bekommen und wo sie selbst handeln muss. Prüfe vorher per web_search auf oesterreich.gv.at, usp.gv.at, bmf.gv.at und svs.at, ob es aktuelle Aussagen zur automatischen Weitergabe gibt (Suchbegriffe z. B. 'Namensänderung Finanzamt automatisch', 'Namensänderung SVS'), und passe die Tabelle an.\n\nStand der Recherche (18.12.2026):\n- ZMR: automatisch durch das Standesamt (siehe vorheriger Schritt).\n- GISA (Gewerberegister): Name und Wohnanschrift werden aus dem ZMR über den Änderungsdienst nach § 16c MeldeG übernommen (§ 365a GewO, RIS). Eine eigene Meldung an die Gewerbebehörde ist nur nötig, wenn die Namensänderung weder im ZPR noch im ZMR verzeichnet ist: dann binnen 4 Wochen, gebührenfrei (§ 63 Abs. 4 GewO; usp.gv.at, Namensänderungen, Stand 3.3.2025). Typischer Fall: Heirat im Ausland ohne Nachbeurkundung bzw. nicht berichtigter ZMR-Eintrag bei Nicht-Österreicher:innen (siehe vorheriger Schritt). Die WKO übernimmt Mitgliederdaten aus dem GISA (nicht verifiziert).\n- Finanzamt Österreich und Sozialversicherung (SVS, bei Dienstnehmern auch ÖGK): beziehen Personendaten über das bereichsspezifische Personenkennzeichen aus ZMR/Stammzahlenregister; der Abgleich läuft in der Regel automatisch (nicht amtlich verifiziert, daher kontrollieren, siehe nächster Schritt).\n- Firmenbuch: NICHT automatisch. Das Firmenbuchgesetz sieht keine Übernahme aus dem ZMR vor; der Unternehmer muss die Änderung selbst anmelden (§ 10 Abs. 1 FBG). Nach der Eintragung benachrichtigt das Firmenbuchgericht das Finanzamt automatisch (§ 22 Abs. 1 FBG).\n- Kammern bei Freiberufen (Ärztekammer, Rechtsanwaltskammer, Kammer der Steuerberater und Wirtschaftsprüfer usw.): NICHT automatisch; die jeweilige Berufsordnung verlangt meist eine Meldung von Änderungen der Berufsliste-Daten. Frist und Weg per web_search auf der Seite der Kammer prüfen.\n- Bank, Verträge, Versicherungen, Kundinnen und Kunden, Plattformen, Domain, Impressum, Rechnungsvorlagen: NICHT automatisch (wird in Abschnitt 3 und 4 abgearbeitet).\n\nUnverändert bleiben: Steuernummer, UID-Nummer, SVS-Versicherungsnummer, GISA-Zahl, Firmenbuchnummer, Registrierkassen-Registrierung (die Kasse ist dem Unternehmer bzw. der Steuernummer zugeordnet; nur der Belegkopf wird in Abschnitt 4 angepasst).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_kontrolle",
+          "when": "Weiter (immer)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_kontrolle": {
+      "title": "Kontrolle in GISA, FinanzOnline, SVS und ggf. Kammer",
+      "instructions": "Leite die Person an, ca. 2 bis 4 Wochen nach Wirksamkeit (Schätzung, kein amtlicher Wert) zu kontrollieren, ob der neue Name überall angekommen ist. Das ist eine Kontrolle, keine Wartezeit, die das Arbeiten blockiert.\n1. GISA: auf gisa.gv.at (öffentliche Abfrage) bzw. über das USP den aktuellen GISA-Auszug abrufen; steht dort noch der alte Name, bei der Gewerbebehörde (BH/Magistrat des Standorts) formlos per E-Mail mit Kopie der Heirats- bzw. Namensurkunde um Berichtigung bitten.\n2. FinanzOnline: unter Stammdaten bzw. 'Abfragen' Name prüfen. Falls noch alt: über FinanzOnline 'Eingaben, Anbringen' (sonstiges Anbringen) die Namensänderung mit Urkunde mitteilen. Rechtsgrundlage für die Pflicht, Änderungen der für die Erhebung maßgeblichen Umstände dem Finanzamt mitzuteilen: § 121 BAO (Frist ein Monat); per web_search auf bmf.gv.at prüfen, ob für eine Namensänderung bei automatischem ZMR-Abgleich ein eigenes Formular (z. B. Verf 26 bzw. dessen Nachfolger) nötig ist.\n3. SVS: im Portal 'Meine SV' (svs.at, mit ID Austria) Namen prüfen; falls alt: Änderungsmeldung über das Portal oder formlos mit Urkunde.\n4. Nur bei Dienstnehmern: In der Lohnverrechnung ändert sich nichts an der Dienstgeberkontonummer; Briefköpfe und Dienstgeberbezeichnung bei der ÖGK (WEBEKU/ELDA) prüfen, wenn dort der persönliche Name steht.\n5. Nur bei Freiberuf mit Kammer: Änderungsmeldung an die Kammer mit Urkunde (Frist laut Berufsrecht, per web_search prüfen, z. B. Ärzteliste nach ÄrzteG).\n6. WKO-Mitgliederdaten im WKO-Mitgliederportal prüfen (optional).\n\nFür den Zeitplan: 'Kontrolle Namensübernahme GISA/FinanzOnline/SVS' bei Tag 14 bis 28 eintragen (Schätzung); parallel läuft alles andere.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_ausweise",
+          "when": "Weiter (immer)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_ausweise": {
+      "title": "Ausweise, ID Austria und Führerschein",
+      "instructions": "Erkläre, was mit den Dokumenten passiert, und prüfe die aktuellen Gebühren und Lieferzeiten per web_search auf oesterreich.gv.at und id-austria.gv.at (Werte 2027!).\n1. Reisepass/Personalausweis: Ein Dokument wird durch die Namensänderung nicht automatisch ungültig. Die Passbehörde kann ihn aber entziehen, wenn er die Identität nicht mehr wiedergibt oder eine Eintragung unrichtig geworden ist (§ 15 Abs. 2 Z 1 und 2 PassG, RIS). Empfehlung: zeitnah einen neuen Reisepass oder Personalausweis bei Passbehörde (BH/Magistrat, in vielen Gemeinden) beantragen; bis dahin auf Reisen die Heirats- bzw. Namensurkunde mitnehmen und Flugtickets auf den Namen im Pass buchen. Wartezeit: Reisepass ca. 5 Werktage, Personalausweis ca. 1 bis 2 Wochen (Schätzung; auf oesterreich.gv.at prüfen), Zustellung per Post. Kosten: aktuelle Gebühr prüfen; ob es eine Ermäßigung wegen Namensänderung gibt, per web_search klären.\n2. ID Austria: Personendaten kommen aus dem Stammzahlenregister bzw. ZMR. Per web_search auf id-austria.gv.at prüfen, ob nach einer Namensänderung eine Neuausstellung bzw. Aktualisierung des Signaturzertifikats nötig ist. Wichtig für Abschnitte mit Online-Eingaben (Firmenbuch, FinanzOnline, USP): Stimmt der Name in der ID Austria nicht, kann es bei Online-Formularen zu Abweichungen kommen; dann die ID Austria bei der Ausstellung des neuen Passes gleich mit aktualisieren lassen (Registrierung ist bei der Passbeantragung möglich). Unbekannt: annehmen, dass sie weiter funktioniert, aber vor dem Firmenbuchantrag prüfen.\n3. Führerschein: Per web_search auf oesterreich.gv.at prüfen, ob eine Pflicht zum Umtausch besteht (nach Stand der Recherche nicht verifiziert; meist nur bei Bedarf).\n\nFür den Zeitplan: 'neuer Pass/Personalausweis' (Antrag Tag X, Zustellung ca. +5 Werktage bzw. +1 bis 2 Wochen, Schätzung); parallel möglich; blockiert nichts außer ggf. den Online-Firmenbuchantrag, wenn die ID Austria nicht passt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_firmenbuch",
+          "when": "Die Person ist im Firmenbuch eingetragen (e.U.)"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Die Person ist nicht im Firmenbuch eingetragen (oder unbekannt)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_firmenbuch": {
+      "title": "Firmenbuch (e.U.): Inhabername ändern, Firma fortführen oder ändern",
+      "instructions": "Für eingetragene Unternehmerinnen und Unternehmer ist die Namensänderung eine Pflichtanmeldung. Prüfe die aktuellen Gebühren per web_search im RIS (Gerichtsgebührengesetz, Tarifpost 10) und auf justiz.gv.at bzw. usp.gv.at.\n\n1. Pflicht: Im Firmenbuch stehen Name, Geburtsdatum und Anschrift des Einzelunternehmers (§ 3 Abs. 1 Z 8 und Abs. 2 FBG). Änderungen sind 'unverzüglich' beim Firmenbuchgericht anzumelden (§ 10 Abs. 1 FBG); eine feste Tagesfrist gibt es nicht (praktisch: innerhalb weniger Wochen). Das Gericht kann die Anmeldung mit Zwangsstrafen bis 3.600 € erzwingen (§ 24 FBG). Automatisch übernimmt das Firmenbuch den neuen Namen NICHT.\n2. Firmenwortlaut: Enthält die Firma den alten Namen (z. B. 'Anna Huber e.U.'), darf sie unverändert fortgeführt werden (§ 21 UGB: 'Wird der Name einer in der Firma genannten Person geändert, so kann die bisherige Firma fortgeführt werden.'). Frage, ob die Person die Firma ändern will. Wenn ja: Der neue Wortlaut muss den Zusatz 'e.U.' bzw. 'eingetragene Unternehmerin/eingetragener Unternehmer' enthalten (§ 19 UGB), unterscheidungskräftig und nicht irreführend sein; vorab im Firmenbuch auf Kollisionen prüfen. Beides (Name des Inhabers und Firma) in EINER Anmeldung beantragen. Hinweis: Eine Firmenänderung bedeutet zusätzlichen Aufwand (Rechnungen, Website, Bank, Verträge); die Fortführung ist meist einfacher. Unbekannt: Fortführung annehmen.\n3. Einreichung (zuständig ist das Firmenbuchgericht = Landesgericht am Sitz, in Wien das Handelsgericht Wien):\n   a) Online selbst über das Online-Formular der Justiz (JustizOnline, auch über das USP erreichbar) mit ID Austria: Seit 1.12.2022 braucht eine natürliche Person, die selbst über dieses Formular mit E-ID einreicht, KEINE Beglaubigung, auch nicht für die Musterzeichnung (§ 11 Abs. 3 UGB). Per web_search prüfen, ob das Formular Änderungsanmeldungen für Einzelunternehmer anbietet. Neue Unterschrift (Musterzeichnung) mit dem neuen Namen beilegen, wenn verlangt. Nachweis: Heiratsurkunde bzw. Namensbescheid/-urkunde als Beilage.\n   b) Papier: Anmeldung schriftlich mit öffentlich beglaubigter Unterschrift (§ 11 Abs. 1 UGB; Beglaubigung bei Notar oder Bezirksgericht), Kosten der Beglaubigung extra (Notartarif; Schätzung 20 bis 60 €, beim Notar erfragen). Gericht nimmt keine E-Mail/Fax-Anträge.\n   c) Über Notar oder Rechtsanwalt, die elektronisch einreichen (Honorar nach Aufwand).\n4. Kosten (Stand Recherche 18.12.2026): Eingabengebühr für Einzelunternehmer nach TP 10 Z I lit. a Z 1 GGG: 24 € ab 1.8.2026 bei elektronischer Einbringung; bei Papiereingabe kommt ein Zuschlag hinzu (Anm. 1a). Ein eigener Eintragungsgebühr-Tatbestand für die Namens- oder Firmenänderung eines Einzelunternehmers wurde in TP 10 Z I lit. c nicht gefunden; beides per web_search verifizieren. Die NeuFöG-Befreiung gilt hier NICHT (keine Neugründung).\n5. Wartezeit: Das Gericht entscheidet per Beschluss; keine amtliche Bearbeitungsdauer. SCHÄTZUNG: elektronisch wenige Tage bis 2 Wochen, Papier bzw. nach Verbesserungsauftrag 2 bis 4 Wochen. Auslöser für den nächsten Schritt: Eintragungsbeschluss; danach neuen Firmenbuchauszug abrufen. Bei mehr als 3 Wochen ohne Nachricht beim Firmenbuchgericht nachfragen. Das Firmenbuchgericht benachrichtigt danach das Finanzamt automatisch (§ 22 Abs. 1 FBG).\n6. Arbeiten: Die Eintragung ist keine Voraussetzung, um weiterzuarbeiten. Bei Firmenänderung den neuen Firmenwortlaut erst ab Eintragung auf Rechnungen, Website und Geschäftspapieren verwenden (§ 14 UGB; Umsetzung in Abschnitt 4).\n\nFür den Zeitplan: Antrag (Tag X), Eintragung Schätzung X+3 Tage bis X+4 Wochen; parallel zu allem anderen; Firmenänderung auf Geschäftspapieren erst nach Eintragung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Weiter (immer)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_uebergabe": {
+      "title": "Namensänderung: Zusammenfassung und weiter zu Wohnsitz/Betriebsadresse",
+      "instructions": "Fasse für die Person kurz zusammen und trage in den Zeitplan ein:\n- Ab wann der neue Name gilt (Datum) und dass ab dann Rechnungen auf den neuen Namen ausgestellt werden (§ 11 UStG verlangt Name und Anschrift des leistenden Unternehmers; bei e.U. mit fortgeführter Firma bleibt die Firma gleich, der Inhabername ändert sich nur in den Pflichtangaben, wo er genannt ist). Steuernummer und UID bleiben gleich.\n- Automatisch erledigt: ZMR, GISA, nach Stand der Recherche Finanzamt und SVS (Kontrolle nach 2 bis 4 Wochen, Schätzung).\n- Selbst zu erledigen: nur falls Name NICHT in ZPR/ZMR: Meldung an die Gewerbebehörde binnen 4 Wochen (§ 63 Abs. 4 GewO); Firmenbuchanmeldung (nur e.U., unverzüglich, § 10 FBG), Kammer bei Freiberufen, Pass/Personalausweis/ID Austria (empfohlen), alle privaten Vertragspartner (Abschnitte 3 und 4).\n- Offen: Ergebnisse, die noch ausstehen (Bescheid, Nachbeurkundung, Firmenbucheintragung, neuer Pass), mit erwarteter Dauer.\n- Die Person darf durchgehend weiterarbeiten; die Namensänderung unterbricht keine Berechtigung.\n\nDanach weiter zu Abschnitt 2.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Weiter (immer)"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s2_start": {
+      "title": "Wohnsitz oder Betriebsadresse betroffen?",
+      "instructions": "Prüfe anhand der in Abschnitt 0 erfassten Änderungen, ob sich der WOHNSITZ (Hauptwohnsitz) und/oder die BETRIEBSADRESSE (Gewerbestandort, Ort der Geschäftsleitung, Geschäftsanschrift im Firmenbuch, Betriebsstätte mit Mitarbeiter:innen) ändert. Frage gezielt nach, falls noch offen:\n1) Ändert sich der Hauptwohnsitz? Neuer Ort im Inland (welche Gemeinde, welches Bundesland) oder im Ausland (EU/EWR/Schweiz oder Drittstaat)? Stichtag des Einzugs bzw. Auszugs.\n2) Ist die Betriebsadresse derzeit die Wohnadresse (Gewerbestandort/Büro in der Wohnung, z. B. viele IT-, Grafik- oder Online-Handels-Einzelunternehmen)? WICHTIG: Dann ist ein Wohnungsumzug automatisch AUCH eine Standortverlegung, denn der Standort im GISA und die Geschäftsanschrift im Firmenbuch werden NICHT aus dem Melderegister übernommen. Annahme, wenn die Person es nicht weiß: im GISA-Auszug (gisa.gv.at, öffentliche Abfrage nach Name) den eingetragenen Standort ansehen bzw. die Person ihn im Gewerbeschein nachsehen lassen.\n3) Zieht nur der Betrieb um (neues Büro, Geschäftslokal, Werkstatt), wird ein ZUSÄTZLICHER Standort eröffnet (weitere Betriebsstätte) oder wird ein Standort geschlossen?\n4) Bleibt der Betrieb in Österreich oder soll auch die Tätigkeit selbst ins Ausland verlegt werden (kein Standort/keine Betriebsstätte mehr in Österreich)?\nHalte für die weiteren Schritte fest: wohnsitz_neu (nein/Inland/Ausland), gleiches_bundesland (ja/nein), standort_aendert (nein/Verlegung/weitere Betriebsstätte/Schließung einer Betriebsstätte), standort_war_wohnung (ja/nein), neue_gemeinde_fuer_betrieb (ja/nein), Stichtage. Ändert sich weder Wohnsitz noch Betriebsadresse, gehe direkt zu Abschnitt 3.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_wohnsitz_inland",
+          "when": "Der Hauptwohnsitz wechselt innerhalb Österreichs (auch wenn sich zusätzlich die Betriebsadresse ändert)"
+        },
+        {
+          "to": "s2_wohnsitz_ausland",
+          "when": "Der Hauptwohnsitz wird ins Ausland verlegt, der Betrieb bzw. eine Betriebsstätte soll in Österreich bleiben"
+        },
+        {
+          "to": "s2_abbruch_betrieb_ins_ausland",
+          "when": "Die Person will den gesamten Betrieb ins Ausland verlegen und in Österreich weder Standort noch Betriebsstätte behalten"
+        },
+        {
+          "to": "s2_standort",
+          "when": "Nur die Betriebsadresse ändert sich (Verlegung, weitere Betriebsstätte oder Schließung einer Betriebsstätte), der Wohnsitz bleibt gleich"
+        },
+        {
+          "to": "s3_start",
+          "when": "Weder Wohnsitz noch Betriebsadresse ändern sich"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_wohnsitz_inland": {
+      "title": "Wohnsitz im Inland ummelden",
+      "instructions": "1) Ummeldung (Meldegesetz): Anmeldung am neuen Wohnsitz innerhalb von 3 Tagen nach dem Einzug (§ 3 Abs. 1 MeldeG); die Abmeldung der alten Unterkunft ist innerhalb von 3 Tagen vor oder nach dem Auszug fällig (§ 4 Abs. 1 MeldeG). Bei Wechsel des Hauptwohnsitzes wird die Abmeldung/Ummeldung gleichzeitig bei der Meldebehörde des neuen Hauptwohnsitzes erledigt (§ 3 Abs. 3 MeldeG). Wege: a) online mit ID Austria über oesterreich.gv.at (elektronische An-/Ummeldung, § 3 Abs. 1a MeldeG): Voraussetzung ist, dass die Person bereits im ZMR erfasst ist und die neue Wohnung im Gebäude- und Wohnungsregister (GWR) steht; die Person bestätigt dabei, dass der Unterkunftgeber informiert wurde (§ 3 Abs. 2 MeldeG). Die Meldebestätigung kommt elektronisch signiert, in der Regel sofort. b) persönlich mit ausgefülltem Meldezettel (Unterschrift Unterkunftgeber) und Lichtbildausweis beim Meldeamt (Magistrat/Gemeindeamt); Bestätigung sofort vor Ort. Gebühren und Verwaltungsstrafen bei Verspätung mit web_search auf oesterreich.gv.at prüfen (Meldungen sind in der Regel gebührenfrei). Ohne ID Austria-Vollfunktion nur der persönliche Weg.\n2) Was danach AUTOMATISCH läuft (keine eigene Meldung nötig, aber Kontrolle empfehlen): Das GISA speichert die Wohnanschrift der Gewerbeinhaber:in und wird über den Änderungsdienst des ZMR (§ 16c MeldeG) laufend aktualisiert (§ 365a GewO, ris.bka.gv.at). Eine eigene Anzeige des neuen Wohnsitzes an die Gewerbebehörde ist daher nicht vorgesehen. Finanzamt Österreich, SVS und ÖGK erhalten Wohnadressen ebenfalls aus dem ZMR-Datenabgleich (Schätzung; die Art des Abgleichs bei Finanzamt/SVS ist nicht amtlich im Wortlaut belegt – nach ca. 2 bis 4 Wochen (Schätzung) in FinanzOnline (Stammdaten) und im SVS-Portal (meinSVS) prüfen und sonst selbst ändern bzw. melden). Die Wohnsitzänderung ist für das Finanzamt KEINE Änderung der Zuständigkeit: Seit 1.1.2021 ist das Finanzamt Österreich bundesweit zuständig, die Steuernummer bleibt gleich (auch bei Umzug in ein anderes Bundesland).\n3) Umzug in ein anderes Bundesland: Der Wohnsitz allein ändert die WKO-Landeskammer NICHT – maßgeblich ist der Gewerbestandort. SVS: bundesweiter Träger, Beitragskonto bleibt; zuständige Landesstelle ggf. neu (nur organisatorisch). Krankenversicherung des Einzelunternehmers läuft bei der SVS, nicht bei der ÖGK. Landesrechtliche Punkte (z. B. Ortstaxe, Tourismusabgabe bei Vermietung) nur, wenn betrieblich relevant.\n4) WICHTIG: War die Betriebsadresse bisher die Wohnung (standort_war_wohnung = ja) oder zieht der Betrieb mit, ist zusätzlich eine Standortverlegung nötig – die läuft NICHT automatisch.\nFür den Zeitplan festhalten: Ummeldung bis Einzug + 3 Tage (Frist § 3 MeldeG), Bestätigung sofort; Kontrolle der automatischen Übernahme in FinanzOnline/SVS/GISA nach ca. 2–4 Wochen (Schätzung), läuft parallel zu allem anderen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_standort",
+          "when": "Der Betrieb war an der Wohnadresse oder die Betriebsadresse ändert sich ebenfalls"
+        },
+        {
+          "to": "s2_uebergabe",
+          "when": "Nur der Wohnsitz ändert sich, die Betriebsadresse bleibt gleich"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_wohnsitz_ausland": {
+      "title": "Wohnsitz ins Ausland, Betrieb bleibt in Österreich",
+      "instructions": "Kläre zuerst: Zielstaat (EU/EWR, Schweiz oder Drittstaat), Staatsangehörigkeit, ob in Österreich ein Standort bzw. eine Betriebsstätte (Büro, Geschäftslokal, Werkstatt) bleibt und ob die Person auch im neuen Wohnsitzstaat arbeitet.\n1) Abmeldung im ZMR: binnen 3 Tagen vor oder nach dem Auszug (§ 4 Abs. 1 MeldeG), persönlich beim Meldeamt oder online mit ID Austria (§ 4 MeldeG, E-ID). Ob die ID Austria danach im Ausland weiter nutzbar ist, mit web_search auf oesterreich.gv.at/id-austria prüfen (Erwartung: ja, solange gültig).\n2) Gewerberecht (§ 39 Abs. 1 GewO, ris.bka.gv.at): Ohne Wohnsitz im Inland muss ein gewerberechtlicher Geschäftsführer bestellt werden – AUSSER die Person ist EWR-Bürger:in mit Wohnsitz im EWR, Schweizer:in mit Wohnsitz in der Schweiz oder im EWR, oder die Zustellung und Vollstreckung von Verwaltungsstrafen ist durch Staatsvertrag gesichert. Der Geschäftsführer muss grundsätzlich selbst Wohnsitz im Inland haben (Ausnahmen § 39 Abs. 2a GewO), im Betrieb entsprechend tätig sein und anordnungsbefugt sein; Bestellung bei der Gewerbebehörde anzeigen (§ 39 Abs. 4 GewO; bei reglementierten Gewerben Genehmigung/Anzeige prüfen). Trifft eine Pflicht zu und wird kein Geschäftsführer bestellt, droht Entziehung bzw. Strafe – dann vor dem Wegzug handeln. Der Gewerbestandort muss in Österreich bleiben; war er die bisherige Wohnung, ist eine Standortverlegung an eine neue österreichische Adresse nötig (nächster Schritt).\n3) Steuern: Mit Aufgabe von Wohnsitz und gewöhnlichem Aufenthalt endet die unbeschränkte Steuerpflicht (§ 1 Abs. 2 EStG); Einkünfte aus der österreichischen Betriebsstätte bleiben beschränkt steuerpflichtig (§ 98 EStG), das Doppelbesteuerungsabkommen mit dem Zielstaat entscheidet über die Zuordnung. Das ist eine Änderung der persönlichen Abgabepflicht und dem Finanzamt Österreich binnen 1 Monat anzuzeigen (§ 120 Abs. 1, § 121 BAO), formlos über FinanzOnline (Eingaben > Anbringen) – das ZMR-Abmeldedatum allein ersetzt die Anzeige nicht verlässlich. Wird Betriebsvermögen ins Ausland überführt, kann Wegzugsbesteuerung (§ 6 Z 6 EStG) entstehen: Steuerberatung dringend empfehlen. Umsatzsteuer: Die Kleinunternehmerbefreiung ist an Sitz/Betrieb in Österreich gebunden; seit 2025 gibt es die EU-Kleinunternehmerregelung – mit web_search auf bmf.gv.at prüfen, ob sie weiter gilt. Zustellung: Hat die Person keine inländische Abgabestelle mehr, kann jede Behörde die Benennung eines Zustellungsbevollmächtigten mit mindestens 2 Wochen Frist anordnen (§ 10 ZustG); sonst gilt ein Schriftstück 2 Wochen nach Übergabe an den Zustelldienst als zugestellt. Empfehlung: FinanzOnline-DataBox mit E-Mail-Verständigung und MeinPostkorb (oesterreich.gv.at) aktiv halten, ggf. Steuerberatung als Zustellungsbevollmächtigte.\n4) Sozialversicherung (EU/EWR/Schweiz: VO (EG) 883/2004): Wer nur in Österreich selbständig tätig ist, bleibt in Österreich (SVS) versichert (Art. 11 Abs. 3 lit. a, Beschäftigungslandprinzip). Wer gewöhnlich in mehreren Staaten selbständig tätig ist, ist im Wohnstaat versichert, wenn dort ein wesentlicher Teil (mind. 25 %) ausgeübt wird (Art. 13 Abs. 2) – dann endet die SVS-Pflichtversicherung, Feststellung über das Formular A1 beim zuständigen Träger. Drittstaat: bilaterales Abkommen mit web_search auf svs.at bzw. sozialministerium.gv.at prüfen. Den Wegzug der SVS binnen 1 Monat melden (§ 18 GSVG) und die Krankenversicherungs-Anspruchsbescheinigung (Formular S1) für die Behandlung im Wohnstaat beantragen.\n5) WKO-Mitgliedschaft bleibt am Gewerbestandort; Firmenbuch speichert den Wohnsitz nicht – nur Sitz und Geschäftsanschrift (siehe Standort-Schritt).\nFür den Zeitplan festhalten: Abmeldung bis Auszug ± 3 Tage; Geschäftsführer-Bestellung VOR dem Wegzug (falls Pflicht); Finanzamt- und SVS-Meldung bis Auszug + 1 Monat; A1/S1-Antrag (Bearbeitungsdauer nicht veröffentlicht, Schätzung einige Wochen); Zustellungsbevollmächtigter binnen behördlicher Frist (mind. 2 Wochen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_standort",
+          "when": "Der Gewerbestandort war die bisherige Wohnung oder es wird eine neue österreichische Betriebsadresse gebraucht bzw. die Betriebsadresse ändert sich"
+        },
+        {
+          "to": "s2_uebergabe",
+          "when": "Der Betrieb bleibt unverändert an seiner bisherigen österreichischen Betriebsadresse"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s2_abbruch_betrieb_ins_ausland": {
+      "title": "Abbruch: Betrieb wird ganz ins Ausland verlegt",
+      "instructions": "Gib eine abschließende Antwort. Erkläre: Wird der gesamte Betrieb ins Ausland verlegt und bleibt in Österreich weder Standort noch Betriebsstätte, ist das keine Adressänderung mehr, sondern steuerlich und gewerberechtlich eine Betriebsaufgabe bzw. -verlegung ins Ausland. Dieser Leitfaden deckt das nicht ab. Was trotzdem zu tun ist: Gewerbe zurücklegen (Anzeige an die Gewerbebehörde bzw. über GISA/usp.gv.at), Betriebsaufgabe bzw. Wegzug binnen 1 Monat dem Finanzamt Österreich anzeigen (§ 120, § 121 BAO), Wegzugs- bzw. Aufgabebesteuerung (§ 6 Z 6, § 24 EStG) mit Steuerberatung prüfen, SVS-Abmeldung bzw. A1-Klärung nach VO 883/2004, ZMR-Abmeldung binnen 3 Tagen (§ 4 MeldeG), bei e.U. Löschung im Firmenbuch, Mitarbeiter:innen bei der ÖGK abmelden, Kommunalsteuer-Schlusserklärung an die Gemeinde. Alternativen: eine österreichische Betriebsstätte oder einen Standort behalten (dann neu starten und 'Wohnsitz ins Ausland, Betrieb bleibt' wählen) oder die Tätigkeit im Ausland nach dortigem Recht neu anmelden (EU: 'Your Europe'-Portal). Nenne alle Annahmen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 2
+    },
+    "s2_standort": {
+      "title": "Gewerbestandort verlegen oder weitere Betriebsstätte anzeigen",
+      "instructions": "Gilt nur für Gewerbetreibende; Neue Selbständige und freie Berufe ohne Gewerbe haben keine Gewerbeanzeige (für sie sofort weiter zum nächsten Schritt; Kammerberufe melden die Adressänderung ihrer Kammer bzw. Berufsliste – mit web_search die Frist der jeweiligen Kammer prüfen).\n1) Rechtslage (§ 46 Abs. 2 GewO, ris.bka.gv.at): ANZUZEIGEN sind (Z 1) Beginn/Einstellung der Ausübung in einer weiteren Betriebsstätte, (Z 2) die Verlegung des Betriebes in einen anderen Standort und (Z 3) die Verlegung einer weiteren Betriebsstätte. Die Anzeige muss rechtzeitig, spätestens am Tag des Beginns der Ausübung am neuen Standort erstattet werden – NICHT erst nachträglich. Es gibt keine Unterscheidung 'gleiche Gemeinde / andere Gewerbebehörde'; zuständig ist bei Verlegung IMMER die Bezirksverwaltungsbehörde (BH/Magistrat) des NEUEN Standorts, bei einer weiteren Betriebsstätte die Behörde dieser Betriebsstätte (§ 345 Abs. 2 GewO); die Behörde verständigt die bisherige Behörde selbst (§ 46 Abs. 4 GewO). Keine Anzeigepflicht für reine Lager oder bloße Ausfolgestellen (§ 46 Abs. 3 GewO). Eine weitere Betriebsstätte statt Verlegung, wenn der alte Standort weiterläuft; dann ist für jede Betriebsstätte ein eigener Ort im GISA eingetragen.\n2) Weg: Für Einzelunternehmen am einfachsten die elektronische Standortverlegung im USP (usp.gv.at, Login nur mit ID Austria, kostenlos): Sie meldet die neue Adresse in einem Schritt an Gewerbebehörde, Finanzamt und Gemeinde (usp.gv.at, Stand 23.3.2026); Firmenbuch, ÖGK, Lehrlingsstelle, Kfz-Zulassung und Förderstellen erfasst sie NICHT. Für eine weitere Betriebsstätte die Online-Gewerbeanzeige über GISA/usp.gv.at; alternativ formlos schriftlich bei der Gewerbebehörde des neuen Standorts. Kosten: mit web_search auf usp.gv.at prüfen (Gewerbeanzeigen online in der Regel gebührenfrei, Papierweg ggf. Bundesgebühren). Erfüllt die Anzeige die Voraussetzungen, trägt die Behörde den neuen Standort im GISA ein und verständigt die Person (§ 345 Abs. 4 GewO); sonst Untersagung per Bescheid (§ 345 Abs. 5). Die Tätigkeit darf am neuen Standort mit rechtzeitiger Anzeige aufgenommen werden; die GISA-Eintragung ist keine Bewilligung. Dauer bis zur GISA-Aktualisierung nicht veröffentlicht (Schätzung: wenige Tage bis 2 Wochen) – danach den GISA-Auszug prüfen; fehlt die Eintragung nach 3 Wochen, bei der Behörde nachfragen.\n3) Folgewirkungen über GISA: Die WKO erhält GISA-Daten (§ 365e GewO); liegt der neue Standort in einem anderen Bundesland, wechselt die Mitgliedschaft zur dortigen Landeskammer (Grundumlage nach deren Sätzen) – Dauer nicht veröffentlicht (Schätzung 2–4 Wochen), Mitgliedsdaten im WKO-Mitgliederportal prüfen. Die SVS erhält gewerberechtliche Daten aus dem GISA (§ 18 Abs. 4 GSVG; Betriebsadresse dennoch im SVS-Portal kontrollieren). Finanzamt, Firmenbuch, ÖGK und Gemeinde (Kommunalsteuer) erhalten den Standort NICHT automatisch – siehe Folgeschritt.\n4) Prüfe, ob am neuen Standort eine Betriebsanlagengenehmigung nötig ist: Eine Genehmigung gilt nur für die konkrete Anlage am konkreten Ort und wandert nicht mit. Genehmigungspflichtig ist eine Anlage, wenn sie Nachbarn, Kunden oder Arbeitnehmer gefährden oder belästigen kann (§ 74 Abs. 2 GewO) – typisch: Gastronomie, Werkstatt, Produktion, Lager mit Lärm/Lieferverkehr, Kosmetik/Friseur mit Geräten. Genehmigungsfrei sind laut Genehmigungsfreistellungsverordnung u. a. Büros, Handel und Dienstleistungsbetriebe bis zu bestimmten Flächen und Betriebszeiten (aktuelle Liste mit web_search auf ris.bka.gv.at bzw. wko.at 'Genehmigungsfreistellungsverordnung' prüfen). Reines Büro/Homeoffice ohne Kundenverkehr: in der Regel keine Genehmigung. Zusätzlich bei der Wohnung als Standort: Zustimmung von Vermieter:in bzw. Wohnungseigentümergemeinschaft und Flächenwidmung beachten.\nFür den Zeitplan festhalten: Gewerbeanzeige spätestens am Tag des Beginns am neuen Standort (§ 46 Abs. 2 GewO); GISA-Eintragung (Schätzung wenige Tage bis 2 Wochen); WKO-Landeskammerwechsel (Schätzung 2–4 Wochen, läuft automatisch parallel).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_betriebsanlage",
+          "when": "Am neuen Standort ist eine Betriebsanlagengenehmigung nötig oder unklar"
+        },
+        {
+          "to": "s2_standort_meldungen",
+          "when": "Keine Betriebsanlagengenehmigung nötig oder kein Gewerbe"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_betriebsanlage": {
+      "title": "Betriebsanlagengenehmigung am neuen Standort",
+      "instructions": "Erkläre: Antrag auf Betriebsanlagengenehmigung bei der BH/dem Magistrat des neuen Standorts, mit Projektunterlagen (Betriebsbeschreibung, Pläne, Maschinen-/Geräteliste, Emissionsangaben, ggf. Abfallwirtschaftskonzept). Vorher ein kostenloses Projektsprechtag-Gespräch bei der Behörde bzw. die Betriebsanlagenberatung der WKO nutzen. Verfahren: a) vereinfachtes Verfahren (§ 359b GewO) für kleinere Anlagen (z. B. begrenzte Fläche/Anschlussleistung) und b) ordentliches Verfahren mit mündlicher Verhandlung und Nachbarparteistellung. Die gesetzlichen Entscheidungsfristen (vereinfachtes Verfahren kürzer als ordentliches) und die Gebühren (Bundesgebühren, Kommissionsgebühren, Sachverständige) mit web_search auf ris.bka.gv.at, usp.gv.at bzw. wko.at prüfen; Erfahrungswert 2 bis 6 Monate (Schätzung), bei vollständigen Unterlagen und vereinfachtem Verfahren oft kürzer. Wichtig: Die Anlage darf am neuen Standort grundsätzlich erst NACH Rechtskraft des Genehmigungsbescheids betrieben werden (Ausnahmen wie Versuchsbetrieb nur mit eigener Anordnung). Darf_am_neuen_standort_arbeiten = FALSE bis Bescheid; Empfehlung: alten Standort bis dahin weiterführen oder am neuen Ort zunächst nur genehmigungsfreie Teile (z. B. Büro) betreiben, Mietvertrag mit Rücktritts- bzw. Bedingungsklausel für den Fall einer Versagung. Die Gewerbeanzeige nach § 46 GewO ersetzt die Betriebsanlagengenehmigung nicht und umgekehrt.\nFür den Zeitplan festhalten: Antragstellung (Tag X), Bescheid Schätzung 2–6 Monate (kritischer Pfad für den Betrieb am neuen Standort), parallel dazu Gewerbeanzeige, Firmenbuch und Finanzamt vorbereiten, aber Umzugstermin erst nach Bescheid fixieren.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_standort_meldungen",
+          "when": "Immer (Hinweise gegeben)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_standort_meldungen": {
+      "title": "Neue Betriebsadresse an Finanzamt, Firmenbuch, ÖGK und Gemeinde melden",
+      "instructions": "Diese Stellen bekommen die neue Betriebsadresse NICHT automatisch. Arbeite nur die zutreffenden Punkte ab:\n1) Finanzamt Österreich: Wurde die elektronische Standortverlegung im USP genutzt, ist das Finanzamt (und die Gemeinde) bereits informiert; dann nur in FinanzOnline kontrollieren. Sonst die neue Betriebsadresse („Adresse zur Steuernummer“, Ort der Geschäftsleitung, Betriebsstätten) in FinanzOnline unter „Grunddaten“ ändern oder formlos (Eingaben > Anbringen) melden – Login mit ID Austria; Menüführung mit browser/web_search auf bmf.gv.at bzw. usp.gv.at prüfen (usp.gv.at, Adressänderung, Stand 21.10.2026). Frist: binnen 1 Monat (§ 121 BAO; usp.gv.at: „innerhalb eines Monats ab der Standortverlegung“). Hinweis: § 120 BAO nennt die Betriebsverlegung nicht ausdrücklich (er verlangt die Anzeige aller Umstände, die die Abgabepflicht begründen, ändern oder beenden, sowie Eröffnung/Aufgabe eines Betriebs) – die Monatsfrist trotzdem als sichere Frist verwenden. Die Steuernummer bleibt auch bei Umzug in ein anderes Bundesland gleich (Finanzamt Österreich seit 2021 bundesweit). Auch Registrierkasse: Bonkopf/Adresse in Abschnitt 4.\n2) Firmenbuch (nur e.U.): Geschäftsanschrift und Sitz sind eingetragen; eine Änderung ist anmeldepflichtig (unverzüglich anzumelden; gesetzliche Grundlage mit web_search im FBG/UGB auf ris.bka.gv.at prüfen). Weg (usp.gv.at, Adressänderung, Stand 21.10.2026): Bleibt der Sitz in derselben Gemeinde, kann die neue Geschäftsanschrift vereinfacht online mit ID Austria ohne Notar angemeldet werden. Bei Sitzverlegung in eine andere Gemeinde verlangt usp.gv.at eine gerichtlich oder notariell beglaubigte Unterschrift; prüfe per web_search, ob auch hier die Online-Einreichung einer natürlichen Person mit E-ID über das Justiz-Formular ohne Beglaubigung genügt (§ 11 Abs. 3 UGB, seit 1.12.2022), sonst Papierantrag mit beglaubigter Unterschrift oder über Notar. Sitzverlegung in einen anderen Gerichtssprengel (anderes Landesgericht bzw. Handelsgericht Wien): Antrag nach heutiger Praxis beim bisherigen Firmenbuchgericht, das an das neue weiterleitet – mit web_search auf justiz.gv.at verifizieren. Kosten: Eingabengebühr nach GGG TP 10 Z I lit. a Z 1: 24 € ab 1.8.2026 bei elektronischer Einbringung, Papier mit Zuschlag (RIS; für 2027 prüfen), Notarkosten nur beim Notarweg. Dauer: keine amtliche Angabe, Schätzung wenige Tage bis 2 Wochen (online), 2–4 Wochen (Papier/Verbesserungsauftrag). Die neue Anschrift darf ab dem tatsächlichen Umzug verwendet werden; Impressum und Geschäftspapiere aber konsistent nachziehen (Abschnitt 4).\n3) Mitarbeiter:innen (falls vorhanden): ÖGK – Änderung der Dienstgeberdaten (Anschrift) über ELDA bzw. das Dienstgeber-Dashboard im USP oder formlos an die ÖGK; die Beitragskontonummer bleibt in der Regel bestehen; ob bei Umzug in ein anderes Bundesland eine andere ÖGK-Landesstelle zuständig wird bzw. eine neue Beitragskontonummer vergeben wird, mit web_search auf gesundheitskasse.at prüfen (UNVERIFIZIERT). Frist: Schätzung 'unverzüglich', spätestens mit der nächsten mBGM. Kommunalsteuer: Sie steht der Gemeinde zu, in der die Betriebsstätte liegt (KommStG). Bei Umzug in eine andere Gemeinde: bei der neuen Gemeinde als Kommunalsteuerpflichtige:r anmelden (Frist: als Abgabenanzeige nach BAO binnen 1 Monat, Schätzung, mit der Gemeinde klären), ab dem Monat des Umzugs die Kommunalsteuer (3 % der Bruttolohnsumme) bis zum 15. des Folgemonats an die neue Gemeinde zahlen, die alte Gemeinde über die Schließung informieren; die Jahreserklärung bis Ende März des Folgejahres geht an jede Gemeinde, in der im Vorjahr eine Betriebsstätte war (Werte mit web_search auf usp.gv.at prüfen). Bei weiterer Betriebsstätte: Aufteilung der Lohnsumme auf beide Gemeinden. Auch die Lohnverrechnung bzw. Steuerberatung informieren (Lohnzettel-Betriebsstättenadresse).\n4) SVS: Betriebsadresse im SVS-Portal (meinSVS) kontrollieren; alle für die Versicherung relevanten Änderungen sind binnen 1 Monat zu melden (§ 18 Abs. 2 GSVG). 5) Optional: Gemeinde (Ortstaxe/Tourismusabgabe nach Landesrecht, z. B. bei Beherbergung), Versicherungen (Betriebshaftpflicht, Inhalt – Versicherungsort!), Bank, Post-Nachsendeauftrag.\nFür den Zeitplan festhalten: Finanzamt bis Umzug + 1 Monat; Firmenbuch unverzüglich, Eintragung Schätzung wenige Tage bis 4 Wochen; ÖGK unverzüglich; Kommunalsteuer neue Gemeinde ab Umzugsmonat, erste Zahlung 15. des Folgemonats; SVS-Kontrolle bis Umzug + 1 Monat. Alles läuft parallel zueinander.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_uebergabe",
+          "when": "Immer (Meldungen besprochen)"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s2_uebergabe": {
+      "title": "Zwischenstand Wohnsitz/Betriebsadresse festhalten",
+      "instructions": "Fasse für die Schlussantwort kurz zusammen (nicht an die Person als Endergebnis, sondern als Notiz): welche Adressänderung vorliegt; was automatisch läuft (ZMR -> GISA-Wohnanschrift über den ZMR-Änderungsdienst, § 365a GewO; ZMR -> Finanzamt/SVS als Schätzung, Kontrolle empfohlen; GISA -> WKO/SVS bei Standortverlegung) und was die Person selbst tun muss (Ummeldung/Abmeldung, Gewerbeanzeige § 46 GewO, Finanzamt, Firmenbuch, ÖGK, Gemeinde, ggf. Geschäftsführer, Zustellungsbevollmächtigter, A1/S1). Berechne mit run_js aus den Stichtagen die konkreten Fristdaten: Ummeldung/Abmeldung Stichtag + 3 Tage; Gewerbeanzeige spätestens Tag des Beginns am neuen Standort; Finanzamt Stichtag + 1 Monat; SVS Stichtag + 1 Monat; Kommunalsteuer 15. des Folgemonats nach Umzug. Fehlt ein Stichtag, heutiges Datum annehmen und vermerken. Kennzeichne jede Dauer als 'gesetzliche Frist', 'amtliche Angabe' oder 'Schätzung', markiere den kritischen Pfad (Betriebsanlagengenehmigung, falls nötig; sonst Gewerbeanzeige vor Beginn) und was parallel läuft. Halte offene Punkte fest (z. B. GISA-Eintrag noch nicht sichtbar, Firmenbuchbeschluss ausständig, Bescheid ausständig).",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer (Zwischenstand festgehalten)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_start": {
+      "title": "Bankkonto, E-Mail, Zustelladresse: Betroffenheit prüfen",
+      "instructions": "Kläre, ob in diesem Abschnitt etwas zu tun ist (Angaben aus Abschnitt 0 nutzen, nur Fehlendes fragen): (a) Wechsel des Geschäfts-/Abgabenkontos (neue IBAN, Bankwechsel, Kontoauflösung), (b) neue E-Mail-Adresse (für Behördenverständigungen, FinanzOnline, SVS, WKO), (c) Post der Behörden soll an eine andere Adresse als Wohnsitz/Betriebsadresse gehen oder an eine Vertretung (Steuerberater:in, Zustellungsbevollmächtigte:r), z. B. wegen längerer Abwesenheit oder Umzug ins Ausland. Wichtig zu erklären (Tabelle aus Abschnitt 0 ergänzen): Diese Daten laufen NICHT automatisch über ZMR/ZPR zu Finanzamt, SVS, ÖGK, GISA oder WKO – jede Stelle muss einzeln geändert werden. Frage außerdem: Gibt es Mitarbeiter:innen (ÖGK-Dienstgeberkonto, Lohnabgaben)? Gibt es eine steuerliche Vertretung mit FinanzOnline-Vollmacht (dann kann diese die Änderungen beim Finanzamt erledigen)? Standardannahme, wenn unbekannt: keine Mitarbeiter:innen, keine Vertretung. Mehrere Punkte gleichzeitig sind möglich; arbeite sie in der Reihenfolge Bank -> E-Mail -> Zustelladresse ab. Keine Wartezeit in diesem Schritt.",
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_bank_finanzamt",
+          "when": "Das Bankkonto ändert sich (mit oder ohne weitere Punkte dieses Abschnitts)"
+        },
+        {
+          "to": "s3_email",
+          "when": "Kein Kontowechsel, aber die E-Mail-Adresse ändert sich"
+        },
+        {
+          "to": "s3_zustelladresse",
+          "when": "Weder Konto noch E-Mail, aber abweichende Zustelladresse oder Zustellungsbevollmächtigte:r gewünscht"
+        },
+        {
+          "to": "s4_start",
+          "when": "Nichts davon ändert sich"
+        }
+      ]
+    },
+    "s3_bank_finanzamt": {
+      "title": "Neues Konto beim Finanzamt (FinanzOnline)",
+      "instructions": "Rechtslage: Für ein neues Bankkonto gibt es keine Anzeigepflicht nach §§ 120, 121 BAO (§ 120 betrifft Umstände der Abgabepflicht und Beginn/Ende der Tätigkeit, § 121: 1 Monat – gilt hier nicht; RIS). Die Änderung ist trotzdem praktisch nötig: (1) Rückzahlungskonto: In FinanzOnline (Login mit ID Austria) die hinterlegte Bankverbindung prüfen und ändern – die Funktion liegt unter 'Eingaben' (Anträge, Bankverbindung bzw. Rückzahlung); genaue Menübezeichnung per browser/web_search auf bmf.gv.at prüfen, nicht raten. Guthaben am Abgabenkonto werden grundsätzlich auf Antrag zurückgezahlt (§ 239 BAO, FinanzOnline 'Rückzahlung'); bei jedem Rückzahlungsantrag die NEUE IBAN angeben; ob Gutschriften aus der Veranlagung automatisch auf die hinterlegte IBAN überwiesen werden, per web_search auf bmf.gv.at prüfen. Das Konto muss auf die Person lauten oder sie muss verfügungsberechtigt sein. (2) SEPA-Lastschrift: Laut BMF (bmf.gv.at/themen/steuern/fristen-verfahren/steuerzahlungen.html, abgerufen 12/2026) können Einkommensteuervorauszahlungen mittels SEPA-Lastschrift entrichtet werden (Mandat über Webformular 'SEPA-Lastschriftmandat' oder direkt in FinanzOnline). Frage, ob ein Mandat besteht (Standard: nein). Falls ja: neues Mandat für die neue IBAN erteilen und das alte widerrufen – ein Mandat gilt immer nur für ein Konto. Vorlaufzeit vor dem nächsten Vorauszahlungstermin (15.2., 15.5., 15.8., 15.11.) ist nicht veröffentlicht -> Schätzung: mindestens 2 Wochen vorher einrichten; ist der nächste Termin näher, diesmal selbst überweisen. (3) Eigene Zahlungen (UVA-Zahllast, Vorauszahlungen, Lohnabgaben L/DB/DZ am 15. des Folgemonats bei Mitarbeiter:innen): Daueraufträge und gespeicherte 'Finanzamtszahlung'-Vorlagen im neuen Online-Banking neu anlegen; Empfänger-IBAN des Finanzamts nur aus aktuellen Finanzamt-Unterlagen bzw. bmf.gv.at nehmen (BIC BUNDATWW; die BMF-Tabelle der Finanzamtskonten wird zum 1.1.2027 neu gefasst – per web_search prüfen). Kommunalsteuer (Gemeinde) analog. Waits für den Zeitplan: FinanzOnline-Änderung sofort; neues Lastschriftmandat Schätzung 2 Wochen Vorlauf; nächste Fälligkeiten notieren.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_bank_sv",
+          "when": "Immer (Finanzamt-Teil erledigt oder erklärt)"
+        }
+      ]
+    },
+    "s3_bank_sv": {
+      "title": "Neues Konto bei SVS (und ÖGK als Dienstgeber:in)",
+      "instructions": "SVS (GSVG/FSVG/BSVG): Es gibt keine eigene gesetzliche Meldepflicht für ein neues Konto, aber Beitragseinzug und Auszahlungen (Krankengeld/Wochengeld, Rückerstattungen, Kostenerstattungen) laufen über die hinterlegte IBAN. Frage, wie die Beiträge bezahlt werden: Zahlschein/Überweisung oder Einziehungsauftrag (SEPA-Lastschrift, auf Antrag monatlich). (1) Bankverbindung in meineSVS/svsGO unter den persönlichen Daten ändern, falls die Funktion angeboten wird; sonst per SVS-Formular (SEPA-Lastschriftmandat bzw. Bekanntgabe Bankverbindung, auf svs.at unter Formulare) unterschrieben per Post, Upload in meineSVS oder an die Landesstelle. Genauen Weg per browser/web_search auf svs.at prüfen. (2) Bei Lastschrift: neues Mandat für das neue Konto erteilen; Vorlaufzeit nicht veröffentlicht -> Schätzung 2 bis 4 Wochen vor dem nächsten Einzug. Quartalsfälligkeiten der SVS-Beiträge: jeweils Ende Februar, Mai, August, November (per web_search auf svs.at prüfen). (3) Platzt eine Lastschrift, weil das alte Konto schon geschlossen ist: Rücklastschriftspesen der Bank und, wenn nicht innerhalb der Respirofrist bezahlt wird, Verzugszinsen (§ 35 GSVG; aktuellen Zinssatz 2027 per web_search prüfen) – deshalb in diesem Fall sofort selbst überweisen und die SVS kontaktieren. Daueraufträge für SVS-Beiträge (Empfänger-IBAN und Versicherungsnummer als Verwendungszweck laut Vorschreibung) im neuen Konto neu anlegen. ÖGK nur bei Mitarbeiter:innen: Beiträge sind bis zum 15. des Folgemonats zu entrichten (§ 58 ASVG); Einzug per Lastschrift erfordert ein neues SEPA-Mandat an die ÖGK (Formular auf gesundheitskasse.at, Dienstgeber-Service; per browser prüfen), sonst Überweisung/Dauerauftrag umstellen; Lohnverrechnung (Steuerberater:in oder Software) informieren, damit Gehälter, ÖGK, Lohnabgaben (Finanzamt) und Kommunalsteuer vom neuen Konto laufen; BUAK/BV-Kasse laufen über die ÖGK-Beiträge. Waits für den Zeitplan: Mandatsumstellung SVS/ÖGK Schätzung 2–4 Wochen; nächste SVS-Quartalsfälligkeit und ÖGK-Fälligkeit (15.) notieren.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_bank_kunden_altkonto",
+          "when": "Immer (SV-Teil erledigt oder erklärt)"
+        }
+      ]
+    },
+    "s3_bank_kunden_altkonto": {
+      "title": "Rechnungen, Kund:innen, Zahlungsdienste – und wann das alte Konto schließen",
+      "instructions": "Die IBAN ist keine Pflichtangabe nach § 11 UStG, steht aber praktisch auf jeder Rechnung: Rechnungsvorlage, Buchhaltungs-/Fakturierungssoftware, E-Mail-Signatur, Website, Mahnvorlagen und ggf. QR-Code (EPC/Stuzza-Zahlungscode) auf die neue IBAN umstellen; ab dem Stichtag nur noch die neue IBAN verwenden. Bereits offene Rechnungen: Kund:innen schriftlich über die neue Bankverbindung informieren (Hinweis auf Betrug mit gefälschten Kontoänderungen: Kund:innen sollen die Änderung bei Zweifel telefonisch rückbestätigen können). Kund:innen mit Dauerauftrag informieren. Eigene Lastschriften an Kund:innen (Creditor-ID bleibt gleich, Mandatsreferenzen bleiben; nur das Einzugskonto bei der Bank ändern). Zahlungsanbieter und Plattformen (z. B. Kartenterminal-/Payment-Anbieter, PayPal, Marktplätze, Bankomatkassen) auf das neue Auszahlungskonto umstellen. Eingehende Lastschriften (Versicherungen, Leasing, Telefon, Miete, WKO-Grundumlage, Software-Abos) bei jedem Gläubiger umstellen. Kontowechselhilfe nach dem Verbraucherzahlungskontogesetz gilt nur für Verbraucherkonten, nicht für reine Geschäftskonten – bei der neuen Bank nachfragen, ob sie freiwillig hilft. Altes Konto: erst schließen, wenn alle Lastschriften und Daueraufträge mindestens einen Zyklus über das neue Konto gelaufen sind; wegen der vierteljährlichen SVS- und Finanzamt-Termine Schätzung: 3 Monate parallel offen lassen (mindestens bis nach der nächsten SVS-Quartalsfälligkeit und dem nächsten ESt-Vorauszahlungstermin). Buchhaltung: Kontowechsel in der Buchhaltung abbilden, Kontoauszüge des alten Kontos aufbewahren (7 Jahre, § 132 BAO). Waits für den Zeitplan: Parallelbetrieb Schätzung 3 Monate; Termin zur Kontoschließung festlegen.",
+      "tools": [
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_email",
+          "when": "Bankdaten erledigt und auch die E-Mail-Adresse ändert sich"
+        },
+        {
+          "to": "s3_zustelladresse",
+          "when": "Bankdaten erledigt, E-Mail unverändert, aber abweichende Zustelladresse oder Zustellungsbevollmächtigte:r gewünscht"
+        },
+        {
+          "to": "s3_uebergabe",
+          "when": "Bankdaten erledigt, sonst nichts aus diesem Abschnitt betroffen"
+        }
+      ]
+    },
+    "s3_email": {
+      "title": "Neue E-Mail-Adresse: Zustellverständigungen und Kontaktdaten",
+      "instructions": "Erkläre zuerst die Folgen: Elektronische Zustellungen (MeinPostkorb, FinanzOnline-DataBox) wirken auch dann, wenn die Verständigungs-E-Mail an eine veraltete Adresse geht. Nachweisliche Zustellungen über MeinPostkorb gelten am ersten Werktag nach der ersten Verständigung als zugestellt; nach 48 Stunden kommt eine zweite Verständigung; nur wenn die Verständigungen nachweislich nicht eingelangt sind, wird die Zustellung erst mit späterem Einlangen wirksam (§ 35 ZustG, RIS). Finanzamt-Bescheide gelten mit Einlangen in der DataBox als zugestellt, unabhängig von der E-Mail (§ 98 BAO) – Rechtsmittelfristen laufen. Deshalb die neue Adresse VOR dem Abschalten der alten eintragen. Schritte: (1) MeinPostkorb (usp.gv.at bzw. oesterreich.gv.at oder App 'ID Austria', früher 'Digitales Amt'; Login ID Austria): 'Einstellungen' -> 'Verständigungen' -> neue Adresse hinzufügen, Aktivierungslink in der Bestätigungsmail anklicken, dann alte Adresse löschen; mindestens eine Adresse muss aktiv sein, mehrere sind möglich und alle erhalten die Verständigung (usp.gv.at, Hilfe 'E-Mail-Adresse für Verständigungen aktualisieren'). Achtung: Unternehmen (USP) und Privatperson (oesterreich.gv.at) können getrennte Postkorb-Einstellungen haben – beide prüfen. (2) USP-Benutzerprofil: E-Mail im Benutzerkonto des USP ändern. (3) FinanzOnline: E-Mail-Adresse für die DataBox-Verständigung im Menü 'Admin' (Persönliche Daten bzw. Zustellung) ändern und Bestätigungsmail bestätigen; genaue Menübezeichnung per browser prüfen. Seit BGBl. II 190/2025 (ab 1.9.2025) kann auf die elektronische Zustellung bei USt-Erklärungspflicht nicht verzichtet werden – sie bleibt aktiv, nur die E-Mail ändert sich. (4) SVS: Kontaktdaten (E-Mail, Telefon) in meineSVS/svsGO ändern; prüfen, ob die SVS Post an den Postkorb oder in das SVS-Portal schickt. (5) ÖGK (nur Dienstgeber:in): Kontaktdaten im WEBEKU/ELDA-Zugang bzw. per Mitteilung an die ÖGK. (6) WKO: Mitgliederdaten im WKO-Mitgliederportal ('Meine WKO'/Firmen A-Z-Eintrag) ändern – freiwillig, aber die Kammer schickt Vorschreibungen und Infos dorthin. (7) GISA: E-Mail ist keine Eintragungsangabe; keine Meldung nötig. (8) Impressum (§ 5 ECG verlangt eine E-Mail-Adresse), Rechnungen, Website, Google-Profil: in Abschnitt 4 erledigen – hier nur vermerken. Alte Mailbox Schätzung 3 Monate mit Weiterleitung weiterbetreiben. Waits für den Zeitplan: alle Portaländerungen sofort, Bestätigungslinks sofort; Parallelbetrieb alte Adresse Schätzung 3 Monate.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_zustelladresse",
+          "when": "E-Mail erledigt und abweichende Zustelladresse oder Zustellungsbevollmächtigte:r gewünscht"
+        },
+        {
+          "to": "s3_uebergabe",
+          "when": "E-Mail erledigt, keine abweichende Zustelladresse nötig"
+        }
+      ]
+    },
+    "s3_zustelladresse": {
+      "title": "Abweichende Zustelladresse oder Zustellungsbevollmächtigte:r",
+      "instructions": "Kläre den Grund: (a) Post soll an eine andere inländische Adresse (z. B. Büro, Postfach) gehen, (b) längere Abwesenheit, (c) Vertretung durch Steuerberater:in/Rechtsanwält:in, (d) kein Wohnsitz/keine Abgabestelle mehr in Österreich (Umzug ins Ausland, siehe Abschnitt 2). Grundsätze: Wer elektronisch zustellt bekommt (DataBox, MeinPostkorb), erhält Bescheide unabhängig von der Postanschrift – die abweichende Zustelladresse betrifft nur Papierpost. § 8 ZustG: Wer während eines laufenden Verfahrens die Abgabestelle ändert, muss das der Behörde unverzüglich mitteilen, sonst kann ohne Zustellversuch hinterlegt werden (RIS). Finanzamt: Eine abweichende Zustell-/Postanschrift oder eine Zustellungsvollmacht formlos über FinanzOnline ('Eingaben' -> Anbringen/Stammdatenänderung) oder schriftlich an das Finanzamt Österreich bekanntgeben; ob dafür ein eigenes Formular (z. B. 'Verf 26') existiert und wie es heißt, per web_search auf bmf.gv.at/formulare prüfen und nur nennen, wenn bestätigt. Steuerberater:in: Zustellungsvollmacht (§ 9 ZustG; § 103 BAO) wird von der Kanzlei in FinanzOnline erfasst; dann gehen Bescheide an die Kanzlei – mit ihr klären, wer Fristen überwacht. Kein Inlands-Zustelladresse: Die Behörde kann auftragen, binnen mindestens 2 Wochen eine:n Zustellungsbevollmächtigte:n zu benennen; sonst wird ohne Zustellnachweis an eine bekannte Adresse übersandt und das Dokument gilt 2 Wochen nach Übergabe an den Zustelldienst als zugestellt (§ 10 ZustG, RIS) – daher vorher selbst eine:n Zustellungsbevollmächtigte:n mit Inlandsadresse benennen oder an der elektronischen Zustellung teilnehmen. SVS, ÖGK, Gewerbebehörde, Firmenbuch: abweichende Zustelladresse jeweils gesondert schriftlich mitteilen (keine automatische Weitergabe). Post-Nachsendeauftrag der Österreichischen Post ist kein Ersatz: ob RSa/RSb-Behördenbriefe nachgesendet werden, ist eingeschränkt (§ 18 ZustG) – nicht darauf verlassen; Kosten und Dauer per web_search auf post.at prüfen. Postvollmacht für eine Vertrauensperson beim Postamt als Ergänzung empfehlen. Waits für den Zeitplan: Mitteilungen sofort; Erfassung beim Finanzamt Schätzung 1–2 Wochen; § 10-Auftrag Mindestfrist 2 Wochen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_uebergabe",
+          "when": "Immer (Zustellfrage geklärt)"
+        }
+      ]
+    },
+    "s3_uebergabe": {
+      "title": "Abschnitt 3 abschließen",
+      "instructions": "Fasse kurz in einer Liste zusammen, was in diesem Abschnitt bei welcher Stelle geändert wurde (Finanzamt/FinanzOnline, SVS, ÖGK, MeinPostkorb/USP, WKO, Kund:innen/Zahlungsdienste, Zustelladresse) und was noch offen ist (Bestätigungslinks, neue Lastschriftmandate, Kontoschließung, Rückmeldung des Finanzamts). Übernimm alle Wartezeiten und Termine für den Zeitplan in Abschnitt 4: nächste ESt-Vorauszahlung (15.2./15.5./15.8./15.11.), nächste SVS-Quartalsfälligkeit (Ende Feb./Mai/Aug./Nov.), ÖGK und Lohnabgaben am 15. des Folgemonats (bei Mitarbeiter:innen), Parallelbetrieb altes Konto und alte E-Mail Schätzung 3 Monate, Mandatsvorlauf Schätzung 2–4 Wochen. Keine Wartezeit in diesem Schritt.",
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Außenauftritt, Registrierkasse, Kammer und Dritte – Überblick",
+      "instructions": "Dieser Abschnitt betrifft alles, was KEINE Behörde automatisch aus ZMR/ZPR übernimmt: Website und Impressum, Geschäftspapiere und Rechnungen, Registrierkasse und Bons, Kammer-Mitgliedsdaten sowie private Vertragspartner (Versicherungen, Bank, Domain, Plattformen, Zahlungsanbieter, Kund:innen, Lieferant:innen). Grundsatz: Für diese Stellen gibt es keinen automatischen Datenabgleich; die Person muss selbst ändern bzw. informieren. Übernimm aus den Schritten 0–3: welche Änderungen vorliegen (Name, Wohnsitz, Betriebsadresse, Bankkonto, E-Mail/Zustelladresse), Stichtag der Änderung (Tag 0), Gewerbe / Neue Selbständige / freier Beruf mit Kammer, Firmenbucheintragung als e.U. (und ob der Firmenwortlaut geändert wird oder nach § 21 UGB fortgeführt wird), USt-Pflicht oder Kleinunternehmer, Mitarbeiter. Frage nur nach, was noch fehlt, in EINER Nachricht: (1) Website, Onlineshop, Social-Media-Profile mit Impressum oder Newsletter? (Annahme bei Unklarheit: ja, mindestens ein Online-Auftritt.) (2) Registrierkasse oder Kassensystem im Einsatz bzw. werden Barzahlungs-/Kartenbelege ausgestellt? (Annahme: Belege ja, Registrierkasse nur, wenn die Person das bestätigt.) (3) Geschäftsschild an der Betriebsstätte, gedrucktes Briefpapier, Visitenkarten, Stempel, Fahrzeugbeschriftung? (4) Welche Verträge laufen über das Unternehmen (Betriebsversicherungen, Miete/Leasing, Telefon/Internet, Software-Abos, Domain, Google-Unternehmensprofil, Marktplätze wie Amazon/Etsy/willhaben, Zahlungsanbieter wie PayPal/Stripe/SumUp, Förderstellen)? (5) Gibt es Stammkund:innen mit Daueraufträgen, Rahmenverträgen oder Lieferant:innen mit Lastschriften? Dann der Reihe nach durch die folgenden Schritte gehen; nicht zutreffende Schritte kurz begründet überspringen. Wartezeiten dieses Abschnitts: keine behördlichen Wartezeiten außer ggf. Kammer-Umstellung und Plattform-Verifizierungen; alle Punkte notieren für den Zeitplan.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_impressum",
+          "when": "Immer (Antworten liegen vor oder Annahmen wurden festgehalten)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_impressum": {
+      "title": "Impressum, Offenlegung und Geschäftsbezeichnung aktualisieren",
+      "instructions": "Nur die Angaben anpassen, die sich wirklich ändern (Name und/oder Anschrift; bei neuer E-Mail auch Kontakt-E-Mail). Rechtsgrundlagen (Stand RIS 12/2026, bei Bedarf per web_search auf ris.bka.gv.at bzw. wko.at prüfen): (1) § 5 Abs. 1 ECG – auf jeder Website/jedem Onlineshop ständig leicht und unmittelbar zugänglich: Name oder Firma, geografische Anschrift der Niederlassung (kein Postfach), Kontaktdaten inkl. E-Mail, ggf. Firmenbuchnummer und Firmenbuchgericht, ggf. Aufsichtsbehörde (bei Gewerbe die Gewerbebehörde), Kammer/Berufsverband, Berufsbezeichnung und Hinweis auf die anwendbaren Vorschriften (z. B. GewO auf ris.bka.gv.at), UID-Nummer falls vorhanden. Verstoß: Verwaltungsstrafe bis 3.000 EUR (§ 26 ECG). Eine eigene Frist für die Aktualisierung nennt das Gesetz nicht; die Angaben müssen aber 'ständig' stimmen → am Stichtag der Änderung (Tag 0) bzw. sofort nach Wirksamkeit umstellen. Achtung: Bei Wechsel der Betriebsadresse in einen anderen Bezirk ändert sich ggf. die zuständige Gewerbebehörde (Aufsichtsbehörde im Impressum); bei Wechsel des Bundeslands die Landeskammer (siehe Kammer-Schritt). (2) § 25 MedienG Offenlegung (Website, Newsletter, Social-Media-Auftritte): Name bzw. Firma, Unternehmensgegenstand, Wohnort bzw. Sitz des Medieninhabers; bei 'kleinen Websites' ohne meinungsbildenden Inhalt reduzierte Angaben. Verstoß: bis 20.000 EUR (§ 27 Abs. 1 MedienG). Achtung Wohnsitz: Die Offenlegung verlangt den Wohnort (Ort, nicht die volle Wohnadresse) – bei einem Umzug auch dann prüfen, wenn sich nur der Wohnsitz und nicht die Betriebsadresse ändert. (3) Nur bei e.U. im Firmenbuch: § 14 Abs. 1 UGB – auf allen Geschäftsbriefen, Bestellscheinen und der Website: Firma, Rechtsform (e.U.), Sitz, Firmenbuchnummer, Firmenbuchgericht. Durchsetzung über Zwangsstrafen des Firmenbuchgerichts (§ 14 Abs. 5 UGB i. V. m. § 24 FBG; Höhe per web_search im RIS prüfen). Wichtig zum Timing: Den NEUEN Firmenwortlaut bzw. Sitz erst ab der Eintragung im Firmenbuch verwenden (Eintragungsdatum aus Schritt 1/2 übernehmen); bis dahin bleibt der eingetragene Stand maßgeblich. Wird die Firma nach § 21 UGB fortgeführt, bleibt der Firmenwortlaut, aber der Inhabername in Impressum/§ 25 MedienG wird aktualisiert. (4) Nur bei Gewerbe und NICHT im Firmenbuch: § 63 Abs. 1 GewO – bei der äußeren Bezeichnung der Betriebsstätte (Geschäftsschild) und bei der Unterschrift ist der Name zu verwenden; auf Geschäftsbriefen und Websites Name und Standort der Gewerbeberechtigung. Telefonnummer, Postfach oder E-Mail allein reichen nicht. → Bei Namensänderung oder Standortverlegung Geschäftsschild, Briefpapier, Website ändern. § 63 Abs. 4 GewO: Namensänderungen sind der Gewerbebehörde binnen 4 Wochen zu melden, AUSSER sie sind bereits im ZPR oder ZMR erfasst (dann automatisch – Hinweis aus Schritt 1 bestätigen). (5) Freie Berufe: Berufsrechtliche Kennzeichnungspflichten (z. B. Praxisschild) per web_search bei der jeweiligen Kammer prüfen. Erstelle für die Person einen fertigen Impressum-Text mit den neuen Daten (Platzhalter für noch ausständige Daten wie neue FN-Eintragung). Weitere Stellen mit Impressum: Social-Media-Profile, E-Mail-Signatur, Newsletter-Fußzeile, PDF-Angebote, Onlineshop-AGB und Widerrufsbelehrung (Anschrift für Rücksendungen!). Wartezeiten: keine; Aktion am Tag 0 (bzw. am Tag der Firmenbucheintragung für Firmenwortlaut/Sitz).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_rechnungen",
+          "when": "Immer (Impressum/Geschäftsbezeichnung besprochen)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_rechnungen": {
+      "title": "Rechnungen, Geschäftspapiere und Vorlagen umstellen",
+      "instructions": "§ 11 Abs. 1 UStG verlangt auf jeder Rechnung Name und Anschrift des leistenden Unternehmers (und des Empfängers); auch Kleinbetragsrechnungen bis 400 EUR brutto (§ 11 Abs. 6 UStG) brauchen Name und Anschrift des Leistenden (Grenze per web_search auf usp.gv.at/bmf.gv.at für 2027 prüfen). Anschrift = in der Regel die Betriebsadresse; ein Postfach allein ist nicht ausreichend (Annahme, per web_search UStR 2000 prüfen, falls die Person nur ein Postfach nutzen will). Regeln: (1) Bereits ausgestellte Rechnungen bleiben unverändert – sie waren im Ausstellungszeitpunkt richtig; keine Berichtigung nach § 11 Abs. 9 UStG nötig, Aufbewahrung unverändert 7 Jahre (§ 132 BAO). (2) Ab dem Stichtag (Wirksamkeit der Namensänderung bzw. tatsächlicher Umzug der Betriebsstätte) die neuen Daten verwenden; bei e.U. den neuen Firmenwortlaut/Sitz erst ab Firmenbucheintragung. Rechnungsnummernkreis läuft weiter, kein Neustart. (3) Steuernummer und UID bleiben bei Namensänderung und bei Umzug innerhalb Österreichs gleich (Finanzamt Österreich ist seit 2021 bundesweit zuständig; Abgleich mit Schritt 2 – dort ggf. abweichende Angabe übernehmen). Kund:innen, die Rechnungen mit dem neuen Namen erhalten, aber Stammdaten mit dem alten Namen führen, zur Vermeidung von Problemen beim Vorsteuerabzug informieren (siehe Dritte-Schritt). (4) Bei Bankwechsel (Schritt 3): neue IBAN/BIC in Rechnungsvorlage, Mahnvorlagen, Zahlungs-QR-Code (EPC-QR) – ab dem Tag, an dem das neue Konto aktiv ist; altes Konto nicht schließen, solange noch Zahlungen auf alte Rechnungen offen sein können (Schätzung: mindestens bis zum längsten Zahlungsziel plus 1–2 Monate). (5) Zu aktualisieren: Rechnungs- und Angebotsvorlagen bzw. Buchhaltungs-/Fakturierungssoftware (Stammdaten), E-Rechnungs-Profile (USP/PEPPOL bei Rechnungen an den Bund), Briefpapier, Visitenkarten, Stempel, Lieferscheine, AGB, Fahrzeugbeschriftung. Alte Drucksorten mit falschen Pflichtangaben nicht weiterverwenden (§ 14 UGB/§ 63 GewO/§ 11 UStG); Restbestände allenfalls sauber korrigieren. Wartezeiten: keine; Aktion am Tag 0 bzw. am Tag der Firmenbucheintragung; Bank-Übergang laut Schritt 3.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_registrierkasse",
+          "when": "Die Person hat eine Registrierkasse/ein Kassensystem oder stellt Barzahlungs- bzw. Kartenbelege aus"
+        },
+        {
+          "to": "s4_kammer",
+          "when": "Keine Registrierkasse und keine Barzahlungsbelege"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_registrierkasse": {
+      "title": "Registrierkasse und Belege (Bonkopf)",
+      "instructions": "Belegerteilungspflicht § 132a Abs. 3 BAO: Pflichtinhalt ist u. a. 'eine eindeutige Bezeichnung des liefernden oder leistenden Unternehmers' (dazu fortlaufende Nummer, Datum, Menge/Bezeichnung, Betrag). Die Anschrift ist im Gesetz nicht ausdrücklich verlangt, steht aber üblicherweise im Bonkopf; ändert sich der Name, muss die Bezeichnung auf dem Bon angepasst werden, sobald der neue Name gilt (bei e.U. mit fortgeführter Firma kann die Firma als Bezeichnung bleiben). Bonkopf im Kassensystem bzw. beim Kassenhändler ändern lassen – Tag 0; Kosten je nach Anbieter (meist im Wartungsvertrag, sonst Schätzung: kostenlos bis ca. 100 EUR). RKSV/FinanzOnline: Die RKSV (§§ 16, 17) kennt Meldungen nur für Registrierung (binnen einer Woche nach Inbetriebnahme), nicht nur vorübergehenden Ausfall und Außerbetriebnahme (ohne unnötigen Aufschub) sowie deren Ende bzw. Wiederinbetriebnahme. Eine Meldepflicht für Namens- oder Adressänderungen des Unternehmers oder für das Übersiedeln der Kasse an eine neue Betriebsadresse ist darin NICHT vorgesehen (RIS, RKSV Fassung 12/2026). Kassenidentifikationsnummer und Signatur-/Siegelzertifikat bleiben grundsätzlich gültig, solange der Ordnungsbegriff (Steuernummer bzw. UID) gleich bleibt – das ist bei Namensänderung und Umzug innerhalb Österreichs der Fall. Prüfe per web_search (bmf.gv.at Registrierkassen-FAQ bzw. Registrierkassenerlass auf findok.bmf.gv.at, usp.gv.at), ob das BMF für die Übersiedlung einer Kasse an einen neuen Standort eine Empfehlung gibt (z. B. Kontrolle des Startbelegs/Sicherheitseinrichtung nach Neuanschluss); mit Ergebnis oder 'nicht gefunden' festhalten. Ausnahmen, die eine Meldung auslösen: (a) Die Kasse/Signaturkarte wird für den Umzug länger stillgelegt oder fällt aus → nicht nur vorübergehender Ausfall bzw. Außerbetriebnahme melden und nach Wiederaufnahme das Ende melden; während des Ausfalls Belege händisch ausstellen und nachträglich erfassen. (b) Mit dem Umzug wird eine neue Kasse oder neue Signaturerstellungseinheit angeschafft → alte außer Betrieb nehmen (Meldung), neue binnen einer Woche registrieren, Startbeleg erstellen und mit der BMF-Belegcheck-App prüfen. (c) Neuer zusätzlicher Standort = weiterer Betrieb: Registrierkassenpflicht je Betrieb (§ 131b Abs. 1 Z 2 BAO: Jahresumsatz über 15.000 EUR und Barumsätze über 7.500 EUR) neu prüfen. Schwellen für 2027 per web_search verifizieren. Seit 1.10.2026 elektronische Belege zulässig (wie im Gründungs-Graph). Wartezeiten: keine behördliche; nur Händler-Termin für Umprogrammierung (Schätzung: wenige Tage) – vorher vereinbaren, damit der Bonkopf am Tag 0 stimmt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_kammer",
+          "when": "Immer (Registrierkasse besprochen)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_kammer": {
+      "title": "Wirtschaftskammer bzw. Berufskammer",
+      "instructions": "Nur zutreffenden Fall behandeln. (A) Gewerbe (WKO-Mitglied): Name und Wohnsitz kommen über ZMR/ZPR in das GISA; eine Standortverlegung meldet die Gewerbebehörde an WKO und SVS (usp.gv.at, Standortverlegung); die WKO-Mitgliederverwaltung bezieht Gewerbedaten aus dem GISA (Annahme, per web_search auf wko.at verifizieren). Selbst prüfen und ggf. ändern im WKO-Mitgliederbereich bzw. bei der Mitgliederservice-Stelle der Landeskammer: Kontaktdaten (E-Mail, Telefon, Website), Zustelladresse für Kammerpost, Bankverbindung für Grundumlage/Kammerumlage-Lastschrift (bei Bankwechsel neues SEPA-Mandat) sowie den Eintrag in 'Firmen A–Z' (firmen.wko.at; wird über das WKO-Konto selbst gepflegt). Standortverlegung innerhalb desselben Bundeslands: Fachgruppe bleibt gleich, Mitgliedschaft läuft weiter. Standortverlegung in ein anderes Bundesland: Die Mitgliedschaft knüpft an den Standort der Gewerbeberechtigung; mit der Standortverlegung (§ 46 GewO, aus Schritt 2) wird die Person Mitglied der neuen Landeskammer und deren Fachgruppe. Grundumlagen sind je Bundesland und Fachgruppe unterschiedlich hoch; prüfe per web_search (wko.at, Grundumlagen der jeweiligen Landeskammer), wie das Jahr des Wechsels abgerechnet wird, und weise auf mögliche Doppelvorschreibung hin (dann reklamieren). Dauer der Umstellung: Schätzung 2–4 Wochen nach Eintrag der Standortverlegung im GISA; Auslöser zum Nachfragen: keine Post der neuen Landeskammer nach 6 Wochen. Weitere Gewerbestandorte (weitere Betriebsstätten) sind eigene Mitgliedschaften. (B) Freier Beruf mit eigener Kammer (z. B. Ärztekammer, Rechtsanwaltskammer, Kammer der Steuerberater und Wirtschaftsprüfer, Ziviltechniker-, Apothekerkammer, Tierärztekammer): Hier gibt es meist eine eigene, kurze Meldepflicht für Namens-, Wohnsitz- und Berufssitzänderungen (z. B. Ärztegesetz: Meldung an die Ärztekammer) – Frist und Formular per web_search im jeweiligen Berufsgesetz (ris.bka.gv.at) und auf der Kammer-Website ermitteln; nicht automatisch über das ZMR. Bei Verlegung des Berufssitzes in ein anderes Bundesland: Wechsel der Landeskammer, ggf. Eintragung in die neue Liste VOR Aufnahme der Tätigkeit am neuen Sitz – dann ist dies kritischer Pfad. (C) Neue Selbständige ohne Kammer: Schritt überspringen. Wartezeiten für den Zeitplan: WKO-Umstellung (Schätzung), Kammer-Meldefristen (laut Recherche), Termine Grundumlage.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_dritte",
+          "when": "Immer (Kammer geklärt oder nicht zutreffend)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_dritte": {
+      "title": "Private Vertragspartner, Plattformen und Kund:innen",
+      "instructions": "Hier gibt es keine gesetzliche Automatik; die Person informiert selbst. Erstelle eine Liste nach den Angaben aus s4_start und priorisiere: (1) VERSICHERUNGEN – zuerst, wenn sich die Betriebsadresse ändert: Inhalts-, Betriebsunterbrechungs-, Einbruch-, Feuer- und Glasversicherungen sind meist an den Versicherungsort gebunden; ohne Mitteilung kann am neuen Standort kein oder nur eingeschränkter Schutz bestehen, und ein neuer Standort kann eine Gefahrerhöhung sein (§§ 23 ff. VersVG). Deshalb VOR dem Umzug schriftlich melden und Bestätigung des neuen Versicherungsorts verlangen. Bei Wohnsitz- oder Namensänderung: Adresse/Name ändern, weil nach § 10 VersVG Erklärungen des Versicherers an die letzte bekannte Adresse als zugegangen gelten (VersVG per web_search auf ris.bka.gv.at bestätigen). Betriebshaftpflicht und Berufshaftpflicht (bei manchen reglementierten Gewerben/freien Berufen Pflicht – Nachweis an Behörde/Kammer mit neuen Daten) ebenfalls aktualisieren. (2) BANK/ZAHLUNG: Geschäftskonto-Bank (Name/Anschrift; Namensänderung mit Heiratsurkunde bzw. Bescheid, neue Karten), Zahlungsanbieter (PayPal, Stripe, SumUp u. a.) und Marktplätze (Amazon, Etsy, willhaben, eBay): Namensänderungen lösen dort oft eine erneute Identitätsprüfung (KYC) mit Dokumenten aus; Auszahlungen können bis zur Prüfung gesperrt sein (Schätzung: wenige Tage bis 2 Wochen) – deshalb früh einreichen und Name auf Konto, Plattform und Dokument identisch halten. (3) ONLINE: .at-Domain – Inhaberdaten bei Namens-/Adressänderung über den Registrar aktualisieren (nic.at verlangt korrekte Inhaberdaten; eine Namensänderung derselben Person ist eine Datenänderung, kein Inhaberwechsel – per web_search auf nic.at prüfen; Kosten je Registrar). Google-Unternehmensprofil, Apple Maps/Bing Places, Branchenverzeichnisse (Herold, WKO Firmen A–Z), Bewertungsportale: Adressänderung kann eine erneute Bestätigung auslösen (Schätzung: einige Tage). Social-Media-Profile, E-Mail-Signatur. (4) LAUFENDE VERTRÄGE: Geschäftsraummiete/Leasing/Fahrzeug (Zulassungsschein bei Wohnsitzwechsel: Änderung binnen 1 Woche bei der Zulassungsstelle, § 42 KFG – per web_search verifizieren, nur falls Fahrzeug auf die Person zugelassen), Telefon/Internet, Software-Abos, Energie, Lieferant:innen (Lastschriften bei Bankwechsel), Förderstellen (aws, FFG, Land) bei laufenden Förderungen – dort gilt oft eine Mitteilungspflicht laut Fördervertrag. (5) KUND:INNEN: Rundschreiben/E-Mail an Stammkund:innen mit neuem Namen, neuer Anschrift, neuer IBAN und Stichtag; ausdrücklich bitten, Stammdaten (Kreditorenstamm, Zustell- und Rechnungsadresse) zu ändern; bei IBAN-Wechsel vor Betrugsversuchen warnen (Bestätigung über bekannten Kanal). Laufende Verträge mit Mitteilungspflicht-Klausel (Zustellung an letztbekannte Adresse gilt) besonders erwähnen. (6) POST: Nachsendeauftrag bei der Österreichischen Post für die alte Adresse (Preis und Vorlaufzeit für Unternehmen per web_search auf post.at prüfen; Schätzung: einige Werktage Vorlauf) – überbrückt Behördenpost, die noch an die alte Adresse geht. Wartezeiten für den Zeitplan: Versicherung vor Umzug, KYC-Prüfungen (Schätzung), Google-Bestätigung (Schätzung), Nachsendeauftrag-Vorlauf, KFZ-Frist falls zutreffend.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer (Liste der Dritten erstellt)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Schritten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Aktionen zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Stichtag der Änderung (Heirat/Wirksamkeit des Namensänderungsbescheids bzw. ZPR-Eintrag, Tag des Einzugs/Umzugs, Tag der Betriebsverlegung, Tag der Kontoumstellung). Liegen mehrere Änderungen mit verschiedenen Stichtagen vor, je Änderung einen eigenen Tag 0 nennen und den Zeitplan gemeinsam sortieren. Ist ein Datum bekannt, mit run_js echte Kalenderdaten ausrechnen (Fristende an Wochenende/Feiertag → nächster Werktag), sonst relativ ('Tag 0', 'bis Tag 3', 'Woche 2–4'). Einzusammeln: aus Schritt 0 ID Austria (falls erst zu aktivieren; vor Tag 0 erledigen); aus Schritt 1 ZPR-Eintrag, neue Ausweise, ID-Austria-Daten, Firmenbuchantrag und Eintragung (Schätzung), Kontrolle GISA-Auszug, ggf. Meldung nach § 63 Abs. 4 GewO; aus Schritt 2 Meldezettel binnen 3 Tagen (§ 3 MeldeG), automatischer ZMR-Abgleich zu Finanzamt/SVS/GISA, Standortverlegung § 46 GewO, ggf. Betriebsanlagengenehmigung (Bescheid als Freigabe!), Firmenbuch Sitz/Geschäftsanschrift, Finanzamt-Meldung binnen 1 Monat (§ 121 BAO), ÖGK bei Mitarbeitern, Auslandsfälle; aus Schritt 3 Bankverbindungen bei Finanzamt/SVS/ÖGK, SEPA-Mandate, E-Mail/e-Zustellung, Abgabestelle; aus Schritt 4 Impressum, Rechnungen, Bonkopf, Kammer, Versicherungen vor Umzug, KYC, Domain, Google, Nachsendeauftrag, Kund:innen-Information. Kategorien: (a) Vorbereitung vor Tag 0; (b) Aktion der Person mit Datum; (c) Wartezeit mit Spanne und Quelle bzw. 'Schätzung'; (d) gesetzliche Frist mit §; (e) Freigabe-Zeitpunkte ('darf am neuen Standort arbeiten ab' – nur relevant bei genehmigungspflichtiger Betriebsanlage oder Kammer-Berufssitz; 'neuer Firmenwortlaut/Sitz verwendbar ab Firmenbucheintragung'). Kritischer Pfad: Die Tätigkeit läuft bei Namens-, Wohnsitz-, Bank- und E-Mail-Änderungen ohne Unterbrechung weiter. Auf dem kritischen Pfad liegen nur: eine Betriebsanlagengenehmigung am neuen Standort (falls nötig), bei Kammerberufen eine nötige Eintragung des neuen Berufssitzes, bei Auslandsumzug offene Fragen zu Steuerpflicht/Sozialversicherung/Gewerbe; für den Firmenwortlaut die Firmenbucheintragung. Parallel laufen: alle Meldungen an Finanzamt, SVS, ÖGK, Firmenbuch, Kammer und private Stellen – keine muss auf eine andere warten. Status je Eintrag: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'automatisch – nur kontrollieren', 'nur falls zutreffend'. Für jede Wartezeit festhalten, was sie auslöst (z. B. 'Firmenbuch eingetragen → Impressum, Rechnungen, Bonkopf auf neue Firma umstellen'; 'neuer GISA-Auszug → Impressum Gewerbebehörde prüfen') und ab wann nachgefragt werden soll (Faustregel: obere Spanne überschritten). Für automatische Datenflüsse eine Kontrolle einplanen (Schätzung: 2–4 Wochen nach Tag 0 Daten in FinanzOnline, SVS-Portal und GISA-Auszug prüfen).",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Übersicht, Zeitplan und Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Schritten 0–4 zusammengeführt. Behaupte NICHT, dass alle Stammdaten überall geändert sind, solange Eintragungen (Firmenbuch, GISA-Standortverlegung), Bescheide (Betriebsanlage), Kammer-Umstellungen, KYC-Prüfungen oder Kontrollen automatischer Datenflüsse noch ausständig sind. Formuliere z. B.: 'Die Änderung ist gemeldet bzw. vorbereitet; Ihr Unternehmen kann ohne Unterbrechung weiterarbeiten [bzw. am neuen Standort erst ab …]. Folgende Punkte sind noch offen: …'. Aufbau: 1) Kurzfazit: welche Änderungen, Stichtag(e), Unternehmensart (Gewerbe/Neue Selbständige/freier Beruf, e.U. ja/nein, Mitarbeiter, Registrierkasse), ob die Tätigkeit ununterbrochen weiterlaufen darf. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt (Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion/Wartezeit/gesetzliche Frist/Freigabe), Dauer bzw. Frist mit Quelle oder 'Schätzung', Status). Danach 2–3 Sätze zu Parallelität, kritischem Pfad und Vorgehen bei Überschreitung. 3) CHECKLISTE in zwei Teilen: (A) 'Automatisch erledigt – bitte kontrollieren' (z. B. ZMR/ZPR → Finanzamt, SVS, GISA, ggf. WKO; mit Ort der Kontrolle: FinanzOnline-Stammdaten, svsGO, GISA-Auszug über usp.gv.at, WKO-Mitgliederbereich, und Zeitpunkt der Kontrolle); (B) 'Selbst melden bzw. ändern' (jede Aufgabe mit Stelle/Portal, benötigten Unterlagen wie Heiratsurkunde, Namensänderungsbescheid, Meldezettel, Mietvertrag, Kosten falls bekannt, Frist mit §). Erledigtes und Übersprungenes mit Grund kennzeichnen. 4) Außenauftritt kompakt: fertiger Impressum-Text, Rechnungs-Pflichtangaben ab Stichtag, Bonkopf, Geschäftsschild; Hinweis, dass alte Rechnungen nicht berichtigt werden. 5) Noch offen: alle Punkte, auf die gewartet wird, mit erwartetem Eingang und nächstem Schritt. 6) Getroffene Annahmen (jede fehlende Angabe und was angenommen wurde). 7) Unsicherheiten: geschätzte Dauern, nicht verifizierte Beträge (z. B. Gebühren, Grundumlage, Zwangsstrafen), 2027 zu prüfende Werte (Registrierkassen-Schwellen, Kleinbetragsrechnung), Sonderfälle (Auslandsumzug, Kammerberuf, Betriebsanlage) – mit Empfehlung, wann Steuerberatung, WKO-Service oder die Kammer hinzugezogen werden sollte. 8) Quellen-Links (offizielle Seiten: ris.bka.gv.at, usp.gv.at, oesterreich.gv.at, bmf.gv.at, svs.at, wko.at, justiz.gv.at sowie die in den Schritten verwendeten). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

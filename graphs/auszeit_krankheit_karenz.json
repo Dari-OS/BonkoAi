@@ -1,0 +1,521 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage der Auszeit erfassen",
+      "instructions": "Lies aus der Aufgabe alle bekannten Fakten heraus und frage nur nach, was fehlt. Halte die Antworten in einer Liste „Fakten“ fest; alle späteren Schritte bauen darauf auf. Lege außerdem die Listen „Zeitplan“ (jede Wartezeit und Frist: was, Dauer mit Quelle oder als Schätzung markiert, was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist), „Annahmen“ und „Offene Punkte“ an.\n\nErfasse:\n1. Grund der Auszeit: (a) Krankheit oder Unfall (Arbeitsunfall/Berufskrankheit oder Freizeitunfall?), (b) Schwangerschaft/Geburt (betroffen ist die Mutter oder der andere Elternteil? voraussichtlicher Geburtstermin?), (c) Pflege bzw. Sterbebegleitung eines Angehörigen (Pflegegeldstufe bekannt?), (d) geplante Auszeit (Sabbatical, Weiterbildung, Reise). Mehrere Gründe sind möglich (z. B. Krankheit in der Schwangerschaft); dann alle vermerken.\n2. Beginn (Datum; schon begonnen?) und voraussichtliche Dauer (unter 6 Wochen, 6 Wochen bis 6 Monate, länger, unbekannt). Ist die Person akut krank oder verunfallt (Arbeitsunfähigkeit hat schon begonnen oder beginnt in den nächsten Tagen)?\n3. Rechtsform und Tätigkeit: Einzelunternehmen (mit oder ohne Firmenbuch, e.U.), freies oder reglementiertes Gewerbe (Gewerbewortlaut laut GISA), Neue Selbständige ohne Gewerbeschein, Freiberuf mit eigener Kammer (FSVG: Ärztinnen/Ärzte, Apothekerinnen/Apotheker; andere Kammerberufe mit eigenem Versorgungswerk).\n4. Versicherungsstatus bei der SVS: GSVG-Pflichtversicherung als Gewerbetreibende, Neue Selbständige, Kleinunternehmer-Ausnahme (nur Unfallversicherung), FSVG, zusätzlich ein ASVG-Dienstverhältnis (über oder unter der Geringfügigkeitsgrenze), freiwillige Zusatzversicherung auf Krankengeld bei der SVS (seit wann?), private Krankentaggeld-, Betriebsunterbrechungs- oder Unfallversicherung.\n5. Betrieb: Mitarbeiterinnen und Mitarbeiter (Anzahl; relevant ist die Grenze „weniger als 25“ für die Unterstützungsleistung), hängt der Betrieb von der persönlichen Arbeit der Person ab, laufende Aufträge und Verträge mit Terminen, Umsatzsteuerstatus (Kleinunternehmerbefreiung oder UVA-pflichtig, monatlich oder vierteljährlich), Registrierkasse, Steuerberatung vorhanden.\n6. Ziel: Betrieb soll während der Auszeit weiterlaufen (durch Vertretung oder Mitarbeitende), soll ruhen oder ist die Aufgabe denkbar.\n\nStandardannahmen, wenn die Person etwas nicht weiß (jeweils als Annahme vermerken): GSVG-Pflichtversicherung als Gewerbetreibende ohne Zusatzversicherung; keine Mitarbeitenden; Betrieb hängt von persönlicher Arbeit ab; freies Gewerbe; Umsatzsteuer-Kleinunternehmerbefreiung; Dauer unbekannt (dann wie „über 6 Wochen“ planen, weil das die meisten Ansprüche und Pflichten auslöst).\n\nHinweis zur Abgrenzung: Der Leitfaden ist für Einzelunternehmerinnen und Einzelunternehmer gedacht. Ist die Person nur Gesellschafter-Geschäftsführerin bzw. -Geschäftsführer einer GmbH, gelten die SVS-Leistungen sinngemäß (GSVG-versichert), aber Ruhendmeldung, Vertretung und Steuer laufen über die Gesellschaft; vermerke das als Einschränkung und mach weiter. Ist die Person ausschließlich unselbständig beschäftigt, passt dieser Leitfaden nicht.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 8,
+      "next": [
+        {
+          "to": "s0_abbruch_nicht_selbstaendig",
+          "when": "Die Person ist nicht selbständig erwerbstätig (nur Dienstnehmerin/Dienstnehmer, Arbeitslosigkeit oder Pension ohne eigenen Betrieb)"
+        },
+        {
+          "to": "s0_akut",
+          "when": "Die Person ist selbständig und akut krank oder verunfallt (Arbeitsunfähigkeit hat begonnen oder steht unmittelbar bevor), egal welche weiteren Gründe es gibt"
+        },
+        {
+          "to": "s0_versicherung",
+          "when": "Die Person ist selbständig und es liegt keine akute Krankheit bzw. kein akuter Unfall vor (Schwangerschaft, Pflege eines Angehörigen, geplante Auszeit oder eine Krankheit, die erst geplant behandelt wird, z. B. eine Operation in einigen Wochen)"
+        }
+      ]
+    },
+    "s0_akut": {
+      "title": "Sofortmaßnahmen bei akuter Krankheit oder Unfall",
+      "instructions": "Zuerst geht es um die Absicherung der Ansprüche; die übrigen Formalitäten folgen in den nächsten Abschnitten. Prüfe die Beträge und Fristen per Websuche auf svs.at (Seiten „Krankengeld“ und „Unterstützungsleistung“, Formular „Krankmeldung“), weil sie jährlich angepasst werden.\n\n1. Ärztliche Bestätigung der Arbeitsunfähigkeit: Die Person lässt sich von der behandelnden Ärztin bzw. dem behandelnden Arzt auf dem SVS-Formular „Krankmeldung“ (PDF auf svs.at) die Arbeitsunfähigkeit mit Beginndatum bestätigen. Wichtig: Bei Selbständigen kommt die Meldung nicht automatisch über die e-card zur SVS wie bei ÖGK-versicherten Dienstnehmenden; die Person muss das unterschriebene Formular selbst an ihre SVS-Landesstelle schicken (per Post, E-Mail oder über das Online-Portal der SVS; Kontakte der Landesstellen auf svs.at, Telefon 050 808 808). Bei Spitalsaufenthalt: Aufenthaltsbestätigung des Spitals aufheben und nachreichen.\n2. Fristen (svs.at, Stand 2026):\n- Unterstützungsleistung bei lang andauernder Krankheit (§ 104a GSVG): Krankmeldung binnen 2 Wochen ab dem Tag, an dem die Ärztin bzw. der Arzt die Arbeitsunfähigkeit festgestellt hat. Die ärztliche Bestätigung kann bis zu 4 Wochen rückwirkend ausgestellt werden. Wird zu spät gemeldet, beginnt der Anspruch erst am Tag nach dem Einlangen bei der SVS.\n- Krankengeld aus der freiwilligen Zusatzversicherung: Erstmeldung binnen 7 Tagen an die Landesstelle; sonst keine Leistung für die Zeit vor der Meldung.\n- Fortdauer: alle 14 Tage neu ärztlich bestätigen lassen und binnen 7 Tagen (eine Woche) melden, auch nach Spital, Kur oder Rehabilitation; sonst ruht der Anspruch. Das Ende der Arbeitsunfähigkeit sofort melden.\nRate deshalb: Formular sofort ausfüllen lassen und noch in der ersten Woche schicken, auch wenn noch unklar ist, ob die Krankheit länger als 42 Tage dauert. Lege eine Erinnerung für jede 14-Tage-Bestätigung an.\n3. Unfall: Bei einem Arbeitsunfall oder Verdacht auf Berufskrankheit zusätzlich die Unfallmeldung an die SVS (Formular auf svs.at; Frist per Websuche prüfen, vermutlich binnen 5 Tagen, nicht verifiziert). Die Unfallversicherung besteht auch bei der Kleinunternehmer-Ausnahme. Nach einem Arbeitsunfall kann für Gewerbetreibende und Neue Selbständige eine Betriebshilfe in Frage kommen (Abschnitt 1).\n4. Unterlagen sammeln: Krankmeldung mit Beginndatum, Spitalsbestätigungen, Befunde, Unfallbericht, Nachweis der Betriebsdaten (Mitarbeiteranzahl), SVS-Versicherungsnummer.\n5. Kann die Person selbst nicht handeln (z. B. Intensivstation): Ohne Vollmacht dürfen Angehörige nicht einfach für das Unternehmen handeln. Prüfe, ob eine Vorsorgevollmacht oder eine Vollmacht für Bank, FinanzOnline und SVS besteht. Sonst kommt eine gesetzliche Erwachsenenvertretung durch nächste Angehörige in Frage (Registrierung im Österreichischen Zentralen Vertretungsverzeichnis über Notariat, Rechtsanwalt oder Erwachsenenschutzverein; Details per Websuche auf oesterreich.gv.at prüfen). Die dringendsten Punkte für Angehörige: Krankmeldung an die SVS, Kundinnen und Kunden mit laufenden Terminen informieren, Mitarbeitende anweisen, Fristen beim Finanzamt notieren.\n6. Kundinnen, Kunden und Termine: Rate, Kundinnen und Kunden mit Terminen in den nächsten 2 Wochen kurz zu informieren (Verhinderung, neuer Termin oder Vertretung), um Verzug und Schadenersatz zu vermeiden.\n\nArbeitsverbot: Während des Bezugs der Unterstützungsleistung oder des Krankengelds besteht Arbeitsunfähigkeit; die Person soll nicht im Betrieb arbeiten. Ob einzelne Verwaltungsakte unschädlich sind, ist nicht verifiziert; im Zweifel bei der SVS nachfragen.\n\nTrage in den Zeitplan ein: Tag 0 = Beginn der Arbeitsunfähigkeit; Krankmeldung spätestens binnen 7 Tagen (Zusatzversicherung) bzw. 2 Wochen (Unterstützungsleistung); danach alle 14 Tage eine Folgebestätigung (Meldung binnen 7 Tagen); Unfallmeldung (Frist prüfen). Parallel: Zugänge klären und Betrieb ordnen (nächste Schritte).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_versicherung",
+          "when": "Immer, nachdem die Sofortmaßnahmen erklärt und, soweit möglich, erledigt sind"
+        }
+      ]
+    },
+    "s0_versicherung": {
+      "title": "Versicherungsstatus und mögliche Leistungen einordnen",
+      "instructions": "Ordne anhand des Versicherungsstatus aus der Liste „Fakten“ ein, welche Leistungen grundsätzlich in Frage kommen. Das ist ein Überblick; Details und Anträge folgen in den Abschnitten 1 (Krankheit) und 2 (Mutterschaft, Kinderbetreuungsgeld, Pflege). Prüfe alle Beträge per Websuche auf svs.at; die Werte für 2027 werden meist Ende Dezember bzw. Anfang Jänner veröffentlicht (für Zeiträume ab 1.1.2027 die neuen Werte verwenden).\n\nWichtige Klarstellung: Es gibt für Gewerbetreibende und Neue Selbständige KEIN automatisches gesetzliches Krankengeld ab dem 4. Tag. Es gibt zwei getrennte Leistungen (svs.at, Stand 2026):\n- Unterstützungsleistung bei lang andauernder Krankheit (§ 104a GSVG): für GSVG-krankenversicherte Selbständige ohne oder mit weniger als 25 regelmäßig Beschäftigten, wenn der Betrieb von der persönlichen Arbeit abhängt. Nur bei durchgehender Arbeitsunfähigkeit von mehr als 42 Tagen, dann rückwirkend ab dem 4. Tag; höchstens 20 Wochen je Krankheit. 2026: 40,04 € pro Tag, einkommensunabhängig, steuerpflichtig als betriebliche Einkünfte. Kein Antrag im Voraus nötig, aber die Krankmeldung (s0_akut).\n- Krankengeld aus der freiwilligen Zusatzversicherung der SVS: nur wer sie abgeschlossen hat und die Beiträge zahlt. Wartezeit 6 Monate ab Beginn der Zusatzversicherung (entfällt nur bei einem Arbeitsunfall nach Antragstellung). Ab dem 4. Tag, höchstens 26 Wochen, 60 % der täglichen Beitragsgrundlage, 2026 mindestens 11,02 € pro Tag. Beitrag 2,5 % der KV-Beitragsgrundlage, 2026 mindestens 30,77 € pro Monat. Abschluss nur bis vor dem 60. Geburtstag. Folge: Wer jetzt schon krank ist, kann sich für diese Krankheit nicht mehr nachträglich absichern; für eine geplante Auszeit in mehr als 6 Monaten oder künftige Risiken kann der Abschluss sinnvoll sein.\nBeide Leistungen können nebeneinander zustehen (nicht verifiziert, in Abschnitt 1 prüfen).\n\nEinordnung nach Status:\n1. GSVG-Pflichtversicherung als Gewerbetreibende oder Neue Selbständige (Kranken-, Pensions-, Unfallversicherung): Unterstützungsleistung (Voraussetzungen oben), Krankengeld nur mit Zusatzversicherung, Wochengeld (2026: 72,18 € pro Tag) oder stattdessen Mutterschaftsbetriebshilfe, Kinderbetreuungsgeld, Unfallversicherungsleistungen. Wochengeld gibt es auch, wenn das Gewerbe ruhend gemeldet wird, sofern zuvor 6 Monate durchgehend GSVG-Krankenversicherung bestand (svs.at).\n2. Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG; Grenzen 2026: Einkünfte höchstens 6.613,20 €, Umsätze höchstens 55.000 € im Jahr): Ausgenommen sind Kranken- und Pensionsversicherung, nur die Unfallversicherung bleibt. Daher keine Unterstützungsleistung, kein Krankengeld und kein Wochengeld aus dem GSVG. Frage, wie die Person krankenversichert ist (z. B. über ein Dienstverhältnis, Mitversicherung, Selbstversicherung, Pension); Leistungen kommen dann von dort. Kinderbetreuungsgeld (Familienleistung) ist davon unabhängig (Abschnitt 2).\n3. FSVG (Ärztinnen/Ärzte, Apothekerinnen/Apotheker): Die SVS führt dort im Wesentlichen nur die Pensionsversicherung; Krankenversicherung und Krankentaggeld laufen über die gewählte Krankenversicherung bzw. den Wohlfahrtsfonds der Kammer. Rate, dort nachzufragen; die GSVG-Leistungen der Abschnitte 1 bis 3 gelten nur eingeschränkt. Vermerke das als offenen Punkt.\n4. Zusätzlich ein ASVG-Dienstverhältnis über der Geringfügigkeitsgrenze: Krankenstand und Krankengeld aus dem Dienstverhältnis laufen über Arbeitgeber und ÖGK (Entgeltfortzahlung, danach ÖGK-Krankengeld; eAU über die Ärztin bzw. den Arzt). Die SVS-Leistungen aus der selbständigen Tätigkeit können zusätzlich zustehen. Bei Schwangerschaft: Wochengeld kann aus beiden Versicherungen zustehen; prüfen in Abschnitt 2.\n5. Freiwillige oder private Absicherung (privates Krankentaggeld, Betriebsunterbrechungsversicherung, Unfallversicherung): Meldepflichten und Fristen der Polizze prüfen und in den Zeitplan eintragen.\n\nPflege eines Angehörigen: Pflegekarenz und Pflegekarenzgeld sind an ein Dienstverhältnis gebunden; für Selbständige gibt es andere Wege (Abschnitt 2).\n\nErkläre der Person das Ergebnis in 3 bis 6 Sätzen und vermerke in „Fakten“, welche Leistungen voraussichtlich in Frage kommen. Keine Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_zugang",
+          "when": "Immer, nachdem die möglichen Leistungen eingeordnet und erklärt sind"
+        }
+      ]
+    },
+    "s0_zugang": {
+      "title": "Digitale Zugänge und Vollmachten klären (ID Austria, SVS, FinanzOnline, USP)",
+      "instructions": "Kläre, wie die Person bzw. eine Vertretung die Behördenwege der nächsten Abschnitte erledigt. Ohne ID Austria ist alles auch auf Papier, per E-Mail oder telefonisch möglich; das ist kein Abbruchgrund, kostet aber Zeit.\n\n1. ID Austria: Ist sie mit Vollfunktion vorhanden und das Zertifikat gültig? Dann reicht sie für das Online-Portal der SVS (svs.at, Bereich „Meine SV“ bzw. „svsGO“; Anmeldung mit elektronischem Identitätsnachweis oder über das USP), für das USP (usp.gv.at) und FinanzOnline. Fehlt sie: Registrierung bei einer Registrierungsbehörde (Bezirkshauptmannschaft, Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste auf id-austria.gv.at). Wartezeit auf einen Termin: keine offizielle Angabe, Schätzung 1 bis 4 Wochen je nach Ort; danach Aktivierung zu Hause am selben Tag (so auch im Gründungs-Leitfaden). Bei akuter Krankheit nicht auf die ID Austria warten: SVS-Formulare per Post oder E-Mail an die Landesstelle schicken.\n2. SVS-Online-Portal: Dort sind Versicherungsdaten, Beitragskonto, vorläufige Beitragsgrundlage, Bescheide und Online-Formulare (z. B. Herabsetzung der Beitragsgrundlage, Wochengeld-Antrag, Zusatzversicherung) zu finden. Rate, gleich Versicherungsstatus, Beitragsrückstände und die aktuelle Beitragsgrundlage abzulesen und in „Fakten“ einzutragen. Ein Rückstand ist wichtig, weil die Zusatzversicherung bei mehr als 3 Monaten Rückstand ausgeschlossen werden kann (svs.at). Ohne Online-Zugang: SVS-Telefon 050 808 808 oder Kundencenter der Landesstelle; Formulare als PDF auf svs.at.\n3. FinanzOnline: Zugang prüfen (ID Austria; ob eigene FinanzOnline-Zugangsdaten noch genügen, per Websuche auf bmf.gv.at prüfen, nicht verifiziert). Hat die Person eine Steuerberatung, kann diese die Anträge (Herabsetzung der Vorauszahlungen, Fristverlängerungen, UVA) über ihre Vollmacht erledigen; das entlastet bei Krankheit stark.\n4. Vollmachten für die Auszeit: Bei längerer Abwesenheit rate zu schriftlichen Vollmachten für eine Vertrauensperson (Bank, Post, SVS, Kundinnen und Kunden) und zur Prüfung einer Vorsorgevollmacht für den Fall, dass die Person selbst nicht mehr handeln kann (Errichtung bei Notariat, Rechtsanwalt oder Erwachsenenschutzverein; Kosten je nach Stelle, Schätzung einige hundert Euro). Für die Vertretung im Gewerbe (gewerberechtliche Geschäftsführung bei reglementierten Gewerben) siehe Abschnitt 4.\n\nTrage in den Zeitplan ein: ID-Austria-Termin (falls nötig, Schätzung 1 bis 4 Wochen, parallel läuft alles auf Papier weiter); Vollmachten (wenige Tage, Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_fristen",
+          "when": "Immer, nachdem die Zugänge geklärt bzw. Alternativen ohne ID Austria erklärt sind"
+        }
+      ]
+    },
+    "s0_fristen": {
+      "title": "Laufende Pflichten und Fristen sichern, dann weiterleiten",
+      "instructions": "Damit während der Auszeit nichts verfällt, liste mit der Person die Termine der nächsten 3 Monate auf (ab heute bzw. ab Beginn der Auszeit) und trage sie in den Zeitplan ein. Prüfe die Termine per Websuche auf bmf.gv.at und svs.at, falls sich etwas geändert hat.\n\nRegelmäßige Termine:\n- SVS-Beiträge: vierteljährlich vorgeschrieben, fällig jeweils am Ende des zweiten Monats des Quartals (Ende Februar, Mai, August, November). Bei Zahlungsschwierigkeiten Ratenzahlung oder Stundung bei der SVS beantragen; die Herabsetzung der Beitragsgrundlage folgt in Abschnitt 3.\n- Einkommensteuer-Vorauszahlungen: 15.2., 15.5., 15.8., 15.11. Herabsetzung in Abschnitt 3.\n- Umsatzsteuer (nur wenn UVA-pflichtig): UVA und Zahlung am 15. des zweitfolgenden Monats nach dem Voranmeldungszeitraum; die Pflicht läuft während einer Krankheit weiter. Rate, das an die Steuerberatung zu übergeben.\n- Lohnverrechnung (bei Mitarbeitenden): Löhne, Abgaben an ÖGK und Finanzamt bis zum 15. des Folgemonats; jemand muss das weiterführen.\n- Jahreserklärungen: Einkommensteuer- und Umsatzsteuererklärung für 2026 (Frist elektronisch in der Regel 30.6.2027 ohne Steuerberatung; per Websuche prüfen).\n- Laufende Verträge: Liefer- und Fertigstellungstermine, Miet- und Leasingverträge, Versicherungen (Meldepflicht bei Betriebsunterbrechung), Registrierkasse.\n- Besonders zu Jahresbeginn: Werte 2027 (SVS-Beitragsgrundlagen, Leistungsbeträge) gelten ab 1.1.2027; prüfen, ob Bescheide oder Vorschreibungen für 2027 eingelangt sind.\n\nLege mit der Person fest, wer diese Termine während der Auszeit erledigt (sie selbst, Steuerberatung, Mitarbeitende, Vertrauensperson) und vermerke das in „Fakten“.\n\nDanach geht es immer zu Abschnitt 1 (Leistungen bei Krankheit oder Unfall). Abschnitt 1 leitet weiter, wenn der Grund keine Krankheit ist. Fasse vor der Weiterleitung kurz zusammen: Grund, Beginn, Dauer, Versicherungsstatus, voraussichtliche Leistungen, Zugänge, wer die Fristen übernimmt.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem Fristen und Zuständigkeiten festgehalten sind (für alle Gründe; Abschnitt 1 leitet bei anderen Gründen weiter)"
+        }
+      ]
+    },
+    "s0_abbruch_nicht_selbstaendig": {
+      "title": "Abbruch: Person ist nicht selbständig",
+      "instructions": "Schreib die Antwort auf Deutsch. Erkläre, dass dieser Leitfaden für selbständige Einzelunternehmerinnen und Einzelunternehmer gedacht ist und für Dienstnehmerinnen und Dienstnehmer andere Regeln gelten. Nenne die passenden Wege und prüfe sie kurz per Websuche auf oesterreich.gv.at, gesundheitskasse.at und arbeiterkammer.at:\n- Krankheit: Krankmeldung beim Arbeitgeber, Arbeitsunfähigkeitsmeldung durch die Ärztin bzw. den Arzt elektronisch an die ÖGK, Entgeltfortzahlung durch den Arbeitgeber, danach Krankengeld der ÖGK.\n- Schwangerschaft: Mutterschutz, Wochengeld der ÖGK, Karenz, Kinderbetreuungsgeld.\n- Pflege: Pflegekarenz, Pflegeteilzeit, Familienhospizkarenz mit Pflegekarenzgeld (Sozialministeriumservice).\n- Auszeit: Bildungskarenz bzw. Nachfolgemodell (Weiterbildungszeit; aktuellen Stand prüfen), Sabbatical-Vereinbarung.\n- Beratung: Arbeiterkammer.\nIst eine Selbständigkeit nur geplant oder ruhend, weise darauf hin, dass der Leitfaden neu gestartet werden kann, sobald eine selbständige Tätigkeit besteht. Nenne die Quellen.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s1_start": {
+      "title": "Abschnitt 1: Leistungen bei Krankheit oder Unfall – Weiche",
+      "instructions": "Prüfe anhand der Angaben aus Abschnitt 0, ob der Grund der Auszeit (auch) eine Krankheit oder ein Unfall der Person ist. Bei Schwangerschaft ohne Krankheit gilt: kein Krankengeld, sondern Wochengeld (Abschnitt 2); eine schwangerschaftsbedingte Erkrankung VOR dem Wochengeld-Zeitraum ist aber eine Krankheit (hier behandeln). Frage, falls unklar: 'Sind Sie selbst krank bzw. arbeitsunfähig oder hatten Sie einen Unfall?' Standardannahme bei 'weiß nicht': nein, weiter zu Abschnitt 2. Ermittle für diesen Abschnitt außerdem (falls nicht schon bekannt): 1) Versicherungsstatus in der Krankenversicherung: GSVG-pflichtversichert als Gewerbetreibende/r oder Neue/r Selbständige/r (beide in der SVS-KV) – oder Kleinunternehmer-Ausnahme nach § 4 Abs. 1 Z 7 GSVG (dann KEINE SVS-Krankenversicherung, nur Unfallversicherung) – oder FSVG (Freiberufler wie Ärzte/Apotheker: meist eigene Kammer-Versorgung; Hinweis, dass dieser Graph auf GSVG zugeschnitten ist). 2) Hat die Person die freiwillige SVS-Zusatzversicherung auf Krankengeld (steht auf der Beitragsvorschreibung bzw. in meineSVS)? Seit wann (Wartezeit 6 Monate)? 3) Anzahl regelmäßig beschäftigter Dienstnehmer (inkl. Teilzeit). 4) Hängt der Betrieb von der persönlichen Arbeitsleistung ab? 5) Beginn der Arbeitsunfähigkeit (Datum), bereits ärztlich bestätigt? Voraussichtliche Dauer? 6) Arbeitsunfall (bei der betrieblichen Tätigkeit) ja/nein? 7) Daneben ein Dienstverhältnis (ASVG, ÖGK)?",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_status_pruefen",
+          "when": "Die Person ist selbst krank/arbeitsunfähig oder hatte einen Unfall"
+        },
+        {
+          "to": "s2_start",
+          "when": "Keine Krankheit und kein Unfall der Person (z. B. nur Geburt, Pflege oder geplante Auszeit)"
+        }
+      ]
+    },
+    "s1_status_pruefen": {
+      "title": "Welche Geldleistungen stehen zu?",
+      "instructions": "Ordne den Anspruch ein und erkläre ihn der Person kurz (Quelle: WKO 'Unterstützungsleistung für Selbständige', Stand 01.01.2026, https://www.wko.at/sozialversicherung/unterstuetzungsleistung-selbstaendige; WKO 'Krankengeld der Selbständigen', Stand 10.04.2026, https://www.wko.at/sozialversicherung/krankengeld-selbstaendige; § 104a GSVG).\n\nWICHTIG – Korrektur eines verbreiteten Irrtums: In der GSVG-Pflichtversicherung gibt es KEIN allgemeines Krankengeld ab dem 4. Tag. Es gibt zwei Leistungen:\n\nA) Unterstützungsleistung bei lang andauernder Krankheit (§ 104a GSVG): nur wenn (a) in der SVS krankenversichert nach GSVG (Gewerbetreibende und Neue Selbständige), (b) der Betrieb von der persönlichen Arbeitsleistung abhängt, (c) regelmäßig keine oder weniger als 25 Dienstnehmer, (d) durchgehende Arbeitsunfähigkeit von MEHR als 42 Tagen. Dann rückwirkend ab dem 4. Tag. Höhe 2026: 40,04 EUR pro Tag, einkommensunabhängig, jährlich valorisiert (Wert 2027 per web_search auf svs.at/wko.at prüfen; ab 1.1.2027 gilt der neue Tagsatz). Höchstdauer 20 Wochen je Krankheit (auch wenn eine neue Krankheit hinzutritt); erneute Arbeitsunfähigkeit wegen derselben Krankheit binnen 26 Wochen gilt als Fortsetzung; neuer Anspruch für dieselbe Krankheit erst nach mindestens 26 Wochen Krankenversicherung. Steuerpflichtig als Betriebseinnahme.\n\nB) Krankengeld aus der freiwilligen Zusatzversicherung: nur wenn diese VOR der Erkrankung abgeschlossen wurde und die Wartezeit von 6 Monaten erfüllt ist (keine Wartezeit bei Arbeitsunfall nach Antragstellung). Ab dem 4. Tag, unabhängig von der Dauer; 60 % der täglichen vorläufigen Beitragsgrundlage (Beispiele 2026: BGL 551,10 EUR/Monat -> 11,02 EUR/Tag; 1.500 EUR -> 30 EUR/Tag; 3.000 EUR -> 60 EUR/Tag; Höchstwert bei 8.085 EUR -> 161,70 EUR/Tag); höchstens 26 Wochen je Krankheit. Kann parallel zur Unterstützungsleistung bezogen werden. Steuerpflichtig als Betriebseinnahme. Wer sie noch nicht hat: jetzt abschließen hilft für die laufende Krankheit NICHT (Wartezeit), kann aber für künftige Fälle sinnvoll sein (Beitrag 2,5 % der vorläufigen BGL, mind. 30,77 EUR/Monat 2026; Antrag vor dem 60. Geburtstag).\n\nC) Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG): keine SVS-Krankenversicherung -> weder A noch B aus der Selbständigkeit. Prüfen, ob Krankengeld aus einem Dienstverhältnis (ÖGK) oder einer anderen Versicherung zusteht.\n\nD) Paralleles Dienstverhältnis (ASVG): Krankenstand dort beim Arbeitgeber melden; Entgeltfortzahlung und danach ÖGK-Krankengeld laufen getrennt von der SVS (Mehrfachversicherung). Der Anspruch aus dem GSVG bleibt davon unberührt, sofern die Voraussetzungen erfüllt sind.\n\nE) Private Krankentaggeld- oder Betriebsunterbrechungsversicherung: Person fragen, ob vorhanden; Meldefristen laut Polizze sofort einhalten (meist kurz).\n\nRechne mit run_js eine grobe Schätzung: erwartete Tage × Tagsatz (A ab Tag 4, nur falls > 42 Tage; B ab Tag 4), kennzeichne die Schätzung. Weise darauf hin: Beide Leistungen setzen Arbeitsunfähigkeit voraus – während des Bezugs keine betriebliche Tätigkeit ausüben, die der Genesung widerspricht oder die Arbeitsunfähigkeit in Frage stellt (Details in Abschnitt 4).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_krankmeldung",
+          "when": "Anspruch auf Unterstützungsleistung und/oder Zusatz-Krankengeld ist möglich"
+        },
+        {
+          "to": "s1_kein_anspruch",
+          "when": "Kein Anspruch aus der SVS (z. B. Kleinunternehmer-Ausnahme, 25 oder mehr Dienstnehmer, Betrieb hängt nicht von der persönlichen Arbeit ab, Dauer sicher unter 43 Tagen ohne Zusatzversicherung)"
+        }
+      ]
+    },
+    "s1_krankmeldung": {
+      "title": "Krankmeldung an die SVS – Fristen einhalten",
+      "instructions": "Erkläre die Meldung Schritt für Schritt (Quelle: WKO 'Meldepflichten bei Krankengeld und Unterstützungsleistung', Stand 01.07.2026, https://www.wko.at/sozialversicherung/meldepflichten-krankengeld-unterstuetzungsleistung; § 104a Abs. 3, § 104b GSVG).\n\nFormular: SVS 'Krankmeldung' (enthält zugleich den Antrag auf Unterstützungsleistung), auf svs.at (Formulare) oder beim Vertragsarzt; Laut WKO können Vertragsärzte die Arbeitsunfähigkeit elektronisch über das e-card-System melden; laut SVS-Seiten muss die Person das ausgefüllte Formular mit der ärztlichen Bestätigung aber selbst an die SVS-Landesstelle schicken. Daher: NICHT auf eine automatische Übermittlung verlassen – das Formular immer selbst einreichen (meineSVS mit ID Austria, Post, E-Mail an die Landesstelle oder persönlich). Sendebestätigung bzw. Kopie aufbewahren.\n\nFristen:\n- Zusatzversicherung Krankengeld: Arbeitsunfähigkeit binnen 7 Tagen ab Beginn melden.\n- Unterstützungsleistung: Die Arbeitsunfähigkeit muss binnen 4 Wochen ab Beginn ärztlich festgestellt werden (rückwirkende ärztliche Bestätigung höchstens 4 Wochen); die Meldung muss binnen 2 Wochen nach der ärztlichen Feststellung bei der SVS einlangen. Beispiel der WKO: krank ab 10.07.2026, Bestätigung am 06.08.2026 (Tag 28), Einlangen bei der SVS spätestens 20.08.2026 (Tag 42).\n- Weitermeldungen: bei längerer Arbeitsunfähigkeit alle 14 Tage ärztliche Bestätigung; diese muss binnen 7 Tagen ab Bestätigungsdatum bei der SVS sein. Spitals-, Kur- oder Erholungsaufenthalt gilt als neue Erstmeldung; die 14-Tage-Frist beginnt ab Entlassung. Ist von Anfang an eine lange Arbeitsunfähigkeit absehbar, kann die SVS auf Weitermeldungen verzichten – die Person soll das bei der SVS (050 808 808) beantragen bzw. nachfragen.\n- Gesundmeldung: Ende der Arbeitsunfähigkeit unverzüglich melden.\n\nFolgen bei Verspätung: Die Leistung ruht, bis die Meldung nachgeholt ist; bei verspäteter Erstmeldung zur Unterstützungsleistung besteht der Anspruch erst ab dem Tag nach dem Einlangen (§ 104b GSVG; Ausnahme nur bei besonderen Gründen laut Satzung).\n\nVerlangt die SVS eine Untersuchung beim Chef- bzw. Vertrauensarzt: unbedingt hingehen (sonst kann die Leistung ruhen, § 104b Abs. 3 GSVG).\n\nWartezeiten für den Zeitplan: Arztbestätigung sofort (Tag 0, spätestens Tag 28); Erstmeldung bis spätestens 2 Wochen danach; Weitermeldungen alle 14 Tage (+7 Tage Frist), wiederkehrend; Anspruch auf Unterstützungsleistung entsteht erst nach Tag 42. Auszahlung: Die SVS zahlt nach Prüfung; eine offizielle Bearbeitungsdauer ist nicht veröffentlicht (Schätzung: 2 bis 6 Wochen nach vollständigen Unterlagen bzw. nach Tag 43, Schätzung kennzeichnen). Bei Verzögerung über 6 Wochen: bei der SVS-Landesstelle nachfragen, Eingangsbestätigung bereithalten. Lege für die Person eine Erinnerungsliste der Bestätigungstermine an (konkrete Daten, wenn Beginn bekannt; mit run_js berechnen).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_arbeitsunfall",
+          "when": "Es handelt sich um einen Arbeitsunfall oder eine Berufskrankheit"
+        },
+        {
+          "to": "s1_ersatzkraft",
+          "when": "Kein Arbeitsunfall"
+        }
+      ]
+    },
+    "s1_arbeitsunfall": {
+      "title": "Arbeitsunfall: Unfallversicherung über die SVS",
+      "instructions": "Selbständige Gewerbetreibende und Neue Selbständige sind in der Unfallversicherung pflichtversichert (auch bei Kleinunternehmer-Ausnahme; Beitrag 2026: 12,95 EUR/Monat). Die Unfallversicherung wird für Selbständige von der SVS durchgeführt. Erkläre: 1) Unfallmeldung an die SVS (Formular 'Unfallmeldung' auf svs.at bzw. in meineSVS) möglichst rasch erstatten; Unfallhergang, Zeugen, Arzt- und Spitalsberichte sammeln. 2) Leistungen der UV prüfen: Unfallheilbehandlung, Rehabilitation, bei dauerhafter Minderung der Erwerbsfähigkeit ggf. Versehrtenrente (Details per web_search auf svs.at bzw. wko.at 'Versehrtenrente' prüfen). 3) Ein Arbeitsunfall begründet NICHT automatisch ein Krankengeld; Unterstützungsleistung und Zusatz-Krankengeld richten sich nach Schritt 'Welche Geldleistungen stehen zu?' (bei der Zusatzversicherung entfällt bei Arbeitsunfall nach Antragstellung die 6-monatige Wartezeit). 4) Private Unfallversicherung: Meldefristen laut Polizze einhalten. Wartezeit: Bearbeitung der Unfallmeldung durch die SVS – keine offizielle Dauer veröffentlicht (Schätzung: mehrere Wochen). Ist die Frage, ob ein Arbeitsunfall vorliegt, strittig, kann ein Bescheid verlangt und beim Arbeits- und Sozialgericht geklagt werden (Frist laut Bescheid). Unfallmeldung: Frist per web_search auf svs.at prüfen (nicht verifiziert; möglichst sofort melden). Betriebshilfe nach Arbeitsunfall: siehe nächster Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_ersatzkraft",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s1_ersatzkraft": {
+      "title": "Ersatzkraft bzw. Betriebshilfe bei Krankheit?",
+      "instructions": "Kläre die Erwartung 'Betriebshilfe' richtig: Laut SVS (https://www.svs.at/cdscontent/?contentid=10007.816467) gibt es Betriebshilfe für Gewerbetreibende und Neue Selbständige bei Krankheit NUR nach einem Arbeitsunfall oder bei einer Berufskrankheit, nicht bei gewöhnlicher Krankheit; daneben gibt es die Mutterschafts-Betriebshilfe (§ 102a GSVG, Abschnitt 2). Die Betriebshilfe läuft über Vertragspartner (Betriebshilfe-Vereine) der SVS, nicht über den Maschinenring (der ist für Landwirte nach BSVG). Liegt ein Arbeitsunfall oder eine Berufskrankheit vor: Betriebshilfe bei der SVS beantragen (Voraussetzungen, Dauer, Selbstbehalt und Formular per web_search bzw. browser auf der genannten SVS-Seite prüfen). Bei gewöhnlicher Krankheit Alternativen prüfen: a) Unterstützungsfonds der SVS bei besonderer Notlage (Ermessensleistung, kein Rechtsanspruch; Antrag laut svs.at); b) private Betriebsunterbrechungsversicherung (Fixkosten oder Ersatzkraft je nach Polizze; Karenzfrist und Meldefrist beachten); c) Vertretung durch Dienstnehmer, Subunternehmer oder freiwillig bestellten gewerberechtlichen Geschäftsführer (Abschnitt 4); d) Beratung bei der WKO-Landeskammer bzw. Fachgruppe. Wartezeit: Entscheidungen über Betriebshilfe bzw. Unterstützungsfonds ohne veröffentlichte Frist (Schätzung: 1 bis 4 Wochen bzw. einige Wochen).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s1_kein_anspruch": {
+      "title": "Kein SVS-Geld bei Krankheit – Alternativen",
+      "instructions": "Erkläre ehrlich, warum aus der SVS kein Geld bei Krankheit fließt (genauer Grund aus dem vorigen Schritt), und was dennoch möglich ist: 1) Ärztliche Bestätigung der Arbeitsunfähigkeit trotzdem einholen und aufbewahren (für private Versicherungen, für eine spätere Unterstützungsleistung, falls die Krankheit doch länger als 42 Tage dauert, und als Nachweis gegenüber Kunden bei Lieferverzug). Dauert die Krankheit unerwartet länger: Fristen aus dem Schritt 'Krankmeldung' gelten trotzdem (Feststellung binnen 4 Wochen, Meldung binnen 2 Wochen) – deshalb bei voraussichtlich längerer Dauer vorsorglich melden. 2) Krankenversicherungsschutz (Sachleistungen: Arzt, Spital, Medikamente) besteht bei GSVG-Versicherten weiter, solange die Pflichtversicherung läuft. Bei Kleinunternehmer-Ausnahme: prüfen, wo die Person krankenversichert ist (Dienstverhältnis, Mitversicherung, Selbstversicherung). 3) Liquidität: Herabsetzung der SVS-Beitragsgrundlage, Stundung bzw. Ratenzahlung und Herabsetzung der Einkommensteuer-Vorauszahlungen (Abschnitt 3). 4) SVS-Unterstützungsfonds bei Notlage (Ermessen). 5) Private Krankentaggeld-Versicherung für die Zukunft. 6) Zusatzversicherung Krankengeld für künftige Fälle (6 Monate Wartezeit). Keine Wartezeiten außer der eventuellen Entscheidung des Unterstützungsfonds (Schätzung: einige Wochen).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s1_uebergabe": {
+      "title": "Übergabe: Krankheitsteil zusammenfassen",
+      "instructions": "Fasse für die späteren Schritte kurz zusammen (nicht als Endantwort): Beginn der Arbeitsunfähigkeit; welche Leistung(en) beantragt bzw. erwartet werden (Unterstützungsleistung ab Tag 43 rückwirkend ab Tag 4, 40,04 EUR/Tag 2026; Zusatz-Krankengeld ab Tag 4; UV-Leistungen); Meldefristen mit konkreten Daten (Arztfeststellung bis Tag 28, Meldung binnen 2 Wochen danach, Weitermeldungen alle 14 Tage + 7 Tage, Gesundmeldung unverzüglich); erwartete Auszahlung (Schätzung); offene Punkte. WARNHINWEIS für Abschnitt 3: Solange Unterstützungsleistung oder Zusatz-Krankengeld bezogen wird, das Gewerbe NICHT ohne vorherige Rückfrage bei der SVS ruhend melden: Mit der Ruhendmeldung endet die GSVG-Pflichtversicherung mit Monatsende (§ 4 Abs. 1 Z 1, § 7 GSVG); die Zusatzversicherung endet mit dem Ende der Pflichtversicherung (WKO), und die Unterstützungsleistung setzt eine GSVG-Krankenversicherung voraus. Ob ein laufender Anspruch weiterläuft, ist bei der SVS schriftlich zu klären. Außerdem: eine rückwirkende Ruhendmeldung (bis 18 Monate) ist nur möglich, wenn im Zeitraum keine Leistungen aus diesem Versicherungszweig bezogen wurden (§ 4 Abs. 1 Z 1 GSVG).",
+      "tools": [],
+      "max_turns": 1,
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s2_start": {
+      "title": "Abschnitt 2: Mutterschaft, Elternzeit, Pflege – Weiche",
+      "instructions": "Prüfe anhand der bisherigen Angaben, ob die Auszeit (auch) wegen Schwangerschaft/Geburt, Kinderbetreuung nach der Geburt (Mutter oder anderer Elternteil, auch Väter) oder Pflege eines Angehörigen erfolgt. Frage, falls unklar. Ermittle bei Geburt: voraussichtlicher Geburtstermin bzw. Geburtsdatum; ist die Person die Mutter oder der andere Elternteil; ist die Mutter seit mindestens 6 Monaten durchgehend in der SVS krankenversichert (GSVG Gewerbe oder Neue Selbständige) oder hat sie die Kleinunternehmer-Ausnahme; Einkünfte der letzten Jahre (für einkommensabhängiges Kinderbetreuungsgeld); will der andere Elternteil auch Kinderbetreuungsgeld beziehen. Bei Pflege: wer wird gepflegt (Verwandtschaftsgrad), Pflegegeldstufe, Pflege zu Hause, wie stark beansprucht die Pflege die Arbeitskraft, voraussichtliche Dauer, Sterbebegleitung? Standardannahme bei 'weiß nicht': Geburtstermin unbekannt -> Fristen relativ zum Termin angeben; Pflegegeldstufe unbekannt -> Pflegegeld-Antrag als ersten Schritt nennen.",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s2_wochengeld",
+          "when": "Die Person ist schwanger bzw. hat gerade entbunden (Mutter)"
+        },
+        {
+          "to": "s2_kbg",
+          "when": "Die Person ist der andere Elternteil eines neugeborenen oder bald geborenen Kindes, oder der Mutterschutz ist schon vorbei und es geht um Kinderbetreuungsgeld"
+        },
+        {
+          "to": "s2_pflege",
+          "when": "Es geht ausschließlich um die Pflege eines Angehörigen"
+        },
+        {
+          "to": "s3_start",
+          "when": "Weder Geburt/Kind noch Pflege (z. B. nur Krankheit oder geplante Auszeit)"
+        }
+      ]
+    },
+    "s2_wochengeld": {
+      "title": "Wochengeld oder Mutterschafts-Betriebshilfe (SVS)",
+      "instructions": "Rechtsgrundlage § 102a GSVG (ris.bka.gv.at); SVS-Infoseite Wochengeld/Betriebshilfe: https://www.svs.at/cdscontent/?contentid=10007.816826.\n\nAnspruch: Mütter, die nach GSVG in der SVS krankenversichert sind (Gewerbetreibende und Neue Selbständige). Bei Kleinunternehmer-Ausnahme (keine SVS-KV, nur UV) besteht kein Wochengeld aus der Selbständigkeit; prüfen, ob es über eine andere Krankenversicherung (z. B. ÖGK aus einem Dienstverhältnis) zusteht.\n\nZeitraum: letzte 8 Wochen vor der Geburt, Entbindungstag, 8 Wochen danach; nach Frühgeburt, Mehrlingsgeburt oder Kaiserschnitt 12 Wochen danach. Der Beginn richtet sich nach dem ärztlich bestätigten voraussichtlichen Termin und wird bei abweichender Geburt angepasst. Früher nur, wenn ein Facharzt bzw. Amtsarzt bestätigt, dass Weiterarbeit Leben oder Gesundheit von Mutter oder Kind gefährdet.\n\nWahl: Betriebshilfe (die SVS stellt über Vertragspartner eine geeignete Ersatzkraft, die die dringenden betrieblichen Arbeiten erledigt – abhängig von der Verfügbarkeit) ODER Wochengeld als Tagsatz. Wochengeld gebührt grundsätzlich nur, wenn die Mutter regelmäßig eine geeignete betriebsfremde Hilfe zu ihrer Entlastung einsetzt: mindestens 4 Tage oder 20 Stunden pro Woche (§ 102a Abs. 3 GSVG); bei jeder Teilzahlung ist das zu bestätigen. Ausnahmen von dieser Hilfskraft-Pflicht (§ 102a Abs. 4 GSVG): 1) wegen der Lage des Betriebs ist weder eine Hilfskraft noch Nachbarschaftshilfe möglich; 2) die Art der Berechtigung lässt keine Hilfskraft zu; 3) die Mutter hat ihre Tätigkeit frühestens mit Beginn der Mutterschaft (Beginn der 8-Wochen-Frist) ruhend gemeldet bzw. unterbrochen (§ 4 Abs. 1 Z 1 bzw. Z 10 GSVG). Laut SVS wird Wochengeld bei ruhend gemeldetem Gewerbe weiter bezahlt, wenn davor mindestens 6 Monate durchgehend eine GSVG-Krankenversicherung bestand. Für Einzelunternehmerinnen ohne Personal ist Variante 3 meist die praktikabelste: Ruhendmeldung mit Wirkung ab Beginn des Wochengeld-Zeitraums – die Pflichtversicherung endet dann mit dem Letzten des Vormonats (Sonderregel § 7 GSVG). NICHT schon deutlich vor dem Beginn der Mutterschaft ruhend melden, ohne das mit der SVS abzuklären. Achtung Wiedereinstieg: Wurde Wochengeld bezogen, beginnt die Pflichtversicherung nach der Wiederaufnahme frühestens 4 Kalendermonate nach ihrem Ende (§ 6 GSVG; Details in Abschnitt 4).\n\nHöhe 2026: 72,18 EUR pro Tag (fixer Tagsatz, jährlich valorisiert; Wert 2027 per web_search auf svs.at prüfen). Kosten bzw. Selbstbehalt der Betriebshilfe per web_search prüfen. Auszahlung in bis zu drei Teilbeträgen (nach dem Zeitraum vor der Geburt, nach der Geburt, am Ende); auf gesonderten Antrag in Abständen von mindestens 4 Wochen. Wochengeld ist einkommensteuerfrei (§ 3 Abs. 1 Z 4 lit. a EStG); ob ein Progressionsvorbehalt gilt, per web_search auf bmf.gv.at prüfen (Annahme: nein). Mit run_js die Summe für 16 bzw. 20 Wochen schätzen.\n\nMeldung und Antrag: Die Schwangerschaft spätestens zu Beginn des 3. Monats vor dem voraussichtlichen Geburtstermin mit ärztlicher Bestätigung des Termins der SVS melden (§ 102a Abs. 6 GSVG); Antrag auf Betriebshilfe bzw. Wochengeld mit SVS-Formular über meineSVS (ID Austria), Post oder Landesstelle; nach der Geburt Geburtsurkunde nachreichen.\n\nWartezeiten für den Zeitplan: Meldung spätestens ca. 12 Wochen vor dem Termin; Wochengeld-Beginn 8 Wochen vor dem Termin; erste Teilzahlung nach dem Zeitraum vor der Geburt; Ende 8 bzw. 12 Wochen nach der Geburt. Bearbeitungsdauer der SVS nicht veröffentlicht (Schätzung: 2 bis 4 Wochen je Teilzahlung). Bei Verzögerung: SVS-Landesstelle, 050 808 808.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_kbg",
+          "when": "Immer (danach Kinderbetreuungsgeld planen)"
+        }
+      ]
+    },
+    "s2_kbg": {
+      "title": "Kinderbetreuungsgeld (KBG) planen und beantragen",
+      "instructions": "Rechtsgrundlage: Kinderbetreuungsgeldgesetz (KBGG). Offizielle Infos: bundeskanzleramt.gv.at -> Familie -> Kinderbetreuungsgeld (Unterseiten 'Anspruchsvoraussetzungen', 'Kinderbetreuungsgeld-Konto', 'Einkommensabhängiges Kinderbetreuungsgeld', 'Antragstellung', 'Partnerschaftsbonus', 'Kinderbetreuungsgeld und Krankenversicherung') und der KBG-Online-Rechner. Die konkreten Beträge und Zuverdienstgrenzen konnten in der Recherche NICHT verifiziert werden: alle per web_search für das Geburtsjahr prüfen (seit 2023 jährlich valorisiert) und erst dann nennen; Größenordnungen unten sind als 'zuletzt bekannt, nicht verifiziert' zu kennzeichnen.\n\nZwei Systeme (Wahl bei der ersten Antragstellung, bindend für beide Elternteile):\n1) KBG-Konto (Pauschal): flexible Bezugsdauer (Größenordnung 365 bis 851 Tage ab Geburt für einen Elternteil, länger bei Teilung); der Tagsatz sinkt mit längerer Dauer. Zuverdienstgrenze: Größenordnung 18.000 EUR pro Kalenderjahr oder individuell 60 % der Letzteinkünfte. Keine Erwerbstätigkeit vor der Geburt nötig.\n2) Einkommensabhängiges KBG: 80 % des (fiktiven) Wochengeldes, mit Höchstbetrag pro Tag; max. 365 Tage für einen Elternteil (mehr bei Teilung). Voraussetzung: in den 182 Kalendertagen unmittelbar vor der Geburt bzw. vor dem Mutterschutz durchgehend eine in Österreich kranken- und pensionsversicherungspflichtige Erwerbstätigkeit – GSVG-Pflichtversicherung zählt; Zeiten mit Kleinunternehmer-Ausnahme oder Ruhendmeldung voraussichtlich nicht (per web_search prüfen). Sehr niedrige Zuverdienstgrenze (Größenordnung 8.000 EUR pro Jahr). Für Selbständige wird der Tagsatz aus dem Einkommensteuerbescheid (Jahr vor der Geburt) berechnet; liegt er noch nicht vor, wird zunächst ein vorläufiger Betrag bezahlt und später nachgerechnet.\n\nZuverdienst als Selbständige/r: maßgeblich sind die Einkünfte laut Einkommensteuerbescheid für das Bezugsjahr (mit Hinzurechnungen nach KBGG); Überschreitungen führen zu Rückforderungen, oft erst Jahre später. Daher Umsatz und Gewinn im Bezugszeitraum planen, ggf. Gewerbe ruhend melden (Abschnitt 3) oder Bezugsdauer anpassen. Mit run_js grob rechnen und als Schätzung kennzeichnen.\n\nSV-Beiträge während KBG: Auf Antrag Ausnahme von der GSVG-Kranken- und Pensionsversicherung für Monate mit mindestens einem Tag KBG-Bezug (§ 4 Abs. 1 Z 7 GSVG, Sonderregel unabhängig von den sonstigen Kleinunternehmer-Voraussetzungen; Grenzen monatlich aliquotiert, 2026: Einkünfte 551,10 EUR und Umsatz 4.583,33 EUR pro Monat – Werte 2027 prüfen). Eigenes SVS-E-Formular (svs.at, 'Ausnahme Kinderbetreuungsgeld'). Krankenversicherung während des KBG-Bezugs per web_search ('Kinderbetreuungsgeld und Krankenversicherung') bestätigen.\n\nAntrag: frühestens am Tag der Geburt, online (ID Austria) oder mit Papierformular beim Krankenversicherungsträger: für SVS-versicherte Elternteile die SVS, sonst ÖGK bzw. BVAEB. Rückwirkend höchstens 182 Tage – also spätestens innerhalb von 6 Monaten nach dem gewünschten Bezugsbeginn beantragen. Unterlagen: Geburtsurkunde, Meldezettel, Nachweis der Eltern-Kind-Pass-Untersuchungen (sonst Kürzung), Familienbeihilfe-Bezug. Während des Wochengeldes ruht das KBG (nur Differenz, falls KBG höher).\n\nWeitere Leistungen (Bedingungen und Beträge per web_search prüfen): Partnerschaftsbonus (Einmalzahlung je Elternteil bei annähernd gleicher Teilung, Antrag nach Bezugsende); Familienzeitbonus für den zweiten Elternteil (Familienzeit von 28 bis 31 Tagen innerhalb von 91 Tagen nach der Geburt, setzt Unterbrechung der Erwerbstätigkeit voraus – bei Selbständigen Einstellung bzw. Ruhendmeldung und Abmeldung bei der SVS; Antrag binnen 121 Tagen ab Geburt); Familienbeihilfe (meist antragslos nach der Geburt).\n\nWartezeiten für den Zeitplan: Antrag ab Geburt, spätestens 182 Tage rückwirkend; Bearbeitung durch SVS bzw. ÖGK ohne veröffentlichte Frist (Schätzung: 2 bis 6 Wochen); bei einkommensabhängigem KBG Nachrechnung nach Einkommensteuerbescheid (Schätzung: Monate bis Jahre später); Zuverdienst-Prüfung nach Vorliegen des Steuerbescheids des Bezugsjahres.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 7,
+      "next": [
+        {
+          "to": "s2_pflege",
+          "when": "Zusätzlich wird ein Angehöriger gepflegt"
+        },
+        {
+          "to": "s2_uebergabe",
+          "when": "Keine Pflege eines Angehörigen"
+        }
+      ]
+    },
+    "s2_pflege": {
+      "title": "Pflege von Angehörigen: was Selbständigen offensteht",
+      "instructions": "Erkläre: Pflegekarenz, Pflegekarenzgeld und Familienhospizkarenz sind arbeitsrechtliche Freistellungen für Dienstnehmer – für Selbständige gibt es keine entsprechende Geldleistung für die Einstellung der eigenen Tätigkeit (per web_search auf sozialministerium.at bzw. oesterreich.gv.at prüfen, ob sich das 2026/2027 geändert hat; den Familienhospizkarenz-Härteausgleich prüfen, der in Notlagen in Frage kommen kann). Was möglich ist:\n1) Selbstversicherung in der Pensionsversicherung für pflegende Angehörige: nahe/r Angehörige/r bezieht mindestens Pflegegeld Stufe 3, Pflege zu Hause, Arbeitskraft erheblich beansprucht, Wohnsitz in Österreich; auch NEBEN einer Erwerbstätigkeit möglich; kostenlos (Bund zahlt); Beitragsgrundlage 2026: 2.468,01 EUR monatlich; Beginn frühestens 1 Jahr rückwirkend. Zuständigen Träger (SVS oder PVA) per web_search klären. Quelle: https://www.wko.at/sozialversicherung/pensionsversicherung-pflege-angehoeriger.\n2) Weiterversicherung in der PV, wenn die Erwerbstätigkeit wegen der Pflege aufgegeben wird (Pflegegeld ab Stufe 3, Arbeitskraft gänzlich beansprucht, kostenlos).\n3) Kostenlose Krankenversicherung für pflegende Angehörige: laut SVS für Gewerbetreibende möglich, wenn der/die Angehörige mindestens Pflegegeld Stufe 3 bezieht, die Pflege unbezahlt zu Hause erfolgt und den Großteil der Arbeitskraft beansprucht – relevant, wenn das Gewerbe ruhend gemeldet wird und die GSVG-KV endet. Details auf svs.at prüfen.\n4) Pflegegeld des Angehörigen beantragen bzw. Erhöhung beantragen (beim Pensionsversicherungsträger des Angehörigen); Angehörigenbonus, Zuschuss zur Ersatzpflege (Sozialministeriumservice), Förderung 24-Stunden-Betreuung – jeweils Voraussetzungen und Beträge 2026/2027 prüfen.\n5) Betrieb: Ruhendmeldung oder Herabsetzung der Beitragsgrundlage (Abschnitt 3), Vertretung (Abschnitt 4).\nWartezeiten: Pflegegeld-Verfahren mit Begutachtung (Schätzung: mehrere Wochen bis wenige Monate); Selbstversicherung bis 1 Jahr rückwirkend beantragbar – Frist im Zeitplan vermerken.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_uebergabe",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s2_uebergabe": {
+      "title": "Übergabe: Familien- und Pflegeteil zusammenfassen",
+      "instructions": "Fasse für die späteren Schritte kurz zusammen (nicht als Endantwort): Geburtstermin; Wochengeld (72,18 EUR/Tag 2026) oder Betriebshilfe mit Beginn 8 Wochen vor dem Termin und Ende 8/12 Wochen danach; Meldefrist (spätestens Beginn des 3. Monats vor dem Termin); gewähltes bzw. empfohlenes KBG-Modell, geplante Bezugsdauer, Zuverdienstgrenze, Antragsfrist (182 Tage rückwirkend); SVS-Ausnahme während KBG; Pflege-Maßnahmen und ihre Fristen. HINWEISE für Abschnitt 3: a) bei Wochengeld Ruhendmeldung erst mit Wirkung ab Beginn der Mutterschutzfrist (Voraussetzung: davor 6 Monate durchgehend GSVG-KV); b) für einkommensabhängiges KBG muss in den 182 Tagen vor der Geburt eine pflichtversicherte Erwerbstätigkeit bestanden haben – davor keine Ruhendmeldung; c) während KBG Zuverdienstgrenze beachten; d) nach Wochengeld-Bezug beginnt die Pflichtversicherung bei Wiederaufnahme frühestens 4 Kalendermonate nach ihrem Ende (§ 6 GSVG).",
+      "tools": [],
+      "max_turns": 1,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_start": {
+      "title": "Abschnitt 3: Ruhend melden oder aktiv bleiben?",
+      "instructions": "Hilf der Person bei der Grundentscheidung. Vorhandene Fakten aus den Abschnitten 0–2 übernehmen (Grund, Dauer, laufende Leistungen, Versicherungsstatus, Dienstnehmer, Gewerbe oder Neue Selbständige).\n\nWirkung einer Ruhendmeldung: Wer die Gewerbeberechtigung bzw. die selbständige Tätigkeit ruhend meldet, ist für die Dauer des Ruhens von der GSVG-Kranken- und Pensionsversicherung ausgenommen (§ 4 Abs. 1 Z 1 GSVG; WKO 'Sozialversicherung der Gewerbetreibenden'); die Pflichtversicherung endet mit dem Letzten des Kalendermonats, in dem das Ruhen eintritt (§ 7 GSVG). Vorteil: keine laufenden SVS-Beiträge (auch keine Mindestbeiträge). Nachteile: keine Versicherungszeiten in der Pensionsversicherung, kein Krankenversicherungsschutz aus dem GSVG (muss anders sichergestellt werden), die Zusatzversicherung Krankengeld endet mit dem Ende der Pflichtversicherung, während des Ruhens darf das Gewerbe nicht ausgeübt werden (§ 93 GewO).\n\nEntscheidungsregeln (der Person erklären, dann Empfehlung geben):\n- Laufende Unterstützungsleistung oder Zusatz-Krankengeld: NICHT ruhend melden, bevor die SVS schriftlich bestätigt hat, dass der Anspruch weiterläuft (Voraussetzung ist eine GSVG-Krankenversicherung; nicht verifiziert, ob ein laufender Anspruch das Ende der Versicherung überdauert). Stattdessen Beitragsgrundlage herabsetzen. Eine rückwirkende Ruhendmeldung (bis 18 Monate) ist ausgeschlossen, wenn im Zeitraum Leistungen aus diesem Versicherungszweig bezogen wurden (§ 4 Abs. 1 Z 1 GSVG).\n- Wochengeld: Ruhendmeldung ist günstig, aber erst mit Wirkung ab Beginn der Mutterschutzfrist (8 Wochen vor dem Termin), wenn davor 6 Monate durchgehend GSVG-KV bestand; die Pflichtversicherung endet dann mit dem Letzten des Vormonats (Sonderregel § 7 GSVG) und die Hilfskraft-Pflicht entfällt (§ 102a Abs. 4 Z 3 GSVG).\n- Einkommensabhängiges KBG geplant: in den 182 Tagen vor der Geburt keine Ruhendmeldung.\n- KBG-Bezug: Alternative zur Ruhendmeldung ist die SVS-Ausnahme für KBG-Monate (Abschnitt 2), bei der das Gewerbe aktiv bleibt (mit Monatsgrenzen).\n- Pflege, Sabbatical, Weiterbildung ab etwa 1 Monat ohne Tätigkeit: Ruhendmeldung meist sinnvoll, wenn der Krankenversicherungsschutz anders gesichert ist.\n- Kurze Auszeit (unter 1 Monat) oder weiterhin etwas Umsatz bzw. Vertretung durch Personal: aktiv bleiben, Beitragsgrundlage und Vorauszahlungen anpassen.\n- Dienstnehmer weiter beschäftigt bzw. Betrieb läuft über Vertretung: nicht ruhend melden (Ausübung während des Ruhens unzulässig).\n- Endgültige Aufgabe: nicht Ruhen, sondern Zurücklegung des Gewerbes (eigener Use Case; siehe Abschnitt 4).\nStandardannahme, wenn die Person unsicher ist: aktiv bleiben und Beitragsgrundlage herabsetzen, Ruhendmeldung erst nach Rückfrage bei SVS (050 808 808) und WKO.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_ruhend_gewerbe",
+          "when": "Ruhendmeldung gewünscht und die Person hat eine Gewerbeberechtigung"
+        },
+        {
+          "to": "s3_ruhend_neue_selbstaendige",
+          "when": "Ruhendmeldung gewünscht und die Person ist Neue/r Selbständige/r ohne Gewerbeberechtigung"
+        },
+        {
+          "to": "s3_beitragsgrundlage",
+          "when": "Das Unternehmen bleibt aktiv (keine Ruhendmeldung)"
+        }
+      ]
+    },
+    "s3_ruhend_gewerbe": {
+      "title": "Gewerbe ruhend melden (§ 93 GewO)",
+      "instructions": "Ablauf (Quelle: § 93 GewO, ris.bka.gv.at; WKO-Seiten zur Ruhendmeldung per web_search 'wko Ruhendmeldung Gewerbe' aufrufen und Formular bzw. Online-Weg prüfen):\n1) Grundsatz: Ruhen und Wiederaufnahme der Gewerbeausübung sind binnen 3 Wochen der Landeskammer (Wirtschaftskammer des Bundeslandes) anzuzeigen (§ 93 Abs. 1 GewO). Die Meldung erfolgt formlos bzw. mit dem WKO-Formular 'Ruhend- bzw. Wiederbetriebsmeldung' per E-Mail/Post an die WKO-Landeskammer bzw. online im WKO-Serviceportal (aktuellen Weg prüfen); im Formular Beginn des Ruhens angeben. Kosten: keine Gebühr bekannt (prüfen).\n2) AUSNAHME – Meldung VORHER an die Gewerbebehörde (Bezirkshauptmannschaft/Magistrat) bei Versicherungsvermittlern, Immobilientreuhändern, Baugewerbe (§ 94 Z 5 GewO) und gewerblichen Vermögensberatern (§ 93 Abs. 2–5 GewO): eine nachträgliche Anzeige ist unzulässig und unwirksam; Verstöße sind strafbar (§ 366 Abs. 1 Z 1 GewO). Bei diesen Gewerben ist während des Ruhens die Berufshaftpflichtversicherung nicht nötig; bei der Wiederaufnahme ist sie nachzuweisen.\n3) Das Ruhen wird im GISA eingetragen; während des eingetragenen Ruhens darf das Gewerbe nicht ausgeübt werden.\n4) SVS: Die Pflichtversicherung endet mit dem Letzten des Monats, in dem das Ruhen beginnt (bei Mutterschaft Sonderregel: Letzter des Vormonats). Ob die WKO die Meldung automatisch an die SVS weiterleitet, ist nicht verifiziert – die Person soll die Ruhendmeldung zusätzlich binnen 1 Monat selbst der SVS melden (Meldepflicht § 18 GSVG; meineSVS, Post oder Landesstelle) und eine Bestätigung bzw. neue Beitragsvorschreibung abwarten. Rückwirkende Ruhendmeldung bis 18 Monate ist nur möglich, wenn im Zeitraum keine Leistungen aus diesem Versicherungszweig bezogen wurden (§ 4 Abs. 1 Z 1 GSVG).\n5) Mehrere Gewerbeberechtigungen: Ruhen gilt je Berechtigung; die Pflichtversicherung endet nur, wenn ALLE die Pflichtversicherung begründenden Berechtigungen ruhen bzw. nicht ausgeübt werden.\n6) WKO-Grundumlage bzw. Kammerumlagen während des Ruhens: Regelung der jeweiligen Fachorganisation bzw. Landeskammer per web_search prüfen (Annahme: Grundumlage kann trotz Ruhens anfallen oder ermäßigt sein).\n7) Registrierkasse: Bei längerer Betriebsunterbrechung Außerbetriebnahme in FinanzOnline melden und bei Wiederaufnahme wieder in Betrieb nehmen – Fristen und Pflicht (vorübergehende Unterbrechung vs. Außerbetriebnahme) auf bmf.gv.at prüfen.\n8) Dienstnehmer: Ruhendmeldung erfordert, dass keine betriebliche Tätigkeit mehr stattfindet; Dienstverhältnisse sind arbeitsrechtlich zu regeln (Beratung WKO-Arbeitsrecht).\nWartezeiten für den Zeitplan: Anzeige binnen 3 Wochen nach Einstellung (bzw. VORHER bei den genannten Gewerben); Ende der Pflichtversicherung am Monatsletzten; SVS-Meldung binnen 1 Monat; Bestätigung bzw. geänderte Vorschreibung der SVS ohne veröffentlichte Frist (Schätzung: 2 bis 6 Wochen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_kv_absicherung",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_ruhend_neue_selbstaendige": {
+      "title": "Neue Selbständige: Tätigkeit ruhend melden bzw. Unterbrechung bei der SVS",
+      "instructions": "Neue Selbständige haben keine Gewerbeberechtigung; eine WKO-Ruhendmeldung gibt es nicht. Die Ausnahme nach § 4 Abs. 1 Z 1 GSVG gilt auch für eine ruhend gemeldete selbständige Erwerbstätigkeit: Die Person meldet das Ruhen bzw. die Unterbrechung direkt der SVS (meineSVS mit ID Austria, Formular auf svs.at, Post oder Landesstelle; Meldefrist 1 Monat, § 18 GSVG; genaues Formular per web_search auf svs.at prüfen). Bei Mutterschaft gibt es die eigene Ausnahme § 4 Abs. 1 Z 10 GSVG: Unterbrechung während der Wochengeld-Frist, wirksam ab Meldung (frühestens ab Beginn der Frist) bis zur Wiederaufnahme, längstens bis zum Ende der Frist. Folgen wie beim Gewerbe: Ende der Pflichtversicherung am Monatsletzten, keine Beiträge, aber auch kein GSVG-Kranken- und Pensionsversicherungsschutz; keine betriebliche Tätigkeit während des Ruhens. Wird die Tätigkeit dauerhaft beendet: Abmeldung bei der SVS binnen 1 Monat und Betriebsaufgabe beim Finanzamt (eigener Use Case). Wartezeit: SVS-Bestätigung ohne veröffentlichte Frist (Schätzung: 2 bis 6 Wochen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_kv_absicherung",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_kv_absicherung": {
+      "title": "Krankenversicherung während des Ruhens sichern",
+      "instructions": "Mit dem Ende der GSVG-Pflichtversicherung endet der Krankenversicherungsschutz (e-card). Prüfe mit der Person, welcher Schutz greift (Reihenfolge): 1) Dienstverhältnis über der Geringfügigkeitsgrenze (ÖGK). 2) Bezug von Wochengeld bzw. Kinderbetreuungsgeld (KV über den Leistungsbezug – auf bundeskanzleramt.gv.at bzw. svs.at bestätigen). 3) Mitversicherung als Angehörige/r (Ehe- bzw. eingetragene/r Partner/in, ggf. mit Zusatzbeitrag; Voraussetzungen wie Kindererziehung oder Pflege prüfen; WKO 'Zusatzbeitrag Mitversicherung Angehörige'). 4) Kostenlose KV für pflegende Angehörige (Pflegegeld ab Stufe 3, Abschnitt 2). 5) Arbeitslosengeld, falls Anspruch aus früherer unselbständiger Tätigkeit oder freiwilliger Arbeitslosenversicherung für Selbständige (AMS; WKO 'Arbeitslosengeld bei Aufnahme oder Beendigung einer selbständigen Tätigkeit'). 6) Sonst: freiwillige Selbstversicherung in der Krankenversicherung (ÖGK bzw. SVS; Antragsfrist und Beitrag 2026/2027 per web_search prüfen) – ohne sie keine Versicherung! Pensionsversicherung: Lücke in der Versicherungszeit erklären; ggf. Weiterversicherung oder Selbstversicherung bei Pflege bzw. Kindererziehungszeiten (werden für Kinder bis 4 Jahre automatisch angerechnet – per web_search prüfen). Unfallversicherung entfällt während des Ruhens ebenfalls. Wartezeit: Selbstversicherung bzw. Mitversicherung vor Ende der Pflichtversicherung beantragen, damit keine Lücke entsteht (Bearbeitung Schätzung: 1 bis 4 Wochen).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_steuer",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_beitragsgrundlage": {
+      "title": "Aktiv bleiben: SVS-Beitragsgrundlage herabsetzen, Zahlungserleichterung",
+      "instructions": "Quelle: WKO 'Gewerbliche Sozialversicherungsbeiträge – Grundlage', https://www.wko.at/sozialversicherung/gewerbliche-sozialversicherungsbeitraege-grundlage. Die SVS schreibt die Beiträge zunächst von einer vorläufigen Beitragsgrundlage vor (Einkünfte des drittvorangegangenen Jahres × Aktualisierungsfaktor). Sind die laufenden Einkünfte voraussichtlich geringer, kann die Person die Herabsetzung der vorläufigen Beitragsgrundlage beantragen (Online-Formular auf svs.at bzw. in meineSVS; die geringeren Einkünfte glaubhaft machen, z. B. mit Prognose, Einnahmen-Ausgaben-Übersicht, Bestätigung des Steuerberaters). Der Antrag ist innerhalb eines Kalenderjahres auch rückwirkend möglich. Untergrenze ist die Mindestbeitragsgrundlage (2026: 551,10 EUR pro Monat in der Kranken- und Pensionsversicherung; Wert 2027 per web_search prüfen) – Mindestbeiträge bleiben also, solange die Pflichtversicherung besteht. Achtung: Nach dem Einkommensteuerbescheid wird die endgültige Beitragsgrundlage festgestellt; ist das Einkommen höher als angegeben, folgt eine Nachbelastung (fällig im Folgejahr in 4 Quartalsraten). Laufende Beiträge sind quartalsweise fällig (Ende Feber, Mai, August, November – per web_search prüfen). Zahlungserleichterung: Stundung oder Ratenzahlung bei der SVS beantragen (formlos/Formular; Verzugszinsen beachten). Bei längeren Zahlungsrückständen in der KV (mehr als 3 Monate) kann die Zusatzversicherung enden. Mit run_js die Beitragsersparnis grob berechnen (Beitragssätze 2026 per web_search: KV 6,8 %, PV 18,5 %, UV fix 12,95 EUR/Monat, Selbständigenvorsorge 1,53 % – prüfen). Wartezeit: Bearbeitung der Herabsetzung bzw. neue Vorschreibung (Schätzung: 2 bis 6 Wochen); wirkt auf die nächste Quartalsvorschreibung.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_steuer",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_steuer": {
+      "title": "Steuer: Vorauszahlungen herabsetzen, Umsatzsteuer, Leistungen",
+      "instructions": "1) Einkommensteuer-Vorauszahlungen: fällig zu je einem Viertel am 15. Februar, 15. Mai, 15. August und 15. November (§ 45 Abs. 2 EStG). Antrag auf Herabsetzung (Anpassung, § 45 Abs. 4 EStG) in FinanzOnline (Eingaben -> Anträge -> 'Herabsetzung der Vorauszahlungen' bzw. Antrag auf Änderung der Einkommensteuer-Vorauszahlung; Prognoserechnung für das laufende Jahr beilegen). Frist: Antrag bis 30. September des laufenden Jahres (§ 45 Abs. 3 EStG); danach ändert das Finanzamt die Vorauszahlungen für das laufende Jahr nicht mehr – dann bleibt nur die Gutschrift mit dem Jahresbescheid. Für das Folgejahr kann ein neuer Antrag gestellt werden. Steuerberater kann den Antrag per Vollmacht stellen. Wartezeit: Bescheid über die Vorauszahlungen in der Databox (Schätzung: 1 bis 4 Wochen).\n2) Umsatzsteuer: Kleinunternehmer (Umsatz bis 55.000 EUR, Wert prüfen) haben keine UVA. Sonst laufen die UVA-Pflichten auch während einer Auszeit weiter: Voranmeldungszeitraum Monat (Vorjahresumsatz über 100.000 EUR) bzw. Quartal; die Pflicht zur Abgabe entfällt nach der UVA-Verordnung, wenn der Vorjahresumsatz 100.000 EUR nicht überstiegen hat und die Vorauszahlung rechtzeitig entrichtet wird bzw. sich keine ergibt (per web_search auf bmf.gv.at bzw. usp.gv.at bestätigen). Vorsteuerüberschüsse (z. B. aus Fixkosten) kann man weiterhin per UVA geltend machen. Fälligkeit: 15. des zweitfolgenden Monats. Jahreserklärungen bleiben Pflicht. Bei Ruhendmeldung bleibt die Steuernummer bestehen; eine Meldung an das Finanzamt ist bei vorübergehendem Ruhen nicht vorgesehen (prüfen); bei Aufgabe Meldung binnen 1 Monat (§ 120 BAO).\n3) Steuerliche Behandlung der Leistungen: Unterstützungsleistung und Zusatz-Krankengeld der SVS sind als Betriebseinnahme steuerpflichtig (WKO); Wochengeld ist steuerfrei (§ 3 Abs. 1 Z 4 lit. a EStG), Kinderbetreuungsgeld ebenfalls (§ 3 Abs. 1 Z 5 lit. b EStG) – ob ein Progressionsvorbehalt gilt, per web_search prüfen (Annahme: nein). Fixkosten während der Auszeit (Miete, Versicherungen, SVS-Beiträge) bleiben grundsätzlich Betriebsausgaben, solange der Betrieb nicht aufgegeben ist.\n4) Registrierkasse: siehe Ruhendmeldung (Außerbetriebnahme bei längerer Unterbrechung, prüfen).\nWartezeiten für den Zeitplan: Antrag Vorauszahlungen bis 30.9.; nächste Vorauszahlungstermine 15.2./15.5./15.8./15.11.; UVA-Termine je Zeitraum; Jahreserklärung (Frist per web_search prüfen: Ende April Papier bzw. Ende Juni elektronisch des Folgejahres, mit Steuerberater länger).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_uebergabe",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s3_uebergabe": {
+      "title": "Übergabe: Ruhen, SVS und Steuer zusammenfassen",
+      "instructions": "Fasse für die späteren Schritte kurz zusammen (nicht als Endantwort): Entscheidung (ruhend oder aktiv) mit Datum und Begründung; Frist der Ruhendmeldung (3 Wochen bzw. vorher bei den Sonderfällen) und Datum des Endes der Pflichtversicherung; Krankenversicherungslösung; ggf. Antrag Herabsetzung der Beitragsgrundlage und Zahlungserleichterung; Antrag Herabsetzung der Vorauszahlungen (bis 30.9.); UVA-Pflichten; Registrierkasse; offene Bestätigungen von SVS, WKO und Finanzamt mit geschätzter Dauer.",
+      "tools": [],
+      "max_turns": 1,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Betrieb während der Auszeit weiterführen oder wieder aufnehmen – Weichenstellung",
+      "instructions": "Kläre mit der Person (aus den Schritten 0–3 übernehmen, nur Fehlendes fragen): (1) Soll der Betrieb während der Auszeit WEITERLAUFEN (durch Mitarbeiter, Ersatzkraft/Betriebshilfe, Subunternehmer, Familienmitglied) oder ruht er bzw. wurde das Gewerbe ruhend gemeldet? (2) Ist das Gewerbe frei oder reglementiert bzw. bewilligungspflichtig (§ 94/§ 95 GewO) und hat die Person den Befähigungsnachweis selbst (ist also selbst die einzige befähigte Person)? Neue Selbständige ohne Gewerbe brauchen keinen gewerberechtlichen Geschäftsführer. (3) Steht ein Rückkehrdatum fest bzw. ist die Rückkehr absehbar (z. B. Ende Wochengeld/KBG, Ende Krankenstand), oder ist offen, ob die Person überhaupt zurückkehren kann (schwere/chronische Krankheit, ärztlich dauerhafte Erwerbsunfähigkeit wahrscheinlich)? (4) Bezieht die Person gerade Krankengeld, Unterstützungsleistung, Wochengeld oder Kinderbetreuungsgeld? WICHTIG vorab erklären: Wer Leistungen wegen Arbeitsunfähigkeit (Krankengeld, Unterstützungsleistung) oder Wochengeld bezieht, darf in dieser Zeit grundsätzlich nicht selbst im Betrieb arbeiten; ob und wie der Betrieb durch Dritte weiterlaufen darf, ist bei den jeweiligen Leistungen in Schritt 1 und 2 geklärt (dort nachlesen, Regeln nicht neu erfinden; im Zweifel bei der SVS schriftlich nachfragen). Beim KBG ist Arbeiten erlaubt, aber nur innerhalb der Zuverdienstgrenze. Standardannahme, wenn die Person es nicht weiß: Betrieb ruht bzw. läuft nur minimal weiter, Rückkehr geplant, freies Gewerbe. Für den Zeitplan festhalten: geplantes Rückkehrdatum (oder 'offen').",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_geschaeftsfuehrer",
+          "when": "Der Betrieb soll während der Abwesenheit weiterlaufen, das Gewerbe ist reglementiert oder bewilligungspflichtig und die abwesende Person ist (einzige) Inhaberin des Befähigungsnachweises bzw. fällt voraussichtlich länger aus"
+        },
+        {
+          "to": "s4_vertretung",
+          "when": "Der Betrieb soll ganz oder teilweise weiterlaufen bzw. Kunden, Verträge und Behördenwege müssen während der Abwesenheit betreut werden, aber kein gewerberechtlicher Geschäftsführer ist nötig (freies Gewerbe, Neue Selbständige, kurze Abwesenheit)"
+        },
+        {
+          "to": "s4_wiederaufnahme",
+          "when": "Der Betrieb ruht bzw. ruhte, nichts muss während der Abwesenheit weiterlaufen, und die Rückkehr ist geplant oder steht unmittelbar bevor"
+        },
+        {
+          "to": "s4_abbruch_keine_rueckkehr",
+          "when": "Es ist absehbar oder ärztlich bestätigt, dass die Person dauerhaft nicht mehr in den Betrieb zurückkehren kann"
+        }
+      ]
+    },
+    "s4_geschaeftsfuehrer": {
+      "title": "Gewerberechtlichen Geschäftsführer bestellen (§ 39 GewO)",
+      "instructions": "Erkläre die Rechtslage (§ 39 GewO, RIS; WKO-Seite 'Gewerberechtlicher Geschäftsführer', Stand 02.06.2026): Ein Einzelunternehmer MUSS einen Geschäftsführer nur bestellen, wenn er den Befähigungsnachweis selbst nicht erbringt oder keinen Wohnsitz im Inland hat (Ausnahmen EWR/Schweiz). Krankheit oder Karenz des befähigten Inhabers löst KEINE Bestellpflicht aus – die Gewerbeberechtigung bleibt bestehen. Eine freiwillige Bestellung ist aber jederzeit möglich ('kann … bestellen') und sinnvoll, wenn der Betrieb in einem reglementierten Gewerbe während längerer Abwesenheit fachlich verantwortlich weitergeführt werden soll, z. B. wenn Tätigkeiten anfallen, die nur unter Aufsicht einer befähigten Person erbracht werden dürfen. Das Fortbetriebsrecht (§ 41 GewO) hilft hier NICHT: es gilt nur für Verlassenschaft, überlebende Ehegatten/eingetragene Partner und Kinder, Insolvenzmasse sowie Zwangsverwalter/-pächter – nicht bei Krankheit oder Karenz. Voraussetzungen für den Geschäftsführer (§ 39 Abs 2 GewO): erfüllt die persönlichen Voraussetzungen (keine Ausschlussgründe) und den Befähigungsnachweis für das Gewerbe; muss sich im Betrieb entsprechend betätigen können und eine selbstverantwortliche Anordnungsbefugnis haben; nachweisliche Zustimmung zur Bestellung; in der Regel Wohnsitz im Inland. Bei reglementierten Gewerben eines EINZELUNTERNEHMERS muss der Geschäftsführer ein voll sozialversicherungspflichtiger Arbeitnehmer sein, der mindestens die Hälfte der wöchentlichen Normalarbeitszeit im Betrieb beschäftigt ist (WKO; § 39 Abs 2 GewO). Ein freier Mitarbeiter, Werkvertragsnehmer oder geringfügig Beschäftigter reicht also NICHT. Hat die Person keinen solchen Mitarbeiter, müsste sie ihn erst einstellen (ÖGK-Anmeldung vor Arbeitsantritt, siehe Gründungsgraph) – das ist teuer; Alternativen: Gewerbe ruhend melden (Schritt 3) oder nur Tätigkeiten anbieten, die ohne befähigte Person zulässig sind. Verfahren: Anzeige der Bestellung bei der Gewerbebehörde (Bezirkshauptmannschaft/Magistrat, § 39 Abs 4 iVm § 345 Abs 1 GewO), online über das Unternehmensserviceportal (usp.gv.at, Login ID Austria) bzw. GISA, oder schriftlich. Beilagen typischerweise: Zustimmungserklärung des Geschäftsführers, Nachweis der Befähigung (Zeugnisse), Nachweis der Beschäftigung (Dienstvertrag/ÖGK-Anmeldung), Identitätsnachweis, ggf. Strafregisterbescheinigung bei Nicht-Österreichern; genaue Liste und allfällige Gebühren per web_search auf usp.gv.at bzw. bei der zuständigen Behörde prüfen (Bundesverwaltungsabgaben/Gebühren können anfallen, Betrag nicht verifiziert). Wirksamkeit: Bei gewöhnlichen reglementierten Gewerben genügt die Anzeige; die Verantwortung gegenüber der Behörde geht nach § 39 Abs 5 GewO erst mit der Anzeige auf den Geschäftsführer über – daher VOR Beginn der Abwesenheit anzeigen. Bei den bewilligungspflichtigen Gewerben des § 95 Abs 1 GewO (u. a. Baumeister und andere in § 94 Z 5, 10, 16, 18, 25, 32, 36, 56, 62, 65, 75, 80, 82 genannte, z. B. Waffengewerbe, Sicherheitsgewerbe, Reisebüros, Gas- und Sanitärtechnik u. a. – konkrete Liste im RIS prüfen) braucht die Bestellung eine Genehmigung (Bescheid). Wartezeit Bescheid: keine amtliche Frist bekannt außer der allgemeinen Entscheidungsfrist (höchstens 6 Monate, § 73 AVG); Erfahrungswert 2–6 Wochen (Schätzung). Ausscheiden des Geschäftsführers (z. B. bei Rückkehr): der Behörde unverzüglich anzeigen; muss ein neuer bestellt werden, beträgt die Frist bei Einzelunternehmern 1 Monat (WKO). Bei der Rückkehr des befähigten Inhabers kann die Bestellung einfach durch Anzeige des Ausscheidens beendet werden. Kosten: Gehalt nach Kollektivvertrag für mindestens 20 Wochenstunden (bei 40-h-Normalarbeitszeit) plus Lohnnebenkosten – Betrag mit run_js grob schätzen, falls die Person einen Kandidaten nennt. Für den Zeitplan festhalten: Anzeige vor Beginn der Abwesenheit (Aktion), bei § 95-Gewerben Warten auf Genehmigungsbescheid (Schätzung 2–6 Wochen, kritischer Pfad für den Weiterbetrieb), ÖGK-Anmeldung des Geschäftsführers vor Arbeitsantritt, Anzeige des Ausscheidens nach Rückkehr.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_vertretung",
+          "when": "Immer weiter zu den übrigen Vertretungs- und Vollmachtsfragen"
+        }
+      ]
+    },
+    "s4_vertretung": {
+      "title": "Vertretung, Vollmachten, Kunden und Verträge während der Abwesenheit",
+      "instructions": "Gehe die folgenden Punkte durch und frage nur nach, was für die Person relevant ist. (1) Arbeiten trotz Leistungsbezug: Wiederhole kurz die Ergebnisse aus Schritt 1/2 (Krankengeld und Unterstützungsleistung nur bei Arbeitsunfähigkeit, also keine eigene Tätigkeit; Wochengeld: keine eigene Erwerbstätigkeit im Schutzzeitraum; KBG: Zuverdienst bis zur Grenze erlaubt). Was andere (Mitarbeiter, Subunternehmer) im Betrieb tun, ist davon zu trennen; im Zweifel vorab schriftlich bei der SVS nachfragen und die Antwort aufbewahren. (2) Vertretung durch Dritte: Subunternehmer/Kooperationspartner (Werkvertrag; nur wenn der Auftrag nicht höchstpersönlich zu erbringen ist und die Kunden zustimmen bzw. der Vertrag es erlaubt; bei reglementierten Tätigkeiten muss der Subunternehmer selbst die passende Gewerbeberechtigung haben). Mitarbeiter einstellen nur mit Dienstgeber-Pflichten (Beitragskontonummer, ÖGK-Anmeldung vor Arbeitsantritt) – Verweis auf Gründungsgraph. Betriebshilfe/Ersatzkraft der SVS siehe Schritt 1/2. (3) Vollmachten (vor der Abwesenheit einrichten, wenn möglich): FinanzOnline – Steuerberater/Bilanzbuchhalter erhält eine Vollmacht (§ 83 BAO) und hinterlegt sie selbst in FinanzOnline; Privatpersonen (z. B. Partner) können mit schriftlicher Vollmacht beim Finanzamt handeln, eigene FinanzOnline-Zugänge für Dritte sind für Einzelunternehmer nur eingeschränkt möglich (Details per web_search auf bmf.gv.at prüfen). USP/ID Austria: elektronische Vollmacht über die Vollmachtenverwaltung auf usp.gv.at bzw. oesterreich.gv.at prüfen. SVS: schriftliche Vollmacht (Formular auf svs.at suchen) für Anträge, Meldungen und Auskünfte zum Beitragskonto. Bank: Kontovollmacht/Zeichnungsberechtigung direkt bei der Bank (eigene Formulare). (4) Schwere Erkrankung mit möglichem Verlust der Entscheidungsfähigkeit: Vorsorgevollmacht (2. Erwachsenenschutz-Gesetz) bei Notar, Rechtsanwalt oder Erwachsenenschutzverein errichten und im Österreichischen Zentralen Vertretungsverzeichnis (ÖZVV) registrieren lassen; sie wird erst mit Eintritt und Registrierung des Vorsorgefalls wirksam und kann ausdrücklich auch die Fortführung bzw. Abwicklung des Unternehmens umfassen. Ohne Vorsorgevollmacht kommt nur eine gewählte, gesetzliche oder gerichtliche Erwachsenenvertretung in Frage (langsamer, eingeschränkter). Kosten der Vorsorgevollmacht bei Notar/Anwalt: kein amtlicher Tarif, Größenordnung einige hundert Euro (Schätzung; per web_search auf justiz.gv.at/oesterreich.gv.at bzw. notar.at verifizieren). (5) Prokura (§§ 48 ff UGB) ist NUR für im Firmenbuch eingetragene Unternehmer (e.U.) möglich und muss ins Firmenbuch eingetragen werden (Antrag beglaubigt, Gerichtsgebühr; Dauer Erfahrungswert 1–3 Wochen, Schätzung). Ohne Firmenbucheintragung: Handlungsvollmacht bzw. allgemeine Vollmacht (ABGB) schriftlich erteilen. (6) Kunden und Verträge: laufende Aufträge auflisten; Kunden früh und schriftlich informieren (voraussichtliche Dauer, Ansprechperson/Vertretung, neue Termine). Krankheit befreit nicht automatisch von Liefer-/Leistungsfristen: bei Verzug drohen Rücktritt bzw. Schadenersatz (§§ 918 ff ABGB), höhere Gewalt hilft nur, wenn der Vertrag sie für Krankheit vorsieht – Verträge und AGB prüfen, einvernehmliche Terminverschiebung schriftlich festhalten; bei hohen Beträgen Rechtsberatung (WKO-Rechtsservice) empfehlen. Laufende Fixkosten (Miete, Leasing, Abos) prüfen: Stundung, Pausierung, Kündigungsfristen. (7) Versicherungen: Prüfen, ob eine Betriebsunterbrechungsversicherung (bei Einzelunternehmern meist als Krankheits-/Personen-BU über die Person des Inhabers) oder private Krankentaggeld-/Unfallversicherung besteht; Leistungsfall sofort beim Versicherer melden, Karenzfristen (oft 7–42 Tage, je Vertrag; Schätzung) und Meldefristen laut Polizze einhalten. (8) Erreichbarkeit: Abwesenheitsnotiz, Post- und Databox/FinanzOnline-Postfach (Zustellungen gelten auch während Krankheit als zugestellt!) – eine Person bestimmen, die Behördenpost liest; Fristen der UVA, SVS-Vorschreibung und Steuervorauszahlungen weiterhin einhalten (Schritt 3). Für den Zeitplan festhalten: Vollmachten vor Abwesenheitsbeginn, Kundeninformation (sofort), Meldung an Privatversicherung (laut Polizze), ggf. Prokura-Eintragung, Vorsorgevollmacht (Registrierung ÖZVV), regelmäßige Postkontrolle.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_wiederaufnahme",
+          "when": "Die Rückkehr ist geplant bzw. absehbar und die Person will die Wiederaufnahme jetzt vorbereiten"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Rückkehr ist noch nicht absehbar, die Abwesenheit ist aber abgesichert und organisiert (Wiederaufnahme wird später erledigt)"
+        },
+        {
+          "to": "s4_abbruch_keine_rueckkehr",
+          "when": "Im Gespräch zeigt sich, dass die Person voraussichtlich dauerhaft nicht zurückkehren kann"
+        }
+      ]
+    },
+    "s4_wiederaufnahme": {
+      "title": "Rückkehr: Gewerbe wieder aufnehmen, SVS und Leistungen beenden",
+      "instructions": "Gilt für die Rückkehr nach der Auszeit. (1) Wiederaufnahme eines ruhend gemeldeten Gewerbes: Anzeige der Wiederaufnahme ('Wiederbetriebsmeldung') binnen 3 Wochen ab Wiederaufnahme an die Landeskammer der gewerblichen Wirtschaft (WKO, zuständige Fachorganisation bzw. WKO-Service) – § 93 Abs 1 GewO. Formular/Online-Formular auf wko.at suchen (web_search 'Wiederaufnahme Gewerbe wko'), kostenlos (Annahme; prüfen). SONDERFALL (§ 93 Abs 2–5 GewO): Versicherungsvermittler, Immobilientreuhänder, Baugewerbe (§ 94 Z 5) und gewerbliche Vermögensberater zeigen Ruhen und Wiederaufnahme bei der Gewerbebehörde an, und zwar VORHER – eine nachträgliche Anzeige ist unzulässig und unwirksam; während des eingetragenen Ruhens ist die Ausübung verboten. Bei diesen Gewerben also die Wiederaufnahme vor dem ersten Arbeitstag anzeigen (und Berufshaftpflicht wieder aktivieren). Verstöße sind nach § 366 Abs 1 Z 1 GewO strafbar. (2) SVS: Mit der Wiederaufnahme beginnt die GSVG-Pflichtversicherung wieder. Nach § 6 GSVG beginnt sie bei rechtzeitiger Meldung mit dem Ersten des Kalendermonats, in dem die Tätigkeit wieder aufgenommen wird (Wortlaut zum Ruhen im RIS bzw. auf svs.at verifizieren). Die Meldung an die SVS ist binnen 1 Monat zu erstatten (§ 18 Abs 1 GSVG); bei Gewerbetreibenden wird die Wiederbetriebsmeldung in der Praxis von der WKO an die SVS übermittelt (Annahme – trotzdem SVS-Bestätigung abwarten bzw. in meineSVS prüfen). Neue Selbständige (ohne Gewerbe) melden die Wiederaufnahme selbst binnen 1 Monat an die SVS (meineSVS/Formular 'Versicherungserklärung'); bei verspäteter Meldung droht ein Beitragszuschlag (Höhe auf svs.at prüfen). Sonderfall Mutterschaft (§ 6 GSVG): Wurde das Ruhen ab Mutterschaft gemeldet und Wochengeld bezogen, kann die Pflichtversicherung frühestens vier Kalendermonate nach ihrem Ende wieder beginnen – Wortlaut und Auswirkung auf svs.at prüfen. Wartezeit: SVS-Versicherungsbestätigung und neue Vorschreibung kommen nach der Meldung, Erfahrungswert 2–6 Wochen (Schätzung); die erste Vorschreibung kommt quartalsweise (Fälligkeit jeweils Ende des 2. Quartalsmonats). (3) Ende der Leistungen: Krankengeld/Unterstützungsleistung – Ende der Arbeitsunfähigkeit (Gesundmeldung, Datum laut Arzt) der SVS sofort melden (selbst melden über meineSVS, Post oder Landesstelle – nicht auf eine Übermittlung durch den Arzt verlassen; laut WKO ist das Ende der Arbeitsunfähigkeit unverzüglich zu melden); Leistungen über das Ende hinaus wären zurückzuzahlen. Für Selbständige gibt es KEINE Wiedereingliederungsteilzeit/Wiedereingliederungsgeld (gilt nur für Dienstnehmer im ASVG; Stand Recherche, per web_search auf svs.at verifizieren). Wochengeld endet automatisch mit Ende der Schutzfrist; KBG endet mit dem gewählten Bezugsende – vorzeitiges Beenden nur durch Änderung bei der auszahlenden Stelle. (4) Registrierkasse: Wurde die Signaturerstellungseinheit/Registrierkasse während der Auszeit außer Betrieb genommen und in FinanzOnline gemeldet, die Wiederinbetriebnahme ebenfalls über FinanzOnline melden und den Beleg bzw. Startbeleg nach Registrierkassensicherheitsverordnung prüfen (bmf.gv.at, Frist 1 Woche laut RKSV – verifizieren). Wurde die Kasse nur nicht benutzt, ist meist nur der fehlende Monatsbeleg nachzuholen (bmf.gv.at prüfen). (5) Berufshaftpflicht, Betriebsversicherungen, Webshop, Website-Hinweis, Kundenmitteilung 'wieder erreichbar'. (6) Ein bestellter Geschäftsführer, der nur für die Abwesenheit tätig war: Ausscheiden der Gewerbebehörde anzeigen (Schritt s4_geschaeftsfuehrer). Für den Zeitplan festhalten: Tag der Wiederaufnahme (= neuer Bezugstag), Wiederbetriebsmeldung bis Wiederaufnahme + 3 Wochen (bzw. vorher bei § 93 Abs 2–5), SVS-Meldung bis + 1 Monat, Gesundmeldung sofort, erwartete SVS-Bestätigung (Schätzung 2–6 Wochen), Registrierkasse.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_anpassen",
+          "when": "Immer weiter zum Anpassen von Vorauszahlungen, Beitragsgrundlage und Zuverdienst"
+        }
+      ]
+    },
+    "s4_anpassen": {
+      "title": "Nach der Rückkehr: Beiträge, Steuer und Zuverdienst wieder anpassen",
+      "instructions": "(1) SVS-Beitragsgrundlage: Wurde die vorläufige Beitragsgrundlage in Schritt 3 herabgesetzt, mit der Rückkehr die erwarteten Einkünfte neu einschätzen und bei Bedarf eine Erhöhung beantragen (meineSVS), um hohe Nachzahlungen nach dem Einkommensteuerbescheid zu vermeiden (endgültige Beitragsgrundlage wird ohnehin nachbemessen). Mit run_js die voraussichtliche Nachzahlung grob schätzen, wenn Zahlen vorliegen. Ratenvereinbarungen/Stundungen aus der Auszeit weiter bedienen. (2) Einkommensteuer-Vorauszahlungen: Wurden sie herabgesetzt, prüfen, ob sie wieder erhöht werden sollten (Antrag auf Anpassung über FinanzOnline; Herabsetzungsanträge für das laufende Jahr bis 30.9., § 45 Abs 4 EStG); andernfalls mit der Nachzahlung nach der Veranlagung rechnen und Anspruchszinsen (§ 205 BAO) beachten. Steuerlich: Wochengeld und Kinderbetreuungsgeld sind steuerfrei (§ 3 Abs 1 Z 4 lit a bzw. Z 5 lit b EStG – verifizieren), SVS-Krankengeld bei Selbständigen ist nach Schritt 3 zu behandeln (Angaben dort übernehmen, nicht neu bewerten). (3) Umsatzsteuer: UVA-Pflicht laut Schritt 3 wieder aufnehmen; Kleinunternehmergrenze für das Jahr mit Auszeit neu einschätzen. (4) KBG-Zuverdienst: Bezieht die Person noch Kinderbetreuungsgeld und arbeitet wieder, die Zuverdienstgrenze (Pauschal-Variante: individuelle 60%-Grenze oder Pauschalgrenze; einkommensabhängige Variante: niedrigere absolute Grenze) für das Kalenderjahr prüfen – Werte 2026/2027 per web_search auf oesterreich.gv.at bzw. bundeskanzleramt.gv.at verifizieren, nicht aus dem Gedächtnis nennen. Bei Selbständigen zählen die Einkünfte laut Einkommensteuerbescheid zuzüglich der im Kalenderjahr vorgeschriebenen SV-Beiträge (Hinzurechnung) – Berechnungsweise verifizieren; eine Abgrenzungserklärung kann Einkünfte außerhalb des Bezugszeitraums ausnehmen. Überschreitung führt zur Rückforderung (des übersteigenden Betrags) – mit run_js grob prüfen, wenn die Person Zahlen nennt. (5) Mitarbeiter, die als Vertretung eingestellt wurden: Kündigungsfristen, ggf. befristete Verträge; Subunternehmerverträge beenden. (6) WKO-Grundumlage: läuft laut Schritt 3 weiter bzw. wieder an (dort übernehmen). Für den Zeitplan festhalten: Antrag auf Anpassung der Beitragsgrundlage (sofort, optional), Vorauszahlungs-Antrag (Frist 30.9. für Herabsetzung), Zuverdienstgrenze KBG (Kalenderjahr, Prüfung erst mit Steuerbescheid – Rückforderung kann Jahre später kommen), Fälligkeiten SVS (Quartal) und ESt-Vorauszahlungen (15.2., 15.5., 15.8., 15.11.).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_abbruch_keine_rueckkehr": {
+      "title": "Abbruch: Dauerhafte Rückkehr nicht möglich",
+      "instructions": "Recherchiere nur, wenn ein Betrag oder eine Frist unbedingt genannt werden muss. Gib die Antwort auf Deutsch. Erkläre einfühlsam, dass dieser Leitfaden auf eine Auszeit mit Rückkehr ausgelegt ist und die dauerhafte Aufgabe ein eigener Anwendungsfall ist. Fasse zusammen, was aus den bisherigen Schritten bereits erledigt bzw. beantragt ist (Leistungen laufen weiter, solange die Voraussetzungen bestehen; Krankengeld-Anspruch nach Ende der Pflichtversicherung bei der SVS klären, bevor das Gewerbe zurückgelegt wird!). Zeige die Optionen: (1) Erwerbsunfähigkeitspension der SVS (§ 133 GSVG): erwerbsunfähig ist, wer wegen Krankheit/Gebrechen außerstande ist, einem regelmäßigen Erwerb nachzugehen; ab 50 gilt ein Tätigkeitsschutz (wenn die persönliche Arbeitsleistung zur Aufrechterhaltung des Betriebs notwendig war, die Tätigkeit mindestens 60 Kalendermonate ausgeübt wurde und in den letzten 15 Jahren mindestens 90 Pflichtversicherungsmonate vorliegen; § 133 Abs 2), ab 60 ein erweiterter Tätigkeitsschutz (§ 133 Abs 3: 120 der letzten 180 Monate in der selbständigen Tätigkeit). Antrag bei der SVS (Pensionsantrag), Wartezeit und Verfahren (ärztliche Begutachtung) auf svs.at prüfen; Dauer Erfahrungswert mehrere Monate (Schätzung). Vorrangig prüft die SVS Rehabilitation (medizinisch/beruflich) und ggf. Rehabilitationsgeld bzw. Umschulung – Anspruchsvoraussetzungen auf svs.at prüfen. Für die Pension ist i. d. R. die Aufgabe der Erwerbstätigkeit Voraussetzung (verifizieren). (2) Betriebsaufgabe: Gewerbe zurücklegen bei der Gewerbebehörde (über USP/GISA; § 86 GewO), Ende der SVS-Pflichtversicherung (Monatsende) und Meldung an die SVS binnen 1 Monat (§ 18 GSVG), Mitteilung an das Finanzamt binnen 1 Monat (§ 120 BAO), Registrierkasse abmelden, Mitarbeiter kündigen, Betriebsaufgabegewinn (§ 24 EStG; Begünstigungen wie Hälftesteuersatz § 37 EStG bei Erwerbsunfähigkeit möglich – mit Steuerberatung klären). (3) Verkauf, Verpachtung oder Übergabe an Nachfolger (WKO-Nachfolgebörse) statt Aufgabe prüfen. (4) Bei Verlust der Entscheidungsfähigkeit: Vorsorgevollmacht bzw. Erwachsenenvertretung (siehe Vertretungsschritt). Empfehle Beratung durch SVS, WKO (Betriebsnachfolge/Aufgabe) und Steuerberatung. Behaupte nicht, dass etwas abgeschlossen ist; liste offene Bescheide/Auszahlungen. Schließe mit dem Hinweis, dass dies keine Rechts-, Steuer- oder Sozialversicherungsberatung ersetzt.",
+      "tools": [],
+      "max_turns": 2,
+      "next": []
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Schritten 0 bis 4 festgehaltenen Wartezeiten, Fristen, Leistungszeiträume und Freigabe-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Tag 0 = Beginn der Auszeit (bei Krankheit/Unfall: erster Tag der Arbeitsunfähigkeit laut Arzt; bei Mutterschaft: Beginn der Schutzfrist bzw. voraussichtlicher Geburtstermin minus 8 Wochen, Geburtstermin zusätzlich als eigener Bezugspunkt; bei Pflege/geplanter Auszeit: letzter Arbeitstag). Sind Daten bekannt, echte Kalenderdaten ausrechnen (Fristende an Wochenende/Feiertag → nächster Werktag), sonst relative Angaben. Typische Einträge (nur übernehmen, was in den Schritten für diese Person festgehalten wurde, und Werte/Fristen genau so wie dort angegeben): Vorbereitung (ID Austria, Vollmachten, Vorsorgevollmacht, Kundeninformation, ggf. Anzeige gewerberechtlicher Geschäftsführer bzw. bei § 95-Gewerben Genehmigung abwarten); Arbeitsunfähigkeitsmeldung an die SVS (Frist aus Schritt 1); Krankengeld ab Tag 4 (bzw. rückwirkend ab Tag 1 bei längerer Arbeitsunfähigkeit, wie in Schritt 1 festgehalten); Unterstützungsleistung ab Tag 43 (rückwirkend laut Schritt 1), Höchstdauern; Wochengeld ab 8 Wochen vor dem errechneten Geburtstermin bis 8 (bzw. 12) Wochen danach, Antrag und Bestätigungen; KBG-Antrag (rückwirkend nur begrenzt, laut Schritt 2) und Bezugsende; Pflege-Leistungen; Ruhendmeldung binnen 3 Wochen ab Einstellung (bzw. VORHER bei § 93 Abs 2–5 GewO), Ende der Pflichtversicherung mit Monatsende laut Schritt 3; Antrag Herabsetzung Beitragsgrundlage; Herabsetzung ESt-Vorauszahlungen bis 30.9.; laufende UVA/SVS-Quartalsfälligkeiten/Vorauszahlungstermine (15.2., 15.5., 15.8., 15.11.); Rückkehrdatum; Wiederbetriebsmeldung binnen 3 Wochen ab Wiederaufnahme; SVS-Meldung binnen 1 Monat; Gesundmeldung sofort; Registrierkasse; Anpassung Beitragsgrundlage/Vorauszahlungen; KBG-Zuverdienstprüfung erst mit Steuerbescheid (oft 1–2 Jahre später). Ordne jeden Eintrag einer Art zu: Aktion der Person / Wartezeit (Spanne mit Quelle oder 'Schätzung') / gesetzliche Frist / Leistungszeitraum / Freigabe ('darf wieder arbeiten ab'). Kennzeichne parallele Spuren: Leistungsanträge bei der SVS, Gewerbe-Ruhen bzw. Geschäftsführer, Steuer/Finanzamt, Vertretung/Kunden und Privatversicherung laufen unabhängig voneinander. Bestimme den kritischen Pfad: (a) für die finanzielle Absicherung: rechtzeitige Arbeitsunfähigkeits- bzw. Wochengeldmeldung → SVS-Bescheid/Auszahlung; (b) für den Weiterbetrieb in § 95-Gewerben: Genehmigung des Geschäftsführers; (c) für die Rückkehr: Gesundmeldung/Ende Leistungsbezug → Wiederaufnahme → Wiederbetriebsmeldung (bei § 93 Abs 2–5 VOR dem ersten Arbeitstag). Weise auf Wechselwirkungen hin, die in den Schritten festgehalten wurden (z. B. Ruhendmeldung beendet die Pflichtversicherung – Auswirkung auf laufende Leistungen laut Schritt 3; Arbeiten während Krankengeld/Wochengeld nicht erlaubt). Markiere den Status jedes Eintrags: 'erledigt', 'jetzt zu tun', 'wartet auf SVS/Behörde (offen)', 'wiederkehrend', 'nur falls zutreffend'. Lege für jede Wartezeit fest, was sie auslöst und ab wann nachgefragt werden soll (Faustregel: wenn die obere Spanne überschritten ist; bei der SVS über meineSVS oder telefonisch).",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, zusammengeführt aus allen Schritten (0–4). Behaupte NICHT, alles sei erledigt: Während einer Auszeit sind typischerweise SVS-Bescheide und Auszahlungen (Krankengeld, Unterstützungsleistung, Wochengeld, KBG), Bestätigungen der Ruhend- bzw. Wiederbetriebsmeldung, Bescheide über Vorauszahlungen bzw. Beitragsgrundlage und ggf. eine Geschäftsführer-Genehmigung noch offen. Formuliere z. B.: 'Ihre Auszeit ist organisiert: [Leistungen] sind beantragt, [Betrieb ruht ab … / läuft durch … weiter], Rückkehr geplant ab …. Noch offen sind: …'. Aufbau: 1) Kurzfazit: Grund der Auszeit, Versicherungsstatus (GSVG/Neue Selbständige/Ausnahme), welche Leistungen zustehen bzw. beantragt sind (mit Betrag pro Tag, sofern in den Schritten verifiziert, sonst 'Betrag offen'), ob das Gewerbe ruht oder der Betrieb weiterläuft (Geschäftsführer/Vertretung), geplantes Rückkehrdatum. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt (Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art, erwartete Dauer mit Spanne und Quelle oder 'Schätzung', Status). Danach zwei, drei Sätze zu parallelen Spuren, kritischem Pfad und was bei Verzögerung zu tun ist. 3) Personalisierte Checkliste: jede Aufgabe mit Stelle/Portal (svs.at/meineSVS, usp.gv.at, FinanzOnline, WKO, Gewerbebehörde, Notar, Bank, Versicherer), Unterlagen, Kosten (falls bekannt) und Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen (z. B. 'kein Geschäftsführer nötig, da freies Gewerbe'). 4) Was die Person während der Auszeit darf und nicht darf (eigene Tätigkeit bei Krankengeld/Wochengeld; KBG-Zuverdienstgrenze; Ausübungsverbot bei eingetragenem Ruhen). 5) Rückkehr-Checkliste (Gesundmeldung, Wiederbetriebsmeldung, SVS-Meldung, Registrierkasse, Anpassung Beiträge/Vorauszahlungen, Kunden). 6) Noch offen: alle ausstehenden Bescheide/Auszahlungen mit erwartetem Eingang und nächstem Schritt. 7) Annahmen: jede fehlende Angabe und was angenommen wurde. 8) Unsicherheiten: nicht verifizierte Beträge (Tagessätze, Zuverdienstgrenzen, Mindestbeitragsgrundlagen 2027), nur geschätzte Wartezeiten, offene Rechtsfragen (z. B. Weiterbetrieb durch Dritte während Leistungsbezug); Empfehlung, wann SVS-Beratung, WKO-Service oder Steuerberatung hinzugezogen werden sollte. 9) Falls in Betracht: Hinweis auf den eigenen Anwendungsfall Betriebsaufgabe/Erwerbsunfähigkeitspension. 10) Quellen-Links (offizielle Seiten: svs.at, usp.gv.at, wko.at, oesterreich.gv.at, bmf.gv.at, ris.bka.gv.at, justiz.gv.at). Schließe mit dem Hinweis, dass dies keine Rechts-, Steuer- oder Sozialversicherungsberatung ersetzt.",
+      "tools": [],
+      "max_turns": 1,
+      "next": []
+    }
+  }
+}
