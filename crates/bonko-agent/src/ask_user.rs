@@ -47,9 +47,6 @@ impl AskUser {
         if question.is_empty() {
             return Err(AskError::Empty);
         }
-        if !confirm && looks_like_bundled_questions(question) {
-            return Err(AskError::TooManyQuestions);
-        }
         let docs: Vec<String> = documents
             .into_iter()
             .map(|d| d.trim().to_owned())
@@ -115,15 +112,8 @@ pub enum AskError {
     /// The question is blank.
     #[error("the question is empty")]
     Empty,
-    /// The model bundled multiple separate questions instead of asking step by step.
-    #[error(
-        "too many questions in one `ask_user` call: ask ONLY the first single missing question now \
-         (1–2 short sentences, no numbered multi-question list; use (a), (b), (c) if offering \
-         choices); you will ask the next question after the user answers"
-    )]
-    TooManyQuestions,
     /// The run already asked a question; it pauses after this turn.
-    #[error("a question is already pending; wait for the user's answer before asking more")]
+    #[error("a question is already pending; ask everything you need in one question")]
     AlreadyAsked,
     /// A final step gives the answer; questions belong to earlier steps.
     #[error("this is a final step: give your answer, and list open questions in it")]
@@ -148,12 +138,14 @@ impl Tool for AskUser {
     type Error = ToolExecutionError;
 
     fn description(&self) -> String {
-        "Ask the user ONE short, focused question (a single fact, choice, or document to upload) \
-         when the current step cannot go on without it. The run pauses after this call and \
-         continues at the same step with their answer, so you can ask the next question in the \
-         next turn. Never bundle multiple questions or numbered questionnaires into one call; \
-         keep it to 1–2 short sentences, and don't ask for what the conversation already says. Set \
-         `confirm` to ask them to approve an action first (such as entering values into a \
+        "Ask the user something only they can answer (a fact, a choice, or a document to upload) \
+         when the current step cannot go on without it. By default, prefer asking ONE simple, \
+         focused question at a time step by step (1–2 short sentences) rather than an all-at-once \
+         questionnaire; the run pauses after each call and continues at the same step with their \
+         answer so you can ask the next question afterward. You may still ask a few closely \
+         related questions together or give longer, detailed advice/context whenever the user \
+         needs it or asks for more detail, and don't ask for what the conversation already says. \
+         Set `confirm` to ask them to approve an action first (such as entering values into a \
          website's form): list exactly what you will do and with which values. Only their explicit \
          approval permits it, at this step."
             .to_owned()
@@ -165,7 +157,7 @@ impl Tool for AskUser {
             "properties": {
                 "question": {
                     "type": "string",
-                    "description": "One single, short question for the user in their language (no bundled multi-question list unless confirm is true)."
+                    "description": "The question for the user, in their language. By default ask one simple question at a time; longer detailed guidance or multiple related questions are still allowed when the user needs or asks for more detail."
                 },
                 "confirm": {
                     "type": "boolean",
@@ -188,61 +180,4 @@ impl Tool for AskUser {
     ) -> Result<String, ToolExecutionError> {
         Ok(self.ask_with_documents(&args.question, args.confirm, args.documents)?)
     }
-}
-
-fn line_without_urls(line: &str) -> String {
-    line.split_whitespace()
-        .filter(|tok| !tok.starts_with("http://") && !tok.starts_with("https://"))
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-fn starts_with_numbered_item(trimmed: &str) -> bool {
-    let digits = trimmed
-        .as_bytes()
-        .iter()
-        .take_while(|b| b.is_ascii_digit())
-        .count();
-    if digits == 0 {
-        return false;
-    }
-    let rest = &trimmed[digits..];
-    let Some(delim) = rest.as_bytes().first() else {
-        return false;
-    };
-    if *delim != b'.' && *delim != b')' {
-        return false;
-    }
-    rest[1..]
-        .chars()
-        .next()
-        .is_some_and(|c| c.is_whitespace())
-}
-
-fn looks_like_bundled_questions(text: &str) -> bool {
-    let mut numbered_lines = 0usize;
-    let mut numbered_question_lines = 0usize;
-    let mut question_lines = 0usize;
-
-    for raw_line in text.lines() {
-        let trimmed = raw_line.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        let cleaned = line_without_urls(trimmed);
-        let has_q = cleaned.contains('?');
-        if has_q {
-            question_lines += 1;
-        }
-        if starts_with_numbered_item(trimmed) {
-            numbered_lines += 1;
-            if has_q {
-                numbered_question_lines += 1;
-            }
-        }
-    }
-
-    numbered_lines >= 3
-        || (numbered_lines >= 2 && numbered_question_lines >= 2)
-        || question_lines >= 3
 }
