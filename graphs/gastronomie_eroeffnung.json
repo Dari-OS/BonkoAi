@@ -1,4 +1,6 @@
 {
+  "title": "Gastronomiebetrieb eröffnen",
+  "description": "Ein Lokal, Café, Imbiss, Bar oder anderen Gastronomiebetrieb eröffnen: Gastgewerbe (reglementiert, Befähigung), Betriebsanlagengenehmigung, Lebensmittelrecht und Hygiene, Allergene, Registrierkasse (RKSV), Gastgarten, Getränkesteuer, Personal.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

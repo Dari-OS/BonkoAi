@@ -1,4 +1,6 @@
 {
+  "title": "Den ersten Mitarbeiter einstellen",
+  "description": "Die erste Mitarbeiterin bzw. den ersten Mitarbeiter einstellen: Dienstgeberkonto und Beitragskontonummer bei der ÖGK, Anmeldung über ELDA, Kollektivvertrag, Dienstvertrag oder Dienstzettel, Lohnverrechnung, Lohnnebenkosten, NeuFöG-Förderung, Arbeitnehmerschutz. Auch für geringfügig Beschäftigte und Lehrlinge.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

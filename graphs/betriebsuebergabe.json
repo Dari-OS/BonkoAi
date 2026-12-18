@@ -1,4 +1,6 @@
 {
+  "title": "Betrieb übergeben oder übernehmen",
+  "description": "Einen Betrieb verkaufen, verschenken, verpachten oder in der Familie übergeben, einen Betrieb übernehmen oder nach einem Todesfall weiterführen: Ablauf, Gewerbe, Steuern, SVS, NeuFöG-Befreiung, Haftung, Mitarbeitende. Für Übergeber und Übernehmer.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

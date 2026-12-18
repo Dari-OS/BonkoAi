@@ -1,4 +1,6 @@
 {
+  "title": "Gewerbe erweitern oder Standort ändern",
+  "description": "Ein bestehendes Gewerbe ausweiten: weiteres Gewerbe anmelden, Standort verlegen, weitere Betriebsstätte eröffnen, gewerberechtliche Geschäftsführung bestellen, Betriebsanlagengenehmigung. Für Betriebe, die schon laufen. Eine bloße Änderung von Name, Wohnadresse oder Bankkonto: aenderung_name_adresse.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

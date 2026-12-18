@@ -1,4 +1,6 @@
 {
+  "title": "Stammdaten ändern: Name, Adresse, Konto",
+  "description": "Wenn sich Name (z. B. durch Heirat), Wohnadresse, Betriebsadresse, Bankkonto, E-Mail oder Telefonnummer ändern: was bei GISA, Finanzamt, SVS, WKO, Firmenbuch und anderen Stellen gemeldet werden muss, mit Fristen.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

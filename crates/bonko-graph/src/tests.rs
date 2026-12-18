@@ -229,3 +229,20 @@ fn resume_continues_a_path() {
         Err(TransitionError::UnknownStep { .. })
     ));
 }
+
+#[test]
+fn title_and_description_are_optional() {
+    let step = r#""steps": { "s": { "title": "Start here", "instructions": "Go." } }"#;
+    let plain = Graph::from_json(&format!(r#"{{ "start": "s", {step} }}"#)).unwrap();
+    assert_eq!(plain.title(), "Start here");
+    assert_eq!(plain.description(), None);
+    let described = Graph::from_json(&format!(
+        r#"{{ "title": "Hiring", "description": "The first employee.", "start": "s", {step} }}"#
+    ))
+    .unwrap();
+    assert_eq!(described.title(), "Hiring");
+    assert_eq!(described.description(), Some("The first employee."));
+    // Written back as read; absent fields stay absent.
+    let json = serde_json::to_value(plain.spec()).unwrap();
+    assert!(json.get("title").is_none() && json.get("description").is_none());
+}

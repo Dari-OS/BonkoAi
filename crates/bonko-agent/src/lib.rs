@@ -35,6 +35,7 @@ pub mod model;
 pub mod next_step;
 pub mod prompt;
 pub mod reenter;
+pub mod router;
 pub mod session;
 pub mod state;
 
@@ -60,6 +61,7 @@ pub use prompt::DEFAULT_PREAMBLE;
 pub use reenter::ReenterStep;
 /// rig's message types, for [`Session::send`] with images.
 pub use rig_core::message;
+pub use router::{GraphRouter, Route, RouteError, RouteRequest, Routed};
 pub use session::{ApproveError, RunItem, RunStream, Session};
 pub use state::{RunState, SharedState};
 

@@ -1,4 +1,6 @@
 {
+  "title": "Geschäfte mit der EU: Umsatzsteuer",
+  "description": "Waren oder Leistungen an Kundschaft in anderen EU-Ländern verkaufen oder dort einkaufen: UID-Nummer, Reverse Charge, Zusammenfassende Meldung, innergemeinschaftliche Lieferungen und Erwerbe, Onlinehandel an Private (OSS), Intrastat, Importe aus Drittländern.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

@@ -6,6 +6,11 @@
 //! answered from the conversation or re-enter the graph at a step the model
 //! picks. See [`protocol`] and the README for the frames.
 //!
+//! A `start` without a graph opens auto mode: a [`GraphRouter`] picks the
+//! graph for each new question, opening it or staying in the current one.
+//! A user with no company saved starts on the founding graph instead,
+//! without routing.
+//!
 //! Documents (text, PDFs, images) are uploaded over HTTP
 //! (`POST /documents`) and attached to a `message` by id; see [`documents`].
 //!
@@ -41,7 +46,11 @@ use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use bonko_agent::bonko_graph::Graph;
-use bonko_agent::{GraphAgentBuilder, RunEvent, RunItem, RunStream, Session};
+use bonko_agent::router::Current;
+use bonko_agent::{
+    GraphAgentBuilder, GraphRouter, Route, RouteError, RouteRequest, Routed, RunEvent, RunItem,
+    RunStream, Session,
+};
 use futures::future::BoxFuture;
 use futures::{FutureExt, SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
@@ -49,9 +58,9 @@ use serde_json::json;
 
 use crate::accounts::{AccountError, Accounts, Login, User};
 use crate::company::{
-    CompanyProfile, UPDATE_COMPANY_PROFILE, UpdateCompanyProfile, render_context,
+    CompanyProfile, Stage, UPDATE_COMPANY_PROFILE, UpdateCompanyProfile, render_context,
 };
-use crate::documents::{Documents, Limits, UploadError, message_with};
+use crate::documents::{Document, Documents, Limits, UploadError, message_with};
 use crate::protocol::{ClientMsg, PROTOCOL_VERSION, ServerMsg, event_frame};
 
 /// Largest frame a client may send.
@@ -98,6 +107,7 @@ pub struct Server {
     graphs: Arc<BTreeMap<String, Graph>>,
     accounts: Accounts,
     creation_graph: Option<Arc<str>>,
+    graph_router: Option<GraphRouter>,
     factory: AgentFactory,
     allowed_origins: Arc<Vec<String>>,
     max_sessions: usize,
@@ -121,6 +131,7 @@ impl Server {
             graphs: Arc::new(graphs),
             accounts,
             creation_graph: None,
+            graph_router: None,
             factory: Arc::new(factory),
             allowed_origins: Arc::default(),
             max_sessions: 8,
@@ -128,6 +139,14 @@ impl Server {
             documents: Documents::default(),
             gmail: None,
         }
+    }
+
+    /// Pick the graph for each new question of a conversation opened in
+    /// auto mode (a `start` without a graph). Without a router, auto mode is
+    /// refused.
+    pub fn graph_router(mut self, router: GraphRouter) -> Self {
+        self.graph_router = Some(router);
+        self
     }
 
     /// Browser origins allowed to open a WebSocket, such as
@@ -334,7 +353,10 @@ pub fn is_loopback_origin(origin: &str) -> bool {
 struct GraphSummary<'a> {
     id: &'a str,
     start: &'a str,
+    /// The graph's title, or else its start step's.
     title: &'a str,
+    /// What the graph is for, if it says.
+    description: Option<&'a str>,
     steps: usize,
     /// Whether this is the graph that founds a company.
     creates_company: bool,
@@ -347,7 +369,8 @@ async fn list_graphs(State(server): State<Server>) -> Json<serde_json::Value> {
         .map(|(id, g)| GraphSummary {
             id,
             start: g.start(),
-            title: g.step(g.start()).map(|s| s.title.as_str()).unwrap_or(""),
+            title: g.title(),
+            description: g.description(),
             steps: g.steps().len(),
             creates_company: server.creation_graph.as_deref() == Some(id.as_str()),
         })
@@ -628,6 +651,8 @@ async fn open_socket(
 
 /// An open conversation.
 struct Open {
+    /// The graph it walks.
+    graph: String,
     session: Session,
     /// Runs the agent's cleanup and removes `files`.
     close: Option<BoxFuture<'static, ()>>,
@@ -635,13 +660,50 @@ struct Open {
     files: PathBuf,
 }
 
+/// The last question the user asked and the answer they got, shown to the
+/// router with the next question.
+struct Exchange {
+    message: String,
+    answer: String,
+}
+
+/// A message waiting for the router.
+struct Pending {
+    text: String,
+    docs: Vec<Document>,
+}
+
+/// What a run number stands for while it lasts.
+enum Running {
+    /// Auto mode: the router decides where the message goes.
+    Routing {
+        route: BoxFuture<'static, Result<Routed, RouteError>>,
+        message: Pending,
+    },
+    /// The agent walks the graph.
+    Run {
+        stream: RunStream,
+        /// The user's text, unless the run answers the agent's question.
+        question: Option<String>,
+    },
+}
+
+/// The next thing a [`Running`] produced.
+enum Progress {
+    Run(Option<RunItem>),
+    Routed(Result<Routed, RouteError>),
+}
+
 /// One WebSocket connection's state.
 struct Connection {
     server: Server,
     user: User,
     open: Option<Open>,
-    run: Option<(u64, RunStream)>,
+    run: Option<(u64, Running)>,
     runs: u64,
+    /// Auto mode: the router picks the graph for every new question.
+    auto: bool,
+    last: Option<Exchange>,
 }
 
 /// What the connection should do after handling a client frame.
@@ -649,6 +711,10 @@ enum Flow {
     Continue,
     Close,
 }
+
+/// Longest part of an earlier answer that a newly chosen graph is shown,
+/// in characters.
+const MAX_EARLIER_ANSWER: usize = 1500;
 
 impl Connection {
     fn new(server: Server, user: User) -> Self {
@@ -658,6 +724,8 @@ impl Connection {
             open: None,
             run: None,
             runs: 0,
+            auto: false,
+            last: None,
         }
     }
 
@@ -676,7 +744,10 @@ impl Connection {
                     Some(Ok(Message::Close(_))) | Some(Err(_)) | None => break,
                     Some(Ok(_)) => Vec::new(),
                 },
-                (run, item) = next_item(&mut self.run) => self.on_run_item(run, item),
+                (run, progress) = next_progress(&mut self.run) => match progress {
+                    Progress::Run(item) => self.on_run_item(run, item),
+                    Progress::Routed(result) => self.on_routed(run, result),
+                },
                 _ = ping.tick() => {
                     if tx.send(Message::Ping(Default::default())).await.is_err() {
                         break;
@@ -713,14 +784,14 @@ impl Connection {
             Err(e) => return vec![json(&ServerMsg::error("bad_message", e.to_string()))],
         };
         let reply = match msg {
-            ClientMsg::Start { graph } => self.start(&graph),
+            ClientMsg::Start { graph } => self.start(graph.as_deref()),
             ClientMsg::Message {
                 text,
                 documents,
                 approve,
             } => self.message(text, &documents, approve),
             ClientMsg::Cancel {} => match self.run.take() {
-                Some((run, _stream)) => ServerMsg::RunFailed {
+                Some((run, _running)) => ServerMsg::RunFailed {
                     run,
                     code: "cancelled",
                     message: "the client cancelled the run".to_owned(),
@@ -731,22 +802,94 @@ impl Connection {
         vec![json(&reply)]
     }
 
-    fn start(&mut self, graph_id: &str) -> ServerMsg {
+    /// Open a conversation on `graph_id`, or in auto mode without one.
+    fn start(&mut self, graph_id: Option<&str>) -> ServerMsg {
         if self.run.is_some() {
             return ServerMsg::error("busy", "a run is in progress; cancel it first");
         }
+        let auto = graph_id.is_none();
+        if auto && self.server.graph_router.is_none() {
+            return ServerMsg::error(
+                "auto_unavailable",
+                "this server picks no graphs; send `start` with a graph",
+            );
+        }
+        let company = self.company();
+        let graph_id = match graph_id {
+            Some(id) => Some(id.to_owned()),
+            // The founding of the company is not routed: a user with none
+            // starts there.
+            None if company.is_empty() => self.server.creation_graph.as_deref().map(str::to_owned),
+            None => None,
+        };
+        match &graph_id {
+            Some(id) => {
+                if let Err((code, message)) = self.open_graph(id) {
+                    return ServerMsg::error(code, message);
+                }
+            }
+            None => {
+                if let Some(close) = self.open.take().and_then(|o| o.close) {
+                    tokio::spawn(close);
+                }
+            }
+        }
+        self.auto = auto;
+        self.last = None;
+        let spec = graph_id
+            .as_ref()
+            .and_then(|id| self.server.graphs.get(id))
+            .map(|g| g.spec().clone());
+        ServerMsg::Ready {
+            graph: graph_id,
+            spec,
+            auto,
+            protocol: PROTOCOL_VERSION,
+            company,
+        }
+    }
+
+    /// The user's company profile; empty if it cannot be read.
+    fn company(&self) -> CompanyProfile {
+        match self.server.accounts.company(self.user.id) {
+            Ok(company) => company,
+            Err(e) => {
+                tracing::warn!("reading {}'s company: {e}", self.user.username);
+                CompanyProfile::default()
+            }
+        }
+    }
+
+    /// Graphs the router may not choose: the founding graph, once the
+    /// company exists.
+    fn excluded(&self) -> Vec<String> {
+        let founded = matches!(
+            self.company().stage,
+            Some(Stage::Active | Stage::Dormant | Stage::Closed)
+        );
+        match &self.server.creation_graph {
+            Some(id) if founded => vec![id.to_string()],
+            _ => Vec::new(),
+        }
+    }
+
+    /// Open a new conversation on `graph_id`, closing the earlier one.
+    fn open_graph(&mut self, graph_id: &str) -> Result<(), (&'static str, String)> {
         let Some(graph) = self.server.graphs.get(graph_id) else {
             let known: Vec<&str> = self.server.graphs.keys().map(String::as_str).collect();
-            return ServerMsg::error(
+            return Err((
                 "unknown_graph",
                 format!("no graph `{graph_id}`; graphs: {}", known.join(", ")),
-            );
+            ));
         };
         let files =
             std::env::temp_dir().join(format!("bonko-files-{}", uuid::Uuid::new_v4().simple()));
         if let Err(e) = std::fs::create_dir_all(&files) {
             tracing::error!("creating {}: {e}", files.display());
-            return ServerMsg::error("agent_unavailable", "could not create the file folder");
+            return Err((
+                "agent_unavailable",
+                "could not create the file folder".to_owned(),
+            ));
         }
         let env = ConversationEnv {
             files: files.clone(),
@@ -756,7 +899,7 @@ impl Connection {
             Err(e) => {
                 let _ = std::fs::remove_dir_all(&files);
                 tracing::error!("building the agent for {graph_id}: {e:#}");
-                return ServerMsg::error("agent_unavailable", format!("{e:#}"));
+                return Err(("agent_unavailable", format!("{e:#}")));
             }
         };
         let dir = files.clone();
@@ -777,14 +920,7 @@ impl Connection {
                     tokio::spawn(close);
                 }
                 tracing::error!("building the agent for {graph_id}: {e}");
-                return ServerMsg::error("agent_unavailable", e.to_string());
-            }
-        };
-        let company = match self.server.accounts.company(self.user.id) {
-            Ok(company) => company,
-            Err(e) => {
-                tracing::warn!("reading {}'s company: {e}", self.user.username);
-                CompanyProfile::default()
+                return Err(("agent_unavailable", e.to_string()));
             }
         };
         // The earlier conversation's cleanup runs in the background.
@@ -792,16 +928,12 @@ impl Connection {
             tokio::spawn(close);
         }
         self.open = Some(Open {
+            graph: graph_id.to_owned(),
             session: agent.session(),
             close,
             files,
         });
-        ServerMsg::Ready {
-            graph: graph_id.to_owned(),
-            spec: graph.spec().clone(),
-            protocol: PROTOCOL_VERSION,
-            company,
-        }
+        Ok(())
     }
 
     /// `agent` with the user's company profile shown before every model
@@ -830,11 +962,11 @@ impl Connection {
     }
 
     fn message(&mut self, text: String, documents: &[String], approve: bool) -> ServerMsg {
-        let Some(open) = &self.open else {
-            return ServerMsg::error("not_started", "send `start` with a graph first");
-        };
         if self.run.is_some() {
             return ServerMsg::error("busy", "a run is in progress; wait for it or cancel it");
+        }
+        if self.open.is_none() && !self.auto {
+            return ServerMsg::error("not_started", "send `start` first");
         }
         if text.trim().is_empty() {
             return ServerMsg::error("bad_message", "the message is empty");
@@ -847,6 +979,26 @@ impl Connection {
                     format!("no document `{id}`; it may have expired, upload it again"),
                 );
             }
+        };
+        // In auto mode every new question is routed; an answer to the
+        // agent's question, and the first message of a conversation the
+        // server opened (the founding), go to the open conversation.
+        let routed = self.auto
+            && self
+                .open
+                .as_ref()
+                .is_none_or(|open| open.session.is_follow_up());
+        if routed {
+            if approve {
+                return ServerMsg::error(
+                    "nothing_to_approve",
+                    "the agent is not waiting for a confirmation; send the message without `approve`",
+                );
+            }
+            return self.route(text, docs);
+        }
+        let Some(open) = &self.open else {
+            return ServerMsg::error("not_started", "send `start` first");
         };
         let pending = open.session.pending_question();
         if approve && !pending.as_ref().is_some_and(|q| q.confirm) {
@@ -872,12 +1024,157 @@ impl Connection {
             open.session.send(prompt)
         };
         self.runs += 1;
-        self.run = Some((self.runs, stream));
+        self.run = Some((
+            self.runs,
+            Running::Run {
+                stream,
+                question: (!answer).then_some(text),
+            },
+        ));
         ServerMsg::RunStarted {
             run: self.runs,
             follow_up,
             answer,
         }
+    }
+
+    /// Start a run that first asks the router where `text` goes.
+    fn route(&mut self, text: String, docs: Vec<Document>) -> ServerMsg {
+        let Some(router) = self.server.graph_router.clone() else {
+            return ServerMsg::error("auto_unavailable", "this server picks no graphs");
+        };
+        let names: Vec<String> = docs.iter().map(|d| d.name.clone()).collect();
+        let exclude = self.excluded();
+        let graph = self.open.as_ref().map(|o| o.graph.clone());
+        let last = self
+            .last
+            .as_ref()
+            .map(|e| (e.message.clone(), e.answer.clone()));
+        let message = text.clone();
+        let route = async move {
+            let exclude: Vec<&str> = exclude.iter().map(String::as_str).collect();
+            let current = last.as_ref().map(|(message, answer)| Current {
+                graph: graph.as_deref(),
+                message,
+                answer,
+            });
+            router
+                .route(&RouteRequest {
+                    message: &message,
+                    documents: &names,
+                    current,
+                    exclude: &exclude,
+                })
+                .await
+        }
+        .boxed();
+        let follow_up = self.open.is_some();
+        self.runs += 1;
+        self.run = Some((
+            self.runs,
+            Running::Routing {
+                route,
+                message: Pending { text, docs },
+            },
+        ));
+        ServerMsg::RunStarted {
+            run: self.runs,
+            follow_up,
+            answer: false,
+        }
+    }
+
+    /// The router decided where run `run`'s message goes.
+    fn on_routed(&mut self, run: u64, result: Result<Routed, RouteError>) -> Vec<String> {
+        let Some((_, Running::Routing { message, .. })) = self.run.take() else {
+            return Vec::new();
+        };
+        let routed = match result {
+            Ok(routed) => routed,
+            Err(e) => {
+                tracing::warn!("routing run {run}: {e}");
+                return vec![json(&ServerMsg::RunFailed {
+                    run,
+                    code: "routing",
+                    message: e.to_string(),
+                })];
+            }
+        };
+        match routed.route {
+            Route::Reply { text } => {
+                self.last = Some(Exchange {
+                    message: message.text,
+                    answer: text.clone(),
+                });
+                vec![json(&ServerMsg::RunFinished {
+                    run,
+                    answer: text,
+                    path: self
+                        .open
+                        .as_ref()
+                        .map(|o| o.session.path())
+                        .unwrap_or_default(),
+                    reentered: None,
+                    usage: serde_json::to_value(routed.usage).unwrap_or_default(),
+                })]
+            }
+            Route::Stay => self.send_routed(run, message, false),
+            Route::Graph { id, reason } => {
+                if let Err((_, message)) = self.open_graph(&id) {
+                    return vec![json(&ServerMsg::RunFailed {
+                        run,
+                        code: "routing",
+                        message,
+                    })];
+                }
+                let graph = &self.server.graphs[&id];
+                let mut frames = vec![json(&ServerMsg::GraphChosen {
+                    run,
+                    title: graph.title().to_owned(),
+                    spec: graph.spec().clone(),
+                    graph: id,
+                    reason,
+                })];
+                frames.extend(self.send_routed(run, message, true));
+                frames
+            }
+        }
+    }
+
+    /// Send a routed message to the open conversation as run `run`. A
+    /// `fresh` conversation is also shown the last exchange, which may be
+    /// what the message refers to.
+    fn send_routed(&mut self, run: u64, message: Pending, fresh: bool) -> Vec<String> {
+        let Some(open) = &self.open else {
+            return vec![json(&ServerMsg::RunFailed {
+                run,
+                code: "routing",
+                message: "no conversation is open".to_owned(),
+            })];
+        };
+        for doc in &message.docs {
+            if let Err(e) = std::fs::write(open.files.join(&doc.name), doc.file()) {
+                tracing::warn!("writing {} for upload: {e}", doc.name);
+            }
+        }
+        let text = match &self.last {
+            Some(last) if fresh => format!(
+                "(Earlier in this conversation the user wrote:\n{}\n\nand got this answer:\n{}\n\nThat may be what the message below refers to.)\n\n{}",
+                last.message,
+                shorten(&last.answer, MAX_EARLIER_ANSWER),
+                message.text
+            ),
+            _ => message.text.clone(),
+        };
+        let stream = open.session.send(message_with(&text, &message.docs));
+        self.run = Some((
+            run,
+            Running::Run {
+                stream,
+                question: Some(message.text),
+            },
+        ));
+        Vec::new()
     }
 
     fn on_run_item(&mut self, run: u64, item: Option<RunItem>) -> Vec<String> {
@@ -897,9 +1194,24 @@ impl Connection {
                 frames
             }
             Some(RunItem::Done(result)) => {
-                self.run = None;
+                let question = match self.run.take() {
+                    Some((_, Running::Run { question, .. })) => question,
+                    _ => None,
+                };
                 let msg = match &result {
-                    Ok(out) => ServerMsg::finished(run, out),
+                    Ok(out) => {
+                        match (question, &mut self.last) {
+                            (Some(message), _) => {
+                                self.last = Some(Exchange {
+                                    message,
+                                    answer: out.answer.clone(),
+                                })
+                            }
+                            (None, Some(last)) => last.answer = out.answer.clone(),
+                            (None, None) => {}
+                        }
+                        ServerMsg::finished(run, out)
+                    }
                     Err(e) => {
                         tracing::warn!("run {run} failed: {e}");
                         ServerMsg::failed(run, e)
@@ -915,11 +1227,21 @@ impl Connection {
     }
 }
 
-/// The next item of the run in progress; never resolves when there is none.
-async fn next_item(run: &mut Option<(u64, RunStream)>) -> (u64, Option<RunItem>) {
+/// The next progress of the run in progress; never resolves when there is
+/// none.
+async fn next_progress(run: &mut Option<(u64, Running)>) -> (u64, Progress) {
     match run {
-        Some((id, stream)) => (*id, stream.next().await),
+        Some((id, Running::Run { stream, .. })) => (*id, Progress::Run(stream.next().await)),
+        Some((id, Running::Routing { route, .. })) => (*id, Progress::Routed(route.await)),
         None => std::future::pending().await,
+    }
+}
+
+/// `text` cut to `max` characters, marked if cut.
+fn shorten(text: &str, max: usize) -> String {
+    match text.char_indices().nth(max) {
+        Some((at, _)) => format!("{} […]", &text[..at]),
+        None => text.to_owned(),
     }
 }
 

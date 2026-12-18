@@ -313,6 +313,12 @@ fn repository_graphs_are_valid() {
         if path.extension().is_some_and(|e| e == "json") {
             let graph =
                 Graph::from_path(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            // The router picks graphs by their description.
+            assert!(
+                graph.spec().title.is_some() && graph.description().is_some(),
+                "{}: needs a title and a description",
+                path.display()
+            );
             GraphAgent::builder(Scripted::default().model(), graph)
                 .tool(ReadFile::new(".").unwrap())
                 .tool(WebSearch::new(bonko_tools::BraveSearch::new("unused")))
@@ -861,7 +867,11 @@ async fn browser_fills_a_form_only_after_approval() {
     let model = Scripted::new(vec![
         call("o", "browser", json!({ "action": "open", "url": page })),
         call("f1", "browser", fill.clone()),
-        call("c", "ask_user", json!({ "question": "Name = Ada?", "confirm": true })),
+        call(
+            "c",
+            "ask_user",
+            json!({ "question": "Name = Ada?", "confirm": true }),
+        ),
         call("f2", "browser", fill),
         call("r", "browser", json!({ "action": "fields" })),
         call("n", "next_step", json!({ "to": "answer" })),
@@ -884,7 +894,10 @@ async fn browser_fills_a_form_only_after_approval() {
     let session = agent.session();
     session.send("Fill it in.").finish().await.unwrap();
     let history = session.history();
-    assert!(!result_of(&history, "o").contains(REFUSED), "opening needs no approval");
+    assert!(
+        !result_of(&history, "o").contains(REFUSED),
+        "opening needs no approval"
+    );
     assert!(result_of(&history, "f1").contains(REFUSED));
 
     let out = session.approve("ja").unwrap().finish().await.unwrap();
@@ -893,4 +906,128 @@ async fn browser_fills_a_form_only_after_approval() {
     assert!(result_of(&history, "f2").contains("Ada"));
     assert!(result_of(&history, "r").contains("\\\"Ada\\\""));
     browser.close().await;
+}
+
+fn router_graphs() -> Vec<(String, Graph)> {
+    let step = json!({ "s": { "title": "Parental leave", "instructions": "Do it." } });
+    let hiring = json!({
+        "title": "Hire someone",
+        "description": "The first employee: registration, payroll.",
+        "start": "s", "steps": step
+    });
+    let founding = json!({ "title": "Found a business", "start": "s", "steps": step });
+    // No graph title: the start step's title stands in.
+    let leave = json!({ "start": "s", "steps": step });
+    [("hiring", hiring), ("leave", leave), ("founding", founding)]
+        .into_iter()
+        .map(|(id, spec)| (id.to_owned(), Graph::from_json(&spec.to_string()).unwrap()))
+        .collect()
+}
+
+fn submit(choice: &str, message: &str) -> AssistantContent {
+    call(
+        "r",
+        "submit",
+        json!({ "choice": choice, "message": message }),
+    )
+}
+
+fn router(model: &Scripted) -> GraphRouter {
+    let graphs = router_graphs();
+    GraphRouter::new(model.model(), graphs.iter().map(|(id, g)| (id, g)))
+}
+
+#[tokio::test]
+async fn router_picks_a_graph_from_the_offered_ones() {
+    let model = Scripted::new(vec![submit("hiring", "Let's register your employee.")]);
+    let routed = router(&model)
+        .route(&RouteRequest {
+            exclude: &["founding"],
+            ..RouteRequest::new("I want to hire my first employee")
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        routed.route,
+        Route::Graph {
+            id: "hiring".into(),
+            reason: "Let's register your employee.".into()
+        }
+    );
+    let seen = &model.seen()[0];
+    assert_eq!(seen.tools, ["submit"]);
+    let prompt = format!("{:?}", seen.history);
+    // Graphs are shown with title and description; the start step's title
+    // stands in for a missing graph title; excluded graphs are not shown.
+    assert!(
+        prompt.contains("`hiring`: Hire someone. The first employee"),
+        "{prompt}"
+    );
+    assert!(prompt.contains("`leave`: Parental leave"), "{prompt}");
+    assert!(!prompt.contains("`founding`"), "{prompt}");
+    assert!(
+        prompt.contains("I want to hire my first employee"),
+        "{prompt}"
+    );
+}
+
+#[tokio::test]
+async fn router_replies_when_nothing_fits_and_stays_on_follow_ups() {
+    let model = Scripted::new(vec![
+        submit("none", "Hi! I can help with hiring or parental leave."),
+        submit("stay", "More on that."),
+    ]);
+    let router = router(&model);
+    let routed = router.route(&RouteRequest::new("Hello")).await.unwrap();
+    assert_eq!(
+        routed.route,
+        Route::Reply {
+            text: "Hi! I can help with hiring or parental leave.".into()
+        }
+    );
+
+    let current = router::Current {
+        graph: Some("hiring"),
+        message: "I want to hire someone",
+        answer: "First, register with ELDA.",
+    };
+    let routed = router
+        .route(&RouteRequest {
+            current: Some(current),
+            ..RouteRequest::new("How long does that take?")
+        })
+        .await
+        .unwrap();
+    assert_eq!(routed.route, Route::Stay);
+    let prompt = format!("{:?}", model.seen()[1].history);
+    assert!(
+        prompt.contains("It walks graph `hiring` (Hire someone)"),
+        "{prompt}"
+    );
+    assert!(prompt.contains("First, register with ELDA."), "{prompt}");
+}
+
+#[tokio::test]
+async fn router_asks_again_once_when_the_choice_is_not_on_offer() {
+    // `stay` without a current graph and an excluded graph are not on offer.
+    let model = Scripted::new(vec![submit("stay", "?"), submit("leave", "Leave it is.")]);
+    let routed = router(&model)
+        .route(&RouteRequest::new("I'm pregnant"))
+        .await
+        .unwrap();
+    assert!(matches!(routed.route, Route::Graph { ref id, .. } if id == "leave"));
+    assert!(format!("{:?}", model.seen()[1].history).contains("`stay` is not on offer"));
+
+    let model = Scripted::new(vec![submit("founding", "?"), submit("nope", "?")]);
+    let err = router(&model)
+        .route(&RouteRequest {
+            exclude: &["founding"],
+            ..RouteRequest::new("I want to found a business")
+        })
+        .await
+        .unwrap_err();
+    assert!(
+        matches!(err, RouteError::Unknown(ref c) if c == "nope"),
+        "{err}"
+    );
 }

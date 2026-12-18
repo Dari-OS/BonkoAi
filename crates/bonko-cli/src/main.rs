@@ -6,11 +6,15 @@
 //! bonko company                                 # show the saved company facts
 //! bonko company set name="Alpha Webdesign" employees=2 vat_id=null
 //! bonko graphs                                  # list the server's graphs
+//! bonko "Ich will meine erste Mitarbeiterin einstellen"  # the server picks the graph
 //! bonko --graph research "How tall is the Eiffel Tower in feet?"
 //! bonko --graph research                        # type the task at the prompt
 //! bonko --json --graph research "..."           # raw frames, one per line
 //! bonko -g research -f report.md "Summarize it" # attach text, a PDF or an image
 //! ```
+//!
+//! Without `--graph`, the server picks the graph for each new question
+//! (auto mode); a user with no company saved starts with founding one.
 //!
 //! When the agent asks something (a line starting with `?`), type the answer
 //! at the `>` prompt and the run continues where it paused. After an answer,
@@ -43,6 +47,7 @@ usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [--file PATH].
        bonko [--url ...] logout|whoami
        bonko [--url ...] company [set KEY=VALUE... | clear]
 
+Without --graph, the server picks the graph for each question.
 `company set` changes only the keys given; a value of `null` clears a key.
 
 At the prompt, `/attach PATH` attaches a text file, PDF or PNG/JPEG image to the next message.";
@@ -447,13 +452,11 @@ async fn main() -> anyhow::Result<()> {
     let token = token_for(&args.url).context("log in first: bonko login")?;
     let task = args.words.join(" ");
 
+    // Without --graph, a single graph is used; otherwise the server picks.
     let graph = match (&args.graph, list.as_slice()) {
-        (Some(g), _) => g.clone(),
-        (None, [only]) => only["id"].as_str().unwrap_or_default().to_owned(),
-        (None, _) => {
-            let ids: Vec<&str> = list.iter().filter_map(|g| g["id"].as_str()).collect();
-            bail!("pick a graph with --graph: {}", ids.join(", "));
-        }
+        (Some(g), _) => Some(g.clone()),
+        (None, [only]) => only["id"].as_str().map(str::to_owned),
+        (None, _) => None,
     };
 
     let mut request = args.url.as_str().into_client_request()?;
@@ -468,14 +471,20 @@ async fn main() -> anyhow::Result<()> {
     };
     let mut out = Printer::new(args.json);
 
-    ws.send(text(json!({ "type": "start", "graph": graph })))
-        .await?;
+    let start = match &graph {
+        Some(graph) => json!({ "type": "start", "graph": graph }),
+        None => json!({ "type": "start" }),
+    };
+    ws.send(text(start)).await?;
     loop {
         let frame = next_frame(&mut ws).await?;
         out.frame(&frame);
         match frame["type"].as_str() {
             Some("ready") => break,
-            Some("error") => bail!("the server refused graph `{graph}`"),
+            Some("error") => match &graph {
+                Some(graph) => bail!("the server refused graph `{graph}`"),
+                None => bail!("the server picks no graphs; choose one with --graph"),
+            },
             _ => {}
         }
     }
@@ -610,7 +619,16 @@ impl Printer {
                     Some(name) => format!(" (company: {name})"),
                     None => String::new(),
                 };
-                eprintln!("graph `{}` ready{company}", s("graph"));
+                match f["graph"].as_str() {
+                    Some(graph) if f["auto"] == true => {
+                        eprintln!("graph `{graph}` ready: first, founding your company{company}")
+                    }
+                    Some(graph) => eprintln!("graph `{graph}` ready{company}"),
+                    None => eprintln!("ready; Bonko picks the graph for each question{company}"),
+                }
+            }
+            "graph_chosen" => {
+                eprintln!("→ graph `{}` ({}): {}", s("graph"), s("title"), s("reason"))
             }
             "company_updated" => eprintln!("  ✓ saved to your company profile"),
             "run_started" => {

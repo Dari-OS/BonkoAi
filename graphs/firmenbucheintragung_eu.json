@@ -1,4 +1,6 @@
 {
+  "title": "Ins Firmenbuch eintragen (e.U.)",
+  "description": "Klären, ob die Eintragung als eingetragene Unternehmerin bzw. eingetragener Unternehmer (e.U.) im Firmenbuch Pflicht oder sinnvoll ist (Umsatzgrenze, Rechnungslegung), und sie durchführen: Firmenwortlaut, Musterzeichnung, Antrag über JustizOnline, Kosten, Folgemeldungen; auch Löschung.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

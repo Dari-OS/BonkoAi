@@ -1,4 +1,6 @@
 {
+  "title": "Einzelunternehmen gründen",
+  "description": "Die Gründung eines Einzelunternehmens in Österreich von Anfang bis Ende: persönliche Voraussetzungen, Gewerbeanmeldung (GISA/USP), SVS, Finanzamt (Verf24), NeuFöG, Kleinunternehmerregelung. Für alle, die jetzt gründen oder eine Gründung fertig machen wollen. Nicht für die Prüfung VOR der Entscheidung (vorpruefung_taetigkeit_besteuerung) und nicht für Fragen zu Job oder AMS während der Gründung (gruendung_aus_anstellung_oder_arbeitslosigkeit).",
   "start": "s0_start",
   "steps": {
     "s0_start": {

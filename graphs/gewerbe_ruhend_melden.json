@@ -1,4 +1,6 @@
 {
+  "title": "Gewerbe ruhend melden",
+  "description": "Das Gewerbe vorübergehend ruhen lassen (Ruhendmeldung bei der WKO) und später wieder aufnehmen: Folgen für SVS, Grundumlage, Steuer und Umsatzsteuer, was man in der Ruhezeit tun darf. Nicht für das endgültige Schließen (betriebsschliessung).",
   "start": "s0_start",
   "steps": {
     "s0_start": {
