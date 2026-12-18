@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "brand": "Bonko",
+    "overview": "Open workspace",
+    "importCompany": "Import company",
+    "localeDe": "DE",
+    "localeEn": "EN",
+    "toggleLocaleAria": "Switch language",
+    "toggleThemeAria": "Switch color mode"
+  },
+  "hero": {
+    "headline": "Your AI partner for Austrian sole proprietorships and ongoing financial audit.",
+    "subtitle": "Talk or chat directly with Bonko. The assistant sets up a new company in conversation or imports an existing one to audit filings, VAT thresholds, and official documents.",
+    "primaryCta": "Open workspace",
+    "secondaryCta": "Import existing company"
+  },
+  "preview": {
+    "title": "Filing Dossier & Financial Check",
+    "companySample": "Atelier Donau e.U. (sample view)",
+    "statusLabel": "Audit score",
+    "statusScore": "92 / 100",
+    "thresholdLabel": "Kleinunternehmer limit 2026",
+    "thresholdValue": "€42,000 / €55,000",
+    "agentLine": "GISA trade registration is complete. Next priority: submit Verf 24 in FinanzOnline within the 30-day statutory window.",
+    "docGisa": "GISA Extract § 340 GewO",
+    "docGisaState": "Verified",
+    "docSvs": "SVS Exemption Notice (§ 4 Abs. 1 Z 7 GSVG)",
+    "docSvsState": "Deadline active",
+    "docTax": "FinanzOnline Verf 24",
+    "docTaxState": "Draft ready"
+  },
+  "route": {
+    "ariaLabel": "Austrian Einzelunternehmen founding route",
+    "nodes": {
+      "prep": {
+        "index": "00",
+        "title": "Preparation",
+        "anchor": "ID Austria & NeuFö 2"
+      },
+      "trade": {
+        "index": "01",
+        "title": "Trade filing",
+        "anchor": "§ 340 GewO & GISA"
+      },
+      "svs": {
+        "index": "02",
+        "title": "SVS",
+        "anchor": "€55,000 & €6,613.20"
+      },
+      "tax": {
+        "index": "03",
+        "title": "Finanzamt",
+        "anchor": "Verf 24 & Databox"
+      },
+      "optional": {
+        "index": "04",
+        "title": "Optional",
+        "anchor": "ELDA & Firmenbuch"
+      }
+    }
+  },
+  "editorial": {
+    "sectionAria": "How Bonko runs your company dossier",
+    "leadTitle": "One conversation replaces scattered portals.",
+    "leadBody": "Instead of manual setup questionnaires, the assistant captures facts via voice, text, or camera while keeping your companies, documents, and audit status aligned.",
+    "pillars": {
+      "setup": {
+        "title": "AI-led company setup",
+        "body": "Describe what you plan to build by voice or chat. Bonko resolves trade rules, ID Austria, NeuFö 2 savings, and statutory clocks automatically."
+      },
+      "multimodal": {
+        "title": "Import and manage multiple companies",
+        "body": "Bring existing businesses via GISA, tax number, and VAT identifiers, switch across persistent company folios, and review every document inline."
+      },
+      "waits": {
+        "title": "Financial audit & document vault built in",
+        "body": "Track the €55,000 VAT threshold and €60,500 tolerance, inspect SVS thresholds, and verify official notices right beside your agent chat."
+      }
+    }
+  },
+  "footer": {
+    "disclaimer": "Orientation guide based on official Austrian sources (USP, WKO, SVS, BMF), verified 2026. Not binding legal or tax advice."
+  }
+}

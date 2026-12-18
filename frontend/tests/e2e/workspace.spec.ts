@@ -124,13 +124,72 @@ async function injectFault(
   await closeMockDevTools(page);
 }
 
+test.describe('Minimalist SaaS landing and 5-step setup flow', () => {
+  let errors: RuntimeErrorCollector;
+
+  test.beforeEach(async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'tablet', 'Run onboarding flow on desktop and mobile');
+    errors = attachRuntimeErrorCollector(page);
+  });
+
+  test.afterEach(async ({}, testInfo) => {
+    if (testInfo.status !== 'skipped') {
+      errors.assertClean();
+    }
+  });
+
+  test('navigates from landing page through calm five-step setup into clean workspace and back home', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('landing-page')).toBeVisible();
+
+    const landingOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(landingOverflow.scrollWidth).toBeLessThanOrEqual(landingOverflow.innerWidth);
+
+    await page.getByTestId('landing-start-setup-btn').click();
+    await expect(page.getByTestId('setup-wizard')).toBeVisible();
+    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 1 von 5');
+
+    await page.getByTestId('setup-option-freies_gewerbe').click();
+    await page.getByTestId('setup-activity-description').fill('Softwareentwicklung');
+    await page.getByTestId('setup-next-btn').click();
+
+    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 2 von 5');
+    await page.getByTestId('setup-id-full').click();
+    await page.getByTestId('setup-citizenship-at').click();
+    await page.getByTestId('setup-next-btn').click();
+
+    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 3 von 5');
+    await page.getByTestId('setup-first-time-yes').click();
+    await page.getByTestId('setup-next-btn').click();
+
+    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 4 von 5');
+    await page.getByTestId('setup-vat-kleinunternehmer').click();
+    await page.getByTestId('setup-next-btn').click();
+
+    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 5 von 5');
+    await expect(page.getByTestId('setup-step-summary')).toBeVisible();
+
+    await page.getByTestId('setup-finish-btn').click();
+    await expect(page.getByTestId('workspace-shell')).toBeVisible();
+    await expect(page).toHaveURL(/\?view=workspace/);
+
+    await page.getByTestId('topbar-brand-home-btn').click();
+    await expect(page.getByTestId('landing-page')).toBeVisible();
+  });
+});
+
 test.describe('Desktop workspace (1440x900)', () => {
   let errors: RuntimeErrorCollector;
 
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 
@@ -423,7 +482,7 @@ test.describe('Tablet workspace (900x1024)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'tablet', 'Tablet-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 
@@ -462,7 +521,7 @@ test.describe('Mobile workspace (390x844)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'Mobile-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 

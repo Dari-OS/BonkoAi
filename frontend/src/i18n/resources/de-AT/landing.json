@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "brand": "Bonko",
+    "overview": "Workspace öffnen",
+    "importCompany": "Unternehmen importieren",
+    "localeDe": "DE",
+    "localeEn": "EN",
+    "toggleLocaleAria": "Sprache wechseln",
+    "toggleThemeAria": "Farbmodus wechseln"
+  },
+  "hero": {
+    "headline": "Dein KI-Partner für das Einzelunternehmen und den laufenden Finanzcheck.",
+    "subtitle": "Sprich oder chatte direkt mit Bonko. Der Assistent richtet dein neues Unternehmen im Gespräch ein oder prüft ein bestehendes auf Dokumente, Kleinunternehmergrenzen und Behördenfristen.",
+    "primaryCta": "Workspace öffnen",
+    "secondaryCta": "Bestehendes Unternehmen importieren"
+  },
+  "preview": {
+    "title": "Gründungsakt & Finanzcheck",
+    "companySample": "Atelier Donau e.U. (Beispielansicht)",
+    "statusLabel": "Audit-Status",
+    "statusScore": "92 / 100",
+    "thresholdLabel": "Kleinunternehmergrenze 2026",
+    "thresholdValue": "€ 42.000 / € 55.000",
+    "agentLine": "GISA-Einreichung ist vollständig. Nächster Schritt: Verf 24 in FinanzOnline binnen 30 Tagen übermitteln.",
+    "docGisa": "GISA-Auszug § 340 GewO",
+    "docGisaState": "Vorhanden",
+    "docSvs": "SVS Ausnahmeantrag (§ 4 Abs. 1 Z 7 GSVG)",
+    "docSvsState": "Frist aktiv",
+    "docTax": "FinanzOnline Verf 24",
+    "docTaxState": "Entwurf bereit"
+  },
+  "route": {
+    "ariaLabel": "Gründungsablauf für Einzelunternehmen in Österreich",
+    "nodes": {
+      "prep": {
+        "index": "00",
+        "title": "Vorbereitung",
+        "anchor": "ID Austria & NeuFö 2"
+      },
+      "trade": {
+        "index": "01",
+        "title": "Gewerbe",
+        "anchor": "§ 340 GewO & GISA"
+      },
+      "svs": {
+        "index": "02",
+        "title": "SVS",
+        "anchor": "€ 55.000 & € 6.613,20"
+      },
+      "tax": {
+        "index": "03",
+        "title": "Finanzamt",
+        "anchor": "Verf 24 & Databox"
+      },
+      "optional": {
+        "index": "04",
+        "title": "Optionen",
+        "anchor": "ELDA & Firmenbuch"
+      }
+    }
+  },
+  "editorial": {
+    "sectionAria": "Wie Bonko deinen Unternehmensakt führt",
+    "leadTitle": "Ein Gespräch ersetzt den Formular-Dschungel.",
+    "leadBody": "Statt durch statische Fragebögen zu klicken, erfasst der Assistent deine Fakten direkt per Sprache, Text oder Kamera und hält Dokumente sowie Finanzkennzahlen laufend aktuell.",
+    "pillars": {
+      "setup": {
+        "title": "Gründung durch den KI-Assistenten",
+        "body": "Schildere dein Vorhaben im Chat oder per Stimme. Bonko klärt Gewerbeart, ID Austria, NeuFö 2 und Pflichtfristen automatisch im Hintergrund."
+      },
+      "multimodal": {
+        "title": "Bestehende Unternehmen nahtlos importieren",
+        "body": "Übernehme GISA-Zahl, Steuernummer, UID und Umsatzdaten bestehender Betriebe, wechsle dauerhaft zwischen mehreren Firmen und behalte jedes Dokument griffbereit."
+      },
+      "waits": {
+        "title": "Finanzcheck & Dokumenten-Tresor inklusive",
+        "body": "Kleinunternehmer-Toleranz bis € 60.500, SVS-Grenzen, Behördenbescheide und Entwürfe liegen direkt neben dem Gespräch bereit."
+      }
+    }
+  },
+  "footer": {
+    "disclaimer": "Orientierungshilfe auf Basis öffentlicher österreichischer Stellen (USP, WKO, SVS, BMF), Stand 2026. Keine rechtsverbindliche Steuer- oder Rechtsberatung."
+  }
+}

@@ -26,7 +26,7 @@ describe('WorkspaceShell responsive 3-state layout & TopBar actions', () => {
     resetWorkspaceStores();
   });
 
-  it('renders collapsible 360px left rail on desktop and toggles locale and theme', async () => {
+  it('renders collapsible 336px left rail on desktop and toggles locale and theme', async () => {
     const user = userEvent.setup();
     setViewportMatchMedia(1440);
 
@@ -44,7 +44,7 @@ describe('WorkspaceShell responsive 3-state layout & TopBar actions', () => {
     const shell = screen.getByTestId('workspace-shell');
     expect(shell).toHaveAttribute('data-viewport', 'desktop');
     expect(screen.getByTestId('desktop-tracker-rail')).toBeInTheDocument();
-    expect(screen.getByTestId('desktop-tracker-rail')).toHaveClass('w-[360px]');
+    expect(screen.getByTestId('desktop-tracker-rail')).toHaveClass('w-[336px]');
 
     // Collapse and re-expand desktop rail
     await user.click(screen.getByTestId('desktop-tracker-toggle'));

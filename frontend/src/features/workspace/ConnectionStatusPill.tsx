@@ -44,7 +44,7 @@ export function ConnectionStatusPill({ className }: ConnectionStatusPillProps) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className={cn('whitespace-nowrap font-medium leading-none', className)}
+      className={cn('whitespace-nowrap rounded-full px-2.5 py-1 font-medium leading-none', className)}
     >
       {presentation.icon}
       <span>{presentation.label}</span>

@@ -6,7 +6,11 @@ import {
   AT_EINZELUNTERNEHMEN_2026_RULES,
   type WorkflowStepId,
 } from '@/domain/einzelunternehmen';
+import { workflowFactsToCompanyPatch } from '@/adapters/bonko';
+import { BonkoAuthModal } from '@/features/auth';
 import { SessionModalsHost, type SessionSummaryReason } from '@/features/session-modals';
+import { ImportCompanySheet } from '@/features/companies';
+import { LandingPage } from '@/features/landing';
 import { SettingsSheet } from '@/features/settings';
 import { TextComposerInput, UnifiedTranscriptFeed } from '@/features/transcript';
 import { VideoStage, VisionTriggerControl } from '@/features/video';
@@ -17,7 +21,7 @@ import {
   createWorkflowIcsSummaryMap,
   downloadIcsFile,
 } from '@/features/workflow';
-import { WorkspaceShell } from '@/features/workspace';
+import { WorkspaceShell, WorkspaceSidebarRail } from '@/features/workspace';
 import type { AppLocale } from '@/i18n';
 import {
   useConnectionContext,
@@ -26,6 +30,7 @@ import {
   useSessionActorRef,
 } from '@/machines';
 import {
+  useCompanyStore,
   useMediaStore,
   useUiStore,
   useWorkflowStore,
@@ -41,6 +46,7 @@ import {
 } from './providers/ServiceProvider';
 import { ThemeProvider } from './providers/ThemeProvider';
 import { FoundingPathRail, FoundingSessionPanel } from '@/features/workflow/FoundingSessionPanel';
+import { useBonkoStore } from '@/stores/bonkoStore';
 
 const LazyMockDevToolsDrawer = canLoadMocks
   ? React.lazy(() =>
@@ -130,6 +136,22 @@ function resolveSummaryReason(
   return 'user_ended';
 }
 
+type AppView = 'landing' | 'workspace';
+
+function readInitialAppState(): { readonly view: AppView; readonly openImport: boolean } {
+  if (typeof window === 'undefined') {
+    return { view: 'landing', openImport: false };
+  }
+  const viewParam = new URLSearchParams(window.location.search).get('view');
+  if (viewParam === 'import') {
+    return { view: 'workspace', openImport: true };
+  }
+  if (viewParam === 'workspace' || viewParam === 'setup') {
+    return { view: 'workspace', openImport: false };
+  }
+  return { view: 'landing', openImport: false };
+}
+
 function WorkspaceController() {
   const { t, i18n } = useTranslation(['workflow', 'workspace']);
   const {
@@ -210,6 +232,10 @@ function WorkspaceController() {
     })),
   );
 
+  const [view, setView] = React.useState<AppView>(() => readInitialAppState().view);
+  const [importSheetOpen, setImportSheetOpen] = React.useState<boolean>(
+    () => readInitialAppState().openImport,
+  );
   const inputs = useMediaStore(state => state.audioInputs);
   const muted = useMediaStore(state => state.micMuted);
   const meter = React.useRef<HTMLMeterElement>(null);
@@ -225,6 +251,47 @@ function WorkspaceController() {
   const [speakerStatus, setSpeakerStatus] = React.useState("");
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    useCompanyStore.getState().hydrate();
+  }, []);
+
+  React.useEffect(() => {
+    if (!useMocks) {
+      void useBonkoStore.getState().bootstrap();
+    }
+  }, [useMocks]);
+
+  const bonkoUser = useBonkoStore((s) => s.user);
+  const bonkoAuthModalOpen = useBonkoStore((s) => s.authModalOpen);
+  const setBonkoAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
+
+  React.useEffect(() => {
+    let lastSyncedUpdatedAt = useWorkflowStore.getState().updatedAt;
+    return useWorkflowStore.subscribe((state) => {
+      if (state.updatedAt === lastSyncedUpdatedAt) {
+        return;
+      }
+      lastSyncedUpdatedAt = state.updatedAt;
+      if (useCompanyStore.getState().hydrated) {
+        useCompanyStore.getState().syncActiveFromWorkflow();
+      }
+    });
+  }, []);
+
+  const navigateTo = React.useCallback((nextView: AppView, openImport = false) => {
+    setView(nextView);
+    setImportSheetOpen(openImport);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (nextView === 'landing') {
+        url.searchParams.delete('view');
+      } else {
+        url.searchParams.set('view', openImport ? 'import' : nextView);
+      }
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, []);
 
   const activeLocale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
 
@@ -586,25 +653,55 @@ function WorkspaceController() {
   const anyModalOpen =
     caseProfileOpen ||
     settingsOpen ||
+    importSheetOpen ||
+    bonkoAuthModalOpen ||
     devDrawerOpen ||
     sessionBlockingModalOpen;
 
+  if (view === 'landing') {
+    return (
+      <LandingPage
+        onOpenWorkspace={() => navigateTo('workspace', false)}
+        onImportCompany={() => navigateTo('workspace', true)}
+        onLocaleChanged={handleLocaleChanged}
+      />
+    );
+  }
+
   return (
     <WorkspaceShell
+      onNavigateHome={() => navigateTo('landing')}
       onLocaleChanged={handleLocaleChanged}
       onOpenCaseProfile={() => setCaseProfileOpen(true)}
       onOpenSettings={() => setSettingsOpen(true)}
+      onOpenAuth={!useMocks ? () => setBonkoAuthModalOpen(true) : undefined}
+      authUsername={bonkoUser?.username ?? null}
       trackerSlot={
-        !useMocks ? <FoundingPathRail /> : <ProcessTrackerRail
-          onOpenCaseProfile={() => setCaseProfileOpen(true)}
-          onMarkStepReceived={handleMarkStepReceived}
-          onRequestDocumentVerify={handleRequestDocumentVerify}
+        <WorkspaceSidebarRail
+          onOpenImport={() => setImportSheetOpen(true)}
+          onExportIcs={handleExportIcs}
+          planSlot={
+            !useMocks ? (
+              <FoundingPathRail />
+            ) : (
+              <ProcessTrackerRail
+                onOpenCaseProfile={() => setCaseProfileOpen(true)}
+                onMarkStepReceived={handleMarkStepReceived}
+                onRequestDocumentVerify={handleRequestDocumentVerify}
+              />
+            )
+          }
         />
       }
       transcriptSlot={
-        !useMocks ? <FoundingSessionPanel /> : <UnifiedTranscriptFeed
-          onOpenCaseProfile={() => setCaseProfileOpen(true)}
-        />
+        !useMocks ? (
+          <FoundingSessionPanel />
+        ) : (
+          <UnifiedTranscriptFeed
+            onOpenCaseProfile={() => setCaseProfileOpen(true)}
+            onOpenImportCompany={() => setImportSheetOpen(true)}
+          />
+        )
       }
       videoSlot={
         <VideoStage
@@ -672,10 +769,26 @@ function WorkspaceController() {
         />
       }
       modalsSlot={
-        <SessionModalsHost
-          summaryReason={resolveSummaryReason(connectionContext.disconnectReason)}
-          onExportPlan={handleExportIcs}
-        />
+        <>
+          <SessionModalsHost
+            summaryReason={resolveSummaryReason(connectionContext.disconnectReason)}
+            onExportPlan={handleExportIcs}
+          />
+          <ImportCompanySheet
+            open={importSheetOpen}
+            onOpenChange={(open) => {
+              setImportSheetOpen(open);
+              if (!open && typeof window !== 'undefined') {
+                const url = new URL(window.location.href);
+                if (url.searchParams.get('view') === 'import') {
+                  url.searchParams.set('view', 'workspace');
+                  window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+                }
+              }
+            }}
+          />
+          {!useMocks ? <BonkoAuthModal /> : null}
+        </>
       }
       settingsSlot={
         <SettingsSheet
@@ -692,6 +805,11 @@ function WorkspaceController() {
           open={caseProfileOpen}
           onOpenChange={setCaseProfileOpen}
           onFactOverrideCommitted={(intent) => {
+            if (!useMocks) {
+              void useBonkoStore
+                .getState()
+                .syncCompanyPatch(workflowFactsToCompanyPatch(intent.changes));
+            }
             if (isConnected) {
               sessionActor.send({
                 type: 'SEND_CONTROL',
