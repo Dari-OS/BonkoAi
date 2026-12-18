@@ -72,7 +72,9 @@ class VoiceFallbackTests(unittest.IsolatedAsyncioTestCase):
                 if available:
                     await asyncio.wait_for(spoken.wait(), 2)
                     percept.generate_reply.assert_awaited_once()
-                    self.assertIn('commitment', percept.generate_reply.await_args.args[0])
+                    spoken_prompt = percept.generate_reply.await_args.args[0]
+                    self.assertIn('full-time', spoken_prompt.lower())
+                    self.assertIn('Question:', spoken_prompt)
                     self.assertIn('web design', percept.update_instructions.await_args.args[0])
                 else:
                     self.assertIn('tree controls', statuses[-1])

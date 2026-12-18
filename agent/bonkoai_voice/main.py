@@ -419,6 +419,8 @@ async def entrypoint(ctx: JobContext) -> None:
 
     async def sync_voice(ask_next: bool) -> None:
         # Called under the command lock so two fast answers stay in engine order.
+        # Keep instruction refresh and reply generation independent: a schema-heavy
+        # CURRENT STEP must not prevent speaking the next engine question.
         if ask_next:
             try:
                 await percept.interrupt()
@@ -426,25 +428,48 @@ async def entrypoint(ctx: JobContext) -> None:
                 logger.warning("could not interrupt previous question")
         try:
             await percept.update_instructions(render_instructions(state))
-            if ask_next:
-                if is_bonko:
-                    await percept.generate_reply(
-                        "Summarize the advisor update concisely for the founder. "
-                        + _bonko_step_context(state)
-                    )
-                else:
-                    await percept.generate_reply(
-                        f"Ask only this question and wait for the user. {CHECKLIST_OFFER}"
-                        if state.get("done") and not state.get("documents")
-                        else (
-                            "Answer saved. Call prepare_documents now."
-                            if state.get("done")
-                            else "Answer saved. Ask only the new CURRENT STEP question in English. "
-                            + _step_context(state)
-                        )
-                    )
         except Exception:
-            logger.warning("could not refresh voice instructions or request the next question")
+            logger.warning("could not refresh voice instructions", exc_info=True)
+        if not ask_next:
+            return
+        current = state.get("current") or {}
+        if is_bonko:
+            prompt = (
+                "Summarize the advisor update for the founder in English, then ask only "
+                "the CURRENT STATE question (or confirmation / document request). "
+                + _bonko_step_context(state)
+            )
+        elif state.get("done") and not state.get("documents"):
+            prompt = (
+                "Answer saved. Ask only this question and wait for the user: "
+                + CHECKLIST_OFFER
+            )
+        else:
+            question = (current.get("say") or "").strip()
+            if not question:
+                logger.warning(
+                    "no engine question to speak; current=%s done=%s",
+                    current.get("node_id"),
+                    state.get("done"),
+                )
+                return
+            prompt = (
+                "Answer saved. Ask the founder this next question in English now, "
+                "then wait for their reply. Do not skip ahead.\n"
+                f"Question: {question}"
+            )
+            if current.get("options"):
+                prompt += "\nOptions: " + json.dumps(current.get("options"), ensure_ascii=False)
+        try:
+            await percept.generate_reply(prompt)
+            logger.info(
+                "queued next voice question node=%s fact=%s graph=%s",
+                current.get("node_id"),
+                current.get("fact"),
+                state.get("graph_id"),
+            )
+        except Exception:
+            logger.warning("could not request the next voice question", exc_info=True)
 
     async def handle_command(reader: rtc.TextStreamReader, _identity: str) -> None:
         nonlocal state
