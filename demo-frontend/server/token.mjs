@@ -5,6 +5,7 @@ import { config as loadEnv } from 'dotenv'
 import { RoomAgentDispatch, RoomConfiguration } from '@livekit/protocol'
 import { AccessToken } from 'livekit-server-sdk'
 import { readLiveKitConfig } from './config.mjs'
+import { handleSessionApi } from './session-api.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const webRoot = path.resolve(__dirname, '..')
@@ -112,6 +113,8 @@ const server = http.createServer(async (req, res) => {
       })
       return
     }
+
+    if (await handleSessionApi(req, res, pathname, { sendJson, mintToken })) return
 
     if (pathname !== '/api/token' && pathname !== '/token') {
       sendJson(res, 404, { error: 'Not found' })

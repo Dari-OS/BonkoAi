@@ -46,6 +46,7 @@ import {
   mapLiveKitError,
   mapMediaDeviceError,
 } from './livekit-error-mapper';
+import { FoundingSessionSchema, useFoundingStore } from '@/stores/foundingStore';
 
 export interface LiveKitSessionAdapterDeps {
   readonly roomFactory?: (options: RoomOptions) => Room;
@@ -179,6 +180,22 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     };
 
     this.roomEventCleanup = this.bindRoomEvents(room, params.roomName, emitConnectedOnce);
+    useFoundingStore.setState({ session: null, status: 'Connecting to Bonkoai…', sendCommand: null });
+    // The Python worker uses LiveKit text streams rather than the older wire envelopes.
+    if (typeof room.registerTextStreamHandler === 'function') {
+      room.registerTextStreamHandler('bonkoai.tree', async (reader) => {
+        try {
+          const state = FoundingSessionSchema.parse(JSON.parse(await reader.readAll()));
+          if (this.room === room) useFoundingStore.setState({ session: state });
+        } catch (error) {
+          this.emit('malformedWirePayload', { topic: 'bonkoai.tree', raw: null, error });
+        }
+      });
+      room.registerTextStreamHandler('bonkoai.status', async (reader) => {
+        const status = await reader.readAll();
+        if (this.room === room) useFoundingStore.setState({ status });
+      });
+    }
     this.registerPendingRpcHandlers(room);
 
     const connectOptions: RoomConnectOptions = {
@@ -198,6 +215,10 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
 
     try {
       await room.connect(params.wsUrl, params.token, connectOptions);
+      useFoundingStore.setState({ sendCommand: async (command) => {
+        if (this.room !== room || !this.isConnected()) throw new Error('Join the session to answer.');
+        await room.localParticipant.sendText(JSON.stringify(command), { topic: 'bonkoai.command' });
+      } });
       emitConnectedOnce();
 
       if (!room.canPlaybackAudio) {
@@ -513,6 +534,13 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
 
   async publishControl(event: ClientControlEvent): Promise<void> {
     const room = this.requireRoom();
+    if (event.type === 'text.send') {
+      const current = useFoundingStore.getState().session?.current;
+      if (current?.fact) {
+        await room.localParticipant.sendText(JSON.stringify({ type: 'answer', fact: current.fact, value: event.payload.text }), { topic: 'bonkoai.command' });
+        return;
+      }
+    }
     const bytes = this.textEncoder.encode(JSON.stringify(event));
     await room.localParticipant.publishData(bytes, {
       reliable: true,
@@ -643,6 +671,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     };
 
     const handleDisconnected = (reason?: DisconnectReason): void => {
+      useFoundingStore.setState({ sendCommand: null, status: 'Session disconnected.' });
       if (this.emittedDisconnectForRoom) {
         return;
       }
@@ -975,6 +1004,10 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
   }
 
   private async cleanupRoomInstance(room: Room): Promise<void> {
+    useFoundingStore.setState({ sendCommand: null });
+    for (const topic of ['bonkoai.tree', 'bonkoai.status']) {
+      try { room.unregisterTextStreamHandler(topic); } catch { /* Already removed. */ }
+    }
     if (this.room === room) {
       this.room = null;
     }

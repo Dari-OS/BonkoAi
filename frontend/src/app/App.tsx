@@ -40,6 +40,7 @@ import {
   type MockController,
 } from './providers/ServiceProvider';
 import { ThemeProvider } from './providers/ThemeProvider';
+import { FoundingPathRail, FoundingSessionPanel } from '@/features/workflow/FoundingSessionPanel';
 
 const LazyMockDevToolsDrawer = canLoadMocks
   ? React.lazy(() =>
@@ -568,14 +569,14 @@ function WorkspaceController() {
       onOpenCaseProfile={() => setCaseProfileOpen(true)}
       onOpenSettings={() => setSettingsOpen(true)}
       trackerSlot={
-        <ProcessTrackerRail
+        !useMocks ? <FoundingPathRail /> : <ProcessTrackerRail
           onOpenCaseProfile={() => setCaseProfileOpen(true)}
           onMarkStepReceived={handleMarkStepReceived}
           onRequestDocumentVerify={handleRequestDocumentVerify}
         />
       }
       transcriptSlot={
-        <UnifiedTranscriptFeed
+        !useMocks ? <FoundingSessionPanel /> : <UnifiedTranscriptFeed
           onOpenCaseProfile={() => setCaseProfileOpen(true)}
         />
       }
@@ -608,9 +609,9 @@ function WorkspaceController() {
           modalOpen={anyModalOpen}
           onMicToggle={handleMicToggle}
           textInputSlot={
-            <TextComposerInput
+            useMocks ? <TextComposerInput
               attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
-            />
+            /> : null
           }
           visionTriggerSlot={
             <VisionTriggerControl

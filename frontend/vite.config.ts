@@ -1,8 +1,14 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, decodeURIComponent(new URL('.', import.meta.url).pathname), 'VITE_');
+  return {
+  define: {
+    'import.meta.env.VITE_API_BASE_URL': JSON.stringify(env.VITE_API_BASE_URL || '/api/v1'),
+    'import.meta.env.VITE_USE_MOCKS': JSON.stringify(env.VITE_USE_MOCKS || 'false'),
+  },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -10,7 +16,10 @@ export default defineConfig({
     },
   },
   server: {
+    host: '127.0.0.1',
     port: 5173,
+    strictPort: true,
+    proxy: { '/api': { target: 'http://127.0.0.1:8788', changeOrigin: true } },
   },
   build: {
     rollupOptions: {
@@ -41,4 +50,5 @@ export default defineConfig({
       },
     },
   },
+  };
 });

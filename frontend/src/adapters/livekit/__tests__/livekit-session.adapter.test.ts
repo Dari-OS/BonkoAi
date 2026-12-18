@@ -12,6 +12,7 @@ import {
 import { DATA_TOPICS, PROTOCOL_VERSION, type ClientControlEvent } from '@/contracts';
 import { VideoFrameController } from '@/adapters/media/video-frame-controller';
 import { LiveKitSessionAdapter } from '../livekit-session.adapter';
+import { useFoundingStore } from '@/stores/foundingStore';
 
 class FakeMediaTrack extends EventTarget {
   kind: 'audio' | 'video';
@@ -181,6 +182,32 @@ describe('LiveKitSessionAdapter', () => {
 
   afterEach(() => {
     globalThis.MediaStream = originalMediaStream;
+  });
+
+  it('receives the founding worker text streams and sends answer/back/document commands', async () => {
+    const handlers = new Map<string, (reader: { readAll: () => Promise<string> }) => Promise<void>>();
+    const sendText = vi.fn(async () => undefined);
+    const fakeRoom = createFakeRoom();
+    Object.assign(fakeRoom, {
+      registerTextStreamHandler: (topic: string, handler: (reader: { readAll: () => Promise<string> }) => Promise<void>) => handlers.set(topic, handler),
+      unregisterTextStreamHandler: (topic: string) => handlers.delete(topic),
+    });
+    Object.assign(fakeRoom.localParticipant, { sendText });
+    const adapter = new LiveKitSessionAdapter({ roomFactory: () => fakeRoom as unknown as Room });
+    await adapter.connect({ sessionId: 'live', wsUrl: 'ws://localhost:7880', token: 'test', roomName: 'founding', participantIdentity: 'founder' });
+    const state = { session_id: 'live', done: false, facts: {}, current: { node_id: 'ask_activity', title: 'Activity', say: 'What will you do?', fact: 'activity', value_type: 'text', options: null }, nodes: [], dormant: [], documents: [] };
+    await handlers.get('bonkoai.tree')!({ readAll: async () => JSON.stringify(state) });
+    await handlers.get('bonkoai.status')!({ readAll: async () => 'Mazed session limit reached.' });
+    expect(useFoundingStore.getState().session?.current?.fact).toBe('activity');
+    expect(useFoundingStore.getState().status).toBe('Mazed session limit reached.');
+    const send = useFoundingStore.getState().sendCommand!;
+    for (const command of [{ type: 'answer', fact: 'activity', value: 'Web design' }, { type: 'back', node_id: 'ask_activity' }, { type: 'documents' }] as const) {
+      await send(command);
+      expect(sendText).toHaveBeenLastCalledWith(JSON.stringify(command), { topic: 'bonkoai.command' });
+    }
+    await adapter.disconnect();
+    expect(useFoundingStore.getState().sendCommand).toBeNull();
+    expect(handlers.size).toBe(0);
   });
 
   it('connects, unlocks autoplay, handles remote audio tracks, and disconnects cleanly', async () => {

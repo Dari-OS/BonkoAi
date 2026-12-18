@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import os
+from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +15,7 @@ from livekit import rtc
 from livekit.agents import AgentServer, JobContext, cli, function_tool
 from livekit.plugins import mazed
 
-from bonkoai_voice.contract import COMMAND_TOPIC, TREE_TOPIC
+from bonkoai_voice.contract import COMMAND_TOPIC, STATUS_TOPIC, TREE_TOPIC
 from bonkoai_voice.engine import Engine, EngineError, from_env
 from bonkoai_voice.gmail import GmailError, configured as gmail_configured
 from bonkoai_voice.gmail import send_email as gmail_send
@@ -35,6 +36,7 @@ Speak English only.
 """.strip()
 
 _ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(_ROOT / ".env.cloud.local")
 load_dotenv(_ROOT / ".env.local")
 load_dotenv(_ROOT / ".env")
 
@@ -56,6 +58,18 @@ KEYTERMS = [
 async def _publish_tree(room: rtc.Room, state: dict[str, Any]) -> None:
     payload = json.dumps(state, default=str)
     await room.local_participant.send_text(payload, topic=TREE_TOPIC)
+
+
+def _voice_unavailable_message(error: Exception) -> str:
+    detail = str(error).lower()
+    if any(word in detail for word in ("capacity", "overload", "429", "503", "busy")):
+        return "Voice is at capacity right now. You can continue using the tree controls."
+    return "Voice is unavailable right now. You can continue using the tree controls."
+
+
+def _local_livekit_url() -> bool:
+    host = urlparse(os.environ.get("LIVEKIT_URL", "")).hostname
+    return host in {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
 
 
 def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
@@ -157,13 +171,28 @@ async def entrypoint(ctx: JobContext) -> None:
 
     tools = _build_tools(engine, ctx.room)
     lock = asyncio.Lock()
+    stopped = asyncio.Event()
+    command_tasks: set[asyncio.Task[Any]] = set()
+    voice_status = "Connecting voice..."
+
+    async def publish_status(message: str) -> None:
+        nonlocal voice_status
+        voice_status = message
+        try:
+            await ctx.room.local_participant.send_text(message, topic=STATUS_TOPIC)
+        except Exception:
+            logger.warning("could not publish voice status")
 
     async def handle_command(reader: rtc.TextStreamReader, _identity: str) -> None:
+        nonlocal state
         raw = await reader.read_all()
         try:
             command = json.loads(raw)
         except json.JSONDecodeError:
             logger.warning("bad command payload: %s", raw[:200])
+            return
+        if not isinstance(command, dict):
+            logger.warning("command must be a JSON object")
             return
         kind = command.get("type")
         async with lock:
@@ -175,6 +204,8 @@ async def entrypoint(ctx: JobContext) -> None:
                         str(command.get("fact", "")),
                         str(command.get("value", "")),
                     )
+                elif kind == "documents":
+                    new_state = await engine.documents()
                 else:
                     logger.warning("unknown command type: %s", kind)
                     return
@@ -182,11 +213,29 @@ async def entrypoint(ctx: JobContext) -> None:
                 logger.info("command rejected: %s", exc)
                 return
             await _publish_tree(ctx.room, new_state)
+            state = new_state
 
     def on_command(reader: rtc.TextStreamReader, participant_identity: str) -> None:
-        asyncio.create_task(handle_command(reader, participant_identity))
+        task = asyncio.create_task(handle_command(reader, participant_identity))
+        command_tasks.add(task)
+        task.add_done_callback(command_tasks.discard)
+
+    async def greet_participant(identity: str) -> None:
+        await ctx.room.local_participant.send_text(
+            voice_status, topic=STATUS_TOPIC, destination_identities=[identity]
+        )
+        await ctx.room.local_participant.send_text(
+            json.dumps(state, default=str), topic=TREE_TOPIC,
+            destination_identities=[identity],
+        )
+
+    def on_participant(participant: rtc.RemoteParticipant) -> None:
+        task = asyncio.create_task(greet_participant(participant.identity))
+        command_tasks.add(task)
+        task.add_done_callback(command_tasks.discard)
 
     ctx.room.register_text_stream_handler(COMMAND_TOPIC, on_command)
+    ctx.room.on("participant_connected", on_participant)
 
     current = state.get("current") or {}
     first = current.get("say") or "Ask what the business will do."
@@ -201,17 +250,40 @@ async def entrypoint(ctx: JobContext) -> None:
     )
 
     async def _shutdown() -> None:
+        stopped.set()
+        ctx.room.off("participant_connected", on_participant)
         try:
             ctx.room.unregister_text_stream_handler(COMMAND_TOPIC)
         except Exception:
             pass
-        await percept.aclose()
-        await engine.aclose()
+        for task in command_tasks:
+            task.cancel()
+        await asyncio.gather(*command_tasks, return_exceptions=True)
+        try:
+            await percept.aclose()
+        finally:
+            await engine.aclose()
 
     ctx.add_shutdown_callback(_shutdown)
 
-    await percept.start(ctx.room)
-    await percept.wait_closed()
+    ctx.room.on("disconnected", lambda *_: stopped.set())
+    await publish_status(voice_status)
+    if _local_livekit_url():
+        await publish_status(
+            "Voice needs a publicly reachable LiveKit server. "
+            "The tree controls work with this local server."
+        )
+    else:
+        try:
+            await percept.start(ctx.room)
+            await publish_status("Voice connected. You can speak now.")
+            await percept.wait_closed()
+            await publish_status("Voice disconnected. You can continue using the tree controls.")
+        except Exception as exc:
+            logger.warning("voice unavailable (%s): %s", type(exc).__name__, exc)
+            await publish_status(_voice_unavailable_message(exc))
+    # Do not let a remote voice outage tear down the deterministic tree session.
+    await stopped.wait()
 
 
 def main() -> None:
