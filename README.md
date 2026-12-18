@@ -2,6 +2,51 @@
 
 Bonkoai is an English voice assistant that walks a foreign founder through registering an Austrian sole proprietorship (Einzelunternehmen, freies Gewerbe) and drafts the checklist. It is not a licensed Steuerberater. The founder files GISA, NeuFöG, Verf24/FinanzOnline and SVS themselves.
 
+## Quick Start
+
+### 1. Environment
+
+Create a gitignored `.env` at the repo root with your backend API keys:
+
+```bash
+XAI_API_KEY=...
+TAVILY_API_KEY=...
+```
+
+### 2. Terminal 1 — Rust backend (`bonko-server`)
+
+```bash
+set -a; source .env; set +a
+cargo run -p bonko-server
+```
+
+- Listens on `http://127.0.0.1:8787` (WebSocket `/ws`, HTTP `/auth/*`, `/me`, `/me/company`, `/documents`, `/graphs`).
+- Automatic workflow routing is enabled by default across all graphs in `graphs/`.
+- Optional environment variables: `BONKO_BROWSER=window` (opens a visible Chromium window for portal logins/form filling), `BONKO_DB=bonko.db` (SQLite path).
+
+### 3. Terminal 2 — Frontend (`frontend/`)
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+- Opens **http://127.0.0.1:5173** and proxies `/bonko` (including WebSocket `/bonko/ws`) to `http://127.0.0.1:8787`.
+- Sign in or create an account in the app to start the guided advisor, import an existing company, and upload documents.
+
+### 4. Optional — Voice assistant (LiveKit + Percept-1)
+
+Only needed if you want live voice with `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `MAZED_API_KEY` set in `agent/.env` (or `agent/.env.local`) and `demo-frontend/.env.local`:
+
+```bash
+# Terminal 3 — LiveKit token server (http://127.0.0.1:8788, proxied at /api)
+cd demo-frontend && npm install && node server/token.mjs
+```
+
+```bash
+# Terminal 4 — Python voice worker (`ENGINE_MODE=bonko`, `BONKO_GRAPH=auto` in agent/.env)
+cd agent && uv run bonkoai-voice dev
+```
+
 ## Team frontend
 
 Run the engine and worker as below. Start the session API with `cd demo-frontend && npm ci && node server/token.mjs`, then `cd frontend && npm ci && npm run dev` in another terminal. Use a separate port for the legacy demo.
