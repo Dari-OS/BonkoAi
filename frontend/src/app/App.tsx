@@ -45,7 +45,10 @@ import {
   type MockController,
 } from './providers/ServiceProvider';
 import { ThemeProvider } from './providers/ThemeProvider';
-import { FoundingPathRail, FoundingSessionPanel } from '@/features/workflow/FoundingSessionPanel';
+import { FoundingSessionPanel } from '@/features/workflow/FoundingSessionPanel';
+import { AdvisorWorkspace } from '@/features/advisor';
+import { AudioUnlockBanner, ConnectionStatusPill } from '@/features/workspace';
+import { Button } from '@/components/ui';
 import { useBonkoStore } from '@/stores/bonkoStore';
 
 const LazyMockDevToolsDrawer = canLoadMocks
@@ -134,6 +137,47 @@ function resolveSummaryReason(
     return 'server_shutdown';
   }
   return 'user_ended';
+}
+
+/** Start/stop for the optional LiveKit voice session, shown inside the voice dock. */
+function VoiceSessionControls({ locale }: { readonly locale: AppLocale }) {
+  const { t } = useTranslation('modals');
+  const sessionActor = useSessionActorRef();
+  const status = useConnectionStatus();
+  const { lastError } = useConnectionContext();
+  const inactive = status === 'disconnected' || status === 'error';
+
+  const start = () => {
+    if (status === 'error' && lastError?.recoverable) {
+      sessionActor.send({ type: 'RETRY' });
+      return;
+    }
+    if (status === 'error') {
+      sessionActor.send({ type: 'RESET' });
+    }
+    sessionActor.send({ type: 'START_SESSION', requestedModalities: ['text', 'voice'], locale });
+  };
+
+  return (
+    <div className="mx-auto flex w-full max-w-[72ch] items-center justify-between gap-2 px-3 pt-2 sm:px-4">
+      <ConnectionStatusPill />
+      {inactive ? (
+        <Button type="button" size="sm" variant="primary" data-testid="start-session-btn" onClick={start}>
+          {t('sessionEnded.startNewSession')}
+        </Button>
+      ) : (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          data-testid="end-session-btn"
+          onClick={() => sessionActor.send({ type: 'END_SESSION', reason: 'user_ended' })}
+        >
+          {t('idleWarning.endNow')}
+        </Button>
+      )}
+    </div>
+  );
 }
 
 type AppView = 'landing' | 'workspace';
@@ -264,7 +308,6 @@ function WorkspaceController() {
 
   const bonkoUser = useBonkoStore((s) => s.user);
   const bonkoAuthModalOpen = useBonkoStore((s) => s.authModalOpen);
-  const setBonkoAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
 
   React.useEffect(() => {
     let lastSyncedUpdatedAt = useWorkflowStore.getState().updatedAt;
@@ -668,40 +711,156 @@ function WorkspaceController() {
     );
   }
 
+  if (!useMocks) {
+    const videoStage = (
+      <VideoStage
+        videoMode={videoMode}
+        videoPaused={videoPaused}
+        stageMode={videoStageMode}
+        documentReviewOpen={documentReviewOpen}
+        localVideoStream={localVideoStream}
+        targetFps={targetFps}
+        aiObserving={aiObserving}
+        screenShareSupported={screenShareSupported}
+        videoInputs={videoInputs}
+        selectedCameraId={selectedDeviceIds.videoinput}
+        hardwareWarningKey={hardwareWarningKey}
+        lastFrameMeta={lastFrameMeta}
+        onSelectMode={handleSelectVideoMode}
+        onTogglePause={handleToggleVideoPause}
+        onSwitchCamera={handleSwitchCamera}
+        onStageModeChange={setVideoStageMode}
+        onSendCurrentFrame={handleSendCurrentFrame}
+        onStopSharing={() => handleSelectVideoMode('off')}
+        onDismissWarning={() => setHardwareWarning(null)}
+      />
+    );
+
+    const voiceDock = (
+      <div data-testid="advisor-voice-dock">
+        <AudioUnlockBanner />
+        <VoiceSessionControls locale={activeLocale} />
+        {videoStage}
+        <MultimodalComposerBar
+          analyserService={audioAnalyser}
+          modalOpen={anyModalOpen}
+          onHold={handleHold}
+          onMicToggle={handleMicToggle}
+          textInputSlot={
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <select
+                aria-label={t('advisor.audio.microphone')}
+                className="max-w-56 rounded-lg border border-border-subtle bg-surface-rail p-2"
+                value={selectedDeviceIds.audioinput ?? 'default'}
+                onChange={(event) => {
+                  void audioAnalyser.ensureAudioContextRunning();
+                  void handleSwitchDevice('audioinput', event.target.value).catch((error) =>
+                    setMicError(error instanceof Error ? error.message : t('advisor.audio.micUnavailable')),
+                  );
+                }}
+              >
+                {!inputs.some((d) => d.deviceId === 'default') && (
+                  <option value="default">{t('advisor.audio.systemMicrophone')}</option>
+                )}
+                {inputs
+                  .filter((d) => d.deviceId)
+                  .map((d) => (
+                    <option key={d.deviceId} value={d.deviceId}>
+                      {d.label}
+                    </option>
+                  ))}
+              </select>
+              {isConnected && !muted && (
+                <meter ref={meter} aria-label={t('advisor.audio.micLevel')} min={0} max={1} className="w-24" />
+              )}
+              {micError && <span role="alert">{micError}</span>}
+              <button
+                type="button"
+                className="rounded-lg border border-border-subtle px-3 py-2"
+                onClick={() => {
+                  void remoteAudioPlayer.testSpeaker().then(
+                    () => setSpeakerStatus('active'),
+                    () => setSpeakerStatus('blocked'),
+                  );
+                }}
+              >
+                {t('advisor.audio.testSound')}
+              </button>
+              <span role="status">
+                {speakerStatus === 'active'
+                  ? t('advisor.audio.speakerActive')
+                  : speakerStatus === 'blocked'
+                    ? t('advisor.audio.speakerBlocked')
+                    : null}
+              </span>
+            </div>
+          }
+          visionTriggerSlot={
+            <VisionTriggerControl
+              videoMode={videoMode}
+              videoPaused={videoPaused}
+              screenShareSupported={screenShareSupported}
+              aiObserving={aiObserving}
+              onSelectMode={handleSelectVideoMode}
+            />
+          }
+        />
+      </div>
+    );
+
+    return (
+      <AdvisorWorkspace
+        onNavigateHome={() => navigateTo('landing')}
+        onOpenSettings={() => setSettingsOpen(true)}
+        onLocaleChanged={handleLocaleChanged}
+        legacyPanel={<FoundingSessionPanel />}
+        voiceDock={voiceDock}
+        overlays={
+          <>
+            <SessionModalsHost
+              summaryReason={resolveSummaryReason(connectionContext.disconnectReason)}
+              onExportPlan={handleExportIcs}
+            />
+            <BonkoAuthModal />
+            <SettingsSheet
+              open={settingsOpen}
+              onOpenChange={setSettingsOpen}
+              onLocaleChanged={handleLocaleChanged}
+              onSwitchDevice={handleSwitchDevice}
+              onSelectNativeSpeaker={handleSelectNativeSpeaker}
+              onRequestPermissions={handleRequestDevicePermissions}
+            />
+          </>
+        }
+      />
+    );
+  }
+
   return (
     <WorkspaceShell
       onNavigateHome={() => navigateTo('landing')}
       onLocaleChanged={handleLocaleChanged}
       onOpenCaseProfile={() => setCaseProfileOpen(true)}
       onOpenSettings={() => setSettingsOpen(true)}
-      onOpenAuth={!useMocks ? () => setBonkoAuthModalOpen(true) : undefined}
       authUsername={bonkoUser?.username ?? null}
       trackerSlot={
         <WorkspaceSidebarRail
           onOpenImport={() => setImportSheetOpen(true)}
           onExportIcs={handleExportIcs}
           planSlot={
-            !useMocks ? (
-              <FoundingPathRail />
-            ) : (
-              <ProcessTrackerRail
-                onOpenCaseProfile={() => setCaseProfileOpen(true)}
-                onMarkStepReceived={handleMarkStepReceived}
-                onRequestDocumentVerify={handleRequestDocumentVerify}
-              />
-            )
+            <ProcessTrackerRail
+              onOpenCaseProfile={() => setCaseProfileOpen(true)}
+              onMarkStepReceived={handleMarkStepReceived}
+              onRequestDocumentVerify={handleRequestDocumentVerify}
+            />
           }
         />
       }
       transcriptSlot={
-        !useMocks ? (
-          <FoundingSessionPanel />
-        ) : (
-          <UnifiedTranscriptFeed
-            onOpenCaseProfile={() => setCaseProfileOpen(true)}
-            onOpenImportCompany={() => setImportSheetOpen(true)}
-          />
-        )
+        <UnifiedTranscriptFeed
+          onOpenCaseProfile={() => setCaseProfileOpen(true)}
+          onOpenImportCompany={() => setImportSheetOpen(true)}
+        />
       }
       videoSlot={
         <VideoStage
@@ -730,38 +889,9 @@ function WorkspaceController() {
         <MultimodalComposerBar
           analyserService={audioAnalyser}
           modalOpen={anyModalOpen}
-          onHold={useMocks ? undefined : handleHold}
           onMicToggle={handleMicToggle}
           textInputSlot={
-            useMocks ? <TextComposerInput
-              attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
-            /> : <div className="flex flex-wrap items-center gap-2 text-xs">
-              <select aria-label={t('advisor.audio.microphone')} className="max-w-56 rounded-lg border border-border-control bg-surface-card px-2.5 py-1.5 text-text-primary"
-                value={selectedDeviceIds.audioinput ?? 'default'}
-                onChange={event => {
-                  void audioAnalyser.ensureAudioContextRunning();
-                  void handleSwitchDevice('audioinput', event.target.value)
-                    .catch(error => setMicError(error instanceof Error ? error.message : t('advisor.audio.micUnavailable')));
-                }}>
-                {!inputs.some(d => d.deviceId === 'default') && <option value="default">{t('advisor.audio.systemMicrophone')}</option>}
-                {inputs.filter(d => d.deviceId).map(d => <option key={d.deviceId} value={d.deviceId}>{d.label}</option>)}
-              </select>
-              {isConnected && !muted && <meter ref={meter} aria-label={t('advisor.audio.micLevel')} min={0} max={1} className="w-24" />}
-              {micError && <span role="alert">{micError}</span>}
-              <button type="button" className="rounded-lg border border-border-control bg-surface-card px-3 py-1.5 text-text-primary hover:bg-surface-rail" onClick={() => {
-                void remoteAudioPlayer.testSpeaker().then(
-                  () => setSpeakerStatus('active'),
-                  () => setSpeakerStatus('blocked'),
-                );
-              }}>{t('advisor.audio.testSound')}</button>
-              <span role="status">
-                {speakerStatus === 'active'
-                  ? t('advisor.audio.speakerActive')
-                  : speakerStatus === 'blocked'
-                    ? t('advisor.audio.speakerBlocked')
-                    : null}
-              </span>
-            </div>
+            <TextComposerInput attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined} />
           }
           visionTriggerSlot={
             <VisionTriggerControl
@@ -793,7 +923,6 @@ function WorkspaceController() {
               }
             }}
           />
-          {!useMocks ? <BonkoAuthModal /> : null}
         </>
       }
       settingsSlot={

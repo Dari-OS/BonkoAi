@@ -25,12 +25,85 @@ const TOKEN_STORAGE_KEY = 'bonko.session.token';
 
 export type BonkoAuthStatus = 'unknown' | 'authenticated' | 'unauthenticated';
 
+/** One entry in the agent's visible work trace ("thinking process") for a run. */
+export type BonkoTraceEvent =
+  | { readonly kind: 'route'; readonly key: string; readonly title: string; readonly detail?: string }
+  | { readonly kind: 'step'; readonly key: string; readonly title: string }
+  | { readonly kind: 'thought'; readonly key: string; readonly text: string }
+  | {
+      readonly kind: 'tool';
+      readonly key: string;
+      readonly toolId: string;
+      readonly name: string;
+      readonly detail?: string;
+      readonly status: 'running' | 'ok' | 'error';
+      readonly output?: string;
+    };
+
 export interface BonkoConversationTurn {
   readonly id: string;
   readonly role: 'user' | 'assistant';
   readonly text: string;
   readonly documents?: readonly string[];
   readonly stepTitle?: string;
+  /** What the agent did before writing this message (assistant turns only). */
+  readonly trace?: readonly BonkoTraceEvent[];
+  readonly durationMs?: number;
+}
+
+/** Tools that are plumbing of the workflow engine, not work worth showing. */
+const HIDDEN_TRACE_TOOLS = new Set(['ask_user', 'next_step', 'reenter_step']);
+const MAX_TRACE_OUTPUT = 400;
+
+function truncate(text: string, max: number): string {
+  const oneLine = text.replace(/\s+/g, ' ').trim();
+  return oneLine.length > max ? `${oneLine.slice(0, max - 1)}…` : oneLine;
+}
+
+/** Short human-readable summary of a tool call's arguments (query, URL, file...). */
+export function summarizeToolArgs(name: string, args: unknown): string | undefined {
+  if (!args || typeof args !== 'object') {
+    return typeof args === 'string' && args.trim() ? truncate(args, 140) : undefined;
+  }
+  const a = args as Record<string, unknown>;
+  const pick = (...keys: string[]): string | undefined => {
+    for (const key of keys) {
+      const value = a[key];
+      if (typeof value === 'string' && value.trim()) return truncate(value, 140);
+    }
+    return undefined;
+  };
+  switch (name) {
+    case 'web_search':
+      return pick('query', 'q', 'search');
+    case 'browser':
+      return pick('url', 'goal', 'action', 'instruction', 'task');
+    case 'read_file':
+      return pick('path', 'file', 'name');
+    case 'run_js':
+      return pick('description', 'purpose');
+    case 'update_company_profile': {
+      const fields = Object.keys((a.patch as Record<string, unknown> | undefined) ?? a).filter(
+        (key) => key !== 'patch',
+      );
+      return fields.length > 0 ? fields.join(', ') : undefined;
+    }
+    default: {
+      const first = Object.values(a).find((v) => typeof v === 'string' && v.trim());
+      return typeof first === 'string' ? truncate(first, 140) : undefined;
+    }
+  }
+}
+
+let traceCounter = 0;
+function traceKey(): string {
+  traceCounter += 1;
+  return `trace-${traceCounter}`;
+}
+
+export interface BonkoStepLogEntry {
+  readonly id: string;
+  readonly title: string;
 }
 
 export interface BonkoState {
@@ -49,6 +122,13 @@ export interface BonkoState {
   readonly directWsConnected: boolean;
   readonly running: boolean;
   readonly activeTool: string | null;
+  /** Raw tool name of the running tool (for localized labels in the UI). */
+  readonly activeToolName: string | null;
+  /** Steps the agent has entered in this conversation, oldest first. */
+  readonly stepLog: readonly BonkoStepLogEntry[];
+  /** Work trace of the run in progress; moved onto the assistant turn when the run ends. */
+  readonly trace: readonly BonkoTraceEvent[];
+  readonly runStartedAt: number | null;
   readonly activeStepId: string | null;
   readonly activeStepTitle: string;
   readonly path: readonly string[];
@@ -74,6 +154,8 @@ export interface BonkoState {
   removePendingDocument: (id: string) => Promise<void>;
   clearPendingUploads: () => void;
   startDirectSession: (graphId?: string, initialPrompt?: string) => Promise<void>;
+  /** Opens the advisor session once (deduplicated); the agent then writes first. */
+  ensureAdvisorSession: () => Promise<void>;
   sendDirectMessage: (
     text: string,
     documentIds?: readonly string[],
@@ -157,8 +239,8 @@ export function buildOpeningPrompt(
 
   const base =
     locale === 'en'
-      ? 'Please start the workflow and ask me only your first short question (one question at a time).'
-      : 'Bitte starte den Ablauf und stelle mir zuerst nur deine erste kurze Frage (immer nur eine Frage nach der anderen).';
+      ? 'Please greet me in one or two sentences and say how you will help. Then start the workflow and ask me only your first short question (one question at a time). Do the research and the paperwork yourself and only ask me for what you cannot find out.'
+      : 'Bitte begrüße mich in ein, zwei Sätzen und sag kurz, wie du mir hilfst. Starte dann den Ablauf und stelle mir zuerst nur deine erste kurze Frage (immer nur eine Frage nach der anderen). Recherche und Formulare erledigst du selbst, frag mich nur, was du nicht herausfinden kannst.';
 
   if (extras.length === 0) {
     return base;
@@ -196,6 +278,7 @@ let activeWsClient: BonkoWsClient | null = null;
 let turnTextStart = 0;
 /** A tool call or step change ended the last model turn's text. */
 let turnBoundaryPending = false;
+let advisorStartPromise: Promise<void> | null = null;
 let turnCounter = 0;
 
 function nextTurnId(): string {
@@ -299,6 +382,10 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   directWsConnected: false,
   running: false,
   activeTool: null,
+  activeToolName: null,
+  stepLog: [],
+  trace: [],
+  runStartedAt: null,
   activeStepId: null,
   activeStepTitle: '',
   path: [],
@@ -540,6 +627,10 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       sessionError: null,
       running: false,
       activeTool: null,
+      activeToolName: null,
+      stepLog: [],
+      trace: [],
+      runStartedAt: null,
       activeStepId: null,
       activeStepTitle: '',
       path: [],
@@ -616,13 +707,22 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               break;
             }
             case 'graph_chosen': {
-              set({
+              set((s) => ({
                 selectedGraphId: frame.graph,
                 graphSections: graphSectionsFromSpec(frame.spec),
                 activeStepId: null,
                 activeStepTitle: frame.title,
                 path: [],
-              });
+                trace: [
+                  ...s.trace,
+                  {
+                    kind: 'route',
+                    key: traceKey(),
+                    title: frame.title,
+                    ...(frame.reason ? { detail: frame.reason } : {}),
+                  },
+                ],
+              }));
               const prev = useFoundingStore.getState().session;
               useFoundingStore.setState({
                 status: frame.reason || frame.title || statusText('opening'),
@@ -646,7 +746,14 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
             case 'run_started': {
               turnTextStart = 0;
               turnBoundaryPending = false;
-              set({ running: true, streamingText: '', sessionError: null });
+              set((s) => ({
+                running: true,
+                streamingText: '',
+                sessionError: null,
+                // A new run starts a new trace; keep a trace from a run that is still collecting.
+                trace: s.running ? s.trace : [],
+                runStartedAt: s.running && s.runStartedAt ? s.runStartedAt : Date.now(),
+              }));
               const currentSession = useFoundingStore.getState().session;
               if (currentSession) {
                 useFoundingStore.setState({
@@ -658,11 +765,19 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
             }
             case 'step': {
               turnBoundaryPending = true;
-              set({
+              set((s) => ({
                 activeStepId: frame.id,
                 activeStepTitle: frame.title,
                 path: [...frame.path],
-              });
+                stepLog:
+                  s.stepLog.length > 0 && s.stepLog[s.stepLog.length - 1].id === frame.id
+                    ? s.stepLog
+                    : [...s.stepLog, { id: frame.id, title: frame.title }],
+                trace:
+                  s.stepLog.length > 0 && s.stepLog[s.stepLog.length - 1].id === frame.id
+                    ? s.trace
+                    : [...s.trace, { kind: 'step', key: traceKey(), title: frame.title }],
+              }));
               const prev = useFoundingStore.getState().session;
               useFoundingStore.setState({
                 status: frame.title,
@@ -704,13 +819,37 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
             }
             case 'tool_start': {
               turnBoundaryPending = true;
+              if (!HIDDEN_TRACE_TOOLS.has(frame.name)) {
+                // The text so far moves into the trace, so the next turn starts afresh.
+                turnTextStart = 0;
+                set((s) => {
+                  // Text the agent wrote before reaching for a tool is its reasoning, not the answer.
+                  const thought = s.streamingText.trim();
+                  const detail = summarizeToolArgs(frame.name, frame.args);
+                  return {
+                    streamingText: '',
+                    trace: [
+                      ...s.trace,
+                      ...(thought ? [{ kind: 'thought' as const, key: traceKey(), text: thought }] : []),
+                      {
+                        kind: 'tool' as const,
+                        key: traceKey(),
+                        toolId: frame.id,
+                        name: frame.name,
+                        status: 'running' as const,
+                        ...(detail ? { detail } : {}),
+                      },
+                    ],
+                  };
+                });
+              }
               if (
                 frame.name !== 'next_step' &&
                 frame.name !== 'reenter_step' &&
                 frame.name !== 'ask_user'
               ) {
                 const label = humanizeToolName(frame.name);
-                set({ activeTool: label });
+                set({ activeTool: label, activeToolName: frame.name });
                 const prev = useFoundingStore.getState().session;
                 if (prev) {
                   useFoundingStore.setState({
@@ -722,7 +861,35 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               break;
             }
             case 'tool_end': {
-              set({ activeTool: null });
+              set((s) => {
+                if (HIDDEN_TRACE_TOOLS.has(frame.name)) {
+                  return { activeTool: null, activeToolName: null };
+                }
+                let index = s.trace.findIndex(
+                  (e) => e.kind === 'tool' && e.toolId === frame.id && e.status === 'running',
+                );
+                if (index < 0) {
+                  for (let i = s.trace.length - 1; i >= 0; i -= 1) {
+                    const e = s.trace[i];
+                    if (e.kind === 'tool' && e.name === frame.name && e.status === 'running') {
+                      index = i;
+                      break;
+                    }
+                  }
+                }
+                if (index < 0) return { activeTool: null, activeToolName: null };
+                const next = [...s.trace];
+                const entry = next[index];
+                if (entry.kind === 'tool') {
+                  const output = typeof frame.output === 'string' ? frame.output.trim() : '';
+                  next[index] = {
+                    ...entry,
+                    status: frame.ok ? 'ok' : 'error',
+                    ...(output ? { output: truncate(output, MAX_TRACE_OUTPUT) } : {}),
+                  };
+                }
+                return { activeTool: null, activeToolName: null, trace: next };
+              });
               const prev = useFoundingStore.getState().session;
               if (prev) {
                 useFoundingStore.setState({
@@ -749,14 +916,19 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   role: 'assistant',
                   text: frame.question,
                   stepTitle: state.activeStepTitle || undefined,
+                  ...(state.trace.length > 0 ? { trace: state.trace } : {}),
+                  ...(state.runStartedAt ? { durationMs: Date.now() - state.runStartedAt } : {}),
                 },
               ];
               set({
                 running: false,
                 activeTool: null,
+                activeToolName: null,
                 streamingText: '',
                 path: [...frame.path],
                 turns: nextTurns,
+                trace: [],
+                runStartedAt: null,
               });
               useFoundingStore.setState({
                 status: needsConfirm
@@ -789,14 +961,19 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   role: 'assistant',
                   text: frame.answer,
                   stepTitle: state.activeStepTitle || undefined,
+                  ...(state.trace.length > 0 ? { trace: state.trace } : {}),
+                  ...(state.runStartedAt ? { durationMs: Date.now() - state.runStartedAt } : {}),
                 },
               ];
               set({
                 running: false,
                 activeTool: null,
+                activeToolName: null,
                 streamingText: '',
                 path: [...frame.path],
                 turns: nextTurns,
+                trace: [],
+                runStartedAt: null,
               });
               useFoundingStore.setState({
                 status: statusText('finished'),
@@ -818,9 +995,16 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               break;
             }
             case 'run_failed': {
+              set((s) => ({
+                trace: s.trace.map((e) =>
+                  e.kind === 'tool' && e.status === 'running' ? { ...e, status: 'error' as const } : e,
+                ),
+                runStartedAt: null,
+              }));
               set({
                 running: false,
                 activeTool: null,
+                activeToolName: null,
                 streamingText: '',
                 sessionError:
                   frame.code === 'cancelled' ? null : frame.message,
@@ -839,6 +1023,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               set({
                 running: false,
                 activeTool: null,
+                activeToolName: null,
                 sessionError: frame.message,
               });
               if (!opened) {
@@ -850,7 +1035,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
           }
         },
         onError: (message) => {
-          set({ running: false, activeTool: null, sessionError: message });
+          set({ running: false, activeTool: null, activeToolName: null, sessionError: message });
           if (!opened) {
             opened = true;
             reject(new Error(message));
@@ -875,6 +1060,21 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
         }
       });
     });
+  },
+
+  ensureAdvisorSession: async () => {
+    if (activeWsClient?.isOpen() || advisorStartPromise) {
+      return advisorStartPromise ?? undefined;
+    }
+    if (get().authStatus !== 'authenticated') {
+      return;
+    }
+    advisorStartPromise = get()
+      .startDirectSession('auto')
+      .finally(() => {
+        advisorStartPromise = null;
+      });
+    return advisorStartPromise;
   },
 
   sendDirectMessage: async (text, documentIds, options) => {
@@ -935,7 +1135,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
         sendCommand: null,
       });
     }
-    set({ directWsConnected: false, running: false, activeTool: null });
+    set({ directWsConnected: false, running: false, activeTool: null, activeToolName: null });
   },
 
   reset: () => {
@@ -956,6 +1156,10 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       directWsConnected: false,
       running: false,
       activeTool: null,
+      activeToolName: null,
+      stepLog: [],
+      trace: [],
+      runStartedAt: null,
       activeStepId: null,
       activeStepTitle: '',
       path: [],
