@@ -577,6 +577,22 @@ export function FoundingSessionPanel() {
     finally { setBusy(false); }
   }
 
+  /** Option buttons stay for graph choices; free text is for chat (e.g. email send). */
+  async function sendFreeText() {
+    const trimmed = answer.trim();
+    if (!trimmed || !sendCommand || busy) return;
+    const options = current?.options ?? [];
+    const matched = options.find(
+      (option) =>
+        option.id === trimmed || option.label.toLowerCase() === trimmed.toLowerCase(),
+    );
+    if (matched && current?.fact) {
+      await send({ type: 'answer', fact: current.fact, value: matched.id });
+      return;
+    }
+    await send({ type: 'message', text: trimmed });
+  }
+
   const handleStartDirect = async () => {
     setBusy(true);
     setError(null);
@@ -594,11 +610,24 @@ export function FoundingSessionPanel() {
       <header><h2 className="text-xl font-semibold">{t('advisor.panel.sessionTitle')}</h2>
         <p className="text-sm text-text-secondary">{t('advisor.panel.sessionSubtitle')}</p></header>
       {status && <p role="status" className="rounded border p-3 text-sm">{status}</p>}
-      {email?.type === 'draft' && <article className="rounded border p-4 space-y-2 break-words">
+      {email?.type === 'draft' && <article className="rounded border p-4 space-y-3 break-words">
         <h3 className="font-semibold">{t('advisor.panel.emailDraftTitle')}</h3>
         <p>{t('advisor.panel.emailTo', { to: email.to })}</p><strong>{email.subject}</strong>
         <p className="whitespace-pre-wrap">{email.body}</p>
-        <p>{t('advisor.panel.emailConfirmHint')}</p>
+        <p className="text-sm text-text-secondary">{t('advisor.panel.emailConfirmHint')}</p>
+        <form className="flex flex-col gap-2 sm:flex-row" onSubmit={(event) => { event.preventDefault(); void sendFreeText(); }}>
+          <Input
+            aria-label="Free message about this email draft"
+            data-testid="founding-free-text-email"
+            placeholder='e.g. “Send it” or “Change the subject…”'
+            value={answer}
+            disabled={!sendCommand || busy}
+            onChange={(event) => setAnswer(event.target.value)}
+          />
+          <Button type="submit" disabled={!sendCommand || busy || !answer.trim()} className="shrink-0">
+            Send message
+          </Button>
+        </form>
       </article>}
       {email?.type === 'sent' && <p role="status">{t('advisor.panel.emailSent', { to: email.to })}</p>}
 
@@ -669,12 +698,42 @@ export function FoundingSessionPanel() {
         {current.help && <p className="text-sm text-text-secondary">{current.help}</p>}
         {current.fact && (session.voice_review && sendCommand ? (
           <VoiceAnswerReview key={session.voice_review.id} current={current} review={session.voice_review} sendCommand={sendCommand} />
-        ) : current.options?.length ? <div className="flex flex-wrap gap-2">
-          {current.options.map((option) => <Button key={option.id} disabled={!sendCommand || busy} onClick={() => void send({ type: 'answer', fact: current.fact!, value: option.id })}>{option.label}</Button>)}
-        </div> : <form className="flex gap-2" onSubmit={(event) => { event.preventDefault(); if (answer.trim()) void send({ type: 'answer', fact: current.fact!, value: answer.trim() }); }}>
-          <Input aria-label={current.title} type={current.value_type === 'number' ? 'number' : 'text'} value={answer} onChange={(event) => setAnswer(event.target.value)} disabled={!sendCommand || busy} />
-          <Button type="submit" disabled={!sendCommand || busy || !answer.trim()}>Answer</Button>
-        </form>)}
+        ) : current.options?.length ? (
+          <div className="space-y-3" data-testid="founding-options-with-free-text">
+            <div className="flex flex-wrap gap-2">
+              {current.options.map((option) => (
+                <Button
+                  key={option.id}
+                  disabled={!sendCommand || busy}
+                  onClick={() => void send({ type: 'answer', fact: current.fact!, value: option.id })}
+                >
+                  {option.label}
+                </Button>
+              ))}
+            </div>
+            <form
+              className="flex flex-col gap-2 border-t border-border-subtle pt-3 sm:flex-row"
+              onSubmit={(event) => { event.preventDefault(); void sendFreeText(); }}
+            >
+              <Input
+                aria-label="Free message to Bonkoai"
+                data-testid="founding-free-text"
+                placeholder="Or type freely — e.g. ask a question or say “send the email”…"
+                value={answer}
+                disabled={!sendCommand || busy}
+                onChange={(event) => setAnswer(event.target.value)}
+              />
+              <Button type="submit" disabled={!sendCommand || busy || !answer.trim()} className="shrink-0">
+                Send message
+              </Button>
+            </form>
+          </div>
+        ) : (
+          <form className="flex gap-2" onSubmit={(event) => { event.preventDefault(); if (answer.trim()) void send({ type: 'answer', fact: current.fact!, value: answer.trim() }); }}>
+            <Input aria-label={current.title} type={current.value_type === 'number' ? 'number' : 'text'} value={answer} onChange={(event) => setAnswer(event.target.value)} disabled={!sendCommand || busy} />
+            <Button type="submit" disabled={!sendCommand || busy || !answer.trim()}>Answer</Button>
+          </form>
+        ))}
       </article>}
       {(error || sessionError) && <p role="alert" className="text-red-600">{error ?? sessionError}</p>}
       {session?.done && !session.documents.length && <div className="space-y-2">

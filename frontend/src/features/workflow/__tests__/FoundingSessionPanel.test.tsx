@@ -149,3 +149,58 @@ it('replaces the checklist offer with a downloadable draft above the facts', asy
   expect(decodeURIComponent(link.getAttribute('href')!)).toContain('1) GISA.\n\n2) SVS.');
   expect(link.compareDocumentPosition(screen.getByText('Collected facts')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
+
+it('offers free-text chat beside choice buttons and sends a message command', async () => {
+  useFoundingStore.setState({
+    session: {
+      ...session,
+      voice_review: undefined,
+      current: {
+        ...session.current!,
+        options: [
+          { id: 'full_time', label: 'Full-time' },
+          { id: 'side', label: 'On the side' },
+        ],
+      },
+    },
+  });
+  render(<FoundingSessionPanel />);
+  expect(screen.getByTestId('founding-options-with-free-text')).toBeInTheDocument();
+  expect(screen.getByText('Full-time')).toBeInTheDocument();
+  const freeText = screen.getByTestId('founding-free-text');
+  fireEvent.change(freeText, { target: { value: 'Please send the email draft' } });
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+  });
+  expect(sendCommand).toHaveBeenCalledWith({
+    type: 'message',
+    text: 'Please send the email draft',
+  });
+});
+
+it('maps free-text that matches an option label to a graph answer', async () => {
+  useFoundingStore.setState({
+    session: {
+      ...session,
+      voice_review: undefined,
+      current: {
+        ...session.current!,
+        fact: 'commitment',
+        options: [
+          { id: 'full_time', label: 'Full-time' },
+          { id: 'side', label: 'On the side' },
+        ],
+      },
+    },
+  });
+  render(<FoundingSessionPanel />);
+  fireEvent.change(screen.getByTestId('founding-free-text'), { target: { value: 'Full-time' } });
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+  });
+  expect(sendCommand).toHaveBeenCalledWith({
+    type: 'answer',
+    fact: 'commitment',
+    value: 'full_time',
+  });
+});

@@ -495,6 +495,29 @@ async def entrypoint(ctx: JobContext) -> None:
         if kind == "cancel" and isinstance(engine, BonkoServerEngine):
             await engine.cancel()
             return
+        # Free-text for the deterministic Http/Mock path (Bonko handles `message` below).
+        if kind == "message" and not isinstance(engine, BonkoServerEngine):
+            text = str(command.get("text", "")).strip()
+            if not text or not voice_ready:
+                return
+            async with lock:
+                try:
+                    await percept.interrupt()
+                except Exception:
+                    logger.warning("could not interrupt before free-text reply")
+                try:
+                    await percept.update_instructions(_instructions(state))
+                    await percept.generate_reply(
+                        "The founder typed a free message (not a graph answer button). "
+                        "Respond in English. If they confirm sending the email draft, "
+                        "call confirm_send_email only after that explicit confirmation. "
+                        "If they are answering the CURRENT STEP question, call record_answer. "
+                        f"Founder message: {text}"
+                    )
+                    logger.info("queued free-text voice reply (%s chars)", len(text))
+                except Exception:
+                    logger.warning("could not handle free-text message", exc_info=True)
+            return
         async with lock:
             try:
                 if isinstance(engine, BonkoServerEngine):
