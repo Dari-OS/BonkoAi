@@ -48,6 +48,9 @@ import {
   mapMediaDeviceError,
 } from './livekit-error-mapper';
 import { EmailEvent, FoundingSessionSchema, useFoundingStore } from '@/stores/foundingStore';
+import { buildOpeningPrompt, useBonkoStore } from '@/stores/bonkoStore';
+import { useWorkflowStore } from '@/stores/workflowStore';
+import type { CompanyProfile } from '@/adapters/bonko';
 
 export interface LiveKitSessionAdapterDeps {
   readonly initiallyEnableMic?: () => boolean;
@@ -190,7 +193,12 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       room.registerTextStreamHandler('bonkoai.tree', async (reader) => {
         try {
           const state = FoundingSessionSchema.parse(JSON.parse(await reader.readAll()));
-          if (this.room === room) useFoundingStore.setState({ session: state });
+          if (this.room === room) {
+            useFoundingStore.setState({ session: state });
+            if (state.company && typeof state.company === 'object') {
+              useBonkoStore.getState().applyCompanyProfile(state.company as unknown as CompanyProfile);
+            }
+          }
         } catch (error) {
           this.emit('malformedWirePayload', { topic: 'bonkoai.tree', raw: null, error });
         }
@@ -234,6 +242,24 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
         if (this.room !== room || !this.isConnected()) throw new Error('Join the session to answer.');
         await room.localParticipant.sendText(JSON.stringify(command), { topic: 'bonkoai.command' });
       } });
+      const bonkoState = useBonkoStore.getState();
+      if (bonkoState.token) {
+        if (bonkoState.directWsConnected) {
+          bonkoState.disconnectDirectSession();
+        }
+        const opening = buildOpeningPrompt(bonkoState.company, useWorkflowStore.getState().facts);
+        void room.localParticipant
+          .sendText(
+            JSON.stringify({
+              type: 'auth',
+              token: bonkoState.token,
+              graph: bonkoState.selectedGraphId,
+              initial_prompt: opening,
+            }),
+            { topic: 'bonkoai.command' },
+          )
+          .catch(() => {});
+      }
       emitConnectedOnce();
 
       if (!room.canPlaybackAudio) {
@@ -669,7 +695,15 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       return;
     }
     if (event.type === 'text.send') {
-      const current = useFoundingStore.getState().session?.current;
+      const foundingSession = useFoundingStore.getState().session;
+      if (foundingSession?.engine === 'bonko') {
+        await room.localParticipant.sendText(
+          JSON.stringify({ type: 'message', text: event.payload.text }),
+          { topic: 'bonkoai.command' },
+        );
+        return;
+      }
+      const current = foundingSession?.current;
       if (current?.fact) {
         await room.localParticipant.sendText(JSON.stringify({ type: 'answer', fact: current.fact, value: event.payload.text }), { topic: 'bonkoai.command' });
         return;

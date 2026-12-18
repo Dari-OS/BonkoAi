@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   return {
   define: {
     'import.meta.env.VITE_API_BASE_URL': JSON.stringify(env.VITE_API_BASE_URL || '/api/v1'),
+    'import.meta.env.VITE_BONKO_BASE_URL': JSON.stringify(env.VITE_BONKO_BASE_URL || '/bonko'),
     'import.meta.env.VITE_USE_MOCKS': JSON.stringify(env.VITE_USE_MOCKS || 'false'),
   },
   plugins: [react(), tailwindcss()],
@@ -19,7 +20,15 @@ export default defineConfig(({ mode }) => {
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
-    proxy: { '/api': { target: 'http://127.0.0.1:8788', changeOrigin: true } },
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8788', changeOrigin: true },
+      '/bonko': {
+        target: env.VITE_BONKO_PROXY_TARGET || 'http://127.0.0.1:8787',
+        changeOrigin: true,
+        ws: true,
+        rewrite: (path) => path.replace(/^\/bonko/, ''),
+      },
+    },
   },
   build: {
     rollupOptions: {

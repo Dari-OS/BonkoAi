@@ -104,6 +104,8 @@ export interface WorkspaceShellProps {
   readonly onEndSession?: () => void;
   readonly onOpenCaseProfile?: () => void;
   readonly onOpenSettings?: () => void;
+  readonly onOpenAuth?: () => void;
+  readonly authUsername?: string | null;
   readonly onLocaleChanged?: (locale: AppLocale, syncVoice: boolean) => void;
   readonly nowMs?: number;
   readonly className?: string;
@@ -124,6 +126,8 @@ export function WorkspaceShell({
   onEndSession,
   onOpenCaseProfile,
   onOpenSettings,
+  onOpenAuth,
+  authUsername,
   onLocaleChanged,
   nowMs,
   className,
@@ -240,6 +244,8 @@ export function WorkspaceShell({
         onEndSession={onEndSession}
         onOpenCaseProfile={onOpenCaseProfile}
         onOpenSettings={onOpenSettings}
+        onOpenAuth={onOpenAuth}
+        authUsername={authUsername}
         onLocaleChanged={onLocaleChanged}
         nowMs={nowMs}
       />

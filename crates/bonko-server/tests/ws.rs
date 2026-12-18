@@ -828,3 +828,72 @@ async fn agent_saves_the_company_and_other_graphs_see_it() {
     c.send(json!({ "type": "start", "graph": "other" })).await;
     assert_eq!(c.recv().await["company"]["name"], Value::Null);
 }
+
+#[tokio::test]
+async fn cors_preflight_and_requested_documents_on_run_paused() {
+    let addr = serve(
+        vec![
+            call(
+                "1",
+                "ask_user",
+                json!({
+                    "question": "Bitte Gewerbeschein hochladen.",
+                    "documents": ["Gewerbeschein (PDF oder Foto)"]
+                }),
+            ),
+            call("2", "ask_user", json!({ "question": "Noch eine Frage?" })),
+        ],
+        Vec::new(),
+    )
+    .await;
+
+    let ok_preflight = http(
+        &addr,
+        "OPTIONS",
+        "/me/company",
+        "Origin: http://localhost:5173\r\n",
+        b"",
+    )
+    .await;
+    assert_eq!(status(&ok_preflight), 204, "{ok_preflight}");
+    assert!(
+        ok_preflight
+            .to_ascii_lowercase()
+            .contains("access-control-allow-origin: http://localhost:5173\r\n"),
+        "{ok_preflight}"
+    );
+    assert!(
+        ok_preflight
+            .to_ascii_lowercase()
+            .contains("access-control-allow-credentials: true\r\n"),
+        "{ok_preflight}"
+    );
+
+    let bad_preflight = http(
+        &addr,
+        "OPTIONS",
+        "/me/company",
+        "Origin: https://evil.example\r\n",
+        b"",
+    )
+    .await;
+    assert_eq!(status(&bad_preflight), 403, "{bad_preflight}");
+
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.until("ready").await;
+
+    c.send(json!({ "type": "message", "text": "Start" })).await;
+    let frames = c.until("run_paused").await;
+    let paused = frames.last().unwrap();
+    assert_eq!(
+        paused["requested_documents"],
+        json!(["Gewerbeschein (PDF oder Foto)"])
+    );
+
+    c.send(json!({ "type": "message", "text": "Done" })).await;
+    let frames = c.until("run_paused").await;
+    let paused_plain = frames.last().unwrap();
+    assert!(paused_plain.get("requested_documents").is_none());
+}

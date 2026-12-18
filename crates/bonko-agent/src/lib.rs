@@ -130,6 +130,9 @@ pub struct RunOutput {
     /// question for the user. The session's next message is taken as the
     /// answer and continues the run at the step in `path`'s last entry.
     pub question: Option<String>,
+    /// Document or file names requested alongside [`question`](Self::question),
+    /// if any. Empty unless `ask_user` requested uploads.
+    pub requested_documents: Vec<String>,
     /// Every step visited, in order, from the start step to the final one
     /// (or, for a paused run, to the step that asked).
     /// In a [`Session`] it includes the steps of earlier runs.

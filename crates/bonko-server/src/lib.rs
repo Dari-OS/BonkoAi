@@ -34,8 +34,9 @@ use std::time::Duration;
 use anyhow::Context as _;
 use axum::body::Bytes;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{DefaultBodyLimit, Path as UrlPath, Query, State};
-use axum::http::{HeaderMap, StatusCode, header};
+use axum::extract::{DefaultBodyLimit, Path as UrlPath, Query, Request, State};
+use axum::http::{HeaderMap, HeaderValue, Method, StatusCode, header};
+use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, post};
 use axum::{Json, Router};
@@ -150,6 +151,7 @@ impl Server {
     /// `DELETE /documents/{id}`, `GET /ws`.
     pub fn router(self) -> Router {
         let max_upload = self.documents.limits().max_upload;
+        let state = self.clone();
         Router::new()
             .route("/health", get(|| async { "ok" }))
             .route("/graphs", get(list_graphs))
@@ -168,7 +170,8 @@ impl Server {
             )
             .route("/documents/{id}", delete(delete_document))
             .route("/ws", get(open_socket))
-            .with_state(self)
+            .layer(middleware::from_fn_with_state(state.clone(), cors))
+            .with_state(state)
     }
 
     fn origin_allowed(&self, headers: &HeaderMap) -> bool {
@@ -216,6 +219,49 @@ impl Server {
             Err(e) => Err(account_error(e)),
         }
     }
+}
+
+fn attach_cors_headers(headers: &mut HeaderMap, origin: HeaderValue) {
+    headers.insert(header::ACCESS_CONTROL_ALLOW_ORIGIN, origin);
+    headers.insert(
+        header::ACCESS_CONTROL_ALLOW_CREDENTIALS,
+        HeaderValue::from_static("true"),
+    );
+    headers.insert(
+        header::ACCESS_CONTROL_ALLOW_METHODS,
+        HeaderValue::from_static("GET, POST, PUT, PATCH, DELETE, OPTIONS"),
+    );
+    headers.insert(
+        header::ACCESS_CONTROL_ALLOW_HEADERS,
+        HeaderValue::from_static("Authorization, Content-Type"),
+    );
+    headers.insert(header::VARY, HeaderValue::from_static("Origin"));
+}
+
+async fn cors(State(server): State<Server>, req: Request, next: Next) -> Response {
+    let Some(origin) = req.headers().get(header::ORIGIN).cloned() else {
+        return next.run(req).await;
+    };
+    if !server.origin_allowed(req.headers()) {
+        if req.method() == Method::OPTIONS {
+            return api_error(
+                StatusCode::FORBIDDEN,
+                "origin_not_allowed",
+                "origin not allowed",
+            );
+        }
+        return next.run(req).await;
+    }
+    if req.method() == Method::OPTIONS {
+        let mut res = StatusCode::NO_CONTENT.into_response();
+        attach_cors_headers(res.headers_mut(), origin);
+        return res;
+    }
+    let mut res = next.run(req).await;
+    if res.status() != StatusCode::SWITCHING_PROTOCOLS {
+        attach_cors_headers(res.headers_mut(), origin);
+    }
+    res
 }
 
 /// The session token of a request: the `Authorization: Bearer` header, else

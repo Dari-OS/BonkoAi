@@ -17,6 +17,7 @@ from livekit import rtc
 from livekit.agents import AgentServer, JobContext, cli, function_tool, llm
 from livekit.plugins import mazed
 
+from bonkoai_voice.bonko_engine import BonkoServerEngine
 from bonkoai_voice.contract import COMMAND_TOPIC, STATUS_TOPIC, TREE_TOPIC
 from bonkoai_voice.engine import Engine, EngineError, from_env
 from bonkoai_voice.email_drafts import DraftError, EmailDrafts
@@ -65,6 +66,41 @@ def _step_context(state: dict[str, Any]) -> str:
 
 def _instructions(state: dict[str, Any]) -> str:
     return f"{INSTRUCTIONS}\n\nCURRENT STEP: {_step_context(state)}"
+
+
+BONKO_INSTRUCTIONS = """
+You are Bonkoai, a concise voice guide for Austrian sole proprietorships and founding workflows.
+Offer guidance and draft checklists only; you are not a licensed tax adviser.
+Speak English unless the user clearly speaks German.
+
+The backend advisor owns all legal rules and workflow steps.
+On every user answer or request, IMMEDIATELY call send_to_advisor with a concise summary of what the founder said.
+Never claim something was saved or advance the workflow without calling send_to_advisor.
+After send_to_advisor returns:
+- Speak the question or guidance back clearly and concisely in 1-3 short sentences.
+- If requested_documents is non-empty, explicitly ask the founder to upload those documents using the upload card on screen.
+- Never read internal step IDs, JSON, or tool names aloud.
+If awaiting_auth is true, politely tell the founder to sign in on screen so the session can begin.
+EMAIL: On an email request, call draft_email first. Read recipient, subject and body and ask whether to send THIS exact draft. Wait for explicit confirmation before confirm_send_email.
+""".strip()
+
+
+def _bonko_step_context(state: dict[str, Any]) -> str:
+    current = state.get("current") or {}
+    return json.dumps({
+        "done": bool(state.get("done")),
+        "awaiting_auth": bool(state.get("awaiting_auth")),
+        "graph_id": state.get("graph_id"),
+        "phase_title": state.get("active_step_title"),
+        "question": current.get("say"),
+        "requested_documents": current.get("requested_documents") or [],
+        "company": state.get("company") or {},
+        "last_answer": state.get("last_answer"),
+    }, ensure_ascii=False, default=str)
+
+
+def _bonko_instructions(state: dict[str, Any]) -> str:
+    return f"{BONKO_INSTRUCTIONS}\n\nCURRENT STATE: {_bonko_step_context(state)}"
 
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -122,10 +158,12 @@ def _build_tools(
     lock: asyncio.Lock | None = None,
     on_state: Callable[[dict[str, Any]], Awaitable[None]] | None = None,
     get_state: Callable[[], dict[str, Any]] | None = None,
+    on_progress: Callable[[dict[str, Any], str], Awaitable[None]] | None = None,
 ) -> list[Any]:
     tool_lock = lock or asyncio.Lock()
     email_drafts = EmailDrafts()
     email_lock = asyncio.Lock()
+    is_bonko = isinstance(engine, BonkoServerEngine)
 
     async def apply(operation: Awaitable[dict[str, Any]]) -> dict[str, Any]:
         try:
@@ -138,6 +176,32 @@ def _build_tools(
         return state
 
     @function_tool
+    async def send_to_advisor(message: str) -> str:
+        """Forward the founder's spoken message or answer to the backend advisor.
+
+        Args:
+            message: The founder's answer, question, or request in plain text.
+        """
+        if not isinstance(engine, BonkoServerEngine):
+            return await record_answer(value=message)
+        async with tool_lock:
+            state = await apply(engine.send_message(message, on_progress=on_progress))
+        current = state.get("current") or {}
+        if state.get("done"):
+            return json.dumps({
+                "done": True,
+                "summary": state.get("last_answer") or "",
+                "company": state.get("company") or {},
+            }, ensure_ascii=False, default=str)
+        return json.dumps({
+            "done": False,
+            "phase_title": state.get("active_step_title"),
+            "question": current.get("say") or "",
+            "requested_documents": current.get("requested_documents") or [],
+            "company": state.get("company") or {},
+        }, ensure_ascii=False, default=str)
+
+    @function_tool
     async def record_answer(value: str, fact: str = "") -> str:
         """Stage one spoken answer for review and read it back without advancing.
 
@@ -145,6 +209,8 @@ def _build_tools(
             value: Answer string. Numbers must use digits; choices use option ids.
             fact: Exact current fact id from CURRENT STEP; omit to use current fact.
         """
+        if isinstance(engine, BonkoServerEngine):
+            return await send_to_advisor(value)
         async with tool_lock:
             current = get_state() if get_state else {}
             selected_fact = fact or (current.get("current") or {}).get("fact")
@@ -170,7 +236,12 @@ def _build_tools(
     async def get_current_step() -> str:
         """Read the exact current question, fact id, options and collected facts."""
         if get_state:
-            return _step_context(get_state())
+            current_state = get_state()
+            return (
+                _bonko_step_context(current_state)
+                if is_bonko
+                else _step_context(current_state)
+            )
         raise llm.ToolError("Current state is unavailable.")
 
     @function_tool
@@ -244,8 +315,11 @@ def _build_tools(
             }), topic="bonkoai.email")
         return f"Email sent to {result['to']} ({result['via']})."
 
-    return [record_answer, get_current_step, prepare_documents, go_back,
-            draft_email, confirm_send_email]
+    tools = [record_answer, get_current_step, prepare_documents, go_back,
+             draft_email, confirm_send_email]
+    if is_bonko:
+        tools.insert(0, send_to_advisor)
+    return tools
 
 
 server = AgentServer(num_idle_processes=1)
@@ -264,15 +338,15 @@ async def entrypoint(ctx: JobContext) -> None:
         await engine.aclose()
         raise
 
+    is_bonko = isinstance(engine, BonkoServerEngine)
+    render_instructions = _bonko_instructions if is_bonko else _instructions
+
     lock = asyncio.Lock()
 
     async def cache_state(new_state: dict[str, Any]) -> None:
         nonlocal state
         state = new_state
 
-    tools = _build_tools(
-        engine, ctx.room, lock=lock, on_state=cache_state, get_state=lambda: state,
-    )
     stopped = asyncio.Event()
     command_tasks: set[asyncio.Task[Any]] = set()
     voice_status = "Connecting voice..."
@@ -285,6 +359,24 @@ async def entrypoint(ctx: JobContext) -> None:
             await ctx.room.local_participant.send_text(message, topic=STATUS_TOPIC)
         except Exception:
             logger.warning("could not publish voice status")
+
+    async def publish_progress(progress_state: dict[str, Any], message: str) -> None:
+        nonlocal state
+        state = progress_state
+        try:
+            await _publish_tree(ctx.room, progress_state)
+        except Exception:
+            logger.warning("could not publish progress state")
+        await publish_status(message)
+
+    tools = _build_tools(
+        engine,
+        ctx.room,
+        lock=lock,
+        on_state=cache_state,
+        get_state=lambda: state,
+        on_progress=publish_progress if is_bonko else None,
+    )
 
     async def handle_command(reader: rtc.TextStreamReader, _identity: str) -> None:
         nonlocal state
@@ -299,15 +391,62 @@ async def entrypoint(ctx: JobContext) -> None:
             return
         kind = command.get("type")
         if kind == "interrupt":
+            if isinstance(engine, BonkoServerEngine):
+                await engine.cancel()
             if voice_ready:
                 try:
                     await percept.interrupt()
                 except Exception:
                     logger.warning("could not interrupt voice playback")
             return
+        if kind == "cancel" and isinstance(engine, BonkoServerEngine):
+            await engine.cancel()
+            return
         async with lock:
             try:
-                if kind == "back":
+                if isinstance(engine, BonkoServerEngine):
+                    if kind == "auth":
+                        new_state = await engine.authenticate(
+                            str(command.get("token", "")),
+                            graph=str(command["graph"]) if command.get("graph") else None,
+                            initial_prompt=(
+                                str(command["initial_prompt"])
+                                if command.get("initial_prompt")
+                                else None
+                            ),
+                            on_progress=publish_progress,
+                        )
+                    elif kind == "start_graph":
+                        new_state = await engine.authenticate(
+                            engine.token or "",
+                            graph=str(command["graph"]) if command.get("graph") else None,
+                            initial_prompt=(
+                                str(command["initial_prompt"])
+                                if command.get("initial_prompt")
+                                else None
+                            ),
+                            on_progress=publish_progress,
+                        )
+                    elif kind == "message":
+                        docs = [str(d) for d in (command.get("documents") or []) if d]
+                        new_state = await engine.send_message(
+                            str(command.get("text", "")),
+                            documents=docs,
+                            on_progress=publish_progress,
+                        )
+                    elif kind == "answer":
+                        new_state = await engine.send_message(
+                            str(command.get("value", "")),
+                            on_progress=publish_progress,
+                        )
+                    elif kind == "back":
+                        new_state = await engine.go_back(str(command.get("node_id", "")))
+                    elif kind == "documents":
+                        new_state = await engine.documents()
+                    else:
+                        logger.warning("unknown command type: %s", kind)
+                        return
+                elif kind == "back":
                     new_state = await engine.go_back(str(command.get("node_id", "")))
                 elif kind in ("answer", "cancel_review"):
                     new_state = await _review_command(engine, state, command)
@@ -320,18 +459,33 @@ async def entrypoint(ctx: JobContext) -> None:
                     return
             except EngineError as exc:
                 logger.info("command rejected: %s", exc)
-                if kind == "answer":
+                if is_bonko:
+                    await publish_status(str(exc))
+                elif kind == "answer":
                     state = {k: v for k, v in state.items() if k != "voice_review"}
                     await _publish_tree(ctx.room, state)
                     await publish_status("Answer not saved. Please check the value and try again.")
                 return
             state = new_state
             await _publish_tree(ctx.room, state)
+            if is_bonko and kind in ("auth", "message", "start_graph", "answer"):
+                if state.get("done"):
+                    await publish_status("Checklist ready.")
+                elif (state.get("current") or {}).get("requested_documents"):
+                    await publish_status("Waiting for requested documents or your answer.")
+                else:
+                    await publish_status("Advisor ready.")
             # UI edits change the question the voice model must ask next.
             if voice_ready:
                 try:
-                    await percept.update_instructions(_instructions(state))
-                    if kind == "answer" and command.get("review_id"):
+                    await percept.update_instructions(render_instructions(state))
+                    if is_bonko:
+                        if command.get("speak") and (state.get("current") or state.get("last_answer")):
+                            await percept.generate_reply(
+                                "Summarize the advisor update concisely for the founder. "
+                                + _bonko_step_context(state)
+                            )
+                    elif kind == "answer" and command.get("review_id"):
                         await percept.generate_reply(
                             "Answer saved. Call prepare_documents now." if state.get("done")
                             else "Answer saved. Ask only the new CURRENT STEP question in English. "
@@ -380,7 +534,7 @@ async def entrypoint(ctx: JobContext) -> None:
     ctx.room.on("participant_connected", on_participant)
     ctx.room.on("participant_disconnected", on_participant_left)
 
-    instructions = _instructions(state)
+    instructions = render_instructions(state)
 
     percept = mazed.PerceptSession(
         instructions=instructions,

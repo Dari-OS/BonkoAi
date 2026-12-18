@@ -676,3 +676,34 @@ async fn context_is_read_before_every_call() {
     }
     assert_eq!(*calls.lock().unwrap(), 2);
 }
+
+#[tokio::test]
+async fn ask_user_records_requested_documents() {
+    let model = Scripted::new(vec![
+        call(
+            "1",
+            "ask_user",
+            json!({
+                "question": "Bitte Gewerbeschein hochladen.",
+                "documents": ["  Gewerbeschein (PDF oder Foto) ", "", "Meldezettel"]
+            }),
+        ),
+        call(
+            "2",
+            "ask_user",
+            json!({ "question": "Noch etwas?" }),
+        ),
+    ]);
+    let session = agent(&model, graph(None)).session();
+
+    let with_docs = session.send("Start").finish().await.unwrap();
+    assert_eq!(with_docs.question.as_deref(), Some("Bitte Gewerbeschein hochladen."));
+    assert_eq!(
+        with_docs.requested_documents,
+        ["Gewerbeschein (PDF oder Foto)", "Meldezettel"]
+    );
+
+    let without_docs = session.send("Hier ist er.").finish().await.unwrap();
+    assert_eq!(without_docs.question.as_deref(), Some("Noch etwas?"));
+    assert!(without_docs.requested_documents.is_empty());
+}

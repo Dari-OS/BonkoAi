@@ -17,6 +17,8 @@ pub struct RunState {
     /// The question this run asked with `ask_user`; once set, the run
     /// pauses before its next model call.
     pub asked: Option<String>,
+    /// Document names requested alongside `asked`, if any.
+    pub asked_documents: Vec<String>,
     /// The question an earlier run paused on and the step it was asked at:
     /// this run's prompt is the user's answer.
     pub answering: Option<(String, String)>,
@@ -30,6 +32,7 @@ impl RunState {
             resting: false,
             reentered: None,
             asked: None,
+            asked_documents: Vec::new(),
             answering: None,
         }
     }

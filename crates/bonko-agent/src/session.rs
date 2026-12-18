@@ -239,6 +239,7 @@ impl RunStream {
         Ok(RunOutput {
             answer,
             question: None,
+            requested_documents: Vec::new(),
             path,
             reentered: state.reentered.clone(),
             response,
@@ -267,6 +268,7 @@ impl RunStream {
         Ok(RunOutput {
             answer: question.clone(),
             question: Some(question.clone()),
+            requested_documents: state.asked_documents.clone(),
             path,
             reentered: state.reentered.clone(),
             response,
