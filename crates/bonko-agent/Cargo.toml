@@ -18,8 +18,12 @@ serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 futures.workspace = true
+tokio = { workspace = true, features = ["time"] }
+tracing.workspace = true
+http = "1"
 
 [dev-dependencies]
+axum.workspace = true
 rig-core = { workspace = true, features = ["test-utils"] }
 tokio.workspace = true
 futures.workspace = true

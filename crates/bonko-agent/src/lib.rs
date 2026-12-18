@@ -35,6 +35,7 @@ pub mod model;
 pub mod next_step;
 pub mod prompt;
 pub mod reenter;
+pub mod retry;
 pub mod session;
 pub mod state;
 
