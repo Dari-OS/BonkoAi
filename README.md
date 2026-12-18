@@ -93,7 +93,8 @@ Replay mode never joins a call or requests camera/microphone access.
 - `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
   Firmenbuch), researched against official sources as of December 2026. The guiding agent
-  states its assumptions when facts are missing and ends with a personal checklist.
+  asks once for the facts it needs (keeping stated defaults for harmless gaps) and ends
+  with a personal checklist.
 - Follow-up workflows for a running sole proprietorship, same structure (sections `s0`… ending
   in a `…_zeitplan` and `…_fertig` step). Their research rests mostly on statute texts (RIS)
   and a few official pages; unverified values are marked "prüfen" or "Schätzung" in the step
@@ -120,9 +121,9 @@ Replay mode never joins a call or requests camera/microphone access.
   - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
 - `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
   photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
-  ready to type into FinanzOnline; it files nothing. When documents are missing it ends at an
-  `…_unterlagen_anfordern` step that lists them and names the step to re-enter on the
-  follow-up. Kennzahlen are from the 2025 forms until the 2026 ones are published.
+  ready to type into FinanzOnline; it files nothing. When documents are missing it asks for
+  them with `ask_user` and continues once they are attached to the answer; it ends at an
+  `…_unterlagen_anfordern` step only if the person can't get them now. Kennzahlen are from the 2025 forms until the 2026 ones are published.
 
 ```sh
 # with bonko-server running:
@@ -258,22 +259,23 @@ Client → server:
 | `type` | Fields | |
 |---|---|---|
 | `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
-| `message` | `text`, `documents`? | The first task, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
+| `message` | `text`, `documents`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
 | `cancel` | | Stop the run in progress. |
 
 Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`2`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
-| `run_started` | `run`, `follow_up` | `run` numbers the connection's runs from 1. |
+| `ready` | `graph`, `spec`, `protocol` (`3`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
+| `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
-| `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step` and `reenter_step` included). |
+| `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
 | `tool_end` | `run`, `id`, `name`, `ok`, `output`, `truncated` | Its result, cut to 4 kB. |
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
+| `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
 | `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
 | `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
@@ -288,6 +290,7 @@ ws.onmessage = ({ data }) => {
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
+  if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
   if (f.type === "company_updated") showCompany(f.company);
 };
 ```
