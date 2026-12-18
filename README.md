@@ -5,6 +5,9 @@ task as a graph of steps defined in JSON. On every model call the agent sees its
 step, what to do there, and which steps may follow with the condition for each. It moves on
 by calling a `next_step` tool.
 
+The default model is Grok (`grok-4.7`) on xAI's API, keyed from `XAI_API_KEY`. Any other
+rig model works too.
+
 ## Crates
 
 | Crate | What it holds |
@@ -64,10 +67,8 @@ that was not registered.
 use bonko_agent::GraphAgent;
 use bonko_agent::bonko_graph::Graph;
 use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
-use rig_core::providers::anthropic::{self, Anthropic};
-
-let model = Anthropic::from_env()?.completion(anthropic::CLAUDE_OPUS_5_5);
-let agent = GraphAgent::builder(model, Graph::from_path("flow.json")?)
+// Grok by default (XAI_API_KEY; BONKO_MODEL overrides the model id).
+let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
     .tool(ReadFile::new(".")?)
     .tool(WebSearch::brave_from_env()?)
     .tool(Browser::default())
@@ -81,17 +82,20 @@ println!("{}  ({})", run.answer, run.path.join(" → "));
 
 Any rig `Tool + Clone` can be registered with `.tool(...)`; steps refer to it by its `NAME`.
 
+To use another model, pass it to `GraphAgent::builder(model, graph)` instead, e.g.
+`rig_core::providers::anthropic::Anthropic::from_env()?.completion("claude-opus-5-5")`.
+
 ### Example
 
 `crates/bonko-agent/examples/research.json` is a plan → search → compute → answer graph.
 
 ```sh
-export ANTHROPIC_API_KEY=...
+export XAI_API_KEY=...
 export BRAVE_SEARCH_API_KEY=...
 cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in feet?"
 ```
 
-`BONKO_GRAPH` picks another graph file; `BONKO_MODEL` another Claude model.
+`BONKO_GRAPH` picks another graph file; `BONKO_MODEL` another Grok model.
 
 ## Tools
 
