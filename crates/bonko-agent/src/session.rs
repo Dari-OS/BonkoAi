@@ -72,7 +72,10 @@ impl Session {
     /// Send `prompt` and stream the run. Nothing happens until the stream is
     /// polled; dropping it cancels the run. Only a run that finishes is kept
     /// in the conversation.
-    pub fn send(&self, prompt: impl Into<String>) -> RunStream {
+    ///
+    /// `prompt` is text, or a user [`Message`] with several parts, such as
+    /// text and images for a model that reads them.
+    pub fn send(&self, prompt: impl Into<Message>) -> RunStream {
         let cfg = &self.agent.inner;
         let Conversation { history, path } = self.conversation().clone();
 

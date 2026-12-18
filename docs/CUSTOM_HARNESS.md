@@ -159,12 +159,46 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 | `BONKO_FILES` | `.` | Root folder for `read_file`. |
 | `BONKO_ALLOWED_ORIGINS` | loopback | Comma-separated browser origins, e.g. `http://localhost:5173`. Clients without `Origin` (non-browser) are always allowed. |
 | `BONKO_MAX_SESSIONS` | `8` | Most open connections. |
+| `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Most text a document may hold (a PDF's extracted text). |
+| `BONKO_MAX_UPLOAD_BYTES` | `16777216` | Largest upload, such as a PDF or an image. |
 | `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
 
 Each connection gets its own agent and browser tab, closed with the connection.
 
 HTTP: `GET /health`, `GET /graphs` (`[{id, start, title, steps}]`, title of the start step),
-`GET /graphs/{id}` (the graph JSON, for drawing it), `GET /ws` (WebSocket upgrade).
+`GET /graphs/{id}` (the graph JSON, for drawing it), `GET /ws` (WebSocket upgrade),
+`POST /documents` and `DELETE /documents/{id}` (below).
+
+### Documents
+
+Upload a UTF-8 text file (Markdown, CSV, source code, …), a PDF, or a PNG or JPEG image
+with its bytes as the body, then attach it to a `message` by id:
+
+```sh
+curl --data-binary @report.md 'http://127.0.0.1:8787/documents?name=report.md'
+# 201 {"id":"doc_3f…","name":"report.md","format":"text","bytes":5120}
+curl --data-binary @q3.pdf 'http://127.0.0.1:8787/documents?name=q3.pdf'
+# 201 {"id":"doc_8a…","name":"q3.pdf","format":"pdf","bytes":18233}
+curl --data-binary @screenshot.png 'http://127.0.0.1:8787/documents?name=screenshot.png'
+# 201 {"id":"doc_c1…","name":"screenshot.png","format":"image","bytes":48211}
+```
+
+A PDF (recognized by its `%PDF-` header, not its name) is stored as its extracted text;
+`bytes` is the size of that text. Layout, images and tables' grid lines are lost. Scanned
+pages have no text layer and are refused; run OCR on them first.
+
+The server puts each attached document's text before the message, in a
+`<document name="…">` element. Images go to the model as they are, as image parts of the
+same user message (each after a line naming it), so Grok sees them itself; a model that
+can't read images gets a placeholder instead. Type is recognized from the bytes, not the
+name. Attached documents and images stay in the conversation for follow-ups, so every
+later run sends them again. A document can be attached for an hour, to any number of messages; ids are
+random and not tied to a connection. Refusals: `400` empty, `413` over
+`BONKO_MAX_UPLOAD_BYTES` or `BONKO_MAX_DOCUMENT_BYTES`, `415` not UTF-8 text, a PDF, or a PNG
+or JPEG image (GIF and WebP are refused), `422` a PDF that can't be read (broken, encrypted, or scanned
+without text), `507` the server holds 32 MiB of
+documents, `403` a browser origin that may not open the WebSocket either.
+`DELETE /documents/{id}` removes one early.
 
 ### Protocol
 
@@ -176,7 +210,7 @@ Client → server:
 | `type` | Fields | |
 |---|---|---|
 | `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
-| `message` | `text` | The first task, or a follow-up once a run has finished. |
+| `message` | `text`, `documents`? | The first task, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
 | `cancel` | | Stop the run in progress. |
 
 Server → client:
@@ -192,7 +226,7 @@ Server → client:
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
-| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
 From a web page:
 
@@ -212,12 +246,14 @@ ws.onmessage = ({ data }) => {
 ```sh
 cargo run -p bonko-cli -- graphs
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
+cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
 
 Steps and tool calls go to stderr, the answer to stdout. After an answer, type follow-ups at
 the `>` prompt; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
 `--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
-server has one graph.
+server has one graph. `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
+at the prompt, `/attach PATH` attaches one to the next message.
 
 ## Tools
 

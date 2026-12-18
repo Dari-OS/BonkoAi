@@ -6,9 +6,13 @@
 //! answered from the conversation or re-enter the graph at a step the model
 //! picks. See [`protocol`] and the README for the frames.
 //!
+//! Documents (text, PDFs, images) are uploaded over HTTP
+//! (`POST /documents`) and attached to a `message` by id; see [`documents`].
+//!
 //! [`Server::router`] gives an axum router; the `bonko-server` binary serves
 //! it with the default model and the four bundled tools.
 
+pub mod documents;
 pub mod protocol;
 
 use std::collections::BTreeMap;
@@ -19,19 +23,21 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
 use anyhow::Context as _;
+use axum::body::Bytes;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{Path as UrlPath, State};
+use axum::extract::{DefaultBodyLimit, Path as UrlPath, Query, State};
 use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
+use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use bonko_agent::bonko_graph::Graph;
 use bonko_agent::{GraphAgent, RunItem, RunStream, Session};
 use futures::future::BoxFuture;
 use futures::{SinkExt, StreamExt};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use crate::documents::{Documents, Limits, UploadError, message_with};
 use crate::protocol::{ClientMsg, PROTOCOL_VERSION, ServerMsg, event_frame};
 
 /// Largest frame a client may send.
@@ -66,6 +72,7 @@ pub struct Server {
     allowed_origins: Arc<Vec<String>>,
     max_sessions: usize,
     sessions: Arc<AtomicUsize>,
+    documents: Documents,
 }
 
 impl Server {
@@ -81,6 +88,7 @@ impl Server {
             allowed_origins: Arc::default(),
             max_sessions: 8,
             sessions: Arc::default(),
+            documents: Documents::default(),
         }
     }
 
@@ -98,13 +106,26 @@ impl Server {
         self
     }
 
+    /// Limits on uploaded documents. Default: 16 MiB an upload, 1 MiB of
+    /// text a document, 32 MiB in all, attachable for an hour.
+    pub fn document_limits(mut self, limits: Limits) -> Self {
+        self.documents = Documents::new(limits);
+        self
+    }
+
     /// The HTTP routes: `GET /health`, `GET /graphs`, `GET /graphs/{id}`,
-    /// `GET /ws`.
+    /// `POST /documents`, `DELETE /documents/{id}`, `GET /ws`.
     pub fn router(self) -> Router {
+        let max_upload = self.documents.limits().max_upload;
         Router::new()
             .route("/health", get(|| async { "ok" }))
             .route("/graphs", get(list_graphs))
             .route("/graphs/{id}", get(get_graph))
+            .route(
+                "/documents",
+                post(upload_document).layer(DefaultBodyLimit::max(max_upload)),
+            )
+            .route("/documents/{id}", delete(delete_document))
             .route("/ws", get(open_socket))
             .with_state(self)
     }
@@ -186,6 +207,74 @@ async fn get_graph(State(server): State<Server>, UrlPath(id): UrlPath<String>) -
     match server.graphs.get(&id) {
         Some(g) => Json(g.spec().clone()).into_response(),
         None => (StatusCode::NOT_FOUND, "no such graph").into_response(),
+    }
+}
+
+#[derive(Deserialize)]
+struct UploadQuery {
+    name: Option<String>,
+}
+
+/// `POST /documents?name=FILE` with the file's bytes (UTF-8 text, a PDF, or
+/// a PNG or JPEG image) as the body: stores it and answers
+/// `{id, name, format, bytes}`.
+async fn upload_document(
+    State(server): State<Server>,
+    headers: HeaderMap,
+    Query(query): Query<UploadQuery>,
+    body: Bytes,
+) -> Response {
+    if !server.origin_allowed(&headers) {
+        return (StatusCode::FORBIDDEN, "origin not allowed").into_response();
+    }
+    let name = query.name.unwrap_or_else(|| "document".to_owned());
+    // Reading a PDF is CPU work.
+    let documents = server.documents.clone();
+    let added = tokio::task::spawn_blocking(move || documents.add(&name, &body))
+        .await
+        .unwrap_or_else(|_| {
+            Err(UploadError::Unreadable(
+                "the upload could not be read".to_owned(),
+            ))
+        });
+    match added {
+        Ok(up) => (StatusCode::CREATED, Json(up)).into_response(),
+        Err(e) => {
+            let limits = server.documents.limits();
+            let (status, msg) = match e {
+                UploadError::Empty => (StatusCode::BAD_REQUEST, "the document is empty".to_owned()),
+                UploadError::TooLarge => (
+                    StatusCode::PAYLOAD_TOO_LARGE,
+                    format!(
+                        "uploads are limited to {} bytes, and a document's text to {} bytes",
+                        limits.max_upload, limits.max_document
+                    ),
+                ),
+                UploadError::Unsupported(why) => (StatusCode::UNSUPPORTED_MEDIA_TYPE, why),
+                UploadError::Unreadable(why) => (StatusCode::UNPROCESSABLE_ENTITY, why),
+                UploadError::Full => (
+                    StatusCode::INSUFFICIENT_STORAGE,
+                    "too many documents are stored; try again later".to_owned(),
+                ),
+            };
+            (status, msg).into_response()
+        }
+    }
+}
+
+/// `DELETE /documents/{id}`.
+async fn delete_document(
+    State(server): State<Server>,
+    headers: HeaderMap,
+    UrlPath(id): UrlPath<String>,
+) -> Response {
+    if !server.origin_allowed(&headers) {
+        return (StatusCode::FORBIDDEN, "origin not allowed").into_response();
+    }
+    if server.documents.remove(&id) {
+        StatusCode::NO_CONTENT.into_response()
+    } else {
+        (StatusCode::NOT_FOUND, "no such document").into_response()
     }
 }
 
@@ -307,7 +396,7 @@ impl Connection {
         };
         let reply = match msg {
             ClientMsg::Start { graph } => self.start(&graph),
-            ClientMsg::Message { text } => self.message(text),
+            ClientMsg::Message { text, documents } => self.message(text, &documents),
             ClientMsg::Cancel {} => match self.run.take() {
                 Some((run, _stream)) => ServerMsg::RunFailed {
                     run,
@@ -353,7 +442,7 @@ impl Connection {
         }
     }
 
-    fn message(&mut self, text: String) -> ServerMsg {
+    fn message(&mut self, text: String, documents: &[String]) -> ServerMsg {
         let Some(open) = &self.open else {
             return ServerMsg::error("not_started", "send `start` with a graph first");
         };
@@ -363,9 +452,19 @@ impl Connection {
         if text.trim().is_empty() {
             return ServerMsg::error("bad_message", "the message is empty");
         }
+        let docs = match self.server.documents.get_all(documents) {
+            Ok(docs) => docs,
+            Err(id) => {
+                return ServerMsg::error(
+                    "unknown_document",
+                    format!("no document `{id}`; it may have expired, upload it again"),
+                );
+            }
+        };
         self.runs += 1;
         let follow_up = open.session.is_follow_up();
-        self.run = Some((self.runs, open.session.send(text)));
+        let prompt = message_with(&text, &docs);
+        self.run = Some((self.runs, open.session.send(prompt)));
         ServerMsg::RunStarted {
             run: self.runs,
             follow_up,

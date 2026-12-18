@@ -2,6 +2,12 @@
 
 Bonkoai is an English voice assistant that walks a foreign founder through registering an Austrian sole proprietorship (Einzelunternehmen, freies Gewerbe) and drafts the checklist. It is not a licensed Steuerberater. The founder files GISA, NeuFöG, Verf24/FinanzOnline and SVS themselves.
 
+## Team frontend
+
+Run the engine and worker as below. Start the session API with `cd demo-frontend && npm ci && node server/token.mjs`, then `cd frontend && npm ci && npm run dev` in another terminal. Use a separate port for the legacy demo.
+
+Mazed joins LiveKit from outside your computer. For voice and vision put a reachable `LIVEKIT_URL` (wss), `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and optionally a dedicated `MAZED_API_KEY` in the ignored `agent/.env.cloud.local`. Restart the worker after changing credentials. Loopback LiveKit supports local participants and tree commands only.
+
 ## Architecture
 
 Three processes:

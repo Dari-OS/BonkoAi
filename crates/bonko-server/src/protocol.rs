@@ -22,6 +22,9 @@ pub enum ClientMsg {
     Message {
         /// The user's text.
         text: String,
+        /// Ids from `POST /documents` whose text goes with this message.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        documents: Vec<String>,
     },
     /// Stop the run in progress. (A struct variant, so unknown fields are refused.)
     Cancel {},
@@ -74,8 +77,8 @@ pub enum ServerMsg {
     },
     /// The client's frame was refused. The connection stays open.
     Error {
-        /// `bad_message`, `unknown_graph`, `not_started`, `busy`, `idle`
-        /// or `agent_unavailable`.
+        /// `bad_message`, `unknown_graph`, `unknown_document`,
+        /// `not_started`, `busy`, `idle` or `agent_unavailable`.
         code: &'static str,
         /// Human-readable reason.
         message: String,
@@ -144,6 +147,26 @@ mod tests {
         let start: ClientMsg =
             serde_json::from_value(json!({ "type": "start", "graph": "g" })).unwrap();
         assert_eq!(start, ClientMsg::Start { graph: "g".into() });
+        let msg: ClientMsg = serde_json::from_value(
+            json!({ "type": "message", "text": "t", "documents": ["doc_1"] }),
+        )
+        .unwrap();
+        assert_eq!(
+            msg,
+            ClientMsg::Message {
+                text: "t".into(),
+                documents: vec!["doc_1".into()]
+            }
+        );
+        let plain: ClientMsg =
+            serde_json::from_value(json!({ "type": "message", "text": "t" })).unwrap();
+        assert_eq!(
+            plain,
+            ClientMsg::Message {
+                text: "t".into(),
+                documents: Vec::new()
+            }
+        );
         let cancel: ClientMsg = serde_json::from_value(json!({ "type": "cancel" })).unwrap();
         assert_eq!(cancel, ClientMsg::Cancel {});
         assert!(serde_json::from_value::<ClientMsg>(json!({ "type": "message" })).is_err());
