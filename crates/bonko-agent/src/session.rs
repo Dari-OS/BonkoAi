@@ -123,11 +123,11 @@ impl Session {
             .prompt(prompt.into())
             .history(history)
             .max_turns(cfg.max_turns)
-            .add_hook(crate::StepHook::new(
-                state.clone(),
-                cfg.preamble.clone(),
-                cfg.tool_names.clone(),
-            ))
+            .add_hook(
+                crate::StepHook::new(state.clone(), cfg.preamble.clone(), cfg.tool_names.clone())
+                    .global_tools(cfg.global_tools.clone())
+                    .context(cfg.context.clone()),
+            )
             .stream();
 
         RunStream {

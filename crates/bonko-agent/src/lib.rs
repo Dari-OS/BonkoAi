@@ -42,6 +42,7 @@ use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use bonko_graph::Graph;
+use futures::future::BoxFuture;
 use rig_agent::AgentBuilder;
 use rig_agent::run::PromptError;
 use rig_core::DynModel;
@@ -75,6 +76,11 @@ pub const REENTER_STEP: &str = "reenter_step";
 pub const ASK_USER: &str = "ask_user";
 
 type AddTool = Arc<dyn Fn(AgentBuilder) -> AgentBuilder + Send + Sync>;
+
+/// Text read again before every model call and shown to the model after the
+/// preamble, such as facts about the user that may change during a run.
+/// `None` shows nothing.
+pub type ContextFn = Arc<dyn Fn() -> BoxFuture<'static, Option<String>> + Send + Sync>;
 
 /// Why a [`GraphAgent`] could not be built.
 #[derive(Debug, thiserror::Error)]
@@ -143,6 +149,9 @@ pub struct GraphAgentBuilder {
     preamble: String,
     tools: Vec<AddTool>,
     tool_names: Vec<String>,
+    /// Tools offered at every step, whatever the step's `tools` say.
+    global_tools: Vec<String>,
+    context: Option<ContextFn>,
     max_turns: usize,
 }
 
@@ -167,6 +176,25 @@ impl GraphAgentBuilder {
         self.tool_names.push(T::NAME.to_owned());
         self.tools
             .push(Arc::new(move |b: AgentBuilder| b.tool(tool.clone())));
+        self
+    }
+
+    /// Register a tool that is offered at every step, whatever the step's
+    /// `tools` list says, and while a follow-up decides whether to re-enter
+    /// the graph. For tools that are not part of the task's steps, such as
+    /// saving facts about the user.
+    pub fn global_tool<T: Tool + Clone + 'static>(mut self, tool: T) -> Self {
+        self.global_tools.push(T::NAME.to_owned());
+        self.tool(tool)
+    }
+
+    /// Text shown to the model after the preamble, read again before every
+    /// model call (see [`ContextFn`]).
+    pub fn context<F>(mut self, context: F) -> Self
+    where
+        F: Fn() -> BoxFuture<'static, Option<String>> + Send + Sync + 'static,
+    {
+        self.context = Some(Arc::new(context));
         self
     }
 
@@ -222,6 +250,8 @@ impl GraphAgent {
             preamble: DEFAULT_PREAMBLE.to_owned(),
             tools: Vec::new(),
             tool_names: Vec::new(),
+            global_tools: Vec::new(),
+            context: None,
             max_turns: 50,
         }
     }

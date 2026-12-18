@@ -6,8 +6,10 @@ use rig_agent::run::PromptError;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::company::CompanyProfile;
+
 /// Protocol version sent in `ready`.
-pub const PROTOCOL_VERSION: u32 = 2;
+pub const PROTOCOL_VERSION: u32 = 3;
 
 /// A frame from the client.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -44,6 +46,9 @@ pub enum ServerMsg {
         spec: GraphSpec,
         /// [`PROTOCOL_VERSION`].
         protocol: u32,
+        /// What is saved about the user's company; every field `null` if
+        /// nothing is.
+        company: CompanyProfile,
     },
     /// A `message` started run number `run`.
     RunStarted {
@@ -79,6 +84,14 @@ pub enum ServerMsg {
         /// Every step visited in this conversation, ending with the step
         /// that asked.
         path: Vec<String>,
+    },
+    /// The agent saved facts about the user's company during run `run`.
+    /// Follows the `tool_end` of `update_company_profile`.
+    CompanyUpdated {
+        /// The run.
+        run: u64,
+        /// The whole profile as now saved.
+        company: CompanyProfile,
     },
     /// The run ended without an answer. The message is not kept in the
     /// conversation; send it again to retry.

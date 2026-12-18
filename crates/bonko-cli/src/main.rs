@@ -1,6 +1,10 @@
 //! `bonko`: talk to a running `bonko-server` from the terminal.
 //!
 //! ```sh
+//! bonko register ada                            # make an account (asks for a password)
+//! bonko login ada                               # log in on this machine
+//! bonko company                                 # show the saved company facts
+//! bonko company set name="Alpha Webdesign" employees=2 vat_id=null
 //! bonko graphs                                  # list the server's graphs
 //! bonko --graph research "How tall is the Eiffel Tower in feet?"
 //! bonko --graph research                        # type the task at the prompt
@@ -13,28 +17,53 @@
 //! type a follow-up there; `/attach PATH` attaches a file to the next
 //! message (also to an answer, when the question asks for a document). Ctrl-C cancels a run in progress
 //! and quits when idle; Ctrl-D quits.
+//!
+//! The session token from `register` or `login` is kept per server in
+//! `$XDG_CONFIG_HOME/bonko/sessions.json` (or `~/.config/...`), readable by
+//! you only; `BONKO_TOKEN` overrides it. `BONKO_PASSWORD` gives the password
+//! without a prompt, for scripts.
 
 use std::io::Write as _;
+use std::path::PathBuf;
 
 use anyhow::{Context, bail};
 use futures::{SinkExt, StreamExt};
 use serde_json::{Value, json};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::client::IntoClientRequest as _;
 
 const USAGE: &str = "\
 usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [--file PATH]... [TASK...]
        bonko [--url ...] graphs
+       bonko [--url ...] register|login [USERNAME]
+       bonko [--url ...] logout|whoami
+       bonko [--url ...] company [set KEY=VALUE... | clear]
+
+`company set` changes only the keys given; a value of `null` clears a key.
 
 At the prompt, `/attach PATH` attaches a text file, PDF or PNG/JPEG image to the next message.";
+
+/// What to do.
+#[derive(PartialEq, Eq)]
+enum Command {
+    Chat,
+    Graphs,
+    Register,
+    Login,
+    Logout,
+    Whoami,
+    Company,
+}
 
 struct Args {
     url: String,
     graph: Option<String>,
     json: bool,
-    list: bool,
+    command: Command,
     files: Vec<String>,
-    task: String,
+    /// The task, or the command's arguments.
+    words: Vec<String>,
 }
 
 fn parse_args() -> anyhow::Result<Args> {
@@ -42,11 +71,11 @@ fn parse_args() -> anyhow::Result<Args> {
         url: std::env::var("BONKO_URL").unwrap_or_else(|_| "ws://127.0.0.1:8787/ws".into()),
         graph: None,
         json: false,
-        list: false,
+        command: Command::Chat,
         files: Vec::new(),
-        task: String::new(),
+        words: Vec::new(),
     };
-    let mut words = Vec::new();
+    let mut words: Vec<String> = Vec::new();
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
         match arg.as_str() {
@@ -58,34 +87,56 @@ fn parse_args() -> anyhow::Result<Args> {
                 println!("{USAGE}");
                 std::process::exit(0);
             }
-            "graphs" if words.is_empty() => args.list = true,
             s if s.starts_with("--") => bail!("unknown option {s}\n{USAGE}"),
+            command if words.is_empty() && args.command == Command::Chat => {
+                args.command = match command {
+                    "graphs" => Command::Graphs,
+                    "register" => Command::Register,
+                    "login" => Command::Login,
+                    "logout" => Command::Logout,
+                    "whoami" => Command::Whoami,
+                    "company" => Command::Company,
+                    _ => {
+                        words.push(arg);
+                        Command::Chat
+                    }
+                };
+            }
             _ => words.push(arg),
         }
     }
-    args.task = words.join(" ");
+    args.words = words;
     Ok(args)
 }
 
-/// `GET path` on the server behind `ws_url`; the response body.
-async fn http_get(ws_url: &str, path: &str) -> anyhow::Result<String> {
-    http(ws_url, "GET", path, &[]).await
-}
-
-/// A `method path` request with `body` to the server behind `ws_url`; the
-/// response body of a 2xx answer.
-async fn http(ws_url: &str, method: &str, path: &str, body: &[u8]) -> anyhow::Result<String> {
+/// `host:port` of the server behind `ws_url`.
+fn server_host(ws_url: &str) -> anyhow::Result<&str> {
     let rest = ws_url
         .strip_prefix("ws://")
         .context("only ws:// URLs are supported")?;
-    let host = rest.split('/').next().unwrap_or(rest);
+    Ok(rest.split('/').next().unwrap_or(rest))
+}
+
+/// A `method path` request with `body` to the server behind `ws_url`, sent
+/// with `token` if there is one; the response body of a 2xx answer.
+async fn http(
+    ws_url: &str,
+    token: Option<&str>,
+    method: &str,
+    path: &str,
+    body: &[u8],
+) -> anyhow::Result<String> {
+    let host = server_host(ws_url)?;
+    let auth = token
+        .map(|t| format!("Authorization: Bearer {t}\r\n"))
+        .unwrap_or_default();
     let mut stream = tokio::net::TcpStream::connect(host)
         .await
         .with_context(|| format!("connecting to {host}; is bonko-server running?"))?;
     stream
         .write_all(
             format!(
-                "{method} {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\
+                "{method} {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n{auth}\
                  Content-Length: {}\r\n\r\n",
                 body.len()
             )
@@ -100,7 +151,14 @@ async fn http(ws_url: &str, method: &str, path: &str, body: &[u8]) -> anyhow::Re
         .context("malformed HTTP response")?;
     let status = head.lines().next().unwrap_or(head);
     if !status.starts_with("HTTP/1.1 2") {
-        let detail = body.trim();
+        if status.starts_with("HTTP/1.1 401") && token.is_none() {
+            bail!("log in first: bonko login");
+        }
+        // The account routes answer `{code, message}`.
+        let detail = serde_json::from_str::<Value>(body)
+            .ok()
+            .and_then(|v| v["message"].as_str().map(str::to_owned))
+            .unwrap_or_else(|| body.trim().to_owned());
         if detail.is_empty() {
             bail!("{status}");
         }
@@ -110,7 +168,7 @@ async fn http(ws_url: &str, method: &str, path: &str, body: &[u8]) -> anyhow::Re
 }
 
 /// Uploads the file at `path`; its document id.
-async fn upload(url: &str, path: &str) -> anyhow::Result<String> {
+async fn upload(url: &str, token: Option<&str>, path: &str) -> anyhow::Result<String> {
     let bytes = tokio::fs::read(path)
         .await
         .with_context(|| format!("reading {path}"))?;
@@ -120,6 +178,7 @@ async fn upload(url: &str, path: &str) -> anyhow::Result<String> {
         .unwrap_or_else(|| "document".to_owned());
     let body = http(
         url,
+        token,
         "POST",
         &format!("/documents?name={}", encode(&name)),
         &bytes,
@@ -160,19 +219,204 @@ fn message(text: &str, documents: &[String]) -> Message {
 }
 
 async fn graphs(url: &str) -> anyhow::Result<Vec<Value>> {
-    let body = http_get(url, "/graphs").await?;
+    let body = http(url, None, "GET", "/graphs", &[]).await?;
     Ok(serde_json::from_str(&body)?)
+}
+
+/// The file that keeps session tokens, by server.
+fn sessions_file() -> anyhow::Result<PathBuf> {
+    let base = match std::env::var_os("XDG_CONFIG_HOME").filter(|v| !v.is_empty()) {
+        Some(dir) => PathBuf::from(dir),
+        None => PathBuf::from(std::env::var_os("HOME").context("HOME is not set")?).join(".config"),
+    };
+    Ok(base.join("bonko").join("sessions.json"))
+}
+
+fn read_sessions() -> serde_json::Map<String, Value> {
+    sessions_file()
+        .ok()
+        .and_then(|f| std::fs::read_to_string(f).ok())
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default()
+}
+
+/// Keeps `token` for the server behind `url`, or forgets it.
+fn save_session(url: &str, token: Option<&str>) -> anyhow::Result<()> {
+    let file = sessions_file()?;
+    let mut sessions = read_sessions();
+    let host = server_host(url)?.to_owned();
+    match token {
+        Some(t) => sessions.insert(host, t.into()),
+        None => sessions.remove(&host),
+    };
+    if let Some(dir) = file.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    let mut f = options
+        .open(&file)
+        .with_context(|| format!("writing {}", file.display()))?;
+    f.write_all(Value::Object(sessions).to_string().as_bytes())?;
+    Ok(())
+}
+
+/// The session token for the server behind `url`: `BONKO_TOKEN`, else the
+/// saved one.
+fn token_for(url: &str) -> Option<String> {
+    if let Ok(t) = std::env::var("BONKO_TOKEN")
+        && !t.trim().is_empty()
+    {
+        return Some(t.trim().to_owned());
+    }
+    let host = server_host(url).ok()?;
+    read_sessions()
+        .get(host)
+        .and_then(Value::as_str)
+        .map(str::to_owned)
+}
+
+/// A line from the terminal, after `prompt`.
+fn ask(prompt: &str) -> anyhow::Result<String> {
+    eprint!("{prompt}");
+    let mut line = String::new();
+    std::io::stdin().read_line(&mut line)?;
+    Ok(line.trim().to_owned())
+}
+
+fn password(prompt: &str) -> anyhow::Result<String> {
+    if let Ok(p) = std::env::var("BONKO_PASSWORD") {
+        return Ok(p);
+    }
+    Ok(rpassword::prompt_password(prompt)?)
+}
+
+/// `register` or `login`.
+async fn log_in(args: &Args, register: bool) -> anyhow::Result<()> {
+    let username = match args.words.first() {
+        Some(name) => name.clone(),
+        None => ask("Username: ")?,
+    };
+    let pw = password("Password: ")?;
+    if register && std::env::var("BONKO_PASSWORD").is_err() && password("Again: ")? != pw {
+        bail!("the passwords differ");
+    }
+    let path = if register {
+        "/auth/register"
+    } else {
+        "/auth/login"
+    };
+    let body = json!({ "username": username, "password": pw }).to_string();
+    let answer: Value =
+        serde_json::from_str(&http(&args.url, None, "POST", path, body.as_bytes()).await?)?;
+    let token = answer["token"].as_str().context("malformed login answer")?;
+    save_session(&args.url, Some(token))?;
+    let name = answer["user"]["username"].as_str().unwrap_or(&username);
+    if register {
+        eprintln!("registered and logged in as {name}");
+    } else {
+        eprintln!("logged in as {name}");
+    }
+    Ok(())
+}
+
+/// A `KEY=VALUE` argument as a JSON patch entry: `null`, whole numbers and
+/// booleans as such, anything else as text.
+fn patch_entry(arg: &str) -> anyhow::Result<(String, Value)> {
+    let (key, value) = arg
+        .split_once('=')
+        .with_context(|| format!("`{arg}`: write KEY=VALUE"))?;
+    let value = match value.trim() {
+        "null" | "" => Value::Null,
+        "true" => Value::Bool(true),
+        "false" => Value::Bool(false),
+        v => v
+            .parse::<u64>()
+            .map(Value::from)
+            .unwrap_or_else(|_| Value::String(v.to_owned())),
+    };
+    Ok((key.trim().to_owned(), value))
+}
+
+fn print_company(company: &Value) {
+    let Some(fields) = company.as_object() else {
+        return;
+    };
+    let known: Vec<_> = fields.iter().filter(|(_, v)| !v.is_null()).collect();
+    if known.is_empty() {
+        println!("(no company facts saved)");
+    }
+    for (key, value) in known {
+        match value.as_str() {
+            Some(s) => println!("{key}: {s}"),
+            None => println!("{key}: {value}"),
+        }
+    }
+}
+
+/// `logout`, `whoami` and `company`.
+async fn account(args: &Args, token: Option<&str>) -> anyhow::Result<()> {
+    let url = &args.url;
+    match args.command {
+        Command::Logout => {
+            if let Some(token) = token
+                && let Err(e) = http(url, Some(token), "POST", "/auth/logout", &[]).await
+            {
+                eprintln!("[{e:#}]");
+            }
+            save_session(url, None)?;
+            eprintln!("logged out");
+        }
+        Command::Whoami => {
+            let me: Value = serde_json::from_str(&http(url, token, "GET", "/me", &[]).await?)?;
+            println!("{}", me["user"]["username"].as_str().unwrap_or_default());
+        }
+        Command::Company => {
+            let words: Vec<&str> = args.words.iter().map(String::as_str).collect();
+            let body = match words.as_slice() {
+                [] => http(url, token, "GET", "/me/company", &[]).await?,
+                ["clear"] => http(url, token, "PUT", "/me/company", b"{}").await?,
+                ["set", pairs @ ..] if !pairs.is_empty() => {
+                    let patch: serde_json::Map<String, Value> = pairs
+                        .iter()
+                        .map(|p| patch_entry(p))
+                        .collect::<Result<_, _>>()?;
+                    let patch = Value::Object(patch).to_string();
+                    http(url, token, "PATCH", "/me/company", patch.as_bytes()).await?
+                }
+                _ => bail!("{USAGE}"),
+            };
+            print_company(&serde_json::from_str(&body)?);
+        }
+        _ => unreachable!("not an account command"),
+    }
+    Ok(())
 }
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let args = parse_args()?;
+    match args.command {
+        Command::Register => return log_in(&args, true).await,
+        Command::Login => return log_in(&args, false).await,
+        Command::Logout | Command::Whoami | Command::Company => {
+            return account(&args, token_for(&args.url).as_deref()).await;
+        }
+        Command::Graphs | Command::Chat => {}
+    }
     let list = graphs(&args.url).await?;
 
-    if args.list {
+    if args.command == Command::Graphs {
         for g in &list {
+            let founding = if g["creates_company"] == true {
+                "\t(founds a company)"
+            } else {
+                ""
+            };
             println!(
-                "{}\t{} steps\t{}",
+                "{}\t{} steps\t{}{founding}",
                 g["id"].as_str().unwrap_or(""),
                 g["steps"],
                 g["title"].as_str().unwrap_or("")
@@ -180,6 +424,8 @@ async fn main() -> anyhow::Result<()> {
         }
         return Ok(());
     }
+    let token = token_for(&args.url).context("log in first: bonko login")?;
+    let task = args.words.join(" ");
 
     let graph = match (&args.graph, list.as_slice()) {
         (Some(g), _) => g.clone(),
@@ -190,9 +436,16 @@ async fn main() -> anyhow::Result<()> {
         }
     };
 
-    let (mut ws, _) = tokio_tungstenite::connect_async(&args.url)
-        .await
-        .with_context(|| format!("connecting to {}", args.url))?;
+    let mut request = args.url.as_str().into_client_request()?;
+    request
+        .headers_mut()
+        .insert("authorization", format!("Bearer {token}").parse()?);
+    let (mut ws, _) = match tokio_tungstenite::connect_async(request).await {
+        Err(tokio_tungstenite::tungstenite::Error::Http(resp)) if resp.status() == 401 => {
+            bail!("the session has expired or was ended; log in again: bonko login")
+        }
+        connected => connected.with_context(|| format!("connecting to {}", args.url))?,
+    };
     let mut out = Printer::new(args.json);
 
     ws.send(text(json!({ "type": "start", "graph": graph })))
@@ -211,13 +464,13 @@ async fn main() -> anyhow::Result<()> {
     // (attached again if its run fails, so a retry keeps them).
     let mut pending = Vec::new();
     for path in &args.files {
-        pending.push(upload(&args.url, path).await?);
+        pending.push(upload(&args.url, Some(&token), path).await?);
     }
     let mut in_flight = Vec::new();
 
     let mut running = false;
-    if !args.task.trim().is_empty() {
-        ws.send(message(&args.task, &pending)).await?;
+    if !task.trim().is_empty() {
+        ws.send(message(&task, &pending)).await?;
         in_flight = std::mem::take(&mut pending);
         running = true;
     } else {
@@ -259,7 +512,7 @@ async fn main() -> anyhow::Result<()> {
                     let path = path.trim();
                     if path.is_empty() {
                         eprintln!("usage: /attach PATH");
-                    } else if let Err(e) = upload(&args.url, path).await.map(|id| pending.push(id)) {
+                    } else if let Err(e) = upload(&args.url, Some(&token), path).await.map(|id| pending.push(id)) {
                         eprintln!("[{e:#}]");
                     }
                     out.prompt();
@@ -327,7 +580,14 @@ impl Printer {
         }
         let s = |k: &str| f[k].as_str().unwrap_or_default().to_owned();
         match f["type"].as_str().unwrap_or_default() {
-            "ready" => eprintln!("graph `{}` ready", s("graph")),
+            "ready" => {
+                let company = match f["company"]["name"].as_str() {
+                    Some(name) => format!(" (company: {name})"),
+                    None => String::new(),
+                };
+                eprintln!("graph `{}` ready{company}", s("graph"));
+            }
+            "company_updated" => eprintln!("  ✓ saved to your company profile"),
             "run_started" => {
                 self.streamed = false;
                 if f["answer"] == true {

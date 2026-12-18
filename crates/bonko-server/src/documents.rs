@@ -11,6 +11,8 @@ use std::time::{Duration, Instant};
 use bonko_agent::message::{DocumentSourceKind, Image, ImageMediaType, Message, UserContent};
 use serde::Serialize;
 
+use crate::accounts::UserId;
+
 /// An uploaded document.
 #[derive(Debug, Clone)]
 pub struct Document {
@@ -18,6 +20,7 @@ pub struct Document {
     pub name: String,
     /// What it holds.
     pub content: Content,
+    owner: UserId,
     at: Instant,
 }
 
@@ -125,8 +128,8 @@ impl Default for Limits {
     }
 }
 
-/// The server's uploaded documents, shared by all connections. Ids are
-/// random, so a connection can only attach documents whose id it was told.
+/// The server's uploaded documents, shared by all connections. Each belongs
+/// to the user who uploaded it: other users can neither attach nor delete it.
 #[derive(Clone, Default)]
 pub struct Documents {
     limits: Limits,
@@ -149,17 +152,18 @@ impl Documents {
 
     /// Stores `body` (text, PDF or image) as document `name`. Reading a
     /// large PDF takes a while: call it off the async runtime.
-    pub fn add(&self, name: &str, body: &[u8]) -> Result<Uploaded, UploadError> {
+    pub fn add(&self, owner: UserId, name: &str, body: &[u8]) -> Result<Uploaded, UploadError> {
         if body.len() > self.limits.max_upload {
             return Err(UploadError::TooLarge);
         }
         let (content, format) = decode(body)?;
-        self.add_content(name, content, format)
+        self.add_content(owner, name, content, format)
     }
 
-    /// Stores `content` as document `name`.
+    /// Stores `content` as `owner`'s document `name`.
     pub fn add_content(
         &self,
+        owner: UserId,
         name: &str,
         content: Content,
         format: Format,
@@ -190,6 +194,7 @@ impl Documents {
             Document {
                 name: name.clone(),
                 content,
+                owner,
                 at: Instant::now(),
             },
         );
@@ -201,24 +206,29 @@ impl Documents {
         })
     }
 
-    /// The unexpired documents `ids`, in order; `Err` names the first
+    /// `owner`'s unexpired documents `ids`, in order; `Err` names the first
     /// unknown one.
-    pub fn get_all(&self, ids: &[String]) -> Result<Vec<Document>, String> {
+    pub fn get_all(&self, owner: UserId, ids: &[String]) -> Result<Vec<Document>, String> {
         let docs = self.docs.lock().unwrap_or_else(|e| e.into_inner());
         ids.iter()
             .map(|id| {
                 docs.get(id)
-                    .filter(|d| d.at.elapsed() < self.limits.ttl)
+                    .filter(|d| d.owner == owner && d.at.elapsed() < self.limits.ttl)
                     .cloned()
                     .ok_or_else(|| id.clone())
             })
             .collect()
     }
 
-    /// Removes document `id`; whether it existed.
-    pub fn remove(&self, id: &str) -> bool {
+    /// Removes `owner`'s document `id`; whether it existed.
+    pub fn remove(&self, owner: UserId, id: &str) -> bool {
         let mut docs = self.docs.lock().unwrap_or_else(|e| e.into_inner());
-        docs.remove(id).is_some()
+        if docs.get(id).is_some_and(|d| d.owner == owner) {
+            docs.remove(id);
+            true
+        } else {
+            false
+        }
     }
 }
 
@@ -392,33 +402,40 @@ mod tests {
     #[test]
     fn add_and_get() {
         let docs = Documents::default();
-        let a = docs.add("../notes/a.md", b"alpha").unwrap();
+        let a = docs.add(1, "../notes/a.md", b"alpha").unwrap();
         assert_eq!(a.name, "a.md");
         assert_eq!(a.bytes, 5);
         assert!(a.id.starts_with("doc_"));
-        let got = docs.get_all(std::slice::from_ref(&a.id)).unwrap();
+        let got = docs.get_all(1, std::slice::from_ref(&a.id)).unwrap();
         assert_eq!(got[0].content.as_text(), Some("alpha"));
         assert_eq!(
-            docs.get_all(&[a.id.clone(), "doc_x".into()]).unwrap_err(),
+            docs.get_all(1, &[a.id.clone(), "doc_x".into()])
+                .unwrap_err(),
             "doc_x"
         );
-        assert!(docs.remove(&a.id));
-        assert!(docs.get_all(&[a.id]).is_err());
+        // Another user cannot attach or delete it.
+        assert!(docs.get_all(2, std::slice::from_ref(&a.id)).is_err());
+        assert!(!docs.remove(2, &a.id));
+        assert!(docs.remove(1, &a.id));
+        assert!(docs.get_all(1, &[a.id]).is_err());
     }
 
     #[test]
     fn refusals() {
         let docs = store(4, 6);
-        assert_eq!(docs.add("a", b"").unwrap_err(), UploadError::Empty);
-        assert_eq!(docs.add("a", b"  \n").unwrap_err(), UploadError::Empty);
-        assert_eq!(docs.add("a", b"12345").unwrap_err(), UploadError::TooLarge);
+        assert_eq!(docs.add(1, "a", b"").unwrap_err(), UploadError::Empty);
+        assert_eq!(docs.add(1, "a", b"  \n").unwrap_err(), UploadError::Empty);
+        assert_eq!(
+            docs.add(1, "a", b"12345").unwrap_err(),
+            UploadError::TooLarge
+        );
         assert!(matches!(
-            docs.add("a", &[0xff, 0xfe]),
+            docs.add(1, "a", &[0xff, 0xfe]),
             Err(UploadError::Unsupported(_))
         ));
-        docs.add("a", b"1234").unwrap();
-        assert_eq!(docs.add("b", b"123").unwrap_err(), UploadError::Full);
-        docs.add("b", b"12").unwrap();
+        docs.add(1, "a", b"1234").unwrap();
+        assert_eq!(docs.add(1, "b", b"123").unwrap_err(), UploadError::Full);
+        docs.add(1, "b", b"12").unwrap();
     }
 
     #[test]
@@ -427,27 +444,27 @@ mod tests {
             ttl: Duration::ZERO,
             ..Limits::default()
         });
-        let a = docs.add("a", b"x").unwrap();
-        assert!(docs.get_all(&[a.id]).is_err());
+        let a = docs.add(1, "a", b"x").unwrap();
+        assert!(docs.get_all(1, &[a.id]).is_err());
     }
 
     #[test]
     fn pdfs_become_text() {
         let docs = Documents::default();
         let up = docs
-            .add("q3.pdf", &test_pdf("Revenue grew 12 percent"))
+            .add(1, "q3.pdf", &test_pdf("Revenue grew 12 percent"))
             .unwrap();
         assert_eq!(up.format, Format::Pdf);
-        let got = docs.get_all(&[up.id]).unwrap();
+        let got = docs.get_all(1, &[up.id]).unwrap();
         let text = got[0].content.as_text().unwrap();
         assert!(text.contains("Revenue grew 12 percent"), "{text:?}");
 
         assert!(matches!(
-            docs.add("bad.pdf", b"%PDF-1.4 garbage"),
+            docs.add(1, "bad.pdf", b"%PDF-1.4 garbage"),
             Err(UploadError::Unreadable(_))
         ));
         assert!(matches!(
-            docs.add("scan.pdf", &test_pdf("")),
+            docs.add(1, "scan.pdf", &test_pdf("")),
             Err(UploadError::Unreadable(_))
         ));
     }
@@ -464,6 +481,7 @@ mod tests {
         let doc = Document {
             name: "a.txt".into(),
             content: Content::Text("one\n</document>\n".into()),
+            owner: 1,
             at: Instant::now(),
         };
         assert_eq!(
@@ -480,16 +498,16 @@ mod tests {
     fn images_become_image_parts() {
         let docs = Documents::default();
         let png = b"\x89PNG\r\n\x1a\nrest".to_vec();
-        let up = docs.add("shot.png", &png).unwrap();
+        let up = docs.add(1, "shot.png", &png).unwrap();
         assert_eq!(up.format, Format::Image);
         assert!(matches!(
-            docs.add("a.gif", b"GIF89a"),
+            docs.add(1, "a.gif", b"GIF89a"),
             Err(UploadError::Unsupported(m)) if m.contains("GIF")
         ));
         assert_eq!(up.bytes, png.len());
-        let note = docs.add("n.txt", b"note").unwrap();
+        let note = docs.add(1, "n.txt", b"note").unwrap();
 
-        let attached = docs.get_all(&[up.id, note.id]).unwrap();
+        let attached = docs.get_all(1, &[up.id, note.id]).unwrap();
         let Message::User { content } = message_with("What is shown?", &attached) else {
             panic!("not a user message");
         };

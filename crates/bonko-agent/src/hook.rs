@@ -8,7 +8,7 @@ use rig_agent::run::patch::RequestPatch;
 use rig_core::message::AssistantContent;
 
 use crate::state::SharedState;
-use crate::{ASK_USER, NEXT_STEP, REENTER_STEP, prompt};
+use crate::{ASK_USER, ContextFn, NEXT_STEP, REENTER_STEP, prompt};
 
 /// Why the hook stops a run that called `ask_user`; the session turns that
 /// stop into a paused [`RunOutput`](crate::RunOutput).
@@ -18,17 +18,25 @@ pub const PAUSED: &str = "paused for the user's answer";
 /// preamble plus the current step, advertises only the step's tools (plus
 /// `next_step` and `ask_user` unless the step is final), and enforces the
 /// step's `max_turns`. Once `ask_user` was called, it stops the run instead,
-/// so the run pauses with the question. After every model turn: sends a plain-text answer back with
-/// a reminder if the run is not at a final step yet.
+/// so the run pauses with the question. After every model turn: sends a
+/// plain-text answer back with a reminder if the run is not at a final step
+/// yet.
 ///
 /// While a follow-up rests at the earlier final step, the system prompt asks
 /// the model to answer from context or re-enter the graph, only
 /// `reenter_step` is offered, and a plain answer ends the run.
+///
+/// Global tools are offered at every step and while resting. Context text,
+/// if any, is fetched before every call and placed between the preamble and
+/// the step section.
 pub struct StepHook {
     state: SharedState,
     preamble: String,
     /// Registered tool names, excluding `next_step`, in registration order.
     tools: Vec<String>,
+    /// Tools offered whatever the step allows.
+    global_tools: Vec<String>,
+    context: Option<ContextFn>,
 }
 
 impl StepHook {
@@ -38,10 +46,46 @@ impl StepHook {
             state,
             preamble,
             tools,
+            global_tools: Vec::new(),
+            context: None,
         }
     }
 
-    fn turn_patch(&self) -> Result<RequestPatch, String> {
+    /// Tools to offer at every step, besides the step's own.
+    pub fn global_tools(mut self, tools: Vec<String>) -> Self {
+        self.global_tools = tools;
+        self
+    }
+
+    /// Text to fetch before every model call and show after the preamble.
+    pub fn context(mut self, context: Option<ContextFn>) -> Self {
+        self.context = context;
+        self
+    }
+
+    /// The preamble, then the context, then `section`.
+    fn system(&self, context: Option<&str>, section: &str) -> String {
+        let mut out = self.preamble.trim_end().to_owned();
+        if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
+            out.push_str("\n\n");
+            out.push_str(context);
+        }
+        out.push_str("\n\n");
+        out.push_str(section);
+        out
+    }
+
+    /// `active` plus the global tools not in it yet.
+    fn with_global(&self, mut active: Vec<String>) -> Vec<String> {
+        for tool in &self.global_tools {
+            if !active.contains(tool) {
+                active.push(tool.clone());
+            }
+        }
+        active
+    }
+
+    fn turn_patch(&self, context: Option<&str>) -> Result<RequestPatch, String> {
         let mut state = self
             .state
             .lock()
@@ -50,14 +94,10 @@ impl StepHook {
             return Err(PAUSED.to_owned());
         }
         if state.resting {
-            let system = format!(
-                "{}\n\n{}",
-                self.preamble.trim_end(),
-                prompt::render_followup(&state.walk)
-            );
+            let system = self.system(context, &prompt::render_followup(&state.walk));
             return Ok(RequestPatch::new()
                 .preamble(system)
-                .active_tools(vec![REENTER_STEP.to_owned()]));
+                .active_tools(self.with_global(vec![REENTER_STEP.to_owned()])));
         }
         let answer = state.open_answer().map(prompt::render_answer);
         let walk = &mut state.walk;
@@ -72,7 +112,7 @@ impl StepHook {
             ));
         }
 
-        let mut active: Vec<String> = match &step.tools {
+        let active: Vec<String> = match &step.tools {
             None => self.tools.clone(),
             Some(allowed) => self
                 .tools
@@ -81,15 +121,12 @@ impl StepHook {
                 .cloned()
                 .collect(),
         };
+        let mut active = self.with_global(active);
         if !step.is_terminal() {
             active.push(NEXT_STEP.to_owned());
             active.push(ASK_USER.to_owned());
         }
-        let mut system = format!(
-            "{}\n\n{}",
-            self.preamble.trim_end(),
-            prompt::render_step(walk)
-        );
+        let mut system = self.system(context, &prompt::render_step(walk));
         if let Some(answer) = answer {
             system.push('\n');
             system.push_str(&answer);
@@ -108,7 +145,11 @@ impl AgentHook for StepHook {
         _ctx: &HookContext,
         _event: CompletionCallEvent<'_>,
     ) -> CompletionCallAction {
-        match self.turn_patch() {
+        let context = match &self.context {
+            Some(fetch) => fetch().await,
+            None => None,
+        };
+        match self.turn_patch(context.as_deref()) {
             Ok(patch) => CompletionCallAction::patch(patch),
             Err(reason) => CompletionCallAction::Stop(reason),
         }

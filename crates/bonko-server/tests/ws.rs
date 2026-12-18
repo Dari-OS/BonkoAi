@@ -7,6 +7,7 @@ use std::time::Duration;
 use bonko_agent::GraphAgent;
 use bonko_agent::bonko_graph::Graph;
 use bonko_server::Server;
+use bonko_server::accounts::Accounts;
 use futures::{SinkExt, StreamExt, stream};
 use rig_agent::completion::{CompletionRequest, CompletionResponse, Usage};
 use rig_core::driver::{Exchange, Model, Opened, Opening, Transport};
@@ -93,12 +94,16 @@ async fn serve(replies: Vec<Reply>, origins: Vec<String>) -> String {
     serve_scripted(Scripted::new(replies), origins).await
 }
 
+/// Serves graphs `demo` (which founds the company) and `other`, both
+/// [`graph`].
 async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
-    let graphs = BTreeMap::from([("demo".to_owned(), graph())]);
-    let app = Server::new(graphs, move |g: &Graph| {
+    let graphs = BTreeMap::from([("demo".to_owned(), graph()), ("other".to_owned(), graph())]);
+    let accounts = Accounts::in_memory().unwrap();
+    let app = Server::new(graphs, accounts, move |g: &Graph| {
         let model = Model::new(MockScript::new("scripted"), script.clone());
-        Ok(GraphAgent::builder(model, g.clone()).build()?.into())
+        Ok(GraphAgent::builder(model, g.clone()).into())
     })
+    .creation_graph("demo")
     .allowed_origins(origins)
     .router();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -109,11 +114,26 @@ async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
 
 struct Client(WebSocketStream<MaybeTlsStream<TcpStream>>);
 
+/// Registers `name` and returns the session token.
+async fn register(addr: &str, name: &str) -> String {
+    let body = json!({ "username": name, "password": "a long password" }).to_string();
+    let resp = http(addr, "POST", "/auth/register", "", body.as_bytes()).await;
+    assert!(resp.starts_with("HTTP/1.1 201"), "{resp}");
+    body_json(&resp)["token"].as_str().unwrap().to_owned()
+}
+
+/// The header line that sends `token`.
+fn auth(token: &str) -> String {
+    format!("Authorization: Bearer {token}\r\n")
+}
+
 impl Client {
-    async fn connect(addr: &str) -> Self {
-        let (ws, _) = tokio_tungstenite::connect_async(format!("ws://{addr}/ws"))
-            .await
-            .unwrap();
+    /// Connects as the holder of `token`.
+    async fn connect(addr: &str, token: &str) -> Self {
+        let mut req = format!("ws://{addr}/ws").into_client_request().unwrap();
+        req.headers_mut()
+            .insert("authorization", format!("Bearer {token}").parse().unwrap());
+        let (ws, _) = tokio_tungstenite::connect_async(req).await.unwrap();
         Self(ws)
     }
 
@@ -173,13 +193,15 @@ async fn run_then_follow_ups() {
         Vec::new(),
     )
     .await;
-    let mut c = Client::connect(&addr).await;
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
 
     c.send(json!({ "type": "start", "graph": "demo" })).await;
     let ready = c.recv().await;
     assert_eq!(ready["type"], "ready");
     assert_eq!(ready["spec"]["start"], "gather");
-    assert_eq!(ready["protocol"], 2);
+    assert_eq!(ready["protocol"], 3);
+    assert_eq!(ready["company"]["name"], Value::Null);
 
     // A first run walks the graph.
     c.send(json!({ "type": "message", "text": "What is it?" }))
@@ -245,7 +267,8 @@ async fn a_question_pauses_the_run_and_the_answer_resumes_it() {
         Vec::new(),
     )
     .await;
-    let mut c = Client::connect(&addr).await;
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
     c.send(json!({ "type": "start", "graph": "demo" })).await;
     c.until("ready").await;
 
@@ -282,7 +305,8 @@ async fn a_question_pauses_the_run_and_the_answer_resumes_it() {
 #[tokio::test]
 async fn protocol_errors_keep_the_socket_open() {
     let addr = serve(vec![None], Vec::new()).await;
-    let mut c = Client::connect(&addr).await;
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
 
     c.send(json!({ "type": "message", "text": "hi" })).await;
     assert_eq!(c.recv().await["code"], "not_started");
@@ -325,18 +349,24 @@ async fn foreign_origin_is_refused() {
         other => panic!("{other}"),
     }
 
+    let token = register(&addr, "ada").await;
     let mut req = format!("ws://{addr}/ws").into_client_request().unwrap();
     req.headers_mut()
         .insert("origin", "http://localhost:5173".parse().unwrap());
+    req.headers_mut()
+        .insert("cookie", format!("bonko_session={token}").parse().unwrap());
     tokio_tungstenite::connect_async(req).await.unwrap();
 }
 
 #[tokio::test]
 async fn configured_origins_replace_loopback() {
     let addr = serve(Vec::new(), vec!["https://app.example".to_owned()]).await;
+    let token = register(&addr, "ada").await;
     let mut req = format!("ws://{addr}/ws").into_client_request().unwrap();
     req.headers_mut()
         .insert("origin", "https://app.example".parse().unwrap());
+    req.headers_mut()
+        .insert("authorization", format!("Bearer {token}").parse().unwrap());
     tokio_tungstenite::connect_async(req).await.unwrap();
 }
 
@@ -393,12 +423,13 @@ async fn uploaded_documents_reach_the_model() {
         text("It says hello."),
     ]);
     let addr = serve_scripted(script.clone(), Vec::new()).await;
+    let token = register(&addr, "ada").await;
 
     let up = http(
         &addr,
         "POST",
         "/documents?name=notes%2Fgreeting.txt",
-        "",
+        &auth(&token),
         "hello from the file".as_bytes(),
     )
     .await;
@@ -408,7 +439,25 @@ async fn uploaded_documents_reach_the_model() {
     assert_eq!(up["bytes"], 19);
     let id = up["id"].as_str().unwrap().to_owned();
 
-    let mut c = Client::connect(&addr).await;
+    // Another user can neither attach nor delete it.
+    let bob = register(&addr, "bob").await;
+    let mut c = Client::connect(&addr, &bob).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    assert_eq!(c.recv().await["type"], "ready");
+    c.send(json!({ "type": "message", "text": "What does it say?", "documents": [id] }))
+        .await;
+    assert_eq!(c.recv().await["code"], "unknown_document");
+    let theirs = http(
+        &addr,
+        "DELETE",
+        &format!("/documents/{id}"),
+        &auth(&bob),
+        b"",
+    )
+    .await;
+    assert!(theirs.starts_with("HTTP/1.1 404"), "{theirs}");
+
+    let mut c = Client::connect(&addr, &token).await;
     c.send(json!({ "type": "start", "graph": "demo" })).await;
     assert_eq!(c.recv().await["type"], "ready");
 
@@ -425,27 +474,45 @@ async fn uploaded_documents_reach_the_model() {
     assert!(first.contains("hello from the file"), "{first}");
     assert!(first.contains("greeting.txt"), "{first}");
 
-    let gone = http(&addr, "DELETE", &format!("/documents/{id}"), "", b"").await;
+    let gone = http(
+        &addr,
+        "DELETE",
+        &format!("/documents/{id}"),
+        &auth(&token),
+        b"",
+    )
+    .await;
     assert!(gone.starts_with("HTTP/1.1 204"), "{gone}");
-    let again = http(&addr, "DELETE", &format!("/documents/{id}"), "", b"").await;
+    let again = http(
+        &addr,
+        "DELETE",
+        &format!("/documents/{id}"),
+        &auth(&token),
+        b"",
+    )
+    .await;
     assert!(again.starts_with("HTTP/1.1 404"), "{again}");
 }
 
 #[tokio::test]
 async fn bad_uploads_are_refused() {
     let addr = serve(Vec::new(), Vec::new()).await;
-    let empty = http(&addr, "POST", "/documents?name=a", "", b"").await;
+    let anon = http(&addr, "POST", "/documents?name=a", "", b"x").await;
+    assert!(anon.starts_with("HTTP/1.1 401"), "{anon}");
+    let token = register(&addr, "ada").await;
+    let me = auth(&token);
+    let empty = http(&addr, "POST", "/documents?name=a", &me, b"").await;
     assert!(empty.starts_with("HTTP/1.1 400"), "{empty}");
-    let binary = http(&addr, "POST", "/documents?name=a", "", &[0xff, 0x00, 0xfe]).await;
+    let binary = http(&addr, "POST", "/documents?name=a", &me, &[0xff, 0x00, 0xfe]).await;
     assert!(binary.starts_with("HTTP/1.1 415"), "{binary}");
     let big = vec![b'a'; 1024 * 1024 + 1];
-    let big = http(&addr, "POST", "/documents?name=a", "", &big).await;
+    let big = http(&addr, "POST", "/documents?name=a", &me, &big).await;
     assert!(big.starts_with("HTTP/1.1 413"), "{big}");
     let foreign = http(
         &addr,
         "POST",
         "/documents?name=a",
-        "Origin: https://evil.example\r\n",
+        &format!("Origin: https://evil.example\r\n{me}"),
         b"x",
     )
     .await;
@@ -459,17 +526,32 @@ async fn uploaded_images_reach_the_model_as_images() {
         text("A red square."),
     ]);
     let addr = serve_scripted(script.clone(), Vec::new()).await;
+    let token = register(&addr, "ada").await;
 
     let png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR-rest-of-image";
-    let up = http(&addr, "POST", "/documents?name=square.png", "", png).await;
+    let up = http(
+        &addr,
+        "POST",
+        "/documents?name=square.png",
+        &auth(&token),
+        png,
+    )
+    .await;
     assert!(up.starts_with("HTTP/1.1 201"), "{up}");
     let up = body_json(&up);
     assert_eq!(up["format"], "image");
     assert_eq!(up["bytes"], png.len());
-    let gif = http(&addr, "POST", "/documents?name=a.gif", "", b"GIF89a....").await;
+    let gif = http(
+        &addr,
+        "POST",
+        "/documents?name=a.gif",
+        &auth(&token),
+        b"GIF89a....",
+    )
+    .await;
     assert!(gif.starts_with("HTTP/1.1 415"), "{gif}");
 
-    let mut c = Client::connect(&addr).await;
+    let mut c = Client::connect(&addr, &token).await;
     c.send(json!({ "type": "start", "graph": "demo" })).await;
     assert_eq!(c.recv().await["type"], "ready");
     c.send(json!({ "type": "message", "text": "What is it?", "documents": [up["id"]] }))
@@ -481,4 +563,268 @@ async fn uploaded_images_reach_the_model_as_images() {
     assert!(first.contains("Image(Image"), "{first}");
     assert!(first.contains("PNG"), "{first}");
     assert!(first.contains("square.png"), "{first}");
+}
+
+fn status(response: &str) -> u16 {
+    response[9..12].parse().unwrap()
+}
+
+#[tokio::test]
+async fn accounts_over_http() {
+    let addr = serve(Vec::new(), Vec::new()).await;
+    let creds = |name: &str, pw: &str| json!({ "username": name, "password": pw }).to_string();
+
+    // Nothing but health and graphs without a login.
+    for (method, path) in [
+        ("GET", "/me"),
+        ("GET", "/me/company"),
+        ("POST", "/auth/logout"),
+    ] {
+        let resp = http(&addr, method, path, "", b"").await;
+        assert_eq!(status(&resp), 401, "{path}: {resp}");
+    }
+    let bearer = |token: &str| {
+        let mut req = format!("ws://{addr}/ws").into_client_request().unwrap();
+        req.headers_mut()
+            .insert("authorization", format!("Bearer {token}").parse().unwrap());
+        req
+    };
+    match tokio_tungstenite::connect_async(bearer("made-up")).await {
+        Err(tokio_tungstenite::tungstenite::Error::Http(resp)) => assert_eq!(resp.status(), 401),
+        other => panic!("{:?}", other.map(|_| ())),
+    }
+    let graphs = body_json(&http(&addr, "GET", "/graphs", "", b"").await);
+    assert_eq!(graphs[0]["id"], "demo");
+    assert_eq!(graphs[0]["creates_company"], true);
+    assert_eq!(graphs[1]["creates_company"], false);
+
+    let reg = http(
+        &addr,
+        "POST",
+        "/auth/register",
+        "",
+        creds("Ada", "a long password").as_bytes(),
+    )
+    .await;
+    assert_eq!(status(&reg), 201, "{reg}");
+    assert!(reg.contains("set-cookie: bonko_session="), "{reg}");
+    assert!(reg.contains("HttpOnly; SameSite=Strict"), "{reg}");
+    let token = body_json(&reg)["token"].as_str().unwrap().to_owned();
+
+    for (body, code, want) in [
+        (creds("ada", "another password"), 409, "username_taken"),
+        (creds("x", "a long password"), 400, "invalid_username"),
+        (creds("eve", "short"), 400, "invalid_password"),
+        ("{\"username\": \"eve\"}".to_owned(), 400, "bad_request"),
+    ] {
+        let resp = http(&addr, "POST", "/auth/register", "", body.as_bytes()).await;
+        assert_eq!(status(&resp), code, "{resp}");
+        assert_eq!(body_json(&resp)["code"], want);
+    }
+    let wrong = http(
+        &addr,
+        "POST",
+        "/auth/login",
+        "",
+        creds("ada", "wrong password").as_bytes(),
+    )
+    .await;
+    assert_eq!(status(&wrong), 401);
+    assert_eq!(body_json(&wrong)["code"], "wrong_credentials");
+    let login = http(
+        &addr,
+        "POST",
+        "/auth/login",
+        "",
+        creds("ADA", "a long password").as_bytes(),
+    )
+    .await;
+    assert_eq!(status(&login), 200, "{login}");
+    let second = body_json(&login)["token"].as_str().unwrap().to_owned();
+
+    // The session cookie works as well as the header.
+    let me = body_json(
+        &http(
+            &addr,
+            "GET",
+            "/me",
+            &format!("Cookie: theme=dark; bonko_session={token}\r\n"),
+            b"",
+        )
+        .await,
+    );
+    assert_eq!(me["user"]["username"], "Ada");
+    assert_eq!(me["creation_graph"], "demo");
+    assert_eq!(me["company"]["name"], Value::Null);
+
+    // Fill the profile by hand: a patch, then a replacement.
+    let patch = json!({ "name": "Alpha Webdesign", "small_business": true }).to_string();
+    let resp = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        patch.as_bytes(),
+    )
+    .await;
+    assert_eq!(status(&resp), 200, "{resp}");
+    let resp = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        br#"{"state": "Wien"}"#,
+    )
+    .await;
+    let company = body_json(&resp);
+    assert_eq!(company["name"], "Alpha Webdesign");
+    assert_eq!(company["state"], "Wien");
+    assert_eq!(company["small_business"], true);
+    let bad = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        br#"{"colour": "red"}"#,
+    )
+    .await;
+    assert_eq!(status(&bad), 422, "{bad}");
+    assert_eq!(body_json(&bad)["code"], "invalid_profile");
+    let put = json!({ "name": "Beta", "employees": 2 }).to_string();
+    let resp = http(&addr, "PUT", "/me/company", &auth(&token), put.as_bytes()).await;
+    assert_eq!(status(&resp), 200, "{resp}");
+    let company = body_json(&http(&addr, "GET", "/me/company", &auth(&second), b"").await);
+    assert_eq!(company["name"], "Beta");
+    assert_eq!(company["employees"], 2);
+    assert_eq!(company["state"], Value::Null);
+
+    // Another user has their own profile.
+    let bob = register(&addr, "bob").await;
+    let theirs = body_json(&http(&addr, "GET", "/me/company", &auth(&bob), b"").await);
+    assert_eq!(theirs["name"], Value::Null);
+
+    // Logging out ends that session only.
+    let out = http(&addr, "POST", "/auth/logout", &auth(&token), b"").await;
+    assert_eq!(status(&out), 204, "{out}");
+    assert!(out.contains("bonko_session=; Path=/"), "{out}");
+    assert_eq!(
+        status(&http(&addr, "GET", "/me", &auth(&token), b"").await),
+        401
+    );
+    assert_eq!(
+        status(&http(&addr, "GET", "/me", &auth(&second), b"").await),
+        200
+    );
+
+    let foreign = http(
+        &addr,
+        "POST",
+        "/auth/login",
+        "Origin: https://evil.example\r\n",
+        creds("ada", "a long password").as_bytes(),
+    )
+    .await;
+    assert_eq!(status(&foreign), 403);
+}
+
+#[tokio::test]
+async fn agent_saves_the_company_and_other_graphs_see_it() {
+    let script = Scripted::new(vec![
+        // The founding conversation saves what was settled.
+        call(
+            "1",
+            "update_company_profile",
+            json!({ "name": "Alpha Webdesign", "state": "Wien", "stage": "planned" }),
+        ),
+        call("2", "update_company_profile", json!({ "colour": "red" })),
+        call("3", "next_step", json!({ "to": "answer" })),
+        text("Founded."),
+        // A later conversation on another graph.
+        call("4", "next_step", json!({ "to": "answer" })),
+        text("Hiring done."),
+    ]);
+    let addr = serve_scripted(script.clone(), Vec::new()).await;
+    let token = register(&addr, "ada").await;
+
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    assert_eq!(c.recv().await["company"]["name"], Value::Null);
+    c.send(json!({ "type": "message", "text": "I want to found Alpha Webdesign in Wien." }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(
+        types(&frames),
+        [
+            "run_started",
+            "step",
+            "tool_start",
+            "tool_end",
+            "company_updated",
+            "tool_start",
+            "tool_end",
+            "tool_start",
+            "tool_end",
+            "step",
+            "run_finished"
+        ]
+    );
+    let updated = frames
+        .iter()
+        .find(|f| f["type"] == "company_updated")
+        .unwrap();
+    assert_eq!(updated["run"], 1);
+    assert_eq!(updated["company"]["name"], "Alpha Webdesign");
+    assert_eq!(updated["company"]["stage"], "planned");
+    // The refused update was reported to the model and saved nothing.
+    let refused = &frames[6];
+    assert_eq!(refused["ok"], false, "{refused}");
+
+    {
+        let seen = script.seen.lock().unwrap();
+        assert!(
+            seen[0].contains("No facts about the user's company"),
+            "{}",
+            seen[0]
+        );
+        assert!(seen[0].contains("founds the company"));
+        assert!(seen[0].contains("update_company_profile"));
+        // Read again before the next call.
+        assert!(seen[1].contains("(`name`): Alpha Webdesign"), "{}", seen[1]);
+    }
+
+    let company = body_json(&http(&addr, "GET", "/me/company", &auth(&token), b"").await);
+    assert_eq!(company["state"], "Wien");
+
+    // The user adds a fact by hand; another graph sees all of them.
+    let resp = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        br#"{"employees": 0}"#,
+    )
+    .await;
+    assert_eq!(status(&resp), 200);
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "other" })).await;
+    let ready = c.recv().await;
+    assert_eq!(ready["company"]["name"], "Alpha Webdesign");
+    c.send(json!({ "type": "message", "text": "I want to hire someone." }))
+        .await;
+    c.until("run_finished").await;
+    let later = script.seen.lock().unwrap()[4].clone();
+    assert!(later.contains("(`name`): Alpha Webdesign"), "{later}");
+    assert!(later.contains("(`state`): Wien"), "{later}");
+    assert!(later.contains("(`employees`): 0"), "{later}");
+    assert!(
+        later.contains("instead of asking for them again"),
+        "{later}"
+    );
+    assert!(!later.contains("founds the company"), "{later}");
+
+    // Another user's conversations know nothing of it.
+    let bob = register(&addr, "bob").await;
+    let mut c = Client::connect(&addr, &bob).await;
+    c.send(json!({ "type": "start", "graph": "other" })).await;
+    assert_eq!(c.recv().await["company"]["name"], Value::Null);
 }

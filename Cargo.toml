@@ -1,6 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
+exclude = ["engine", "agent", "demo-frontend"]
 
 [workspace.package]
 version = "0.1.0"
@@ -27,3 +28,11 @@ axum = { version = "0.8", features = ["ws"] }
 tokio-tungstenite = "0.29"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Password hashing is slow without optimisation, which makes debug builds and
+# tests crawl.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

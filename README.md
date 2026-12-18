@@ -1,138 +1,94 @@
-# BonkoAi
+# Bonkoai
 
-A Rust library for [rig](https://github.com/0xPlaygrounds/rig) agents that work through a
-task as a graph of steps defined in JSON. On every model call the agent sees its current
-step, what to do there, and which steps may follow with the condition for each. It moves on
-by calling a `next_step` tool.
+Bonkoai is an English voice assistant that walks a foreign founder through registering an Austrian sole proprietorship (Einzelunternehmen, freies Gewerbe) and drafts the checklist. It is not a licensed Steuerberater. The founder files GISA, NeuFöG, Verf24/FinanzOnline and SVS themselves.
 
-The default model is Grok (`grok-4.7`) on xAI's API, keyed from `XAI_API_KEY`. Any other
-rig model works too.
+## Team frontend
 
-## Crates
+Run the engine and worker as below. Start the session API with `cd demo-frontend && npm ci && node server/token.mjs`, then `cd frontend && npm ci && npm run dev` in another terminal. Use a separate port for the legacy demo.
 
-| Crate | What it holds |
-|---|---|
-| `bonko-graph` | Step-graph types, JSON loading and validation, and `Walk` (position + path). No LLM code. |
-| `bonko-tools` | Four rig tools, each behind a feature: `read_file` (`fs`), `web_search` (`web-search`, Tavily by default, or Brave), `browser` (`browser`, Chromium via DevTools), `run_js` (`js`, QuickJS sandbox). |
-| `bonko-agent` | `GraphAgent`: a graph, tools and a rig model in one runnable agent; `Session` for streamed runs and follow-ups. |
-| `bonko-server` | WebSocket API (axum) for web applications: one connection is one conversation. |
-| `bonko-cli` | `bonko`, a terminal client for the WebSocket API. |
+Mazed joins LiveKit from outside your computer. For voice and vision put a reachable `LIVEKIT_URL` (wss), `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and optionally a dedicated `MAZED_API_KEY` in the ignored `agent/.env.cloud.local`. Restart the worker after changing credentials. Loopback LiveKit supports local participants and tree commands only.
 
-## Graph file
+## Architecture
 
-```json
-{
-  "start": "search",
-  "steps": {
-    "search": {
-      "title": "Search",
-      "instructions": "Find sources with web_search.",
-      "tools": ["web_search", "browser"],
-      "max_turns": 10,
-      "next": [
-        { "to": "answer", "when": "you have enough sources" }
-      ]
-    },
-    "answer": {
-      "title": "Answer",
-      "instructions": "Write the answer and cite the URLs.",
-      "tools": []
-    }
-  }
-}
+Three processes:
+
+1. **engine/** — Rust HTTP on `127.0.0.1:8787`. Owns the decision graph.
+   - `POST /v1/sessions`
+   - `GET /v1/sessions/{id}`
+   - `POST /v1/sessions/{id}/answers` with `{fact, value}`
+   - `POST /v1/sessions/{id}/back` with `{node_id}`
+   - `POST /v1/sessions/{id}/documents`
+   - Success body is a `SessionState` JSON object.
+   - Errors are `{"error": string}` with status `400` or `404`.
+2. **agent/** — Python LiveKit worker. Percept-1 (Mazed) realtime voice and vision, English only.
+   - `ENGINE_MODE=mock` uses the built-in graph.
+   - `ENGINE_MODE=http` talks to the engine.
+   - Publishes `SessionState` on the LiveKit text topic `bonkoai.tree`.
+   - Listens on `bonkoai.command` for `{"type":"back","node_id"}` and `{"type":"answer","fact","value"}`.
+   - Agent name dispatched: `bonkoai`.
+   - Optional Gmail `draft_email` and `confirm_send_email` tools (checklist / reminder) via `GMAIL_*` in `agent/.env.cloud.local`.
+3. **demo-frontend/** — temporary Vite React demo UI (teammate owns the real frontend).
+   - Mints a LiveKit token that dispatches agent `bonkoai`.
+   - Renders the tree (active path and faded dormant branch), facts, and documents.
+   - Camera and screen share so Percept-1 can see a Meldezettel or the GISA page.
+   - Vite proxies `/api` to the token server on `127.0.0.1:8788`.
+
+Backtracking: answers stay in memory. Stepping back to a question recomputes the path. Abandoned nodes stay visible as dormant.
+
+## What the founder walks through
+
+- Activity and whether it is a free trade (freies Gewerbe).
+- Full-time or side activity, and expected revenue.
+- Kleinunternehmer versus regular VAT, including the branch that fades when revenue changes.
+- Address (spoken, typed, or shown on camera, for example a Meldezettel).
+- A draft checklist for the filings the founder submits themselves:
+  - GISA
+  - NeuFöG
+  - Verf24 / FinanzOnline
+  - SVS
+
+The graph decides the branch. Percept-1 only hears and sees. The web UI shows the active path, the dormant branch, the collected facts, and the document draft.
+
+## Run
+
+LiveKit Cloud keys and `MAZED_API_KEY` live only in `.env.local` files.
+
+Engine:
+
+```bash
+cd engine && cargo run
 ```
 
-- `tools`: tools allowed at this step. Leave it out to allow every registered tool; `[]` allows none.
-- `next`: steps that may follow, each with a plain-language `when`. A step without `next` is final.
-- `max_turns` (optional): most model calls at this step before the run stops.
-- Loops are allowed (e.g. `compute` → `search`), as long as every step can still reach a final step.
+Listens on `127.0.0.1:8787`.
 
-Loading rejects unknown fields, missing targets, duplicate edges, unreachable steps, and
-steps that can never reach a final step. Building the agent rejects steps that name a tool
-that was not registered.
+Agent:
 
-## How a run works
-
-1. Before each model call, a hook rewrites the system prompt as your preamble plus a
-   **Current step** section (instructions, next steps and their conditions, path so far). It also
-   narrows the advertised tools to the step's `tools` plus `next_step` and `ask_user`
-   (a final step gets neither).
-2. The model calls `next_step { "to": "<id>", "reason": "..." }`. A move that isn't an edge
-   is refused, and the model is told the valid ids.
-3. If the model gives a plain answer before reaching a final step, it is sent back with a
-   reminder to continue.
-4. The run ends when the model answers at a final step. `RunOutput` holds the answer, the
-   path of steps, and rig's full response (transcript, usage).
-
-### Asking the user
-
-When a step can't go on without something only the user knows (a fact, a decision, a
-document), the model calls `ask_user { "question": "..." }`. The run then **pauses**: it ends
-before the next model call, and `RunOutput::question` holds the question (`path` ends at the
-step that asked). The session keeps the paused run, and its next message is the answer: that
-run continues at the same step, with the question shown next to the step's instructions
-until the model moves on. Graphs ask for this in their instructions ("Frag mit `ask_user`
-nach …"); `ask_user` is built in, so it isn't listed in a step's `tools`. One question per
-pause: a second call in the same run is refused, as is a call at a final step or from a
-resting follow-up. If the answer's run fails, the question stays pending.
-
-### Follow-ups
-
-`GraphAgent::session()` keeps a conversation. Its first message walks the graph as above.
-Every later message is a follow-up that starts *resting* at the final step the last run
-ended at: the model sees the conversation, a list of all steps, and one tool,
-`reenter_step { "to": "<id>" }`. It either answers from the conversation (a question about
-the result, a clarification), or calls `reenter_step` with the earliest step that has to be
-redone, from where it walks the graph to a final step again. `RunOutput::reentered` says
-which it chose. A run that fails or is cancelled is not kept in the conversation.
-
-`Session::pending_question()` returns the question the session waits on, and
-`is_follow_up()` is false while one is pending.
-
-`Session::send` returns a `RunStream` of `RunItem::Event(RunEvent)` (`step`, `text_delta`,
-`tool_start`, `tool_end`, `retry`) ending with `RunItem::Done(result)`; dropping it cancels
-the run. `RunStream::finish()` waits for the result alone.
-
-## Usage
-
-```rust
-use bonko_agent::GraphAgent;
-use bonko_agent::bonko_graph::Graph;
-use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
-// Grok by default (XAI_API_KEY; BONKO_MODEL overrides the model id).
-let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
-    .tool(ReadFile::new(".")?)
-    .tool(WebSearch::from_env()?)
-    .tool(Browser::default())
-    .tool(RunJs::new())
-    .append_preamble("You are a careful research assistant.")
-    .build()?;
-
-let run = agent.run("How tall is the Eiffel Tower in feet?").await?;
-println!("{}  ({})", run.answer, run.path.join(" → "));
+```bash
+cd agent && cp .env.local.example .env.local && uv run bonkoai-voice dev
 ```
 
-Any rig `Tool + Clone` can be registered with `.tool(...)`; steps refer to it by its `NAME`.
+Gmail (optional — checklist / reminder emails draft first, then confirm by voice):
 
-To use another model, pass it to `GraphAgent::builder(model, graph)` instead, e.g.
-`rig_core::providers::anthropic::Anthropic::from_env()?.completion("claude-opus-5-5")`.
+1. Set `GMAIL_USER` in `agent/.env.cloud.local` (never commit secrets).
+2. Either `GMAIL_APP_PASSWORD` (Google Account → Security → App passwords), or
+   `GMAIL_CLIENT_ID` + `GMAIL_CLIENT_SECRET` + `GMAIL_REFRESH_TOKEN`
+   (scope `https://www.googleapis.com/auth/gmail.send`).
+3. Optional `GMAIL_FROM` (defaults to `GMAIL_USER`).
 
-### Example
+Demo frontend:
 
-`crates/bonko-agent/examples/research.json` is a plan → search → compute → answer graph.
-
-```sh
-export XAI_API_KEY=...
-export TAVILY_API_KEY=...
-cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in feet?"
+```bash
+cd demo-frontend && cp .env.example .env.local && npm install && npm run dev
 ```
 
-`BONKO_GRAPH` picks another graph file; `BONKO_MODEL` another Grok model.
+Opens `http://127.0.0.1:5173/`. Without LiveKit keys, enable **Replay sample**.
 
-### Graphs
+For a local call without a LiveKit Cloud project, install [LiveKit Server](https://docs.livekit.io/transport/self-hosting/local/) and run `livekit-server --dev --bind 127.0.0.1`.
+Set `LIVEKIT_URL=ws://127.0.0.1:7880`, `LIVEKIT_API_KEY=devkey`, and `LIVEKIT_API_SECRET=secret` in both local env files. These are local development credentials only. The agent still needs a working `MAZED_API_KEY`; the shared event key may hit its concurrent-session limit.
+The token server reloads credentials on each request and can also read them from `agent/.env.local`. After changing agent credentials, restart the voice worker.
+Replay mode never joins a call or requests camera/microphone access.
 
-`graphs/` holds ready-made graphs; a test checks that each one loads and only uses the four
-bundled tools. Validate any graph file with `cargo run -p bonko-graph --example check -- <file>`.
+## Workflow graphs
 
 - `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
@@ -170,21 +126,16 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
   `…_unterlagen_anfordern` step only if the person can't get them now. Kennzahlen are from the 2025 forms until the 2026 ones are published.
 
 ```sh
-# with bonko-server running (see below):
+# with bonko-server running:
 cargo run -p bonko-cli -- --graph e1_aus_belegen \
   -f rechnungen_2026.pdf -f konto_2026.csv -f beleg_laptop.jpg \
   "Bitte E1a für 2026 vorbereiten, Webdesign in Wien, Kleinunternehmer."
 ```
 
-```sh
-BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \
-  "Ich will in Wien als Webdesignerin starten, ca. 30.000 € Umsatz im Jahr, nebenbei angestellt."
-```
-
 ## Server
 
-`bonko-server` serves every graph in a folder over a WebSocket. It has no authentication, so
-it binds to loopback only.
+`bonko-server` serves every graph in a folder over a WebSocket, to logged-in users. It
+speaks plain HTTP (no TLS), so it binds to loopback only.
 
 ```sh
 export XAI_API_KEY=... TAVILY_API_KEY=...
@@ -193,7 +144,9 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 
 | Variable | Default | |
 |---|---|---|
-| `BONKO_ADDR` | `127.0.0.1:8787` | Non-loopback addresses are refused unless `BONKO_ALLOW_REMOTE=1`. |
+| `BONKO_ADDR` | `127.0.0.1:8787` | Non-loopback addresses are refused unless `BONKO_ALLOW_REMOTE=1` (then put a TLS proxy in front). |
+| `BONKO_DB` | `bonko.db` | SQLite file with the accounts and company profiles. |
+| `BONKO_CREATION_GRAPH` | `gruendung_einzelunternehmen` | The graph that founds a company (see below); `none` for no such graph. |
 | `BONKO_GRAPHS` | `graphs` | Folder of graph files; the file stem is the graph id. |
 | `BONKO_FILES` | `.` | Root folder for `read_file`. |
 | `BONKO_ALLOWED_ORIGINS` | loopback | Comma-separated browser origins, e.g. `http://localhost:5173`. Clients without `Origin` (non-browser) are always allowed. |
@@ -204,21 +157,77 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 
 Each connection gets its own agent and browser tab, closed with the connection.
 
-HTTP: `GET /health`, `GET /graphs` (`[{id, start, title, steps}]`, title of the start step),
-`GET /graphs/{id}` (the graph JSON, for drawing it), `GET /ws` (WebSocket upgrade),
-`POST /documents` and `DELETE /documents/{id}` (below).
+HTTP: `GET /health`, `GET /graphs` (`[{id, start, title, steps, creates_company}]`, title of
+the start step), `GET /graphs/{id}` (the graph JSON, for drawing it), the account routes
+below, `GET /ws` (WebSocket upgrade), `POST /documents` and `DELETE /documents/{id}`. All but
+`/health` and `/graphs` need a login.
+
+### Accounts
+
+Each user has a username (3 to 32 letters, digits, `.`, `_`, `-`; unique whatever the case)
+and a password (8 to 256 characters, stored as an Argon2id hash).
+
+```sh
+curl -i -d '{"username":"ada","password":"…"}' http://127.0.0.1:8787/auth/register
+# 201 {"user":{"id":1,"username":"ada","created_at":…},"token":"9f…","expires_at":…}
+#     Set-Cookie: bonko_session=9f…; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000
+curl -d '{"username":"ada","password":"…"}' http://127.0.0.1:8787/auth/login   # 200, same body
+```
+
+The token lasts 30 days. Send it as `Authorization: Bearer <token>`, or let a browser send the
+`bonko_session` cookie, which also works for the WebSocket (browsers cannot set headers on
+one). The cookie is `SameSite=Strict`: serve the web app from the same site (`localhost` on
+any port counts) or through a dev-server proxy. Only the token's SHA-256 hash is stored.
+
+| Route | |
+|---|---|
+| `POST /auth/register` | `{username, password}` → `201 {user, token, expires_at}`, sets the cookie. |
+| `POST /auth/login` | `{username, password}` → `200 {user, token, expires_at}`, sets the cookie. |
+| `POST /auth/logout` | Ends this session (`204`) and clears the cookie. Open WebSockets stay open. |
+| `GET /me` | `{user, company, creation_graph}`. |
+| `GET /me/company` | The company profile. |
+| `PUT /me/company` | Replace the whole profile; fields left out become `null`. |
+| `PATCH /me/company` | Change the fields given; `null` clears one. |
+
+Errors are `{code, message}`: `400 invalid_username`, `invalid_password`, `bad_request`;
+`401 not_logged_in`, `wrong_credentials`; `403 origin_not_allowed`; `409 username_taken`;
+`422 invalid_profile`. A login for an unknown username takes as long as one with a wrong
+password. There is no limit on login attempts yet.
+
+### Company profile
+
+Every user has one company profile. All fields are optional (`null` = unknown):
+
+`name` (Firmenwortlaut), `owner`, `legal_form`, `stage` (`planned`, `active`, `dormant`,
+`closed`), `activity`, `trade` (Gewerbewortlaut), `trade_kind`, `industry`, `founded_on`,
+`address`, `state` (Bundesland), `insurance` (SVS group), `tax_number`, `vat_id` (UID),
+`small_business` (Kleinunternehmerregelung, boolean), `register_number` (Firmenbuch),
+`gisa_number`, `employees` (integer), `notes` (up to 4000 bytes; the others up to 300).
+
+It gets filled in two ways:
+
+- **By hand**, for users who already have a company: `PUT`/`PATCH /me/company` from a form.
+- **In a chat**: every graph offers the agent the tool `update_company_profile`, at every step
+  and in follow-ups. The agent saves what the user states or decides; the client gets a
+  `company_updated` frame. In the creation graph (`creation_graph` in `GET /me`, marked
+  `creates_company` in `GET /graphs`) the agent is told to save each fact of the new company as
+  soon as it is settled, with `stage: planned`.
+
+Before every model call, in every graph, the saved profile is put into the system prompt with
+the instruction to use it instead of asking again. It is read fresh each time, so a change made
+in a form during a conversation reaches the next model call.
 
 ### Documents
 
-Upload a UTF-8 text file (Markdown, CSV, source code, …), a PDF, or a PNG or JPEG image
-with its bytes as the body, then attach it to a `message` by id:
+Grok Build Hackathon Vienna, 18 Dec 2026. The submission needs a public GitHub repo plus a demo of at most 2 minutes.
 
 ```sh
-curl --data-binary @report.md 'http://127.0.0.1:8787/documents?name=report.md'
+AUTH="Authorization: Bearer $TOKEN"
+curl -H "$AUTH" --data-binary @report.md 'http://127.0.0.1:8787/documents?name=report.md'
 # 201 {"id":"doc_3f…","name":"report.md","format":"text","bytes":5120}
-curl --data-binary @q3.pdf 'http://127.0.0.1:8787/documents?name=q3.pdf'
+curl -H "$AUTH" --data-binary @q3.pdf 'http://127.0.0.1:8787/documents?name=q3.pdf'
 # 201 {"id":"doc_8a…","name":"q3.pdf","format":"pdf","bytes":18233}
-curl --data-binary @screenshot.png 'http://127.0.0.1:8787/documents?name=screenshot.png'
+curl -H "$AUTH" --data-binary @screenshot.png 'http://127.0.0.1:8787/documents?name=screenshot.png'
 # 201 {"id":"doc_c1…","name":"screenshot.png","format":"image","bytes":48211}
 ```
 
@@ -231,18 +240,19 @@ The server puts each attached document's text before the message, in a
 same user message (each after a line naming it), so Grok sees them itself; a model that
 can't read images gets a placeholder instead. Type is recognized from the bytes, not the
 name. Attached documents and images stay in the conversation for follow-ups, so every
-later run sends them again. A document can be attached for an hour, to any number of messages; ids are
-random and not tied to a connection. Refusals: `400` empty, `413` over
+later run sends them again. A document can be attached for an hour, to any number of messages, by the user who
+uploaded it; to anyone else its id is unknown. Refusals: `400` empty, `413` over
 `BONKO_MAX_UPLOAD_BYTES` or `BONKO_MAX_DOCUMENT_BYTES`, `415` not UTF-8 text, a PDF, or a PNG
 or JPEG image (GIF and WebP are refused), `422` a PDF that can't be read (broken, encrypted, or scanned
 without text), `507` the server holds 32 MiB of
-documents, `403` a browser origin that may not open the WebSocket either.
+documents, `401` no login, `403` a browser origin that may not open the WebSocket either.
 `DELETE /documents/{id}` removes one early.
 
 ### Protocol
 
-JSON text frames with a `type` field; at most 64 kB from the client. One run at a time per
-connection.
+Open the WebSocket with the session token (header or cookie); without one the upgrade is
+refused with `401`. JSON text frames with a `type` field; at most 64 kB from the client. One run
+at a time per connection.
 
 Client → server:
 
@@ -256,21 +266,23 @@ Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`2`) | The conversation is open; `spec` is the graph. |
+| `ready` | `graph`, `spec`, `protocol` (`3`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
 | `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
 | `tool_end` | `run`, `id`, `name`, `ok`, `output`, `truncated` | Its result, cut to 4 kB. |
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
+| `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
 | `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
 | `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
-From a web page:
+From a web page on the same site, after logging in (the cookie goes along):
 
 ```js
+await fetch("/auth/login", { method: "POST", body: JSON.stringify({ username, password }) });
 const ws = new WebSocket("ws://127.0.0.1:8787/ws");
 ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
 ws.onmessage = ({ data }) => {
@@ -279,46 +291,36 @@ ws.onmessage = ({ data }) => {
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
   if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
+  if (f.type === "company_updated") showCompany(f.company);
 };
 ```
 
-### CLI
+Percept-1 hears the founder and sees their screen or camera while the deterministic graph decides the branch.
 
 ```sh
+cargo run -p bonko-cli -- register ada         # or: login ada (asks for the password)
+cargo run -p bonko-cli -- company set name="Alpha Webdesign" state=Wien employees=0
+cargo run -p bonko-cli -- company              # show it; `company clear` empties it
 cargo run -p bonko-cli -- graphs
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
+## Legal
 
-Steps and tool calls go to stderr, the answer to stdout. When the agent asks something
-(`? …`), type the answer at the `>` prompt and the run continues; after an answer, type
-follow-ups there; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
-`--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
-server has one graph. `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
-at the prompt, `/attach PATH` attaches one to the next message.
+Bonkoai offers guidance and drafts only. Austrian tax advice is a reserved profession under the WTBG.
+
+`register` and `login` keep the session token per server in
+`~/.config/bonko/sessions.json` (mode 600); `BONKO_TOKEN` overrides it, `BONKO_PASSWORD`
+skips the password prompt, and `logout` ends the session. `company set KEY=VALUE…` patches
+the profile (`null` clears a key); chats show `✓ saved to your company profile` when the agent
+saves facts.
 
 ## Tools
+The spoken demo script is in [DEMO.md](DEMO.md).
 
-- **read_file**: text files under one root folder; `..` and symlinks out of the root are refused.
-  Optional line `offset`/`limit`; output capped (100 kB default).
-- **web_search**: Tavily Search API by default (`TAVILY_API_KEY`, via `WebSearch::from_env`).
-  Brave is built in too (`WebSearch::brave_from_env`, `BRAVE_SEARCH_API_KEY`). Implement
-  `SearchBackend` for another provider.
-- **browser**: one Chromium tab kept across calls. Actions: `open`, `text`, `links`, `click`,
-  `type`, `screenshot` (saved as PNG; the path is returned). Needs Chromium or Chrome installed.
-- **run_js**: QuickJS with built-ins only (no fs, network, timers or modules), a fresh runtime
-  per call, 5 s / 64 MiB limits, captured `console.log`, and promises awaited.
+Public repo name: `bonkoai`. Local checkout directory: `bankoai`.
 
-Tool errors (bad path, bad selector, refused move...) are passed to the model so it can
-correct itself.
+## Custom text harness
 
-## Development
-
-The toolchain is pinned in `rust-toolchain.toml` (rig 0.47 needs Rust 1.97.1).
-
-```sh
-cargo test --workspace                                # offline; uses a scripted model
-cargo test -p bonko-tools -- --ignored browser        # needs local Chromium
-cargo test -p bonko-tools -- --ignored tavily         # needs TAVILY_API_KEY
-cargo test -p bonko-tools -- --ignored brave          # needs BRAVE_SEARCH_API_KEY
-```
+The `crates/` workspace includes the Grok graph agent, Tavily tools, researched founding graph, WebSocket server, and CLI from `main`. This owns text AI; the Mazed worker owns voice and vision.
+See [the harness documentation](docs/CUSTOM_HARNESS.md) for its API, protocol, and setup. When running both stacks, set `BONKO_ADDR=127.0.0.1:8789` and point clients to `ws://127.0.0.1:8789/ws`; port 8787 belongs to the deterministic voice engine.

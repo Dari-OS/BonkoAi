@@ -615,3 +615,64 @@ async fn ask_user_is_not_offered_to_a_resting_follow_up() {
     session.send("explain").finish().await.unwrap();
     assert_eq!(model.seen()[2].tools, ["reenter_step"]);
 }
+
+#[tokio::test]
+async fn global_tool_is_offered_at_every_step() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        call("2", "other", json!({})),
+        text("Done."),
+        call("3", "other", json!({})),
+        text("Still done."),
+    ]);
+    let agent = GraphAgent::builder(model.model(), graph(None))
+        .tool(Echo)
+        .global_tool(Other)
+        .build()
+        .unwrap();
+    let session = agent.session();
+    session.send("go").finish().await.unwrap();
+    // Gather allows only echo; answer allows nothing.
+    let seen = model.seen();
+    assert_eq!(seen[0].tools, ["echo", "other", "next_step", "ask_user"]);
+    assert_eq!(seen[1].tools, ["other"]);
+    assert_eq!(seen[2].tools, ["other"]);
+
+    // A follow-up may use it without re-entering the graph.
+    let out = session.send("and now?").finish().await.unwrap();
+    assert_eq!(out.reentered, None);
+    let mut tools = model.seen()[3].tools.clone();
+    tools.sort();
+    assert_eq!(tools, ["other", "reenter_step"]);
+}
+
+#[tokio::test]
+async fn context_is_read_before_every_call() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
+    let calls = Arc::new(Mutex::new(0));
+    let counter = calls.clone();
+    let agent = GraphAgent::builder(model.model(), graph(None))
+        .tool(Echo)
+        .context(move || {
+            let n = {
+                let mut n = counter.lock().unwrap();
+                *n += 1;
+                *n
+            };
+            Box::pin(async move { Some(format!("# Known facts\n\nRead {n} times.")) })
+        })
+        .build()
+        .unwrap();
+    agent.run("go").await.unwrap();
+    let seen = model.seen();
+    for (i, s) in seen.iter().enumerate() {
+        let context = s.system.find(&format!("Read {} times.", i + 1)).unwrap();
+        let step = s.system.find("# Current step").unwrap();
+        assert!(s.system.starts_with(DEFAULT_PREAMBLE));
+        assert!(context < step);
+    }
+    assert_eq!(*calls.lock().unwrap(), 2);
+}
