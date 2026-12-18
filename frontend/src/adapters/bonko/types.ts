@@ -70,17 +70,31 @@ export class BonkoApiError extends Error {
 }
 
 export type BonkoClientFrame =
-  | { readonly type: 'start'; readonly graph: string }
-  | { readonly type: 'message'; readonly text: string; readonly documents?: readonly string[] }
+  | { readonly type: 'start'; readonly graph?: string }
+  | {
+      readonly type: 'message';
+      readonly text: string;
+      readonly documents?: readonly string[];
+      readonly approve?: boolean;
+    }
   | { readonly type: 'cancel' };
 
 export type BonkoServerFrame =
   | {
       readonly type: 'ready';
-      readonly graph: string;
+      readonly graph: string | null;
       readonly spec: unknown;
+      readonly auto?: boolean;
       readonly protocol: number;
       readonly company: CompanyProfile;
+    }
+  | {
+      readonly type: 'graph_chosen';
+      readonly run: number;
+      readonly graph: string;
+      readonly title: string;
+      readonly spec: unknown;
+      readonly reason: string;
     }
   | {
       readonly type: 'run_started';
@@ -130,6 +144,7 @@ export type BonkoServerFrame =
       readonly type: 'run_paused';
       readonly run: number;
       readonly question: string;
+      readonly confirm?: boolean;
       readonly path: readonly string[];
       readonly requested_documents?: readonly string[];
     }

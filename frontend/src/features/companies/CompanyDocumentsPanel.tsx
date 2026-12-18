@@ -72,6 +72,11 @@ export function CompanyDocumentsPanel({
       source: 'uploaded',
     });
 
+    const bonko = useBonkoStore.getState();
+    if (bonko.authStatus === 'authenticated') {
+      void bonko.uploadPendingDocument(file).catch(() => {});
+    }
+
     event.target.value = '';
   };
 

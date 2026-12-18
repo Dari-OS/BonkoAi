@@ -95,12 +95,16 @@ class Engine(Protocol):
 
 def from_env() -> Engine:
     mode = os.environ.get("ENGINE_MODE", "mock").strip().lower()
+    if mode == "bonko":
+        from bonkoai_voice.bonko_engine import BonkoServerEngine
+
+        return BonkoServerEngine.from_env()
     if mode == "http":
         base = os.environ.get("ENGINE_URL", "http://127.0.0.1:8787")
         return HttpEngine(base)
     if mode == "mock":
         return MockEngine()
-    raise EngineError(f"ENGINE_MODE must be 'mock' or 'http', got {mode!r}")
+    raise EngineError(f"ENGINE_MODE must be 'mock', 'http', or 'bonko', got {mode!r}")
 
 
 # --- graph -----------------------------------------------------------------

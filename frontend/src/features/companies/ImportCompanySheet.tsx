@@ -15,8 +15,10 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui';
+import { workflowFactsToCompanyPatch } from '@/adapters/bonko';
 import type { TradeCategory, VatRegime } from '@/domain/einzelunternehmen';
 import { useCompanyStore } from '@/stores';
+import { useBonkoStore } from '@/stores/bonkoStore';
 
 export interface ImportCompanySheetProps {
   readonly open: boolean;
@@ -68,6 +70,7 @@ export function ImportCompanySheet({
   const [revenueInput, setRevenueInput] = React.useState('');
   const [profitInput, setProfitInput] = React.useState('');
   const [attachedFile, setAttachedFile] = React.useState<ParsedImportFile | null>(null);
+  const [rawFile, setRawFile] = React.useState<File | null>(null);
 
   const resetForm = React.useCallback(() => {
     setName('');
@@ -80,6 +83,7 @@ export function ImportCompanySheet({
     setRevenueInput('');
     setProfitInput('');
     setAttachedFile(null);
+    setRawFile(null);
   }, []);
 
   const handleLoadSample = () => {
@@ -129,6 +133,7 @@ export function ImportCompanySheet({
       summaryParts.push(file.name);
     }
 
+    setRawFile(file);
     setAttachedFile({
       title: file.name,
       fileName: file.name,
@@ -147,6 +152,7 @@ export function ImportCompanySheet({
 
     const parsedRevenue = Number.parseFloat(revenueInput);
     const parsedProfit = Number.parseFloat(profitInput);
+    const fileToUpload = rawFile;
 
     await importCompany({
       name: trimmedName,
@@ -160,6 +166,37 @@ export function ImportCompanySheet({
       expectedAnnualProfitEur: Number.isFinite(parsedProfit) ? parsedProfit : null,
       importedFiles: attachedFile ? [attachedFile] : undefined,
     });
+
+    const bonko = useBonkoStore.getState();
+    if (bonko.authStatus === 'authenticated') {
+      const workflowPatch = workflowFactsToCompanyPatch({
+        ...(tradeCategory !== 'unknown' ? { tradeCategory } : {}),
+        ...(vatRegime !== 'unknown' ? { vatRegime } : {}),
+      });
+      const notesParts: string[] = [];
+      if (Number.isFinite(parsedRevenue)) {
+        notesParts.push(`Expected annual gross revenue: EUR ${parsedRevenue}`);
+      }
+      if (Number.isFinite(parsedProfit)) {
+        notesParts.push(`Expected annual profit: EUR ${parsedProfit}`);
+      }
+      void bonko
+        .syncCompanyPatch({
+          name: trimmedName,
+          stage: 'active',
+          legal_form: 'Einzelunternehmen',
+          gisa_number: gisaNumber.trim() || null,
+          tax_number: taxNumber.trim() || null,
+          vat_id: uidNumber.trim() || null,
+          register_number: firmenbuchNumber.trim() || null,
+          ...workflowPatch,
+          ...(notesParts.length > 0 ? { notes: notesParts.join(' · ') } : {}),
+        })
+        .catch(() => {});
+      if (fileToUpload) {
+        void bonko.uploadPendingDocument(fileToUpload).catch(() => {});
+      }
+    }
 
     resetForm();
     onOpenChange(false);

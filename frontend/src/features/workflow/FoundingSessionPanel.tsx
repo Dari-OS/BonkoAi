@@ -4,6 +4,7 @@ import {
   CircleNotch,
   Paperclip,
   Play,
+  ShieldCheck,
   SignIn,
   StopCircle,
 } from '@phosphor-icons/react';
@@ -162,12 +163,15 @@ function BonkoGuidedSessionPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attachOpen, setAttachOpen] = useState(false);
+  const answerInputRef = useRef<HTMLInputElement | null>(null);
 
   const current = session.current;
   const isRunning = Boolean(session.running || bonkoRunning);
-  const currentGraphId = session.graph_id ?? selectedGraphId;
+  const currentGraphId = session.graph_id ?? selectedGraphId ?? 'auto';
   const activeGraphTitle =
-    graphs.find((g) => g.id === currentGraphId)?.title ?? 'Austrian Sole Proprietorship Guide';
+    currentGraphId === 'auto'
+      ? 'Austrian Business Advisor'
+      : graphs.find((g) => g.id === currentGraphId)?.title ?? 'Austrian Sole Proprietorship Guide';
 
   const requestedDocuments = current
     ? detectDocumentRequestFromQuestion(current.say, current.requested_documents)
@@ -200,9 +204,8 @@ function BonkoGuidedSessionPanel() {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmed = answer.trim();
+  const submitAdvisorMessage = async (rawText: string, approve = false) => {
+    const trimmed = rawText.trim();
     const docIds = pendingUploads.map((d) => d.id);
     if (!trimmed && docIds.length === 0) return;
     const effectiveText = trimmed || 'Hier sind die angeforderten Unterlagen.';
@@ -211,12 +214,13 @@ function BonkoGuidedSessionPanel() {
     setError(null);
     try {
       if (directWsConnected || !sendCommand) {
-        await sendDirectMessage(effectiveText, docIds);
+        await sendDirectMessage(effectiveText, docIds, approve ? { approve: true } : undefined);
       } else {
         await sendCommand({
           type: 'message',
           text: effectiveText,
           ...(docIds.length > 0 ? { documents: docIds } : {}),
+          ...(approve ? { approve: true } : {}),
         });
         clearPendingUploads();
       }
@@ -227,6 +231,15 @@ function BonkoGuidedSessionPanel() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    await submitAdvisorMessage(answer, false);
+  };
+
+  const handleApprove = async () => {
+    await submitAdvisorMessage(answer.trim() || 'Approved', true);
   };
 
   const visibleCompanyFacts = COMPANY_FIELD_LABELS.filter(({ key }) => {
@@ -248,7 +261,7 @@ function BonkoGuidedSessionPanel() {
           </p>
         </div>
 
-        {graphs.length > 1 ? (
+        {graphs.length > 0 ? (
           <select
             aria-label="Select workflow"
             data-testid="bonko-workflow-select"
@@ -257,6 +270,7 @@ function BonkoGuidedSessionPanel() {
             onChange={(e) => void handleSwitchWorkflow(e.target.value)}
             className="max-w-64 rounded-lg border border-border-control bg-surface-card px-2.5 py-1.5 text-xs text-text-primary"
           >
+            <option value="auto">Automatic routing (recommended)</option>
             {graphs.map((g) => (
               <option key={g.id} value={g.id}>
                 {g.title}
@@ -362,14 +376,53 @@ function BonkoGuidedSessionPanel() {
             />
           ) : null}
 
+          {current.confirm ? (
+            <div
+              data-testid="bonko-confirm-bar"
+              className="rounded-xl border border-accent-primary/40 bg-surface-rail px-4 py-3 space-y-2.5"
+            >
+              <div className="flex items-start gap-2 text-xs text-text-primary">
+                <ShieldCheck size={16} weight="duotone" className="text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  This step needs your explicit approval before the advisor proceeds. Reply below instead if you want changes or to decline.
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="primary"
+                  disabled={isRunning || busy}
+                  data-testid="bonko-approve-btn"
+                  onClick={() => void handleApprove()}
+                >
+                  Approve action
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={isRunning || busy}
+                  data-testid="bonko-decline-btn"
+                  onClick={() => answerInputRef.current?.focus()}
+                >
+                  Decline / change
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
           <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-2 sm:flex-row">
             <Input
+              ref={answerInputRef}
               aria-label={session.active_step_title || current.title}
               data-testid="bonko-answer-input"
               placeholder={
-                pendingUploads.length > 0
-                  ? 'Optional note for these documents…'
-                  : 'Type your answer…'
+                current.confirm
+                  ? 'Explain what to change (declines action)…'
+                  : pendingUploads.length > 0
+                    ? 'Optional note for these documents…'
+                    : 'Type your answer…'
               }
               value={answer}
               disabled={isRunning || busy}
@@ -598,6 +651,7 @@ export function FoundingSessionPanel() {
                 disabled={busy}
                 className="w-full rounded-lg border border-border-control bg-surface-card px-3 py-2 text-sm text-text-primary"
               >
+                <option value="auto">Automatic routing (recommended)</option>
                 {graphs.map((g) => (
                   <option key={g.id} value={g.id}>
                     {g.title}

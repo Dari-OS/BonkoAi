@@ -1031,3 +1031,33 @@ async fn router_asks_again_once_when_the_choice_is_not_on_offer() {
         "{err}"
     );
 }
+
+#[tokio::test]
+async fn ask_user_records_requested_documents() {
+    let model = Scripted::new(vec![
+        call(
+            "1",
+            "ask_user",
+            json!({
+                "question": "Bitte Gewerbeschein hochladen.",
+                "documents": ["  Gewerbeschein (PDF oder Foto) ", "", "Meldezettel"]
+            }),
+        ),
+        call("2", "ask_user", json!({ "question": "Noch etwas?" })),
+    ]);
+    let session = agent(&model, graph(None)).session();
+
+    let with_docs = session.send("Start").finish().await.unwrap();
+    let q1 = with_docs.question.unwrap();
+    assert_eq!(q1.text, "Bitte Gewerbeschein hochladen.");
+    assert!(!q1.confirm);
+    assert_eq!(
+        q1.documents,
+        ["Gewerbeschein (PDF oder Foto)", "Meldezettel"]
+    );
+
+    let without_docs = session.send("Hier ist er.").finish().await.unwrap();
+    let q2 = without_docs.question.unwrap();
+    assert_eq!(q2.text, "Noch etwas?");
+    assert!(q2.documents.is_empty());
+}

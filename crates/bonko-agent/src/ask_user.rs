@@ -31,10 +31,27 @@ impl AskUser {
     /// Record `question`, so the run pauses before its next model call. With
     /// `confirm`, it asks for approval and drops any approval held so far.
     pub fn ask(&self, question: &str, confirm: bool) -> Result<String, AskError> {
+        self.ask_with_documents(question, confirm, Vec::new())
+    }
+
+    /// Record `question` and optional requested document names, so the run
+    /// pauses before its next model call. With `confirm`, it asks for approval
+    /// and drops any approval held so far.
+    pub fn ask_with_documents(
+        &self,
+        question: &str,
+        confirm: bool,
+        documents: Vec<String>,
+    ) -> Result<String, AskError> {
         let question = question.trim();
         if question.is_empty() {
             return Err(AskError::Empty);
         }
+        let docs: Vec<String> = documents
+            .into_iter()
+            .map(|d| d.trim().to_owned())
+            .filter(|d| !d.is_empty())
+            .collect();
         let mut state = lock(&self.state);
         if state.resting {
             return Err(AskError::Resting);
@@ -48,6 +65,7 @@ impl AskUser {
         state.asked = Some(Question {
             text: question.to_owned(),
             confirm,
+            documents: docs,
         });
         if confirm {
             state.approved = None;
@@ -69,6 +87,8 @@ pub struct Question {
     /// approve (with [`Session::approve`](crate::Session::approve)) or to
     /// answer in words, which declines.
     pub confirm: bool,
+    /// Optional document/file labels requested alongside this question.
+    pub documents: Vec<String>,
 }
 
 /// Arguments of `ask_user`.
@@ -80,6 +100,10 @@ pub struct AskArgs {
     /// Ask the user to approve what the question lists.
     #[serde(default)]
     pub confirm: bool,
+    /// Optional list of document or file names the user should upload with
+    /// their answer.
+    #[serde(default)]
+    pub documents: Vec<String>,
 }
 
 /// Why `ask_user` refused.
@@ -135,6 +159,11 @@ impl Tool for AskUser {
                 "confirm": {
                     "type": "boolean",
                     "description": "Ask the user to approve what the question lists."
+                },
+                "documents": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Optional list of document/file names the user should upload with their answer (e.g. 'Gewerbeschein (PDF oder Foto)', 'Kontoauszug 2026 (CSV)'). Omit if no file upload is needed."
                 }
             },
             "required": ["question"]
@@ -146,6 +175,6 @@ impl Tool for AskUser {
         _ctx: &mut ToolContext,
         args: Self::Args,
     ) -> Result<String, ToolExecutionError> {
-        Ok(self.ask(&args.question, args.confirm)?)
+        Ok(self.ask_with_documents(&args.question, args.confirm, args.documents)?)
     }
 }

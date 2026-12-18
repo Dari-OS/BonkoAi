@@ -115,6 +115,9 @@ pub enum ServerMsg {
         /// Every step visited in this conversation, ending with the step
         /// that asked.
         path: Vec<String>,
+        /// Optional document/file names the model requested the user to upload.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        requested_documents: Vec<String>,
     },
     /// The agent saved facts about the user's company during run `run`.
     /// Follows the `tool_end` of `update_company_profile`.
@@ -163,6 +166,7 @@ impl ServerMsg {
                 question: question.text.clone(),
                 confirm: question.confirm,
                 path: out.path.clone(),
+                requested_documents: question.documents.clone(),
             };
         }
         Self::RunFinished {
