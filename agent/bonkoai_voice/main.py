@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 from uuid import uuid4
 from urllib.parse import urlparse
 from pathlib import Path
@@ -42,8 +43,11 @@ For a previously saved answer, use go_back first. Only stage one fact at a time.
 Use the exact fact and option ids from CURRENT STEP. Pass numbers as digits.
 Never read internal ids, JSON or tool names aloud.
 Use get_current_step if unsure where you are. On a tool error, correct the call;
-do not say it succeeded. When done, call prepare_documents and briefly offer the
-checklist. EMAIL: On an email request, call draft_email first. Read the recipient,
+do not say it succeeded. When done, ask once whether the founder wants the
+founding checklist. Wait for their reply. On acceptance call prepare_documents
+immediately, before acknowledging. Only after success say the checklist is ready
+to download and briefly summarize it. Never offer it again once prepared.
+EMAIL: On an email request, call draft_email first. Read the recipient,
 subject and body to the founder and ask whether to send THIS exact draft.
 Wait for a new explicit user confirmation before calling confirm_send_email.
 Never treat the original email request as confirmation of an unseen draft.
@@ -52,13 +56,30 @@ confirmation or send without it. Do not claim email was sent before tool success
 """.strip()
 
 
+CHECKLIST_OFFER = "Would you like me to prepare your founding checklist?"
+
+
+def _accepts_checklist(text: str) -> bool:
+    # Only for the local draft. Never interpret this as an email confirmation.
+    words = " ".join(re.findall(r"[a-z]+", text.lower()))
+    return words in {
+        "yes", "yes please", "sure", "please do", "go ahead", "yes go ahead",
+        "yes please do", "please prepare it", "yes please go ahead",
+        "prepare my founding checklist", "yes please prepare the checklist",
+    }
+
+
 def _step_context(state: dict[str, Any]) -> str:
     current = state.get("current") or {}
+    question = current.get("say")
+    if state.get("done"):
+        question = None if state.get("documents") else CHECKLIST_OFFER
     return json.dumps({
+        "checklist_ready": bool(state.get("documents")),
         "done": bool(state.get("done")),
         "node_id": current.get("node_id"),
         "fact": current.get("fact"),
-        "question": current.get("say"),
+        "question": question,
         "options": current.get("options"),
         "facts": state.get("facts", {}),
     }, ensure_ascii=False, default=str)
@@ -261,11 +282,16 @@ def _build_tools(
     async def prepare_documents() -> str:
         """Draft the founding checklist once all engine questions are answered."""
         async with tool_lock:
-            state = await apply(engine.documents())
+            state = get_state() if get_state else {}
+            if state.get("documents"):
+                await _publish_tree(room, state)
+            else:
+                state = await apply(engine.documents())
         docs = state.get("documents") or []
         if not docs:
-            return "No documents yet."
-        return docs[0].get("summary") or "Checklist drafted. Show the documents panel."
+            raise llm.ToolError("Checklist unavailable. Please try Prepare checklist again.")
+        return ("Checklist ready. Tell the founder to click Download checklist, then summarize "
+                "the first steps. Do not offer to prepare it again. " + docs[0].get("summary", ""))
 
     @function_tool
     async def go_back(node_id: str) -> str:
@@ -408,9 +434,14 @@ async def entrypoint(ctx: JobContext) -> None:
                     )
                 else:
                     await percept.generate_reply(
-                        "Answer saved. Call prepare_documents now." if state.get("done")
-                        else "Answer saved. Ask only the new CURRENT STEP question in English. "
-                        + _step_context(state)
+                        f"Ask only this question and wait for the user. {CHECKLIST_OFFER}"
+                        if state.get("done") and not state.get("documents")
+                        else (
+                            "Answer saved. Call prepare_documents now."
+                            if state.get("done")
+                            else "Answer saved. Ask only the new CURRENT STEP question in English. "
+                            + _step_context(state)
+                        )
                     )
         except Exception:
             logger.warning("could not refresh voice instructions or request the next question")
@@ -491,7 +522,7 @@ async def entrypoint(ctx: JobContext) -> None:
                     if new_state is None:
                         return
                 elif kind == "documents":
-                    new_state = await engine.documents()
+                    new_state = state if state.get("documents") else await engine.documents()
                 else:
                     logger.warning("unknown command type: %s", kind)
                     return
@@ -499,6 +530,8 @@ async def entrypoint(ctx: JobContext) -> None:
                 logger.info("command rejected: %s", exc)
                 if is_bonko:
                     await publish_status(str(exc))
+                elif kind == "documents":
+                    await publish_status("Checklist unavailable. Select Prepare checklist to retry.")
                 elif kind == "answer":
                     state = {k: v for k, v in state.items() if k != "voice_review"}
                     await _publish_tree(ctx.room, state)
@@ -514,7 +547,10 @@ async def entrypoint(ctx: JobContext) -> None:
                 elif (state.get("current") or {}).get("requested_documents"):
                     await publish_status("Waiting for requested documents or your answer.")
                 else:
-                    await publish_status("Advisor ready.")
+                    graph_label = state.get("graph_id") or "advisor"
+                    await publish_status(f"Advisor ready ({graph_label}).")
+            elif kind == "documents":
+                await publish_status("Your draft checklist is ready to download.")
             # UI edits change the question the voice model must ask next.
             if voice_ready:
                 ask_next = (
@@ -523,6 +559,40 @@ async def entrypoint(ctx: JobContext) -> None:
                     else kind == "answer"
                 )
                 await sync_voice(ask_next=ask_next)
+
+    # Percept sometimes acknowledges a clear yes without invoking a tool.
+    # Limit the fallback to the next final utterance after its checklist offer.
+    offer_track: str | None = None
+
+    async def read_confirmation(reader: rtc.TextStreamReader) -> None:
+        nonlocal state, offer_track
+        snapshot = state
+        text = await reader.read_all()
+        attrs = reader.info.attributes
+        track = attrs.get("lk.transcribed_track_id")
+        if not track or attrs.get("lk.transcription_final") != "true":
+            return
+        async with lock:
+            if state is not snapshot or not state.get("done") or state.get("documents"):
+                offer_track = None
+                return
+            previous, offer_track = offer_track, None
+            if CHECKLIST_OFFER.lower() in text.lower():
+                offer_track = track
+            elif previous and previous != track and _accepts_checklist(text):
+                try:
+                    state = await engine.documents()
+                except EngineError:
+                    await publish_status("Checklist unavailable. Select Prepare checklist to retry.")
+                    return
+                await _publish_tree(ctx.room, state)
+                if voice_ready:
+                    await sync_voice(ask_next=False)
+
+    def on_transcript(reader: rtc.TextStreamReader, _identity: str) -> None:
+        task = asyncio.create_task(read_confirmation(reader))
+        command_tasks.add(task)
+        task.add_done_callback(command_tasks.discard)
 
     def on_command(reader: rtc.TextStreamReader, participant_identity: str) -> None:
         task = asyncio.create_task(handle_command(reader, participant_identity))
@@ -561,6 +631,7 @@ async def entrypoint(ctx: JobContext) -> None:
         task.add_done_callback(command_tasks.discard)
 
     ctx.room.register_text_stream_handler(COMMAND_TOPIC, on_command)
+    ctx.room.register_text_stream_handler("lk.transcription", on_transcript)
     ctx.room.on("participant_connected", on_participant)
     ctx.room.on("participant_disconnected", on_participant_left)
 
@@ -581,6 +652,7 @@ async def entrypoint(ctx: JobContext) -> None:
         ctx.room.off("participant_disconnected", on_participant_left)
         try:
             ctx.room.unregister_text_stream_handler(COMMAND_TOPIC)
+            ctx.room.unregister_text_stream_handler("lk.transcription")
         except Exception:
             pass
         for task in command_tasks:

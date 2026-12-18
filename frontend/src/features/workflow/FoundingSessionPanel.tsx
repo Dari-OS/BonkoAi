@@ -664,7 +664,7 @@ export function FoundingSessionPanel() {
         </div>
       )}
 
-      {current && <article className="rounded-lg border p-4 space-y-3" key={current.node_id}>
+      {current && !session.done && <article className="rounded-lg border p-4 space-y-3" key={current.node_id}>
         <h3 className="font-semibold">{current.title}</h3><p>{current.fact === 'activity' ? 'What will your business do? For example, “I design websites for local shops.”' : current.say}</p>
         {current.help && <p className="text-sm text-text-secondary">{current.help}</p>}
         {current.fact && (session.voice_review && sendCommand ? (
@@ -677,9 +677,23 @@ export function FoundingSessionPanel() {
         </form>)}
       </article>}
       {(error || sessionError) && <p role="alert" className="text-red-600">{error ?? sessionError}</p>}
-      {session?.done && <div className="space-y-2"><p className="font-semibold">Your founding path is complete.</p><Button disabled={!sendCommand || busy} onClick={() => void send({ type: 'documents' })}>Prepare checklist</Button></div>}
+      {session?.done && !session.documents.length && <div className="space-y-2">
+        <h3 className="font-semibold">Your founding path is complete.</h3>
+        <p>Say “Yes, please” or use the button to prepare your founding checklist.</p>
+        <Button disabled={!sendCommand || busy} onClick={() => void send({ type: 'documents' })}>Prepare checklist</Button>
+      </div>}
+      {session?.documents.map(doc => {
+        const summary = doc.summary.replace(/ (\d+\) |Draft only\.)/g, '\n\n$1');
+        return <article key={doc.id} className="rounded border p-4 space-y-3" aria-live="polite">
+          <h3 className="font-semibold">{doc.title}</h3>
+          <a className="inline-block text-sm underline" download="founding-checklist.txt"
+            href={'data:text/plain;charset=utf-8,' + encodeURIComponent(doc.title + '\n\n' + summary)}>
+            Download checklist
+          </a>
+          <p className="whitespace-pre-wrap break-words text-sm">{summary}</p>
+        </article>;
+      })}
       {session && Object.keys(session.facts).length > 0 && <section><h3 className="font-semibold mb-2">Collected facts</h3><dl className="space-y-2">{Object.entries(session.facts).map(([key, value]) => <div key={key} className="flex justify-between gap-4 text-sm"><dt>{key.replaceAll('_', ' ')}</dt><dd className="text-right">{typeof value === 'string' ? value : JSON.stringify(value)}</dd></div>)}</dl></section>}
-      {session?.documents.map((doc) => <article key={doc.id} className="rounded border p-4"><h3 className="font-semibold">{doc.title}</h3><p className="whitespace-pre-wrap text-sm mt-2">{doc.summary}</p></article>)}
     </section>
   );
 }

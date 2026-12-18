@@ -85,3 +85,57 @@ class VoiceFallbackTests(unittest.IsolatedAsyncioTestCase):
                 await asyncio.gather(task, return_exceptions=True)
                 for callback in shutdown_callbacks:
                     await callback()
+
+    async def test_checklist_acceptance_without_model_tool_call(self):
+        engine = MockEngine()
+        state = await engine.open('checklist')
+        for value in ('web design', 'full_time', '80000', 'Demo Founder', 'Test Street 1'):
+            state = await engine.answer(state['current']['fact'], value)
+        self.assertTrue(state['done'])
+        engine.open = AsyncMock(return_value=state)
+        engine.documents = AsyncMock(wraps=engine.documents)
+        handlers = {}
+        shutdown = []
+        room = SimpleNamespace(
+            name='checklist', local_participant=SimpleNamespace(send_text=AsyncMock()),
+            register_text_stream_handler=lambda topic, callback: handlers.update({topic: callback}),
+            unregister_text_stream_handler=lambda topic: handlers.pop(topic, None),
+            on=lambda *_: None, off=lambda *_: None,
+        )
+        ctx = SimpleNamespace(room=room, connect=AsyncMock(), add_shutdown_callback=shutdown.append)
+        started = asyncio.Event()
+        percept = SimpleNamespace(
+            start=AsyncMock(side_effect=lambda *_: started.set()),
+            wait_closed=asyncio.Event().wait, aclose=AsyncMock(), update_instructions=AsyncMock(),
+        )
+
+        async def transcript(track, text, final='true'):
+            reader = SimpleNamespace(read_all=AsyncMock(return_value=text), info=SimpleNamespace(
+                attributes={'lk.transcription_final': final, 'lk.transcribed_track_id': track}))
+            handlers['lk.transcription'](reader, 'percept')
+            await asyncio.sleep(0)
+
+        with patch.object(main, 'from_env', return_value=engine), \
+             patch.object(main.mazed, 'PerceptSession', return_value=percept), \
+             patch.object(main, '_local_livekit_url', return_value=False):
+            task = asyncio.create_task(main.entrypoint(ctx))
+            try:
+                await asyncio.wait_for(started.wait(), 2)
+                await transcript('founder', 'Yes')
+                await transcript('assistant', main.CHECKLIST_OFFER)
+                await transcript('founder', 'Yes', 'false')
+                await transcript('founder', 'No, thanks.')
+                await transcript('founder', 'Yes')
+                engine.documents.assert_not_awaited()
+                await transcript('assistant', main.CHECKLIST_OFFER)
+                await transcript('founder', 'Yes, please!')
+                await transcript('founder', 'Yes, please!')
+                engine.documents.assert_awaited_once()
+                last_tree = room.local_participant.send_text.await_args
+                self.assertEqual(last_tree.kwargs['topic'], main.TREE_TOPIC)
+                self.assertEqual(json.loads(last_tree.args[0])['documents'][0]['id'], 'checklist')
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+                for callback in shutdown:
+                    await callback()

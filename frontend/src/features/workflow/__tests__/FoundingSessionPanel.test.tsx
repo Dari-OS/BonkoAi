@@ -74,11 +74,11 @@ it('stops countdown as soon as the founder goes back', () => {
   expect(sendCommand).toHaveBeenCalledExactlyOnceWith({ type: 'back', node_id: 'previous' });
 });
 
-it('renders Protocol v4 confirm approval bar and hides workflow selector so auto routing stays internal', async () => {
+it('renders Protocol v4 confirm approval bar and keeps multi-topic workflow selector', async () => {
   const bonkoSession = FoundingSessionSchema.parse({
     session_id: 'bonko-auto',
     engine: 'bonko',
-    graph_id: 'auto',
+    graph_id: 'gruendung_einzelunternehmen',
     done: false,
     facts: {},
     active_phase: 1,
@@ -111,14 +111,21 @@ it('renders Protocol v4 confirm approval bar and hides workflow selector so auto
         steps: 44,
         creates_company: true,
       },
+      {
+        id: 'erster_mitarbeiter',
+        start: 's0_start',
+        title: 'Ersten Mitarbeiter einstellen',
+        steps: 20,
+        creates_company: false,
+      },
     ],
-    selectedGraphId: 'auto',
+    selectedGraphId: 'gruendung_einzelunternehmen',
   });
   useFoundingStore.setState({ session: bonkoSession, sendCommand });
 
   render(<FoundingSessionPanel />);
   expect(screen.getByTestId('bonko-confirm-bar')).toBeInTheDocument();
-  expect(screen.queryByTestId('bonko-workflow-select')).not.toBeInTheDocument();
+  expect(screen.getByTestId('bonko-workflow-select')).toBeInTheDocument();
 
   fireEvent.click(screen.getByTestId('bonko-approve-btn'));
   await Promise.resolve();
@@ -127,4 +134,18 @@ it('renders Protocol v4 confirm approval bar and hides workflow selector so auto
     text: i18n.t('workflow:advisor.panel.approveMessage'),
     approve: true,
   });
+});
+
+it('replaces the checklist offer with a downloadable draft above the facts', async () => {
+  const done = { ...session, done: true, voice_review: undefined, facts: { activity: 'Design' } };
+  useFoundingStore.setState({ session: done });
+  render(<FoundingSessionPanel />);
+  await act(async () => { fireEvent.click(screen.getByText('Prepare checklist')); });
+  expect(sendCommand).toHaveBeenCalledWith({type: 'documents'});
+  const documents = [{ id: 'checklist', title: 'Founding checklist', summary: 'Demo. 1) GISA. 2) SVS.' }];
+  act(() => useFoundingStore.setState({ session: { ...done, documents } }));
+  expect(screen.queryByText('Prepare checklist')).toBeNull();
+  const link = screen.getByRole('link', {name: 'Download checklist'});
+  expect(decodeURIComponent(link.getAttribute('href')!)).toContain('1) GISA.\n\n2) SVS.');
+  expect(link.compareDocumentPosition(screen.getByText('Collected facts')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });

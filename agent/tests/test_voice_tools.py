@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock
 
 from livekit.plugins.mazed._tools import run_tool, tool_schemas
 
-from bonkoai_voice.main import _build_tools, _review_command
+from bonkoai_voice.main import CHECKLIST_OFFER, _build_tools, _review_command, _step_context
 from bonkoai_voice.engine import MockEngine
 
 
@@ -70,9 +70,18 @@ class VoiceToolProtocolTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.state['current']['fact'], expected_fact)
         await self.confirm('Vienna, Test Street 1')
         self.assertTrue(self.state['done'])
+        self.assertFalse(self.state['documents'])
+        self.assertEqual(json.loads(_step_context(self.state))['question'], CHECKLIST_OFFER)
+        self.engine.documents = AsyncMock(wraps=self.engine.documents)
         result = await self.call('prepare_documents')
         self.assertFalse(result['error'])
         self.assertTrue(self.state['documents'])
+        self.assertIn('Download checklist', result['output'])
+        self.assertIsNone(json.loads(_step_context(self.state))['question'])
+        await self.call('prepare_documents')
+        self.engine.documents.assert_awaited_once()
+        published = json.loads(self.room.local_participant.send_text.await_args.args[0])
+        self.assertEqual(published['documents'], self.state['documents'])
 
     async def test_rejection_is_a_real_tool_error_and_backtracking_works(self):
         rejected = await self.call('record_answer', fact='annual_revenue_eur', value='80000')
