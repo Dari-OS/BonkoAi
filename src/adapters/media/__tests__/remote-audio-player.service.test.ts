@@ -3,6 +3,7 @@ import {
   RemoteAudioPlayerService,
   supportsNativeOutputPicker,
   supportsSinkSelection,
+  type SinkCapableAudioElement,
 } from '../remote-audio-player.service';
 
 interface MockControlledAudio {
@@ -117,7 +118,7 @@ describe('RemoteAudioPlayerService', () => {
     expect(el).toBe(controlled.element);
     expect(el?.parentElement).toBe(document.body);
     expect(el?.autoplay).toBe(true);
-    expect(el?.playsInline).toBe(true);
+    expect((el as SinkCapableAudioElement | null)?.playsInline).toBe(true);
     expect(el?.muted).toBe(false);
     expect(el?.defaultMuted).toBe(false);
     expect(el?.getAttribute('playsinline')).toBe('');

@@ -1,6 +1,5 @@
 export interface SinkCapableAudioElement extends HTMLAudioElement {
-  setSinkId?: (sinkId: string) => Promise<void>;
-  sinkId?: string;
+  playsInline?: boolean;
 }
 
 interface NativeOutputPickerMediaDevices extends MediaDevices {

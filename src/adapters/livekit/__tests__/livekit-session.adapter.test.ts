@@ -125,7 +125,9 @@ function createFakeRoom() {
         }
         return undefined;
       }),
-      publishData: vi.fn(async () => undefined),
+      publishData: vi.fn(
+        async (_data: Uint8Array, _options: { reliable: boolean; topic: string }) => undefined,
+      ),
       streamBytes: vi.fn(async () => byteStreamWriter),
       performRpc: vi.fn(async () => '{"ok":true}'),
     },

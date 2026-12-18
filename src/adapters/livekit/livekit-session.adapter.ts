@@ -187,7 +187,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
         ? {
             rtcConfig: {
               iceServers: params.iceServers.map((server) => ({
-                urls: Array.isArray(server.urls) ? [...server.urls] : server.urls,
+                urls: typeof server.urls === 'string' ? server.urls : [...server.urls],
                 ...(server.username !== undefined ? { username: server.username } : {}),
                 ...(server.credential !== undefined ? { credential: server.credential } : {}),
               })),

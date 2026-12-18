@@ -630,7 +630,7 @@ export class VideoFrameController {
       const encoded = await encodeCanvasWithFallback(captureCanvas, quality);
 
       // Re-check lifecycle in case stop() or pauseVision(true) occurred while encoding.
-      if (this.paused || this.activeTrack !== activeTrack || this.source === 'off') {
+      if (this.paused || this.activeTrack !== activeTrack || this.source !== activeSource) {
         return null;
       }
 
