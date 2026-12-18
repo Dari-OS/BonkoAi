@@ -1,0 +1,265 @@
+//! Conversations with a [`GraphAgent`]: streamed runs and follow-ups.
+
+use std::collections::VecDeque;
+use std::pin::Pin;
+use std::sync::{Arc, Mutex};
+use std::task::{Context, Poll};
+
+use futures::{Stream, StreamExt};
+use rig_agent::agent::{MultiTurnStreamItem, StreamingResult};
+use rig_agent::run::{PromptError, PromptResponse};
+use rig_agent::streaming::{Item, StreamEvent};
+use rig_core::message::Message;
+
+use crate::event::{MAX_TOOL_OUTPUT, RunEvent, truncate};
+use crate::state::{RunState, SharedState, lock};
+use crate::{GraphAgent, NEXT_STEP, REENTER_STEP, RunError, RunOutput};
+
+/// What a session remembers between messages.
+#[derive(Debug, Default, Clone)]
+struct Conversation {
+    history: Vec<Message>,
+    /// Steps visited by every finished run so far; empty before the first.
+    path: Vec<String>,
+}
+
+/// A conversation with a [`GraphAgent`]. The first message walks the graph
+/// from its start step. Each later message is a follow-up: the model either
+/// answers it from the conversation, or calls `reenter_step` to go back to
+/// the step it chooses and walks the graph from there to a final step.
+///
+/// Send one message at a time: a message sent while another run of the same
+/// session is going sees the conversation as it was before that run.
+#[derive(Clone)]
+pub struct Session {
+    agent: GraphAgent,
+    conversation: Arc<Mutex<Conversation>>,
+}
+
+impl Session {
+    pub(crate) fn new(agent: GraphAgent) -> Self {
+        Self {
+            agent,
+            conversation: Arc::default(),
+        }
+    }
+
+    /// The agent this session talks to.
+    pub fn agent(&self) -> &GraphAgent {
+        &self.agent
+    }
+
+    /// Whether the next message is a follow-up to a finished run.
+    pub fn is_follow_up(&self) -> bool {
+        !self.conversation().path.is_empty()
+    }
+
+    /// Every step finished runs visited, in order.
+    pub fn path(&self) -> Vec<String> {
+        self.conversation().path.clone()
+    }
+
+    /// The conversation so far: each finished run's prompt, turns and tool
+    /// results.
+    pub fn history(&self) -> Vec<Message> {
+        self.conversation().history.clone()
+    }
+
+    fn conversation(&self) -> std::sync::MutexGuard<'_, Conversation> {
+        self.conversation.lock().unwrap_or_else(|p| p.into_inner())
+    }
+
+    /// Send `prompt` and stream the run. Nothing happens until the stream is
+    /// polled; dropping it cancels the run. Only a run that finishes is kept
+    /// in the conversation.
+    pub fn send(&self, prompt: impl Into<String>) -> RunStream {
+        let cfg = &self.agent.inner;
+        let Conversation { history, path } = self.conversation().clone();
+
+        let mut pending = VecDeque::new();
+        let state = if path.is_empty() {
+            let walk = cfg.graph.walk();
+            pending.push_back(step_event(&walk));
+            RunState::walking(walk)
+        } else {
+            // The graph is the one these steps were walked on, so every id exists.
+            match cfg.graph.resume(&path) {
+                Ok(walk) => RunState::resting(walk),
+                Err(_) => RunState::walking(cfg.graph.walk()),
+            }
+        };
+        let state: SharedState = Arc::new(Mutex::new(state));
+
+        let inner = self
+            .agent
+            .rig_agent(state.clone())
+            .prompt(prompt.into())
+            .history(history)
+            .max_turns(cfg.max_turns)
+            .add_hook(crate::StepHook::new(
+                state.clone(),
+                cfg.preamble.clone(),
+                cfg.tool_names.clone(),
+            ))
+            .stream();
+
+        RunStream {
+            inner,
+            state,
+            conversation: self.conversation.clone(),
+            pending,
+            end: End::Running,
+        }
+    }
+}
+
+/// One item of a [`RunStream`].
+// `Done` comes once per run, so its size does not matter.
+#[allow(clippy::large_enum_variant)]
+#[derive(Debug)]
+pub enum RunItem {
+    /// Progress.
+    Event(RunEvent),
+    /// The run's result; always the last item.
+    Done(Result<RunOutput, RunError>),
+}
+
+/// A run in progress: [`RunItem::Event`]s, then one [`RunItem::Done`].
+/// Dropping it cancels the run.
+pub struct RunStream {
+    inner: StreamingResult,
+    state: SharedState,
+    conversation: Arc<Mutex<Conversation>>,
+    pending: VecDeque<RunEvent>,
+    end: End,
+}
+
+impl RunStream {
+    /// Wait for the run to end, ignoring its events.
+    pub async fn finish(mut self) -> Result<RunOutput, RunError> {
+        while let Some(item) = self.next().await {
+            if let RunItem::Done(result) = item {
+                return result;
+            }
+        }
+        Err(cancelled("the run stream ended twice"))
+    }
+
+    fn on_item(&mut self, item: MultiTurnStreamItem) -> Option<Result<RunOutput, RunError>> {
+        match item {
+            MultiTurnStreamItem::StreamAssistantItem(Item::Event(StreamEvent::Text {
+                text,
+                ..
+            })) => self.pending.push_back(RunEvent::TextDelta { text }),
+            MultiTurnStreamItem::ToolExecutionStarted { tool_call } => {
+                self.pending.push_back(RunEvent::ToolStart {
+                    id: tool_call.id.to_string(),
+                    name: tool_call.function.name.to_string(),
+                    args: serde_json::Value::Object(tool_call.function.arguments),
+                })
+            }
+            MultiTurnStreamItem::ToolResult { tool_result } => {
+                let text: Vec<String> = tool_result
+                    .content
+                    .iter()
+                    .map(|c| c.to_text("[image]"))
+                    .collect();
+                let (output, truncated) = truncate(text.join("\n"), MAX_TOOL_OUTPUT);
+                let name = tool_result.name.to_string();
+                let moved = !tool_result.is_error && (name == NEXT_STEP || name == REENTER_STEP);
+                self.pending.push_back(RunEvent::ToolEnd {
+                    id: tool_result.call.to_string(),
+                    name,
+                    ok: !tool_result.is_error,
+                    output,
+                    truncated,
+                });
+                if moved {
+                    let event = step_event(&lock(&self.state).walk);
+                    self.pending.push_back(event);
+                }
+            }
+            MultiTurnStreamItem::ModelTurnRetried { turn } => {
+                self.pending.push_back(RunEvent::Retry { turn })
+            }
+            MultiTurnStreamItem::FinalResponse(response) => return Some(self.finished(response)),
+            _ => {}
+        }
+        None
+    }
+
+    #[allow(clippy::result_large_err)] // `RunError` is the crate's error type.
+    fn finished(&self, response: PromptResponse) -> Result<RunOutput, RunError> {
+        let state = lock(&self.state);
+        let path = state.walk.path().to_vec();
+        let answer = response.output();
+        if !state.can_finish() {
+            return Err(RunError::Unfinished {
+                step: state.walk.current_id().to_owned(),
+                path,
+                answer,
+            });
+        }
+        let mut conversation = self.conversation.lock().unwrap_or_else(|p| p.into_inner());
+        conversation
+            .history
+            .extend(response.messages().iter().cloned());
+        conversation.path.clone_from(&path);
+        Ok(RunOutput {
+            answer,
+            path,
+            reentered: state.reentered.clone(),
+            response,
+        })
+    }
+}
+
+impl Stream for RunStream {
+    type Item = RunItem;
+
+    fn poll_next(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<RunItem>> {
+        loop {
+            // Events produced alongside the result go out before it.
+            if let Some(event) = self.pending.pop_front() {
+                return Poll::Ready(Some(RunItem::Event(event)));
+            }
+            match std::mem::replace(&mut self.end, End::Ended) {
+                End::Running => self.end = End::Running,
+                End::Result(result) => return Poll::Ready(Some(RunItem::Done(*result))),
+                End::Ended => return Poll::Ready(None),
+            }
+            let result = match self.inner.poll_next_unpin(cx) {
+                Poll::Pending => return Poll::Pending,
+                Poll::Ready(None) => Some(Err(cancelled("the run ended without an answer"))),
+                Poll::Ready(Some(Err(e))) => Some(Err(RunError::Prompt(e))),
+                Poll::Ready(Some(Ok(item))) => self.on_item(item),
+            };
+            if let Some(result) = result {
+                self.end = End::Result(Box::new(result));
+            }
+        }
+    }
+}
+
+/// How far a [`RunStream`] has got.
+enum End {
+    Running,
+    /// The result, waiting for the events before it to be taken.
+    Result(Box<Result<RunOutput, RunError>>),
+    Ended,
+}
+
+fn step_event(walk: &bonko_graph::Walk) -> RunEvent {
+    RunEvent::Step {
+        id: walk.current_id().to_owned(),
+        title: walk.current().title.clone(),
+        path: walk.path().to_vec(),
+    }
+}
+
+fn cancelled(reason: &str) -> RunError {
+    RunError::Prompt(PromptError::Cancelled {
+        chat_history: Vec::new(),
+        reason: reason.to_owned(),
+    })
+}

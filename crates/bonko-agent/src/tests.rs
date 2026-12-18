@@ -325,3 +325,187 @@ fn repository_graphs_are_valid() {
     }
     assert!(count > 0, "no graphs found in {dir}");
 }
+
+async fn collect(stream: RunStream) -> (Vec<RunEvent>, Result<RunOutput, RunError>) {
+    use futures::StreamExt;
+    let items: Vec<RunItem> = stream.collect().await;
+    let mut events = Vec::new();
+    let mut result = None;
+    for item in items {
+        match item {
+            RunItem::Event(e) => {
+                assert!(result.is_none(), "an event came after the result");
+                events.push(e);
+            }
+            RunItem::Done(r) => result = Some(r),
+        }
+    }
+    (events, result.expect("the stream ends with a result"))
+}
+
+fn step_ids(events: &[RunEvent]) -> Vec<&str> {
+    events
+        .iter()
+        .filter_map(|e| match e {
+            RunEvent::Step { id, .. } => Some(id.as_str()),
+            _ => None,
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn stream_reports_steps_and_tools_in_order() {
+    let model = Scripted::new(vec![
+        call("1", "echo", json!({ "fact": 42 })),
+        call("2", "next_step", json!({ "to": "answer" })),
+        text("42."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+    let (events, result) = collect(session.send("q")).await;
+    let run = result.unwrap();
+    assert_eq!(run.answer, "42.");
+    assert_eq!(run.reentered, None);
+
+    let kinds: Vec<String> = events
+        .iter()
+        .map(|e| match e {
+            RunEvent::Step { id, .. } => format!("step:{id}"),
+            RunEvent::ToolStart { name, .. } => format!("start:{name}"),
+            RunEvent::ToolEnd { name, ok, .. } => format!("end:{name}:{ok}"),
+            RunEvent::TextDelta { .. } => "text".into(),
+            RunEvent::Retry { .. } => "retry".into(),
+        })
+        .filter(|k| k != "text")
+        .collect();
+    assert_eq!(
+        kinds,
+        [
+            "step:gather",
+            "start:echo",
+            "end:echo:true",
+            "start:next_step",
+            "end:next_step:true",
+            "step:answer",
+        ]
+    );
+    let echoed = events.iter().find_map(|e| match e {
+        RunEvent::ToolEnd { name, output, .. } if name == "echo" => Some(output.clone()),
+        _ => None,
+    });
+    assert!(echoed.unwrap().contains("42"));
+}
+
+#[tokio::test]
+async fn follow_up_answered_from_context() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("The answer is 42."),
+        text("Yes, 42 is even."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+    session.send("What is it?").finish().await.unwrap();
+    assert!(session.is_follow_up());
+
+    let (events, result) = collect(session.send("Is it even?")).await;
+    let run = result.unwrap();
+    assert_eq!(run.answer, "Yes, 42 is even.");
+    assert_eq!(run.reentered, None);
+    assert_eq!(run.path, ["gather", "answer"]);
+    assert!(step_ids(&events).is_empty(), "no step change");
+
+    let seen = model.seen();
+    let last = seen.last().unwrap();
+    assert!(last.system.contains("# Follow-up"));
+    assert!(last.system.contains("finished at step `answer`"));
+    assert_eq!(last.tools, ["reenter_step"]);
+    assert!(
+        has_feedback(&last.history, "What is it?"),
+        "the earlier run is in the history"
+    );
+}
+
+#[tokio::test]
+async fn follow_up_reenters_and_walks_to_the_end() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("The answer is 42."),
+        call(
+            "2",
+            "reenter_step",
+            json!({ "to": "gather", "reason": "new facts" }),
+        ),
+        call("3", "echo", json!({ "fact": 43 })),
+        call("4", "next_step", json!({ "to": "answer" })),
+        text("Now it is 43."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+    session.send("What is it?").finish().await.unwrap();
+
+    let (events, result) = collect(session.send("It changed, check again.")).await;
+    let run = result.unwrap();
+    assert_eq!(run.answer, "Now it is 43.");
+    assert_eq!(run.reentered.as_deref(), Some("gather"));
+    assert_eq!(run.path, ["gather", "answer", "gather", "answer"]);
+    assert_eq!(step_ids(&events), ["gather", "answer"]);
+
+    let seen = model.seen();
+    assert!(seen[3].system.contains("# Current step: `gather`"));
+    assert_eq!(seen[3].tools, ["echo", "next_step"]);
+    assert_eq!(session.path(), ["gather", "answer", "gather", "answer"]);
+}
+
+#[tokio::test]
+async fn reenter_to_unknown_step_is_refused() {
+    let model = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("done"),
+        call("2", "reenter_step", json!({ "to": "nowhere" })),
+        text("Answered anyway."),
+    ]);
+    let session = agent(&model, graph(None)).session();
+    session.send("go").finish().await.unwrap();
+    let run = session.send("again").finish().await.unwrap();
+    assert_eq!(run.answer, "Answered anyway.");
+    assert_eq!(run.reentered, None);
+    assert!(has_feedback(
+        &model.seen()[3].history,
+        "is not a step of this graph"
+    ));
+}
+
+#[tokio::test]
+async fn failed_run_is_not_kept() {
+    let model = Scripted::new(vec![call("1", "echo", json!({}))]);
+    let session = agent(&model, graph(Some(1))).session();
+    session.send("go").finish().await.unwrap_err();
+    assert!(!session.is_follow_up());
+    assert!(session.history().is_empty());
+}
+
+#[test]
+fn build_rejects_reserved_tool_name() {
+    #[derive(Clone)]
+    struct Fake;
+    impl Tool for Fake {
+        const NAME: &'static str = "reenter_step";
+        type Args = Value;
+        type Output = String;
+        type Error = Infallible;
+        fn description(&self) -> String {
+            String::new()
+        }
+        fn parameters(&self) -> Value {
+            json!({ "type": "object" })
+        }
+        async fn call(&self, _: &mut ToolContext, _: Value) -> Result<String, Infallible> {
+            Ok(String::new())
+        }
+    }
+    let err = GraphAgent::builder(Scripted::default().model(), graph(None))
+        .tool(Echo)
+        .tool(Fake)
+        .build()
+        .err()
+        .unwrap();
+    assert!(matches!(err, BuildError::DuplicateTool(ref n) if n == "reenter_step"));
+}
