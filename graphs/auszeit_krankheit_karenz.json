@@ -1,4 +1,6 @@
 {
+  "title": "Auszeit wegen Krankheit, Geburt, Karenz oder Pflege",
+  "description": "Wenn die Person wegen Krankheit, Unfall, Schwangerschaft und Geburt, Karenz, Pflege von Angehörigen oder einer anderen Auszeit vorübergehend nicht arbeiten kann: Leistungen der SVS (Krankengeld, Wochengeld, Betriebshilfe), Kinderbetreuungsgeld, Beiträge senken, Steuer, Betrieb weiterführen oder ruhend melden.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

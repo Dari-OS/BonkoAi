@@ -36,6 +36,8 @@ rig model works too.
 
 ```json
 {
+  "title": "Research",
+  "description": "Answer a question from web sources, with citations.",
   "start": "search",
   "steps": {
     "search": {
@@ -56,6 +58,9 @@ rig model works too.
 }
 ```
 
+- `title`, `description` (optional): what the whole graph is for and when it fits. `GraphRouter`
+  shows them to the model that picks a graph for a message; without a `title`, the start
+  step's title stands in.
 - `tools`: tools allowed at this step. Leave it out to allow every registered tool; `[]` allows none.
 - `next`: steps that may follow, each with a plain-language `when`. A step without `next` is final.
 - `max_turns` (optional): most model calls at this step before the run stops.
@@ -108,6 +113,14 @@ which it chose. A run that fails or is cancelled is not kept in the conversation
 
 `Session::pending_question()` returns the question the session waits on, and
 `is_follow_up()` is false while one is pending.
+
+### Picking a graph
+
+`GraphRouter::new(model, &graphs)` picks the graph for a message with one model call (rig's
+extractor, a forced `submit` tool call). `route(&RouteRequest { message, documents, current,
+exclude })` returns `Route::Graph { id, reason }`, `Route::Stay` (only when `current` names a
+graph) or `Route::Reply { text }` when nothing fits. A choice that is not on offer is asked
+again once, then fails with `RouteError::Unknown`. The server uses it for auto mode.
 
 `Session::send` returns a `RunStream` of `RunItem::Event(RunEvent)` (`step`, `text_delta`,
 `tool_start`, `tool_end`, `retry`) ending with `RunItem::Done(result)`; dropping it cancels
@@ -285,6 +298,30 @@ The approval is per step, not per click: inside an approved step the agent could
 button it didn't list. Keeping submit in its own step is what puts a second approval in
 front of it.
 
+### Picking the graph (auto mode)
+
+A client may leave the graph choice to the server: `start` without a `graph`.
+
+- **A user with no company saved** goes straight into the founding graph
+  (`BONKO_CREATION_GRAPH`), without asking the model. The founding is the one flow that is
+  started, not picked.
+- **Otherwise** the first message, and every new question after a run has finished, goes to a
+  router first: one model call that sees each graph's `title` and `description` (see the graph
+  files), the message, the names of attached documents and the conversation's last exchange.
+  It answers in one of three ways:
+  - **A graph** (`graph_chosen` frame): the server opens it, closing the earlier conversation,
+    and the run walks it from the start. The new graph is shown the last exchange too, since a
+    short message ("und was kostet das?") may refer to it.
+  - **`stay`**: the message is a follow-up in the open conversation (as without auto mode).
+  - **`none`**: nothing fits (a greeting, an off-topic question, too vague to tell). The router's
+    reply comes as the run's `run_finished` answer, often a question that narrows it down.
+- **Never routed:** answers to the agent's own questions (`run_paused`), approvals, and the
+  first message of the founding conversation the server opened.
+- **The founding graph as a pick:** the router may choose it only while the company's `stage`
+  is unset or `planned`. Once it is `active`, `dormant` or `closed`, it is not offered.
+
+`start` with a `graph` works as before: that graph, no routing.
+
 ### Protocol
 
 JSON text frames with a `type` field; at most 64 kB from the client. One run at a time per
@@ -294,7 +331,7 @@ Client → server:
 
 | `type` | Fields | |
 |---|---|---|
-| `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
+| `start` | `graph`? | Open a conversation on a graph (replaces an open one); without `graph`, in auto mode (see above). Answered by `ready`. |
 | `message` | `text`, `documents`?, `approve`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. `approve: true` approves a `run_paused` with `confirm` (send it only on the user's explicit approval). |
 | `cancel` | | Stop the run in progress. |
 
@@ -302,8 +339,9 @@ Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`3`) | The conversation is open; `spec` is the graph. |
+| `ready` | `graph`, `spec`, `auto`, `protocol` (`4`), `company` | The conversation is open; `spec` is the graph. In auto mode `graph` and `spec` are `null` until a `graph_chosen`, except for a user who starts on the founding graph. |
 | `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
+| `graph_chosen` | `run`, `graph`, `title`, `spec`, `reason` | Auto mode: the run opened this graph for the message and walks it from the start; `reason` is one sentence for the user. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
@@ -311,17 +349,18 @@ Server → client:
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_paused` | `run`, `question`, `confirm`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. With `confirm`, the question asks the user to approve an action: offer to approve (`approve: true`) or to answer in words, which declines. |
-| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
-| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`. The connection stays open. |
+| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`, `routing` (auto mode: no graph could be picked). The message is not kept; send it again to retry. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`, `auto_unavailable`. The connection stays open. |
 
 From a web page:
 
 ```js
 const ws = new WebSocket("ws://127.0.0.1:8787/ws");
-ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
+ws.onopen = () => ws.send(JSON.stringify({ type: "start" })); // the server picks the graph
 ws.onmessage = ({ data }) => {
   const f = JSON.parse(data);
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
+  if (f.type === "graph_chosen") showGraph(f.spec, f.reason);
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
   if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
@@ -332,6 +371,7 @@ ws.onmessage = ({ data }) => {
 
 ```sh
 cargo run -p bonko-cli -- graphs
+cargo run -p bonko-cli -- "Ich will meine erste Mitarbeiterin einstellen."   # the server picks the graph
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
@@ -339,8 +379,8 @@ cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Pr�
 Steps and tool calls go to stderr, the answer to stdout. When the agent asks something
 (`? …`), type the answer at the `>` prompt and the run continues; to a confirmation, a plain
 `ja` approves and anything else declines; after an answer, type follow-ups there; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
-`--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
-server has one graph. `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
+`--url` (or `BONKO_URL`) points at another server, and without `--graph` the server picks the
+graph for each question (auto mode). `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
 at the prompt, `/attach PATH` attaches one to the next message.
 
 ## Tools

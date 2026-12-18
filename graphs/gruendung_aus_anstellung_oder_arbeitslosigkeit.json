@@ -1,4 +1,6 @@
 {
+  "title": "Gründen neben der Anstellung oder aus der Arbeitslosigkeit",
+  "description": "Gründung neben einem Dienstverhältnis (Nebenberuf, Umstieg) oder aus der Arbeitslosigkeit: Konkurrenzklausel und Arbeitgeber, Zuverdienstgrenzen und Meldung beim AMS, Gründungsprogramm (UGP), Karenz, Weiterbildung, Absicherung. Nicht für die Behördenwege der Gründung selbst (gruendung_einzelunternehmen).",
   "start": "s0_start",
   "steps": {
     "s0_start": {

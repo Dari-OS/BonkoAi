@@ -1,4 +1,6 @@
 {
+  "title": "Partnerin oder Partner aufnehmen (OG/KG)",
+  "description": "Eine weitere Person ins Unternehmen aufnehmen und dafür eine OG oder KG gründen: Rechtsform, Gesellschaftsvertrag, Firmenbuch, Gewerbe der Gesellschaft, Steuern, Sozialversicherung der neuen Gesellschafterin bzw. des neuen Gesellschafters.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

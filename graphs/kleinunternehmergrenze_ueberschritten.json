@@ -1,4 +1,6 @@
 {
+  "title": "Kleinunternehmergrenze überschritten oder Verzicht",
+  "description": "Wenn die Umsatzsteuer-Kleinunternehmergrenze (55.000 € brutto) bald erreicht oder schon überschritten ist, oder wenn jemand freiwillig auf die Befreiung verzichten will (U12): Prüfung der Grenze, Folgen, Umstellung auf Regelbesteuerung, Rechnungen mit Umsatzsteuer, UID, UVA, EU-Kleinunternehmerregelung.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

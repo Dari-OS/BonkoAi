@@ -1,4 +1,6 @@
 {
+  "title": "Vorprüfung: Tätigkeit, Steuern und Sozialversicherung",
+  "description": "Vor der Gründung klären, welche Art von Tätigkeit es ist (freies oder reglementiertes Gewerbe, Neue Selbständige, Freiberuf), welches Steuerregime passt (Kleinunternehmer, Pauschalierung), wie hoch SVS und Einkommensteuer voraussichtlich sind und ob ein Einzelunternehmen überhaupt passt (oder GmbH/FlexCo/OG). Für „Brauche ich einen Gewerbeschein?“, „Was kostet mich das an Steuern und SVS?“, „Lohnt sich die Selbständigkeit?“.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

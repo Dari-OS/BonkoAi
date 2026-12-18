@@ -1,4 +1,6 @@
 {
+  "title": "Einkommensteuererklärung (E1/E1a) aus Belegen",
+  "description": "Aus hochgeladenen Belegen, Rechnungen und Kontoauszügen eines Jahres die Werte für die Einkommensteuererklärung (E1, Beilage E1a bzw. E1a-K) und falls nötig die Umsatzsteuererklärung (U1) ausrechnen und auf Wunsch in FinanzOnline ausfüllen. Für „Mach mir die Steuererklärung“, „Ich habe meine Belege hochgeladen“, Einnahmen-Ausgaben-Rechnung.",
   "start": "s0_start",
   "steps": {
     "s0_start": {

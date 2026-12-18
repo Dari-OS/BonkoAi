@@ -27,8 +27,8 @@ use std::net::SocketAddr;
 use std::path::PathBuf;
 
 use anyhow::{Context, bail};
-use bonko_agent::GraphAgent;
 use bonko_agent::bonko_tools::{Browser, BrowserConfig, ReadFile, RunJs, WebSearch};
+use bonko_agent::{GraphAgent, GraphRouter};
 use bonko_server::accounts::Accounts;
 use bonko_server::documents::Limits;
 use bonko_server::{ConversationEnv, Server, SessionAgent, load_graphs};
@@ -87,6 +87,8 @@ async fn main() -> anyhow::Result<()> {
     };
     let profile = env("BONKO_BROWSER_PROFILE").map(PathBuf::from);
 
+    // Picks the graph for each new question in auto mode.
+    let router = GraphRouter::new(model.clone(), &graphs);
     let factory = move |graph: &bonko_agent::bonko_graph::Graph, conv: &ConversationEnv| {
         // One browser tab per conversation, closed when it ends. It may
         // upload the files the user attached; any call that changes a page
@@ -128,7 +130,7 @@ async fn main() -> anyhow::Result<()> {
     let ids: Vec<&String> = graphs.keys().collect();
     tracing::info!("graphs: {ids:?}");
     tracing::info!("accounts in {db}; company creation graph: {creation_graph:?}");
-    let mut server = Server::new(graphs, accounts, factory);
+    let mut server = Server::new(graphs, accounts, factory).graph_router(router);
     if let Some(id) = creation_graph {
         server = server.creation_graph(id);
     }

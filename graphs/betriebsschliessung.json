@@ -1,4 +1,6 @@
 {
+  "title": "Betrieb endgültig schließen",
+  "description": "Das Einzelunternehmen endgültig beenden (Pension, Anstellung, unrentabel): Gewerbe zurücklegen, Meldungen an Finanzamt, SVS und WKO, Aufgabegewinn und Steuer, Registrierkasse, Mitarbeitende, Firmenbuchlöschung, Aufbewahrungspflichten. Nicht bei Zahlungsunfähigkeit (insolvenz_einzelunternehmer) und nicht bei Übergabe an jemand anderen (betriebsuebergabe).",
   "start": "s0_start",
   "steps": {
     "s0_start": {

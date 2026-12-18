@@ -90,6 +90,10 @@ Replay mode never joins a call or requests camera/microphone access.
 
 ## Workflow graphs
 
+Each graph file starts with a `title` and a `description` saying what it is for and where it
+borders on similar graphs; the server's router reads them to pick the graph for a question
+(see "Picking the graph" below).
+
 - `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
   Firmenbuch), researched against official sources as of December 2026. The guiding agent
@@ -292,6 +296,30 @@ The approval is per step, not per click: inside an approved step the agent could
 button it didn't list. Keeping submit in its own step is what puts a second approval in
 front of it.
 
+### Picking the graph (auto mode)
+
+A client may leave the graph choice to the server: `start` without a `graph`.
+
+- **A user with no company saved** goes straight into the founding graph
+  (`BONKO_CREATION_GRAPH`), without asking the model. The founding is the one flow that is
+  started, not picked.
+- **Otherwise** the first message, and every new question after a run has finished, goes to a
+  router first: one model call that sees each graph's `title` and `description` (see the graph
+  files), the message, the names of attached documents and the conversation's last exchange.
+  It answers in one of three ways:
+  - **A graph** (`graph_chosen` frame): the server opens it, closing the earlier conversation,
+    and the run walks it from the start. The new graph is shown the last exchange too, since a
+    short message ("und was kostet das?") may refer to it.
+  - **`stay`**: the message is a follow-up in the open conversation (as without auto mode).
+  - **`none`**: nothing fits (a greeting, an off-topic question, too vague to tell). The router's
+    reply comes as the run's `run_finished` answer, often a question that narrows it down.
+- **Never routed:** answers to the agent's own questions (`run_paused`), approvals, and the
+  first message of the founding conversation the server opened.
+- **The founding graph as a pick:** the router may choose it only while the company's `stage`
+  is unset or `planned`. Once it is `active`, `dormant` or `closed`, it is not offered.
+
+`start` with a `graph` works as before: that graph, no routing.
+
 ### Protocol
 
 Open the WebSocket with the session token (header or cookie); without one the upgrade is
@@ -302,7 +330,7 @@ Client → server:
 
 | `type` | Fields | |
 |---|---|---|
-| `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
+| `start` | `graph`? | Open a conversation on a graph (replaces an open one); without `graph`, in auto mode (see above). Answered by `ready`. |
 | `message` | `text`, `documents`?, `approve`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. `approve: true` approves a `run_paused` with `confirm` (send it only on the user's explicit approval). |
 | `cancel` | | Stop the run in progress. |
 
@@ -310,8 +338,9 @@ Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`3`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
+| `ready` | `graph`, `spec`, `auto`, `protocol` (`4`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. In auto mode `graph` and `spec` are `null` until a `graph_chosen`, except for a user who starts on the founding graph. |
 | `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
+| `graph_chosen` | `run`, `graph`, `title`, `spec`, `reason` | Auto mode: the run opened this graph for the message and walks it from the start; `reason` is one sentence for the user. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
@@ -320,18 +349,19 @@ Server → client:
 | `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_paused` | `run`, `question`, `confirm`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. With `confirm`, the question asks the user to approve an action: offer to approve (`approve: true`) or to answer in words, which declines. |
-| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
-| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`. The connection stays open. |
+| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`, `routing` (auto mode: no graph could be picked). The message is not kept; send it again to retry. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`, `auto_unavailable`. The connection stays open. |
 
 From a web page on the same site, after logging in (the cookie goes along):
 
 ```js
 await fetch("/auth/login", { method: "POST", body: JSON.stringify({ username, password }) });
 const ws = new WebSocket("ws://127.0.0.1:8787/ws");
-ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
+ws.onopen = () => ws.send(JSON.stringify({ type: "start" })); // the server picks the graph
 ws.onmessage = ({ data }) => {
   const f = JSON.parse(data);
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
+  if (f.type === "graph_chosen") showGraph(f.spec, f.reason);
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
   if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
@@ -346,6 +376,7 @@ cargo run -p bonko-cli -- register ada         # or: login ada (asks for the pas
 cargo run -p bonko-cli -- company set name="Alpha Webdesign" state=Wien employees=0
 cargo run -p bonko-cli -- company              # show it; `company clear` empties it
 cargo run -p bonko-cli -- graphs
+cargo run -p bonko-cli -- "Ich will meine erste Mitarbeiterin einstellen."   # the server picks the graph
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```

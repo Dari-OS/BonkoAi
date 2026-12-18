@@ -9,16 +9,20 @@ use serde_json::Value;
 use crate::company::CompanyProfile;
 
 /// Protocol version sent in `ready`.
-pub const PROTOCOL_VERSION: u32 = 3;
+pub const PROTOCOL_VERSION: u32 = 4;
 
 /// A frame from the client.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ClientMsg {
-    /// Open a conversation on graph `graph`, replacing any open one.
+    /// Open a conversation, replacing any open one: on graph `graph`, or,
+    /// without one, in auto mode, where the server picks the graph for each
+    /// new question (and opens the company-founding graph at once for a user
+    /// with no company saved).
     Start {
-        /// A graph id from `GET /graphs`.
-        graph: String,
+        /// A graph id from `GET /graphs`; omit for auto mode.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        graph: Option<String>,
     },
     /// The first task, the answer to a paused run's question, or a
     /// follow-up once a run finished.
@@ -42,23 +46,42 @@ pub enum ClientMsg {
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ServerMsg {
-    /// A conversation is open on `graph`.
+    /// A conversation is open: on `graph`, or in auto mode still without
+    /// one (`graph` and `spec` are `null` until a `graph_chosen`).
     Ready {
         /// The graph's id.
-        graph: String,
+        graph: Option<String>,
         /// The graph as written, for drawing it.
-        spec: GraphSpec,
+        spec: Option<GraphSpec>,
+        /// Whether the server picks the graph for each new question.
+        auto: bool,
         /// [`PROTOCOL_VERSION`].
         protocol: u32,
         /// What is saved about the user's company; every field `null` if
         /// nothing is.
         company: CompanyProfile,
     },
+    /// Auto mode: run `run` opened graph `graph` for the user's message and
+    /// walks it from its start step. Any earlier conversation is closed.
+    GraphChosen {
+        /// The run.
+        run: u64,
+        /// The graph's id.
+        graph: String,
+        /// The graph's title.
+        title: String,
+        /// The graph as written, for drawing it.
+        spec: GraphSpec,
+        /// One sentence for the user on what comes next.
+        reason: String,
+    },
     /// A `message` started run number `run`.
     RunStarted {
         /// Run number within this connection, from 1.
         run: u64,
-        /// Whether the run answers a follow-up.
+        /// Whether the run answers a follow-up. In auto mode, a
+        /// `graph_chosen` may still follow, after which it walks a new
+        /// graph from the start.
         follow_up: bool,
         /// Whether the message answers the question the last run paused on;
         /// the run continues at the step that asked.
@@ -114,7 +137,8 @@ pub enum ServerMsg {
     /// The client's frame was refused. The connection stays open.
     Error {
         /// `bad_message`, `unknown_graph`, `unknown_document`,
-        /// `not_started`, `busy`, `idle` or `agent_unavailable`.
+        /// `not_started`, `busy`, `idle`, `agent_unavailable`,
+        /// `nothing_to_approve` or `auto_unavailable`.
         code: &'static str,
         /// Human-readable reason.
         message: String,
@@ -163,7 +187,8 @@ impl ServerMsg {
 /// `run_failed` codes: `unfinished` (ended away from a final step),
 /// `max_turns` (the run's model-call budget is spent), `stopped` (a step used
 /// its `max_turns`), `cancelled` (the client sent `cancel`), `model` (the
-/// model provider or a tool failed).
+/// model provider or a tool failed). In auto mode also `routing` (no graph
+/// could be picked for the message).
 pub fn failure_code(err: &RunError) -> &'static str {
     match err {
         RunError::Unfinished { .. } => "unfinished",
@@ -191,7 +216,14 @@ mod tests {
     fn parses_client_frames() {
         let start: ClientMsg =
             serde_json::from_value(json!({ "type": "start", "graph": "g" })).unwrap();
-        assert_eq!(start, ClientMsg::Start { graph: "g".into() });
+        assert_eq!(
+            start,
+            ClientMsg::Start {
+                graph: Some("g".into())
+            }
+        );
+        let auto: ClientMsg = serde_json::from_value(json!({ "type": "start" })).unwrap();
+        assert_eq!(auto, ClientMsg::Start { graph: None });
         let msg: ClientMsg = serde_json::from_value(
             json!({ "type": "message", "text": "t", "documents": ["doc_1"] }),
         )

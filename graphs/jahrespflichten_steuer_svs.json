@@ -1,4 +1,6 @@
 {
+  "title": "Jährliche Pflichten: Steuern und SVS",
+  "description": "Die wiederkehrenden Pflichten eines laufenden Einzelunternehmens: Einkommensteuer- und Umsatzsteuererklärung, UVA, Vorauszahlungen, SVS-Beiträge und Nachbemessung, Grundumlage, Fristen und Termine im Jahr. Für „Was muss ich jedes Jahr erledigen?“, Fristen und Beitragsfragen. Wer konkret die E1 aus Belegen erstellen will: e1_aus_belegen.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
