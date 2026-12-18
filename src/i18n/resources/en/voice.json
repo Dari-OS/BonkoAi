@@ -1,0 +1,32 @@
+{
+  "turnStates": {
+    "disabled": "Voice channel inactive",
+    "idle": "Ready",
+    "listening": "Listening",
+    "thinking": "Thinking",
+    "toolExecuting": "Checking founding rules",
+    "speaking": "Speaking",
+    "interrupted": "Interrupted"
+  },
+  "controls": {
+    "micMute": "Mute microphone",
+    "micUnmute": "Unmute microphone",
+    "micMutedNotice": "Microphone is muted",
+    "modeVad": "Automatic (VAD)",
+    "modePtt": "Push-to-Talk",
+    "modeToggleAria": "Switch voice input mode",
+    "pttHoldLabel": "Hold to speak",
+    "pttHoldHint": "Hold Spacebar",
+    "pttActiveLabel": "Recording active",
+    "interruptButton": "Stop response",
+    "interruptHint": "Esc",
+    "visualizerAria": "Audio level meter for microphone and assistant",
+    "visualizerReducedMotionLabel": "Static level meter (reduced motion enabled)"
+  },
+  "status": {
+    "hardwareLost": "Microphone disconnected. Switching to system default.",
+    "audioLocked": "Audio playback is currently locked.",
+    "bargeInMuted": "Playback silenced by your interruption.",
+    "waitingForSpeaker": "Waiting for audio output"
+  }
+}

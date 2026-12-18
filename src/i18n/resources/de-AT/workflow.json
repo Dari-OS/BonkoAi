@@ -1,0 +1,200 @@
+{
+  "tracker": {
+    "title": "Gründungsplan",
+    "phaseProgress": "{{completed}} von {{total}} Schritten erledigt",
+    "pendingAuthoritiesTitle": "Warten auf Behörden ({{count}})",
+    "pendingAuthoritiesEmpty": "Derzeit keine offenen Behördenverfahren.",
+    "blockingBadge": "Blockierend",
+    "nonBlockingBadge": "Laufend (nicht blockierend)",
+    "referenceLabel": "Aktenzahl / Nummer: {{ref}}",
+    "markReceived": "Schreiben eingelangt",
+    "markSubmitted": "Als eingereicht markieren",
+    "verifyDocumentCamera": "Schreiben per Kamera prüfen",
+    "verifyDocumentScreen": "Bescheid per Bildschirm prüfen",
+    "openPortal": "Offizielles Portal",
+    "skipReasonPrefix": "Übersprungen:",
+    "aiNotePrefix": "Hinweis:",
+    "lastUpdatedBy": {
+      "agent": "Assistenz",
+      "user": "Manuell",
+      "system": "System"
+    }
+  },
+  "phases": {
+    "0": {
+      "index": "00",
+      "title": "Vorbereitung & Zugänge",
+      "summary": "ID Austria Vollfunktion und NeuFö 2 vor der Einreichung klären."
+    },
+    "1": {
+      "index": "01",
+      "title": "Tätigkeit & Gewerbe",
+      "summary": "Abgrenzung GewO vs. Neuer Selbstständiger und Anmeldung über GISA / USP."
+    },
+    "2": {
+      "index": "02",
+      "title": "Sozialversicherung (SVS)",
+      "summary": "Pflichtversicherung, Kleinunternehmer-Ausnahme und 1-Monats-Frist."
+    },
+    "3": {
+      "index": "03",
+      "title": "Finanzamt & Steuern",
+      "summary": "FinanzOnline Databox, Fragebogen Verf 24, UID und eZustellung."
+    },
+    "4": {
+      "index": "04",
+      "title": "Optionale Module",
+      "summary": "Anmeldung von Dienstnehmern (ÖGK / ELDA) und Firmenbuch-Eintragung (e.U.)."
+    }
+  },
+  "statuses": {
+    "action_required": "Handlung nötig",
+    "active": "In Bearbeitung",
+    "completed": "Erledigt",
+    "async_waiting": "Behörde läuft",
+    "blocked_waiting": "Gesperrt (Bescheid)",
+    "skipped_by_branch": "Entfällt",
+    "optional_inactive": "Optional"
+  },
+  "authorities": {
+    "ID_AUSTRIA_LPD_BH": "ID Austria (LPD / Finanzamt / Gemeinde)",
+    "WKO": "Wirtschaftskammer (WKO Gründerservice)",
+    "GISA_BH": "Gewerbebehörde (GISA / BH / Magistrat)",
+    "SVS": "Sozialversicherung der Selbständigen (SVS)",
+    "FINANZAMT": "Finanzamt Österreich",
+    "USP": "Unternehmensserviceportal (USP)",
+    "OEGK_ELDA": "ÖGK / ELDA",
+    "FIRMENBUCH": "Firmenbuchgericht"
+  },
+  "steps": {
+    "id_austria_setup": {
+      "title": "ID Austria Vollfunktion aktivieren",
+      "summary": "Für USP, GISA-Express und elektronische Signatur ist die App ID Austria mit Vollfunktion erforderlich.",
+      "portalLabel": "ID Austria Portal",
+      "detailAt": "Österreichische Staatsbürger können die Erstregistrierung bei der Gemeinde, LPD oder dem Finanzamt durchführen.",
+      "detailNonAt": "Nicht-österreichische Staatsbürger erledigen die Erstregistrierung bei der Landespolizeidirektion (LPD) oder dem Finanzamt Österreich."
+    },
+    "neufog_neufoe2": {
+      "title": "NeuFöG Erklärung (NeuFö 2) prüfen",
+      "summary": "Befreit vor oder bei der Anmeldung von Firmenbuchgebühren (e.U.), Stempelgebühren und 12 Monaten Dienstgeberabgaben.",
+      "portalLabel": "WKO Gründerservice"
+    },
+    "activity_classification": {
+      "title": "Tätigkeit rechtlich einordnen",
+      "summary": "Klärung zwischen freiem Gewerbe, reglementiertem Gewerbe, § 95 Zuverlässigkeitsgewerbe, Neuem Selbstständigen oder freiem Beruf.",
+      "portalLabel": "USP Gründungsleitfaden"
+    },
+    "qualification_proof": {
+      "title": "Befähigungsnachweis zusammenstellen",
+      "summary": "Bei reglementierten Gewerben vorab Zeugnisse, Praxiszeiten oder Feststellungsbescheid für individuelle Befähigung sichern.",
+      "portalLabel": "GISA / WKO Info"
+    },
+    "gewerbeanmeldung_gisa": {
+      "title": "Gewerbeanmeldung über GISA / USP",
+      "summary": "Gebührenfreie Anmeldung online über USP eGründung (GISA-Express) oder bei der Bezirksverwaltungsbehörde.",
+      "portalLabel": "USP / GISA starten"
+    },
+    "svs_registration": {
+      "title": "SVS Meldung & Befreiungsoption prüfen",
+      "summary": "Meldung binnen 1 Monat ab Tätigkeitsbeginn, bei Bedarf Ausnahme für Kleinunternehmer prüfen.",
+      "portalLabel": "SVS Portal"
+    },
+    "finanzonline_databox_setup": {
+      "title": "FinanzOnline & Databox einrichten",
+      "summary": "Zugang über ID Austria verknüpfen und E-Mail-Benachrichtigungen für die elektronische Databox aktivieren.",
+      "portalLabel": "FinanzOnline öffnen"
+    },
+    "finanzamt_verf24": {
+      "title": "Eröffnungsfragebogen Verf 24 einreichen",
+      "summary": "Binnen 1 Monat ab Aufnahme der Tätigkeit elektronisch über FinanzOnline oder USP eGründung übermitteln.",
+      "portalLabel": "FinanzOnline (Verf 24)"
+    },
+    "uid_and_ezustellung": {
+      "title": "UID-Nummer & Mein Postkorb prüfen",
+      "summary": "UID bei Regelbesteuerung oder EU-Geschäften beantragen und eZustellung im USP aktivieren.",
+      "portalLabel": "USP Mein Postkorb"
+    },
+    "finanzamt_clarification": {
+      "title": "Ergänzungsersuchen beantworten",
+      "summary": "Rückfragen des Finanzamts (z. B. Betriebsstätte, Mietvertrag oder Geschäftskonzept) fristgerecht belegen.",
+      "portalLabel": "FinanzOnline Databox"
+    },
+    "oegk_elda_employees": {
+      "title": "Dienstgeberkontonummer & ELDA (ÖGK)",
+      "summary": "Vor dem ersten Arbeitstag eines Dienstnehmers Dienstgeberkontonummer beantragen und Anmeldung über ELDA senden.",
+      "portalLabel": "ELDA Portal"
+    },
+    "firmenbuch_eu": {
+      "title": "Firmenbuch-Eintragung (e.U.)",
+      "summary": "Freiwillig für Fantasienamen oder verpflichtend ab Erreichen der gesetzlichen UGB-Umsatzgrenzen.",
+      "portalLabel": "USP Firmenbuch"
+    }
+  },
+  "skipReasons": {
+    "idAustriaAlreadyFull": "ID Austria Vollfunktion ist bereits aktiv.",
+    "notFirstTimeFounder": "NeuFöG greift nur bei erstmaliger Neugründung ohne relevante Vorunternehmertätigkeit.",
+    "noQualificationNeededForFreeTrade": "Für ein freies Gewerbe ist kein Befähigungsnachweis nötig.",
+    "noGisaForNeuerSelbststaendiger": "Neue Selbstständige benötigen keine Gewerbeanmeldung über GISA.",
+    "noGisaForFreierBeruf": "Freie Berufe unterliegen nicht der Gewerbeordnung und werden bei der zuständigen Kammer gemeldet.",
+    "noUidRequiredForDomesticKleinunternehmer": "Inländische Kleinunternehmer ohne EU-Leistungen benötigen keine UID-Nummer.",
+    "noClarificationRequested": "Derzeit liegt kein Ergänzungsersuchen des Finanzamts vor.",
+    "noEmployeesPlanned": "Ohne geplante Dienstnehmer ist keine ÖGK / ELDA Anmeldung erforderlich.",
+    "noFantasyNameRequested": "Ohne Fantasienamen und unter den UGB-Schwellen ist keine Firmenbuch-Eintragung nötig."
+  },
+  "waitDocuments": {
+    "idAustriaActivation": "ID Austria Aktivierung und Behördenbestätigung",
+    "gisaExtract": "GISA-Auszug mit GISA-Zahl",
+    "section95Bescheid": "Rechtskräftiger Feststellungsbescheid (§ 95 GewO)",
+    "svsWelcomeAndAssessment": "SVS Verständigung und vorläufige Beitragsvorschreibung",
+    "finanzamtSteuernummer": "Zuteilung der Steuernummer (FinanzOnline Databox)",
+    "uidBescheid": "UID-Vergabebescheid (ATU-Nummer)",
+    "finanzamtClarificationNotice": "Erledigung des Ergänzungsersuchens",
+    "oegkDienstgeberkontonummer": "ÖGK Dienstgeberkontonummer",
+    "firmenbuchRegistration": "Firmenbuchbeschluss und FN-Nummer"
+  },
+  "waitBlocks": {
+    "noneNonBlocking": "Sie dürfen während der Bearbeitung bereits weiterarbeiten.",
+    "blocksWorkUntilSection95Rechtskraft": "Bei einem § 95 Zuverlässigkeitsgewerbe ist die Ausübung bis zur Rechtskraft des Bescheids untersagt.",
+    "blocksWorkUntilQualificationApproved": "Ohne vollständigen Befähigungsnachweis darf die Tätigkeit noch nicht ausgeübt werden.",
+    "blocksInvoicesOver400UntilUid": "Rechnungen über {{amount}} brutto mit USt-Ausweis erfordern die erteilte UID-Nummer.",
+    "blocksEmployeeOnboardingUntilElda": "Beschäftigungsbeginn erst nach ELDA-Anmeldung vor Arbeitsantritt zulässig."
+  },
+  "capabilities": {
+    "work": {
+      "notYetClassificationMissing": "Bitte zuerst die geplante Tätigkeit einordnen.",
+      "notYetGisaPending": "Gewerbeanmeldung im GISA noch nicht eingereicht.",
+      "blockedSection95": "Ausübung gesperrt, bis der § 95 GewO Bescheid rechtskräftig vorliegt.",
+      "blockedMissingQualification": "Ausübung gesperrt, bis der Befähigungsnachweis vorliegt oder anerkannt ist.",
+      "allowedFreeOrStandard340": "Zulässig ab Einlangen der vollständigen Gewerbeanmeldung (§ 340 Abs. 1 GewO).",
+      "allowedNeuerSelbststaendiger": "Aufnahme der Tätigkeit ohne Gewerbeberechtigung zulässig (SVS und Finanzamt binnen 1 Monat melden).",
+      "allowedFreierBeruf": "Zulässig nach Erfüllung der jeweiligen berufsrechtlichen Kammervoraussetzungen.",
+      "allowedSection95Approved": "Zulässig nach rechtskräftigem Bescheid (§ 95 GewO)."
+    },
+    "invoices": {
+      "notYetCannotWorkYet": "Rechnungslegung erst möglich, sobald die Tätigkeit rechtlich aufgenommen werden darf.",
+      "limitedUpTo400NoUid": "Ohne UID-Nummer unter Regelbesteuerung sind nur Kleinbetragsrechnungen bis {{limit}} brutto zulässig.",
+      "fullKleinunternehmer": "Voll zulässig ohne USt-Ausweis bis {{threshold}} brutto (Toleranz {{tolerance}}).",
+      "fullRegelbesteuerungWithUid": "Voll zulässig mit USt-Ausweis und Ihrer UID-Nummer.",
+      "fullWithSteuernummer": "Voll zulässig mit Steuernummer im Rahmen der Kleinunternehmerregelung."
+    }
+  },
+  "deadlines": {
+    "svs1m": "SVS-Meldung (1 Monat ab Tätigkeitsbeginn)",
+    "finanzamtVerf241m": "Finanzamt Verf 24 (1 Monat ab Tätigkeitsbeginn)"
+  },
+  "warnings": {
+    "idAustriaRebrandedJune2025": "Seit 20. Juni 2025 ersetzt die App ID Austria die frühere App Digitales Amt.",
+    "idAustriaNonAtLpdFinanzamt": "Ohne österreichische Staatsbürgerschaft ist für die ID Austria Erstregistrierung meist die LPD oder das Finanzamt zuständig, nicht die Gemeinde.",
+    "neufoe2TimingBeforeFiling": "Die NeuFö 2 Erklärung muss vor oder spätestens bei der Gewerbeanmeldung bzw. Einreichung vorliegen.",
+    "section95WaitBeforeWork": "Achtung: Bei § 95 Zuverlässigkeitsgewerben darf erst nach Rechtskraft des Bescheids gearbeitet werden.",
+    "ustToleranceBand": "Ihr Umsatz liegt in der 10-%-Toleranzzone zwischen {{threshold}} und {{tolerance}} brutto: USt-Befreiung gilt heuer noch, fällt im Folgejahr aber weg.",
+    "ustToleranceExceeded": "Bei Überschreiten von {{tolerance}} brutto endet die Kleinunternehmerbefreiung bereits unterjährig für alle weiteren Umsätze.",
+    "svsKleinunternehmerExemption": "Unter {{turnover}} Umsatz und {{profit}} Jahresgewinn ist eine SVS-Befreiung von Kranken- und Pensionsversicherung möglich. Die Unfallversicherung ({{accidentMonthly}}/Monat bzw. {{accidentQuarterly}}/Quartal) bleibt verpflichtend.",
+    "svsAsvgMehrfachversicherung": "Bei paralleler ASVG-Anstellung prüft die SVS, ob Ihr Gewinn unter der jährlichen Geringfügigkeitsgrenze (Basis {{geringfuegigkeitMonthly}}/Monat) bleibt.",
+    "b2bRecipientUidThreshold": "Ab einem Gesamtbetrag über {{threshold}} brutto muss auf USt-pflichtigen B2B-Rechnungen zusätzlich die UID des Empfängers stehen.",
+    "euAcquisitionThreshold": "Bei EU-Innergemeinschaftlichen Erwerben über {{threshold}} oder B2B-EU-Dienstleistungen ist eine UID (U 15) auch als Kleinunternehmer nötig.",
+    "firmenbuchMandatoryThresholds": "Ab {{twoYear}} Umsatz in zwei aufeinanderfolgenden Jahren oder {{singleYear}} in einem Jahr wird die Firmenbuch-Eintragung (e.U.) verpflichtend.",
+    "eldaBeforeFirstWorkday": "Dienstnehmer müssen vor Arbeitsantritt gemeldet werden (bei Notfall-Mindestangaben folgt die Vollmeldung binnen {{emergencyDays}} Tagen).",
+    "icsExportReminder": "Vergessen Sie nicht, Ihre 1-Monats-Fristen für SVS und Verf 24 im Kalender zu sichern."
+  }
+}

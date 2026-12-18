@@ -1,0 +1,235 @@
+import tseslint from 'typescript-eslint';
+import reactHooks from 'eslint-plugin-react-hooks';
+
+const restrictImports = (patterns) => ({
+  'no-restricted-imports': 'off',
+  '@typescript-eslint/no-restricted-imports': ['error', { patterns }],
+});
+
+export default tseslint.config(
+  {
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'playwright-report/**',
+      'test-results/**',
+      'coverage/**',
+      '.agents/**',
+    ],
+  },
+  ...tseslint.configs.recommended,
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: {
+      'react-hooks': reactHooks,
+    },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+    },
+  },
+  {
+    files: ['src/contracts/**/*.ts'],
+    ignores: ['src/contracts/__tests__/**'],
+    rules: restrictImports([
+      {
+        group: [
+          'react',
+          'react-dom',
+          'zustand',
+          'xstate',
+          'livekit-client',
+          'i18next',
+          'react-i18next',
+          '@/app/*',
+          '@/app/**',
+          '@/features/*',
+          '@/features/**',
+          '@/components/*',
+          '@/components/**',
+          '@/stores/*',
+          '@/stores/**',
+          '@/machines/*',
+          '@/machines/**',
+          '@/adapters/*',
+          '@/adapters/**',
+          '@/mocks/*',
+          '@/mocks/**',
+          '@/config/*',
+          '@/config/**',
+          '@/i18n',
+          '@/i18n/*',
+          '@/i18n/**',
+        ],
+        message: 'src/contracts must remain runtime-independent from app layers.',
+      },
+      {
+        group: ['@/domain/*', '@/domain/**'],
+        allowTypeImports: true,
+        message: 'src/contracts may only import domain types via `import type`.',
+      },
+    ]),
+  },
+  {
+    files: ['src/domain/**/*.ts'],
+    ignores: ['src/domain/**/__tests__/**', 'src/domain/**/*.test.ts'],
+    rules: {
+      ...restrictImports([
+        {
+          group: [
+            'react',
+            'react-dom',
+            'zustand',
+            'xstate',
+            'livekit-client',
+            'i18next',
+            'react-i18next',
+            '@/app/*',
+            '@/app/**',
+            '@/features/*',
+            '@/features/**',
+            '@/components/*',
+            '@/components/**',
+            '@/stores/*',
+            '@/stores/**',
+            '@/machines/*',
+            '@/machines/**',
+            '@/adapters/*',
+            '@/adapters/**',
+            '@/mocks/*',
+            '@/mocks/**',
+          ],
+          message: 'src/domain must remain pure TypeScript with zero UI, state, or adapter imports.',
+        },
+        {
+          group: ['@/i18n', '@/i18n/index', '@/i18n/formatters'],
+          message: 'src/domain may only reference src/i18n/keys for typed i18n keys.',
+        },
+      ]),
+      'no-restricted-globals': [
+        'error',
+        { name: 'window', message: 'src/domain must remain browser-independent.' },
+        { name: 'document', message: 'src/domain must remain browser-independent.' },
+        { name: 'navigator', message: 'src/domain must remain browser-independent.' },
+        { name: 'localStorage', message: 'src/domain must remain browser-independent.' },
+        { name: 'sessionStorage', message: 'src/domain must remain browser-independent.' },
+      ],
+    },
+  },
+  {
+    files: ['src/adapters/**/*.ts'],
+    ignores: ['src/adapters/**/__tests__/**', 'src/adapters/**/*.test.ts'],
+    rules: restrictImports([
+      {
+        group: [
+          'react',
+          'react-dom',
+          'zustand',
+          '@/app/*',
+          '@/app/**',
+          '@/features/*',
+          '@/features/**',
+          '@/components/*',
+          '@/components/**',
+          '@/stores/*',
+          '@/stores/**',
+          '@/machines/*',
+          '@/machines/**',
+          '@/mocks/*',
+          '@/mocks/**',
+        ],
+        message: 'src/adapters must not import React, Zustand, stores, machines, or features.',
+      },
+    ]),
+  },
+  {
+    files: ['src/stores/**/*.ts'],
+    ignores: ['src/stores/**/__tests__/**', 'src/stores/**/*.test.ts'],
+    rules: restrictImports([
+      {
+        group: [
+          'react-dom',
+          'livekit-client',
+          '@/app/*',
+          '@/app/**',
+          '@/features/*',
+          '@/features/**',
+          '@/components/*',
+          '@/components/**',
+          '@/machines/*',
+          '@/machines/**',
+          '@/adapters/*',
+          '@/adapters/**',
+          '@/mocks/*',
+          '@/mocks/**',
+        ],
+        message: 'src/stores may import only domain, contracts, i18n, and zustand.',
+      },
+    ]),
+  },
+  {
+    files: ['src/machines/**/*.{ts,tsx}'],
+    ignores: ['src/machines/**/__tests__/**', 'src/machines/**/*.test.{ts,tsx}'],
+    rules: restrictImports([
+      {
+        group: [
+          'livekit-client',
+          '@/features/*',
+          '@/features/**',
+          '@/components/*',
+          '@/components/**',
+          '@/adapters/livekit/*',
+          '@/adapters/livekit/**',
+          '@/adapters/http/*',
+          '@/adapters/http/**',
+          '@/mocks/*',
+          '@/mocks/**',
+        ],
+        message: 'src/machines may depend only on adapters/interfaces, stores, and contracts.',
+      },
+    ]),
+  },
+  {
+    files: ['src/features/**/*.{ts,tsx}'],
+    ignores: ['src/features/**/__tests__/**', 'src/features/**/*.test.{ts,tsx}'],
+    rules: restrictImports([
+      {
+        group: [
+          'livekit-client',
+          '@/adapters/livekit/*',
+          '@/adapters/livekit/**',
+          '@/adapters/http/*',
+          '@/adapters/http/**',
+          '@/mocks/*',
+          '@/mocks/**',
+        ],
+        message: 'src/features must never import livekit-client, concrete adapters, or mocks directly.',
+      },
+    ]),
+  },
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    rules: restrictImports([
+      {
+        group: [
+          'livekit-client',
+          '@/features/*',
+          '@/features/**',
+          '@/stores/*',
+          '@/stores/**',
+          '@/machines/*',
+          '@/machines/**',
+          '@/adapters/*',
+          '@/adapters/**',
+          '@/mocks/*',
+          '@/mocks/**',
+        ],
+        message: 'src/components/ui primitives must remain presentation-only.',
+      },
+    ]),
+  },
+);

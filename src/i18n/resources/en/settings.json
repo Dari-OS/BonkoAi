@@ -1,0 +1,33 @@
+{
+  "title": "Settings",
+  "description": "Configure interface language, theme, and audio or video devices for this session.",
+  "language": {
+    "label": "Interface language",
+    "deAtOption": "German (Austria)",
+    "enOption": "English (with Austrian legal terms)",
+    "syncVoiceLabel": "Sync assistant spoken language",
+    "syncVoiceDescription": "Updates the assistant's spoken response language when you switch the interface language."
+  },
+  "appearance": {
+    "label": "Appearance",
+    "lightOption": "Light (Paper & Ink)",
+    "darkOption": "Dark (Slate)",
+    "systemOption": "System default"
+  },
+  "audio": {
+    "micSelectLabel": "Microphone",
+    "speakerSelectLabel": "Speaker / output",
+    "speakerChangeButton": "Choose output device",
+    "speakerUnsupportedNotice": "Output speaker selection is managed by your operating system in this browser.",
+    "voiceModeLabel": "Voice input mode",
+    "vadOption": "Automatic voice detection (VAD)",
+    "pttOption": "Push-to-Talk (hold Spacebar)",
+    "noDevicesFound": "No audio devices found",
+    "defaultDevice": "System default"
+  },
+  "video": {
+    "cameraSelectLabel": "Camera",
+    "fpsInfoLabel": "Text-preserving capture capped at {{fps}} frames/sec",
+    "noCameraFound": "No camera detected"
+  }
+}

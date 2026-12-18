@@ -1,0 +1,73 @@
+{
+  "appName": "Bonko Founding Assistant",
+  "appSubtitle": "Sole Proprietorship in Austria",
+  "skipToContent": "Skip to main content",
+  "actions": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "reset": "Reset",
+    "retry": "Retry",
+    "continue": "Continue",
+    "back": "Back",
+    "undo": "Undo",
+    "edit": "Edit",
+    "apply": "Apply",
+    "discard": "Discard",
+    "export": "Export",
+    "copy": "Copy",
+    "copied": "Copied",
+    "openExternal": "Open portal",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "pause": "Pause",
+    "resume": "Resume",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "menu": "Menu"
+  },
+  "states": {
+    "loading": "Loading...",
+    "empty": "No items yet.",
+    "error": "An error occurred.",
+    "ready": "Ready",
+    "unknown": "Unknown",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "Optional",
+    "required": "Required",
+    "recommended": "Recommended",
+    "notApplicable": "Not applicable"
+  },
+  "connection": {
+    "disconnected": "Disconnected",
+    "requestingPermissions": "Checking permissions",
+    "fetchingToken": "Preparing session",
+    "connecting": "Connecting",
+    "connected": "Connected",
+    "reconnecting": "Reconnecting",
+    "error": "Connection error",
+    "sessionExpired": "Session expired",
+    "reconnectAttempt": "Reconnect attempt {{attempt}}"
+  },
+  "time": {
+    "days": "{{count}} days",
+    "dayOne": "1 day",
+    "seconds": "{{count}} s",
+    "minutes": "{{count}} min",
+    "today": "Today",
+    "justNow": "Just now",
+    "elapsedOfRange": "Day {{elapsed}} (typical {{min}} to {{max}} days)",
+    "daysRemaining": "{{count}} days left",
+    "overdueDays": "{{count}} days overdue",
+    "dueOn": "Due by {{date}}"
+  },
+  "a11y": {
+    "externalLinkNotice": "Opens in a new tab",
+    "loadingRegion": "Loading content",
+    "closeDialog": "Close dialog",
+    "openMenu": "Open menu",
+    "statusChanged": "Status updated: {{status}}"
+  }
+}

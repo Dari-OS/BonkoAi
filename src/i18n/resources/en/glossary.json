@@ -1,0 +1,139 @@
+{
+  "terms": {
+    "einzelunternehmen": {
+      "official": "Einzelunternehmen",
+      "gloss": "Austrian sole proprietorship: simplest single-founder legal structure with no minimum capital and full personal liability.",
+      "where": "USP / GISA / Verf 24"
+    },
+    "idAustria": {
+      "official": "ID Austria",
+      "gloss": "Official Austrian electronic identity app required for USP, GISA-Express, and FinanzOnline (replaced Digitales Amt on 20 June 2025).",
+      "where": "ID Austria app / LPD / Finanzamt / Gemeinde"
+    },
+    "neufogNeufoe2": {
+      "official": "NeuFöG (Formular NeuFö 2)",
+      "gloss": "Startup Promotion Act declaration waiving e.U. Commercial Register fees, permit stamp duties, and 12 months of employer payroll taxes.",
+      "where": "WKO Gründerservice / USP eGründung"
+    },
+    "freiesGewerbe": {
+      "official": "Freies Gewerbe",
+      "gloss": "Free trade requiring no statutory qualification proof; operations may start immediately upon complete GISA filing.",
+      "where": "GISA / USP"
+    },
+    "reglementiertesGewerbe": {
+      "official": "Reglementiertes Gewerbe (§ 94 GewO)",
+      "gloss": "Regulated trade requiring statutory qualification proof. With complete proof attached, work may start immediately under § 340 Abs. 1 GewO.",
+      "where": "GISA / District Authority"
+    },
+    "zuverlaessigkeitsgewerbe": {
+      "official": "Zuverlässigkeitsgewerbe (§ 95 GewO)",
+      "gloss": "High-scrutiny trades (e.g. construction master, security, financial advisory) where work is blocked until the approval notice is legally final.",
+      "where": "District Authority / Magistrat"
+    },
+    "neuerSelbststaendiger": {
+      "official": "Neuer Selbstständiger",
+      "gloss": "Independent activity outside the Trade Code (e.g. lecturers, authors, therapists) with no GISA license and no WKO membership.",
+      "where": "SVS / Finanzamt (Verf 24)"
+    },
+    "freierBeruf": {
+      "official": "Freier Beruf",
+      "gloss": "Chamber-regulated liberal profession (e.g. lawyer, tax advisor, physician, architect) governed by its own professional statute.",
+      "where": "Professional Chamber / Finanzamt"
+    },
+    "befaehigungsnachweis": {
+      "official": "Befähigungsnachweis",
+      "gloss": "Statutory proof of professional qualification or practice required for regulated trades.",
+      "where": "WKO / Trade Authority"
+    },
+    "gisa": {
+      "official": "GISA (Gewerbeinformationssystem Austria)",
+      "gloss": "Central Austrian trade register that processes trade filings and issues your GISA-Zahl reference.",
+      "where": "USP / gisa.gv.at"
+    },
+    "usp": {
+      "official": "USP (Unternehmensserviceportal)",
+      "gloss": "Austria's central Business Service Portal hosting eGründung and Mein Postkorb.",
+      "where": "usp.gv.at"
+    },
+    "egruendung": {
+      "official": "eGründung (GISA-Express)",
+      "gloss": "Bundled USP online filing workflow covering trade registration, SVS notice, and Finanzamt opening data.",
+      "where": "usp.gv.at"
+    },
+    "meinPostkorb": {
+      "official": "Mein Postkorb (eZustellung)",
+      "gloss": "Official electronic mailbox inside USP for legally binding authority deliveries outside FinanzOnline.",
+      "where": "usp.gv.at"
+    },
+    "svs": {
+      "official": "SVS (Sozialversicherung der Selbständigen)",
+      "gloss": "Mandatory statutory health, pension, and accident insurer for Austrian self-employed founders.",
+      "where": "svs.at / USP"
+    },
+    "svsKleinunternehmer": {
+      "official": "SVS Kleinunternehmer-Ausnahme",
+      "gloss": "Optional exemption from SVS health and pension contributions below statutory revenue and profit caps; accident coverage remains mandatory.",
+      "where": "SVS application (svs.at)"
+    },
+    "mehrfachversicherung": {
+      "official": "Mehrfachversicherung (ASVG + GSVG)",
+      "gloss": "Concurrent mandatory coverage as both an employee (ASVG) and sole proprietor (GSVG), subject to the annual contribution ceiling.",
+      "where": "SVS / ÖGK"
+    },
+    "finanzOnline": {
+      "official": "FinanzOnline",
+      "gloss": "Austrian tax authority e-government portal for Verf 24, VAT ID requests, tax returns, and rulings.",
+      "where": "finanzonline.bmf.gv.at"
+    },
+    "databox": {
+      "official": "FinanzOnline Databox",
+      "gloss": "Electronic inbox inside FinanzOnline where your Steuernummer, UID notices, and clarification requests arrive.",
+      "where": "FinanzOnline"
+    },
+    "verf24": {
+      "official": "Fragebogen Verf 24",
+      "gloss": "Mandatory tax opening questionnaire filed with Finanzamt within 1 month of starting business.",
+      "where": "FinanzOnline / USP eGründung"
+    },
+    "steuernummer": {
+      "official": "Steuernummer",
+      "gloss": "Austrian tax account number assigned by Finanzamt for filings and domestic invoices.",
+      "where": "FinanzOnline Databox"
+    },
+    "uidNummer": {
+      "official": "UID-Nummer (ATU...)",
+      "gloss": "Austrian VAT Identification Number needed for standard VAT invoicing and EU cross-border services.",
+      "where": "FinanzOnline (Verf 24 / U 15)"
+    },
+    "kleinunternehmerregelung": {
+      "official": "Kleinunternehmerregelung",
+      "gloss": "VAT exemption below the statutory gross turnover threshold: no VAT charged on invoices and no input VAT deduction.",
+      "where": "Verf 24 / UStG"
+    },
+    "kleinbetragsrechnung": {
+      "official": "Kleinbetragsrechnung (§ 11 Abs. 6 UStG)",
+      "gloss": "Simplified invoice up to the statutory gross limit that does not require listing the issuer's UID number.",
+      "where": "Invoicing"
+    },
+    "ergaenzungsersuchen": {
+      "official": "Ergänzungsersuchen",
+      "gloss": "Follow-up request from Finanzamt after Verf 24 or UID application to verify real business activity.",
+      "where": "FinanzOnline Databox"
+    },
+    "oegkDienstgeberkontonummer": {
+      "official": "ÖGK Dienstgeberkontonummer",
+      "gloss": "Employer account identifier issued by the Austrian Health Insurance Fund before hiring your first employee.",
+      "where": "ÖGK / USP"
+    },
+    "elda": {
+      "official": "ELDA",
+      "gloss": "Electronic data exchange used to register employees with social insurance prior to their first workday.",
+      "where": "elda.at"
+    },
+    "firmenbuch": {
+      "official": "Firmenbuch (e.U.)",
+      "gloss": "Austrian Commercial Register; optional for sole proprietors wanting a fantasy name or mandatory above UGB revenue limits.",
+      "where": "USP / Commercial Court"
+    }
+  }
+}
