@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gmail · Bonkoai</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui;color:#172d32;background:#f4f6f5;margin:0}
+main{max-width:38rem;margin:8vh auto;padding:2rem}article{border:1px solid #d6dfdd;background:white;border-radius:20px;padding:1.6rem}
+small{font-weight:700;color:#436864;letter-spacing:.1em}h1{font-size:2rem;letter-spacing:-.04em;margin:.4rem 0}
+p{color:#506061}button,input{font:inherit;border:1px solid #c8d4d1;border-radius:10px;padding:.65rem 1rem;margin:.25rem 0;background:white}
+input{display:block;width:100%}button{cursor:pointer}button.primary{background:#154f47;color:white}button:disabled{opacity:.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f5;padding:1rem;border-radius:10px;font:inherit}
+#notice{white-space:pre-wrap;overflow-wrap:anywhere}#notice:empty{display:none}
+</style>
+<main><small>BONKOAI / CONNECTIONS</small><article>
+<h1>Gmail</h1><p id="status" role="status">Checking connection…</p>
+<form id="login" hidden><label>Bonko username<input name="username" autocomplete="username" required></label>
+<label>Bonko password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Sign in to Bonko</button></form>
+<section id="review" hidden><h2 id="title">Review request</h2><pre id="preview"></pre>
+<button class="primary" id="allow">Allow once</button> <button id="deny">Cancel</button></section>
+<p id="notice" role="alert"></p>
+<button hidden id="connect" class="primary">Connect Google</button>
+<button hidden id="refresh">Check requests</button>
+<button hidden id="unlink">Disconnect</button>
+</article><p>Bonko can search and read mail, create drafts and send messages after your approval. Disconnecting removes local access. You can also revoke access in your <a href="https://myaccount.google.com/connections" rel="noreferrer">Google Account</a>.</p></main>
+<script>
+const el = id => document.getElementById(id);
+let pending;
+async function api(path,method='GET',body){
+  const res=await fetch(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(res.status===204)return {};
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.message||'Request failed');
+  return data;
+}
+async function load(){
+  const state=await api('/me/gmail');
+  el('login').hidden=true;
+  el('status').textContent=!state.configured?'Google sign-in is not configured on this server.':state.connected?'Connected to Google':'Connect your Google account to Bonko.';
+  el('connect').hidden=!state.configured||state.connected;
+  el('unlink').hidden=el('refresh').hidden=!state.connected;
+  pending=state.approval;
+  el('review').hidden=!pending;
+  el('preview').textContent='';
+  if(pending){
+    el('title').textContent='Gmail · '+pending.tool;
+    const a=pending.arguments;
+    const preview=a.to?['To: '+a.to.join(', '),'Subject: '+a.subject,'',a.body].join('\n'):JSON.stringify(a,null,2);
+    el('preview').textContent=[preview,pending.google?.title,pending.google?.message].filter(Boolean).join('\n\n');
+    el('allow').textContent=pending.tool==='send_message'?'Approve send':'Allow once';
+  }
+}
+async function run(fn){
+  const buttons=document.querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  el('notice').textContent='';
+  try{await fn()}catch(err){el('notice').textContent=err.message}
+  finally{buttons.forEach(b=>b.disabled=false)}
+}
+el('login').onsubmit=e=>{e.preventDefault();run(async()=>{
+  const data=Object.fromEntries(new FormData(el('login')));
+  el('login').reset();await api('/auth/login','POST',data);await load();
+})};
+el('connect').onclick=()=>run(async()=>location.assign((await api('/me/gmail/connect','POST',{})).authorization_url));
+el('unlink').onclick=()=>run(async()=>{await api('/me/gmail','DELETE');await load()});
+el('refresh').onclick=()=>run(load);
+for(const [id,approve] of [['allow',true],['deny',false]]){
+  el(id).onclick=()=>run(async()=>{
+    const action=pending;
+    el('review').hidden=true;
+    const r=await api('/me/gmail/approvals/'+action.id,'POST',{approve});
+    await load();
+    el('notice').textContent=r.status==='cancelled'?'Request cancelled.':r.status==='approval_required'?'Google needs your approval.':action.tool==='send_message'?'Message sent.':JSON.stringify(r.result,null,2);
+  })
+}
+load().catch(err=>{el('status').textContent=err.message;el('login').hidden=false});
+</script></html>

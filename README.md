@@ -368,3 +368,7 @@ Public repo name: `bonkoai`. Local checkout directory: `bankoai`.
 
 The `crates/` workspace includes the Grok graph agent, Tavily tools, researched founding graph, WebSocket server, and CLI from `main`. This owns text AI; the Mazed worker owns voice and vision.
 See [the harness documentation](docs/CUSTOM_HARNESS.md) for its API, protocol, and setup. When running both stacks, set `BONKO_ADDR=127.0.0.1:8789` and point clients to `ws://127.0.0.1:8789/ws`; port 8787 belongs to the deterministic voice engine.
+
+## Gmail for the Rust assistant
+
+See [Connect Gmail](docs/GMAIL_MCP.md) for per-user Google authorization, inbox search, reading, drafts and reviewed sending in `bonko-server`.

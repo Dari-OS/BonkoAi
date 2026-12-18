@@ -22,6 +22,7 @@
 pub mod accounts;
 pub mod company;
 pub mod documents;
+mod gmail;
 pub mod protocol;
 
 use std::collections::BTreeMap;
@@ -102,6 +103,7 @@ pub struct Server {
     max_sessions: usize,
     sessions: Arc<AtomicUsize>,
     documents: Documents,
+    gmail: Option<Arc<gmail::Gmail>>,
 }
 
 impl Server {
@@ -124,6 +126,7 @@ impl Server {
             max_sessions: 8,
             sessions: Arc::default(),
             documents: Documents::default(),
+            gmail: None,
         }
     }
 
@@ -164,6 +167,7 @@ impl Server {
     pub fn router(self) -> Router {
         let max_upload = self.documents.limits().max_upload;
         Router::new()
+            .merge(gmail::routes())
             .route("/health", get(|| async { "ok" }))
             .route("/graphs", get(list_graphs))
             .route("/graphs/{id}", get(get_graph))
@@ -805,6 +809,10 @@ impl Connection {
     fn with_company(&self, agent: GraphAgentBuilder, creating: bool) -> GraphAgentBuilder {
         let accounts = self.server.accounts.clone();
         let user = self.user.id;
+        let agent = match &self.server.gmail {
+            Some(gmail) => agent.global_tool(gmail::Mailbox::new(gmail.clone(), user)),
+            None => agent,
+        };
         agent
             .global_tool(UpdateCompanyProfile::new(accounts.clone(), user))
             .context(move || {
