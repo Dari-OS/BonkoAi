@@ -8,7 +8,8 @@
 //! - `BONKO_FILES`: root folder for `read_file`, default `.`.
 //! - `BONKO_ALLOWED_ORIGINS`: comma-separated browser origins; default loopback only.
 //! - `BONKO_MAX_SESSIONS`: most open connections, default 8.
-//! - `BONKO_MAX_DOCUMENT_BYTES`: largest uploaded document, default 1 MiB.
+//! - `BONKO_MAX_DOCUMENT_BYTES`: most text a document may hold, default 1 MiB.
+//! - `BONKO_MAX_UPLOAD_BYTES`: largest upload (such as a PDF), default 16 MiB.
 
 use std::net::SocketAddr;
 
@@ -79,6 +80,9 @@ async fn main() -> anyhow::Result<()> {
     if let Some(v) = env("BONKO_MAX_DOCUMENT_BYTES") {
         limits.max_document = v.parse().context("BONKO_MAX_DOCUMENT_BYTES")?;
         limits.max_total = limits.max_total.max(limits.max_document);
+    }
+    if let Some(v) = env("BONKO_MAX_UPLOAD_BYTES") {
+        limits.max_upload = v.parse().context("BONKO_MAX_UPLOAD_BYTES")?;
     }
 
     let ids: Vec<&String> = graphs.keys().collect();

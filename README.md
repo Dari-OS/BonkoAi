@@ -145,7 +145,8 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 | `BONKO_FILES` | `.` | Root folder for `read_file`. |
 | `BONKO_ALLOWED_ORIGINS` | loopback | Comma-separated browser origins, e.g. `http://localhost:5173`. Clients without `Origin` (non-browser) are always allowed. |
 | `BONKO_MAX_SESSIONS` | `8` | Most open connections. |
-| `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Largest uploaded document. |
+| `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Most text a document may hold (a PDF's extracted text). |
+| `BONKO_MAX_UPLOAD_BYTES` | `16777216` | Largest upload, such as a PDF. |
 | `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
 
 Each connection gets its own agent and browser tab, closed with the connection.
@@ -156,19 +157,27 @@ HTTP: `GET /health`, `GET /graphs` (`[{id, start, title, steps}]`, title of the 
 
 ### Documents
 
-Upload a UTF-8 text file (Markdown, CSV, source code, …) with its bytes as the body, then
-attach it to a `message` by id:
+Upload a UTF-8 text file (Markdown, CSV, source code, …) or a PDF with its bytes as the
+body, then attach it to a `message` by id:
 
 ```sh
 curl --data-binary @report.md 'http://127.0.0.1:8787/documents?name=report.md'
-# 201 {"id":"doc_3f…","name":"report.md","bytes":5120}
+# 201 {"id":"doc_3f…","name":"report.md","format":"text","bytes":5120}
+curl --data-binary @q3.pdf 'http://127.0.0.1:8787/documents?name=q3.pdf'
+# 201 {"id":"doc_8a…","name":"q3.pdf","format":"pdf","bytes":18233}
 ```
+
+A PDF (recognized by its `%PDF-` header, not its name) is stored as its extracted text;
+`bytes` is the size of that text. Layout, images and tables' grid lines are lost. Scanned
+pages have no text layer and are refused; run OCR on them first.
 
 The server puts each attached document's text before the message, in a
 `<document name="…">` element, so it works with every graph and stays in the conversation
 for follow-ups. A document can be attached for an hour, to any number of messages; ids are
 random and not tied to a connection. Refusals: `400` empty, `413` over
-`BONKO_MAX_DOCUMENT_BYTES`, `415` not UTF-8 text (no PDFs or images yet), `507` the server
+`BONKO_MAX_UPLOAD_BYTES` or `BONKO_MAX_DOCUMENT_BYTES`, `415` neither UTF-8 text nor a PDF
+(images aren't supported), `422` a PDF that can't be read (broken, encrypted, or scanned
+without text), `507` the server
 holds 32 MiB of documents, `403` a browser origin that may not open the WebSocket either.
 `DELETE /documents/{id}` removes one early.
 
@@ -224,7 +233,7 @@ cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Pr�
 Steps and tool calls go to stderr, the answer to stdout. After an answer, type follow-ups at
 the `>` prompt; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
 `--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
-server has one graph. `--file` (`-f`, repeatable) attaches a text file to the first message;
+server has one graph. `--file` (`-f`, repeatable) attaches a text file or PDF to the first message;
 at the prompt, `/attach PATH` attaches one to the next message.
 
 ## Tools

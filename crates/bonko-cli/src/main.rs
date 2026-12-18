@@ -5,7 +5,7 @@
 //! bonko --graph research "How tall is the Eiffel Tower in feet?"
 //! bonko --graph research                        # type the task at the prompt
 //! bonko --json --graph research "..."           # raw frames, one per line
-//! bonko -g research -f report.md "Summarize it" # attach a text file
+//! bonko -g research -f report.md "Summarize it" # attach a text file or PDF
 //! ```
 //!
 //! After an answer, type a follow-up at the `>` prompt; `/attach PATH`
@@ -24,7 +24,7 @@ const USAGE: &str = "\
 usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [--file PATH]... [TASK...]
        bonko [--url ...] graphs
 
-At the prompt, `/attach PATH` attaches a text file to the next message.";
+At the prompt, `/attach PATH` attaches a text file or PDF to the next message.";
 
 struct Args {
     url: String,
@@ -127,8 +127,9 @@ async fn upload(url: &str, path: &str) -> anyhow::Result<String> {
     let up: Value = serde_json::from_str(&body)?;
     let id = up["id"].as_str().context("malformed upload answer")?;
     eprintln!(
-        "attached {} ({} bytes)",
+        "attached {} ({}{} bytes of text)",
         up["name"].as_str().unwrap_or(&name),
+        if up["format"] == "pdf" { "PDF, " } else { "" },
         up["bytes"]
     );
     Ok(id.to_owned())

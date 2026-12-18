@@ -106,8 +106,8 @@ impl Server {
         self
     }
 
-    /// Limits on uploaded documents. Default: 1 MiB a document, 32 MiB in
-    /// all, attachable for an hour.
+    /// Limits on uploaded documents. Default: 16 MiB an upload, 1 MiB of
+    /// text a document, 32 MiB in all, attachable for an hour.
     pub fn document_limits(mut self, limits: Limits) -> Self {
         self.documents = Documents::new(limits);
         self
@@ -116,14 +116,14 @@ impl Server {
     /// The HTTP routes: `GET /health`, `GET /graphs`, `GET /graphs/{id}`,
     /// `POST /documents`, `DELETE /documents/{id}`, `GET /ws`.
     pub fn router(self) -> Router {
-        let max_document = self.documents.limits().max_document;
+        let max_upload = self.documents.limits().max_upload;
         Router::new()
             .route("/health", get(|| async { "ok" }))
             .route("/graphs", get(list_graphs))
             .route("/graphs/{id}", get(get_graph))
             .route(
                 "/documents",
-                post(upload_document).layer(DefaultBodyLimit::max(max_document)),
+                post(upload_document).layer(DefaultBodyLimit::max(max_upload)),
             )
             .route("/documents/{id}", delete(delete_document))
             .route("/ws", get(open_socket))
@@ -215,8 +215,8 @@ struct UploadQuery {
     name: Option<String>,
 }
 
-/// `POST /documents?name=FILE` with the file's bytes as the body: stores it
-/// and answers `{id, name, bytes}`.
+/// `POST /documents?name=FILE` with the file's bytes (UTF-8 text or a PDF)
+/// as the body: stores its text and answers `{id, name, format, bytes}`.
 async fn upload_document(
     State(server): State<Server>,
     headers: HeaderMap,
@@ -226,8 +226,17 @@ async fn upload_document(
     if !server.origin_allowed(&headers) {
         return (StatusCode::FORBIDDEN, "origin not allowed").into_response();
     }
-    let name = query.name.as_deref().unwrap_or("document");
-    match server.documents.add(name, &body) {
+    let name = query.name.unwrap_or_else(|| "document".to_owned());
+    // Reading a PDF is CPU work.
+    let documents = server.documents.clone();
+    let added = tokio::task::spawn_blocking(move || documents.add(&name, &body))
+        .await
+        .unwrap_or_else(|_| {
+            Err(UploadError::Unreadable(
+                "the upload could not be read".to_owned(),
+            ))
+        });
+    match added {
         Ok(up) => (StatusCode::CREATED, Json(up)).into_response(),
         Err(e) => {
             let limits = server.documents.limits();
@@ -235,12 +244,16 @@ async fn upload_document(
                 UploadError::Empty => (StatusCode::BAD_REQUEST, "the document is empty".to_owned()),
                 UploadError::TooLarge => (
                     StatusCode::PAYLOAD_TOO_LARGE,
-                    format!("documents are limited to {} bytes", limits.max_document),
+                    format!(
+                        "uploads are limited to {} bytes, and a document's text to {} bytes",
+                        limits.max_upload, limits.max_document
+                    ),
                 ),
                 UploadError::NotText => (
                     StatusCode::UNSUPPORTED_MEDIA_TYPE,
-                    "only UTF-8 text documents are supported".to_owned(),
+                    "only UTF-8 text and PDF documents are supported".to_owned(),
                 ),
+                UploadError::Unreadable(why) => (StatusCode::UNPROCESSABLE_ENTITY, why),
                 UploadError::Full => (
                     StatusCode::INSUFFICIENT_STORAGE,
                     "too many documents are stored; try again later".to_owned(),
