@@ -1,3 +1,20 @@
+# Rust
+target/
+
+# Agent skills (local customization metadata)
+.agents/skills/
+
+# Dependencies & builds
+node_modules/
+dist/
+.vite/
+
+# Testing artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Local environment overrides
 .env
 .env.local
 .env.*.local
@@ -5,9 +22,5 @@
 __pycache__/
 *.py[cod]
 .python-version
-node_modules/
-dist/
 .DS_Store
-target/
 *.log
-.vite/
