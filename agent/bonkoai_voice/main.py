@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -9,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from livekit import agents, rtc
+from livekit import rtc
 from livekit.agents import AgentServer, JobContext, cli, function_tool
 from livekit.plugins import mazed
 
@@ -35,6 +36,18 @@ load_dotenv(_ROOT / ".env")
 
 AGENT_NAME = os.environ.get("AGENT_NAME", "bonkoai").strip() or "bonkoai"
 
+KEYTERMS = [
+    "GISA",
+    "NeuFöG",
+    "Verf24",
+    "FinanzOnline",
+    "SVS",
+    "Kleinunternehmer",
+    "Einzelunternehmen",
+    "Meldezettel",
+    "Bonkoai",
+]
+
 
 async def _publish_tree(room: rtc.Room, state: dict[str, Any]) -> None:
     payload = json.dumps(state, default=str)
@@ -44,7 +57,14 @@ async def _publish_tree(room: rtc.Room, state: dict[str, Any]) -> None:
 def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
     @function_tool
     async def record_answer(fact: str, value: str) -> str:
-        """Record the founder's answer for the current question."""
+        """Record the founder's answer for the current question.
+
+        Args:
+            fact: Fact id for the current step (activity, commitment,
+                annual_revenue_eur, vat_option, full_name, business_address).
+            value: Spoken or typed answer as a string. For choices, prefer the
+                option id (full_time, side, stay_exempt, opt_in).
+        """
         try:
             state = await engine.answer(fact, value)
         except EngineError as exc:
@@ -58,7 +78,9 @@ def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
             )
         say = current.get("say") or "Continue with the next question."
         title = current.get("title") or ""
-        return f"Recorded. Next step ({title}): {say}"
+        options = current.get("options")
+        extra = f" Options: {json.dumps(options)}." if options else ""
+        return f"Recorded. Next step ({title}): {say}{extra}"
 
     @function_tool
     async def prepare_documents() -> str:
@@ -75,7 +97,11 @@ def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
 
     @function_tool
     async def go_back(node_id: str) -> str:
-        """Step back to an earlier answered question so the founder can change it."""
+        """Step back to an earlier answered question so the founder can change it.
+
+        Args:
+            node_id: Question node id on the active path (for example ask_revenue).
+        """
         try:
             state = await engine.go_back(node_id)
         except EngineError as exc:
@@ -105,8 +131,9 @@ async def entrypoint(ctx: JobContext) -> None:
         raise
 
     tools = _build_tools(engine, ctx.room)
+    lock = asyncio.Lock()
 
-    async def on_command(reader: rtc.TextStreamReader, _participant_identity: str) -> None:
+    async def handle_command(reader: rtc.TextStreamReader, _identity: str) -> None:
         raw = await reader.read_all()
         try:
             command = json.loads(raw)
@@ -114,21 +141,25 @@ async def entrypoint(ctx: JobContext) -> None:
             logger.warning("bad command payload: %s", raw[:200])
             return
         kind = command.get("type")
-        try:
-            if kind == "back":
-                state = await engine.go_back(str(command.get("node_id", "")))
-            elif kind == "answer":
-                state = await engine.answer(
-                    str(command.get("fact", "")),
-                    str(command.get("value", "")),
-                )
-            else:
-                logger.warning("unknown command type: %s", kind)
+        async with lock:
+            try:
+                if kind == "back":
+                    new_state = await engine.go_back(str(command.get("node_id", "")))
+                elif kind == "answer":
+                    new_state = await engine.answer(
+                        str(command.get("fact", "")),
+                        str(command.get("value", "")),
+                    )
+                else:
+                    logger.warning("unknown command type: %s", kind)
+                    return
+            except EngineError as exc:
+                logger.info("command rejected: %s", exc)
                 return
-        except EngineError as exc:
-            logger.info("command rejected: %s", exc)
-            return
-        await _publish_tree(ctx.room, state)
+            await _publish_tree(ctx.room, new_state)
+
+    def on_command(reader: rtc.TextStreamReader, participant_identity: str) -> None:
+        asyncio.create_task(handle_command(reader, participant_identity))
 
     ctx.room.register_text_stream_handler(COMMAND_TOPIC, on_command)
 
@@ -141,23 +172,21 @@ async def entrypoint(ctx: JobContext) -> None:
         tools=tools,
         voice="sophie",
         greet=True,
-        keyterms=[
-            "GISA",
-            "NeuFöG",
-            "Verf24",
-            "FinanzOnline",
-            "SVS",
-            "Kleinunternehmer",
-            "Einzelunternehmen",
-            "Bonkoai",
-        ],
+        keyterms=KEYTERMS,
     )
-    try:
-        await percept.start(ctx.room)
-        await percept.wait_closed()
-    finally:
+
+    async def _shutdown() -> None:
+        try:
+            ctx.room.unregister_text_stream_handler(COMMAND_TOPIC)
+        except Exception:
+            pass
         await percept.aclose()
         await engine.aclose()
+
+    ctx.add_shutdown_callback(_shutdown)
+
+    await percept.start(ctx.room)
+    await percept.wait_closed()
 
 
 def main() -> None:
