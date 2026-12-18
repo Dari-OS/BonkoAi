@@ -347,6 +347,10 @@ class BonkoServerEngine:
         if not cleaned:
             raise EngineError("Session token is required.")
         self.token = cleaned
+        # Persist UI/session graph selection for this voice room (all topics, not just founding).
+        if graph is not None:
+            self.graph_id = _normalize_graph(graph)
+            self.auto_mode = self.graph_id is None
         state = await self._connect_and_start(graph)
         if initial_prompt and initial_prompt.strip():
             return await self.send_message(

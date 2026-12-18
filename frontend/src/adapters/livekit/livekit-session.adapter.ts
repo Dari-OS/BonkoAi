@@ -253,8 +253,10 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
             JSON.stringify({
               type: 'auth',
               token: bonkoState.token,
-              graph: bonkoState.selectedGraphId,
+              // Pass the UI-selected topic so voice follows any graph, not only founding.
+              graph: bonkoState.selectedGraphId || 'auto',
               initial_prompt: opening,
+              speak: true,
             }),
             { topic: 'bonkoai.command' },
           )

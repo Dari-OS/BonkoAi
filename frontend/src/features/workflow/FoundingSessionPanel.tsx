@@ -161,6 +161,7 @@ function BonkoGuidedSessionPanel() {
   const clearPendingUploads = useBonkoStore((s) => s.clearPendingUploads);
   const sendDirectMessage = useBonkoStore((s) => s.sendDirectMessage);
   const cancelDirectRun = useBonkoStore((s) => s.cancelDirectRun);
+  const startDirectSession = useBonkoStore((s) => s.startDirectSession);
   const setAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
   const bonkoCompany = useBonkoStore((s) => s.company);
 
@@ -192,6 +193,20 @@ function BonkoGuidedSessionPanel() {
       cancelDirectRun();
     } else if (sendCommand) {
       void sendCommand({ type: 'cancel' });
+    }
+  };
+
+  const handleSwitchWorkflow = async (nextGraphId: string) => {
+    if (isRunning || busy || nextGraphId === currentGraphId) return;
+    setError(null);
+    try {
+      if (directWsConnected) {
+        await startDirectSession(nextGraphId);
+      } else if (sendCommand) {
+        await sendCommand({ type: 'start_graph', graph: nextGraphId, speak: true });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not switch workflow.');
     }
   };
 
@@ -251,6 +266,22 @@ function BonkoGuidedSessionPanel() {
             {session.active_step_title || t('advisor.panel.defaultStepSubtitle')}
           </p>
         </div>
+        {graphs.length > 0 ? (
+          <select
+            aria-label="Select workflow topic"
+            data-testid="bonko-workflow-select"
+            disabled={isRunning || busy}
+            value={currentGraphId === 'auto' ? graphs[0]?.id : currentGraphId}
+            onChange={(e) => void handleSwitchWorkflow(e.target.value)}
+            className="max-w-64 rounded-lg border border-border-control bg-surface-card px-2.5 py-1.5 text-xs text-text-primary"
+          >
+            {graphs.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.title}
+              </option>
+            ))}
+          </select>
+        ) : null}
       </header>
 
       {session.awaiting_auth ? (
@@ -556,6 +587,9 @@ export function FoundingSessionPanel() {
   const serverReachable = useBonkoStore((s) => s.serverReachable);
   const authStatus = useBonkoStore((s) => s.authStatus);
   const user = useBonkoStore((s) => s.user);
+  const graphs = useBonkoStore((s) => s.graphs);
+  const selectedGraphId = useBonkoStore((s) => s.selectedGraphId);
+  const setSelectedGraphId = useBonkoStore((s) => s.setSelectedGraphId);
   const setAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
   const startDirectSession = useBonkoStore((s) => s.startDirectSession);
   const sessionError = useBonkoStore((s) => s.sessionError);
@@ -597,7 +631,11 @@ export function FoundingSessionPanel() {
     setBusy(true);
     setError(null);
     try {
-      await startDirectSession('auto');
+      const topic =
+        selectedGraphId && selectedGraphId !== 'auto'
+          ? selectedGraphId
+          : graphs[0]?.id ?? 'auto';
+      await startDirectSession(topic);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('advisor.panel.startFailed'));
     } finally {
@@ -646,6 +684,27 @@ export function FoundingSessionPanel() {
               {t('advisor.panel.readyBody')}
             </p>
           </div>
+          {graphs.length > 0 && (
+            <div className="space-y-1.5">
+              <label htmlFor="bonko-start-graph" className="block text-xs font-semibold text-text-primary">
+                Topic
+              </label>
+              <select
+                id="bonko-start-graph"
+                data-testid="bonko-start-graph-select"
+                value={selectedGraphId === 'auto' ? graphs[0]?.id : selectedGraphId}
+                onChange={(e) => setSelectedGraphId(e.target.value)}
+                disabled={busy}
+                className="w-full rounded-lg border border-border-control bg-surface-card px-3 py-2 text-sm text-text-primary"
+              >
+                {graphs.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"

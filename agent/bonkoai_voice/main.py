@@ -90,9 +90,13 @@ def _instructions(state: dict[str, Any]) -> str:
 
 
 BONKO_INSTRUCTIONS = """
-You are Bonkoai, a concise voice guide for Austrian sole proprietorships and founding workflows.
+You are Bonkoai, a concise voice guide for Austrian business workflows
+(founding, hiring, tax changes, trade updates, and related topics).
 Offer guidance and draft checklists only; you are not a licensed tax adviser.
 Speak English unless the user clearly speaks German.
+
+CURRENT STATE.graph_id names the active workflow. Stay on that topic; do not
+steer the founder into a different graph unless they ask to switch.
 
 The backend advisor owns all legal rules and workflow steps.
 On every user answer or request, IMMEDIATELY call send_to_advisor with a concise summary of what the founder said.
@@ -601,11 +605,19 @@ async def entrypoint(ctx: JobContext) -> None:
                 await publish_status("Your draft checklist is ready to download.")
             # UI edits change the question the voice model must ask next.
             if voice_ready:
-                ask_next = (
-                    bool(command.get("speak") and (state.get("current") or state.get("last_answer")))
-                    if is_bonko
-                    else kind == "answer"
-                )
+                if is_bonko:
+                    # Speak after auth / topic switch / advisor turns unless FE opts out.
+                    default_speak = kind in ("auth", "start_graph", "message", "answer")
+                    want_speak = (
+                        default_speak
+                        if "speak" not in command
+                        else bool(command.get("speak"))
+                    )
+                    ask_next = want_speak and bool(
+                        state.get("current") or state.get("last_answer")
+                    )
+                else:
+                    ask_next = kind == "answer"
                 await sync_voice(ask_next=ask_next)
 
     # Percept sometimes acknowledges a clear yes without invoking a tool.
