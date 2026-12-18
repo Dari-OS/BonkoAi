@@ -1,0 +1,720 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage: Ist die Person schon steuerlich erfasste Unternehmerin bzw. erfasster Unternehmer in Österreich?",
+      "instructions": "Ziel dieses Abschnitts: Fakten sammeln und Sonderfälle markieren, damit die folgenden Abschnitte (1 UID, 2 B2B, 3 B2C/OSS, 4 Kleinunternehmer-Sonderfälle, Drittland-Import und Zeitplan) gezielt durchlaufen werden. Hier noch KEINE Detailberatung zu Reverse Charge, OSS oder Intrastat geben.\n\nLies aus der Aufgabe heraus und frage nur nach, was fehlt:\n1. Rechtsform: Einzelunternehmen (auch e.U.)? Bei GmbH/OG/KG gelten dieselben USt-Regeln, aber dieser Ablauf ist auf Einzelunternehmen zugeschnitten; dann weitermachen, die Abweichung vermerken (Formulare Verf15/Verf16 statt Verf24, Firmenbuch).\n2. Sitz bzw. Betriebsstätte in Österreich? Dieser Ablauf setzt ein in Österreich ansässiges Unternehmen voraus.\n3. Übt die Person die Tätigkeit schon aus oder startet sie gerade (Datum)? Gewerbeschein bzw. freiberufliche oder neue selbständige Tätigkeit?\n4. Hat sie eine Steuernummer beim Finanzamt Österreich (Betriebseröffnung mit Fragebogen Verf24 angezeigt)? Frist für die Anzeige: 1 Monat ab Beginn der Tätigkeit (§ 120 Abs 2, § 121 BAO).\n5. Gibt es schon eine Steuerberatung? Wenn ja: Vieles (UVA, ZM, OSS-Meldungen) kann sie übernehmen; trotzdem den Ablauf erklären und Fragen für die Kanzlei sammeln.\n\nDefault bei Unklarheit: Einzelunternehmen mit Sitz in Österreich, Tätigkeit läuft bereits, Steuernummer vorhanden. Vermerke jede Annahme in einer Liste „Annahmen“.\n\nLege jetzt zwei Listen für die Schlussantwort an: „Zeitplan“ (jede Wartezeit mit Dauer, Quelle oder „Schätzung“, was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist) und „Fristen“ (laufende Meldetermine). Jeder weitere Schritt trägt dort ein.\n\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_abbruch_nicht_erfasst",
+          "when": "Die Person hat noch keine Steuernummer bzw. hat die Betriebseröffnung beim Finanzamt noch nicht angezeigt, oder sie ist noch gar nicht unternehmerisch tätig (z. B. erst Geschäftsidee)"
+        },
+        {
+          "to": "s0_abbruch_kein_sitz_at",
+          "when": "Das Unternehmen hat weder Sitz noch Betriebsstätte in Österreich (z. B. Einzelunternehmen in Deutschland, das nur nach Österreich verkauft)"
+        },
+        {
+          "to": "s0_geschaeft",
+          "when": "Die Person ist mit Sitz bzw. Betriebsstätte in Österreich unternehmerisch tätig und hat eine Steuernummer, oder das ist unbekannt und wird angenommen"
+        }
+      ]
+    },
+    "s0_abbruch_nicht_erfasst": {
+      "title": "Ende: Zuerst Unternehmen gründen bzw. beim Finanzamt anmelden",
+      "instructions": "Schreibe der Person auf Deutsch, warum dieser Ablauf jetzt noch nicht passt: Für EU-Geschäfte braucht sie eine UID-Nummer, und die vergibt das Finanzamt Österreich nur an erfasste Unternehmerinnen und Unternehmer. Erst muss die Betriebseröffnung angezeigt werden.\n\nWas stattdessen zu tun ist:\n- Gründung bzw. Anmeldung über den Ablauf „Gründung Einzelunternehmen“ (graphs/gruendung_einzelunternehmen.json): Gewerbeanmeldung (GISA, BH/Magistrat oder USP-eGründung), SVS, Finanzamt.\n- Beim Finanzamt: Fragebogen Verf24 binnen 1 Monat ab Beginn der Tätigkeit (§ 120 Abs 2, § 121 BAO), über USP-eGründung, FinanzOnline oder auf Papier. Wichtig für EU-Geschäfte: im Verf24 gleich die UID-Nummer beantragen bzw. ankreuzen. Bei Regelbesteuerung wird sie von Amts wegen vergeben. Kleinunternehmer bekommen sie nur auf Antrag (Formular U15), brauchen sie aber z. B. schon für EU-Werbeleistungen (Google Ads, Meta).\n- Wartezeit: Steuernummer und UID kommen laut Erfahrungswerten in ca. 2 bis 4 Wochen (Schätzung, keine amtliche Frist; mit Ergänzungsersuchen länger).\n- Danach diesen Ablauf „EU-Geschäfte und Umsatzsteuer“ erneut starten.\n\nWer nur eine Geschäftsidee hat, kann sich vorab beim WKO-Gründerservice oder bei der Steuerberatung zu den EU-Pflichten informieren. Nenne die Quellen usp.gv.at und bmf.gv.at.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s0_abbruch_kein_sitz_at": {
+      "title": "Ende: Unternehmen ohne Sitz in Österreich",
+      "instructions": "Erkläre auf Deutsch: Dieser Ablauf gilt für Einzelunternehmen mit Sitz oder Betriebsstätte in Österreich. Ein ausländisches Unternehmen, das nach Österreich verkauft, hat andere Pflichten: Es meldet sich im eigenen Sitzstaat (dort UID, OSS des Sitzstaats), braucht für bestimmte Umsätze eine österreichische Steuernummer beim Finanzamt Österreich (Dienststelle Sonderzuständigkeiten, früher Finanzamt Graz-Stadt) oder fällt unter Reverse Charge beim österreichischen Kunden. Verweise auf die Steuerverwaltung des Sitzstaats, auf bmf.gv.at (Seite „Ausländische Unternehmer“) und auf eine Steuerberatung. Prüfe den Namen der zuständigen Dienststelle per web_search auf bmf.gv.at, bevor du ihn nennst.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s0_geschaeft": {
+      "title": "Geschäftsfälle mit dem Ausland erfassen",
+      "instructions": "Erfasse, was die Person konkret mit dem Ausland macht. Frage gezielt nach, mehrere Antworten sind möglich:\n1. Richtung: (a) Verkauf an Kundinnen und Kunden in anderen EU-Ländern, (b) Einkauf von Waren oder Leistungen aus anderen EU-Ländern, (c) Einkauf bzw. Import aus Drittländern (z. B. China, USA, Schweiz, Vereinigtes Königreich), (d) Verkauf in Drittländer (nur erwähnen: Ausfuhr, Abschnitt 4 nennt das kurz).\n2. Art: Waren (physisch) oder Dienstleistungen, und gesondert: elektronisch erbrachte Leistungen, Telekommunikation, Rundfunk (z. B. Downloads, Online-Kurse ohne Live-Betreuung, Apps, Abos, Streaming). Live-Online-Unterricht oder individuelle Beratung per Video ist meist KEINE elektronische Leistung; im Zweifel vermerken, Abschnitt 3 klärt das.\n3. Kundschaft: B2B (Unternehmen mit gültiger UID) oder B2C (Privatpersonen, auch Unternehmen ohne UID, Vereine ohne UID).\n4. Länder und erwartetes Volumen pro Jahr: EU-B2C-Umsatz (Fernverkäufe + elektronische Leistungen) im Vorjahr und im laufenden Jahr, EU-Wareneinkäufe pro Jahr, Warenwert der Versendungen und Eingänge (für Intrastat).\n5. Vertriebsweg: eigener Webshop, Marktplatz (Amazon, Etsy, eBay), Dropshipping, Lager im Ausland (z. B. Amazon FBA in Deutschland: innergemeinschaftliches Verbringen, eigene Registrierung im Lagerland nötig, Abschnitt 2/3).\n6. Typische versteckte Fälle abfragen: Google Ads, Meta-Werbung, Software-Abos (z. B. von irischen oder niederländischen Gesellschaften), Plattformgebühren (Etsy, Amazon) sind Dienstleistungsbezüge aus der EU mit Reverse Charge, auch wenn die Person „gar keine EU-Geschäfte“ zu haben glaubt.\n\nDefaults bei Unklarheit (und vermerken): Waren und Dienstleistungen, B2B und B2C, Verkauf in die EU und Einkauf aus der EU, kein Drittland, kein Lager im Ausland, EU-B2C-Umsatz unbekannt (Abschnitt 3 rechnet ihn). Rechne Summen bei Bedarf mit run_js.\n\nHalte die Fakten in einer kurzen Tabelle fest (Richtung × Art × Kundschaft × Länder × Volumen). Die folgenden Abschnitte verzweigen danach.\n\nWartezeit: keine.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_finanzonline",
+          "when": "Immer, nachdem die Geschäftsfälle erfasst oder per Default angenommen sind"
+        }
+      ]
+    },
+    "s0_finanzonline": {
+      "title": "FinanzOnline-Zugang und ID Austria klären",
+      "instructions": "Für UID-Prüfungen, UVA, Zusammenfassende Meldung (ZM), OSS und EU-Kleinunternehmerregelung braucht die Person Zugang zu FinanzOnline (finanzonline.bmf.gv.at). Kläre, welcher Zugang vorhanden ist. Unbekannt: nimm an, dass eine ID Austria mit Vollfunktion vorhanden ist (die meisten Gegründeten haben sie), frage aber nach und vermerke die Annahme.\n\nFall A: ID Austria vorhanden. Login direkt bei FinanzOnline oder über das Unternehmensserviceportal (usp.gv.at). Seit 1.10.2025 braucht der FinanzOnline-Einstieg über das USP ID Austria oder EU-Login (laut Gründungs-Ablauf, Quelle usp.gv.at). Keine Wartezeit.\n\nFall B: keine ID Austria, aber klassische FinanzOnline-Zugangsdaten (Teilnehmer-Identifikation, Benutzer, PIN). Prüfe per web_search auf bmf.gv.at, ob und wie lange der Login mit Benutzer und PIN 2026/2027 noch möglich ist und ob eine Zwei-Faktor-Bestätigung verlangt wird. Empfiehl in jedem Fall die ID Austria.\n\nFall C: kein Zugang. Wege: (1) ID Austria bei einer Registrierungsbehörde (BH, Magistrat, Gemeinde, Landespolizeidirektion, Finanzamt mit Termin) holen. Wartezeit auf den Termin 1 bis 4 Wochen (Schätzung, je nach Ort, siehe Gründungs-Ablauf), dann Aktivierung am selben Tag. (2) Erstanmeldung bei FinanzOnline beantragen; die Zugangscodes kommen per Brief (Schätzung ca. 1 bis 2 Wochen; aktuellen Ablauf auf bmf.gv.at prüfen). (3) Steuerberatung mit Vollmacht: kann UVA, ZM und OSS über den eigenen Zugang einreichen; keine Wartezeit für die Person.\n\nWas parallel läuft, während auf den Zugang gewartet wird: Geschäftsfälle und Belege sammeln, UID der Geschäftspartner einholen, Kundinnen und Kunden informieren. Einzelne UID-Prüfungen gehen ohne Login über das EU-Portal VIES (nur einfache Gültigkeitsprüfung; Details in Abschnitt 1). Auslöser für den nächsten Schritt: Login funktioniert. Verzögerung: andere Registrierungsbehörde mit früherem Termin wählen oder Steuerberatung einschalten.\n\nDataBox: Bescheide (z. B. UID-Vergabe, OSS-Registrierung, Mitteilungen zur EU-Kleinunternehmerregelung) kommen in die FinanzOnline-DataBox und gelten mit Einlangen als zugestellt, auch ungelesen. Wer eine USt-Jahreserklärung abgeben muss, kann seit 1.9.2025 nicht mehr auf die elektronische Zustellung verzichten (FinanzOnline-Verordnung, BGBl. II 190/2025). Rate, die E-Mail-Verständigung in FinanzOnline zu aktivieren.\n\nTrage in den Zeitplan ein: Art des Zugangs und gegebenenfalls Wartezeit (Fall C).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_ust_status",
+          "when": "Immer, nachdem der Zugang geklärt ist (vorhanden, beantragt oder über die Steuerberatung)"
+        }
+      ]
+    },
+    "s0_ust_status": {
+      "title": "Umsatzsteuer-Status und UID feststellen",
+      "instructions": "Stelle den umsatzsteuerlichen Status fest. Er bestimmt, welche EU-Regeln gelten.\n\nErfrage: Umsatz des Vorjahres und erwarteter Umsatz im laufenden Jahr (steuerbare Inlandsumsätze, brutto); ob die Person Kleinunternehmerin bzw. Kleinunternehmer ist oder zur Regelbesteuerung optiert hat (Formular U12, bindet 5 Kalenderjahre); ob sie unecht steuerbefreite Umsätze hat (z. B. Ärztin/Arzt, Versicherungsvermittlung) oder pauschalierte Land- und Forstwirtschaft betreibt; ob sie schon eine UID-Nummer hat (Format ATU + 8 Ziffern); in welchem Rhythmus sie UVAs abgibt.\n\nPrüfe mit run_js (Werte 2026; für 2027 per web_search auf bmf.gv.at oder usp.gv.at prüfen):\n- Kleinunternehmergrenze (§ 6 Abs 1 Z 27 UStG, seit 1.1.2025): 55.000 € brutto im Vorjahr UND im laufenden Jahr. Im laufenden Jahr gilt eine Toleranz bis 60.500 € (10 %); darüber ab dem überschreitenden Umsatz USt. Liegt der Vorjahresumsatz über 55.000 €, gibt es keine Kleinunternehmerbefreiung. Ausländische Umsätze (z. B. steuerfreie ig Lieferungen, Leistungen mit Leistungsort im Ausland) zählen für diese österreichische Grenze nicht als steuerbare Inlandsumsätze; im Zweifel per web_search prüfen und vermerken.\n- UVA-Zeitraum: Vorjahresumsatz über 100.000 € monatlich, sonst vierteljährlich; Abgabe und Zahlung bis zum 15. des zweitfolgenden Monats (§ 21 UStG). Bei Vorjahresumsatz bis 55.000 € entfällt die Einreichung, wenn die Zahllast pünktlich bezahlt ist (bei EU-Geschäften trotzdem prüfen: die ZM ist unabhängig davon abzugeben).\n\nDefaults bei Unklarheit: Regelbesteuerung mit UID, UVA vierteljährlich. Vermerke die Annahme.\n\nUID: Regelbesteuerte bekommen sie bei der Anmeldung von Amts wegen. Kleinunternehmer bekommen sie nur auf Antrag (Formular U15; der KU-Status bleibt). Hat die Person keine UID, markiere „UID fehlt“; Abschnitt 1 beantragt sie (Wartezeit Schätzung 1 bis 4 Wochen).\n\nErgebnis festhalten: status = Regelbesteuerung | Kleinunternehmer | Halbunternehmer ohne Vorsteuerabzug (unecht befreit, pauschalierter Landwirt); hat_uid ja/nein; UVA-Rhythmus. Trage den UVA-Rhythmus in die Liste „Fristen“ ein.\n\nWartezeit: keine.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_kleinunternehmer",
+          "when": "Die Person ist Kleinunternehmerin bzw. Kleinunternehmer, oder sie hat nur unecht steuerfreie Umsätze bzw. ist pauschalierte Landwirtin oder pauschalierter Landwirt (kein Vorsteuerabzug)"
+        },
+        {
+          "to": "s0_uebersicht",
+          "when": "Die Person ist regelbesteuert (Pflicht oder Option) oder das wird mangels Angaben angenommen"
+        }
+      ]
+    },
+    "s0_kleinunternehmer": {
+      "title": "Kleinunternehmer-Sonderfall markieren",
+      "instructions": "Kleinunternehmer und andere Unternehmer ohne Vorsteuerabzug („Halbunternehmer“) haben bei EU-Geschäften Sonderregeln. Erkläre sie hier nur kurz und markiere sonderfall_kleinunternehmer = ja. Die Details folgen in Abschnitt 4.\n\nKurz erklären:\n1. Dienstleistungen von EU-Unternehmen (Google Ads, Meta, Software, Plattformgebühren): Leistungsort Österreich, Reverse Charge. Die Person schuldet 20 % USt selbst und hat KEINEN Vorsteuerabzug. Dafür braucht sie eine UID (U15) und muss eine USt-Jahreserklärung (U1) abgeben, gegebenenfalls UVAs. Die Kleinunternehmerbefreiung für die eigenen Umsätze bleibt.\n2. Waren aus der EU: Erwerbsschwelle 11.000 € netto pro Jahr (Art 1 Abs 4 UStG-Binnenmarktregelung). Darunter verrechnet der Lieferant seine eigene USt. Darüber, oder wenn die Person gegenüber dem Lieferanten ihre UID verwendet (das gilt als Verzicht auf die Schwelle), fällt österreichische Erwerbsteuer an, ohne Vorsteuerabzug. Neue Fahrzeuge und verbrauchsteuerpflichtige Waren sind immer erwerbsteuerpflichtig.\n3. Dienstleistungen an EU-Unternehmen (B2B): Leistungsort beim Kunden, Rechnung ohne USt mit Hinweis auf Reverse Charge und beide UIDs; die ZM-Pflicht trifft auch Kleinunternehmer (in Abschnitt 4 per web_search bestätigen).\n4. Verkauf an EU-Privatpersonen: Die österreichische KU-Befreiung gilt nur für Umsätze in Österreich. Liegt der Leistungsort im Ausland (z. B. nach Überschreiten der 10.000-€-Schwelle bei Fernverkäufen oder elektronischen Leistungen), schuldet die Person dort USt (OSS oder Registrierung), außer sie nutzt die EU-Kleinunternehmerregelung.\n5. EU-Kleinunternehmerregelung (seit 1.1.2025, Art 284 ff. MwStSystRL; in Österreich § 6 Abs 1 Z 27 UStG mit Verordnung): Befreiung auch in anderen EU-Staaten, wenn der EU-weite Jahresumsatz höchstens 100.000 € beträgt und die nationale Grenze des jeweiligen Ziellandes eingehalten wird. Anmeldung vorab über FinanzOnline im Ansässigkeitsstaat; Vergabe einer KU-Identifikationsnummer mit Suffix „EX“ (keine UID). Danach vierteljährliche Meldung der Umsätze je Mitgliedstaat. Verifiziere Formular, Bearbeitungsfrist und Meldefrist per web_search auf bmf.gv.at oder usp.gv.at, bevor du Details nennst.\n\nHalte fest, welche der Punkte 1 bis 5 bei der Person vorkommen (aus s0_geschaeft). Erwartete Wartezeiten nur vormerken (Details in Abschnitt 1 und 4): UID per U15 Schätzung 1 bis 4 Wochen; EX-Nummer laut Richtlinie bis zu 35 Arbeitstage (vor Nennung per web_search prüfen, als unbestätigt markieren).\n\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_uebersicht",
+          "when": "Immer, nachdem die Kleinunternehmer-Sonderfälle markiert sind"
+        }
+      ]
+    },
+    "s0_uebersicht": {
+      "title": "Fahrplan festlegen und Schwellen vormerken",
+      "instructions": "Fasse für die Person kurz zusammen, welche Teile des Ablaufs sie betreffen, und übergib dann an Abschnitt 1.\n\nZuordnung (aus s0_geschaeft und s0_ust_status):\n- Abschnitt 1 (UID beschaffen und Kunden-UID prüfen): betrifft fast alle. Wer keine UID hat, beantragt sie; wer B2B in die EU verkauft, prüft die UID jedes Kunden.\n- Abschnitt 2 (B2B): EU-Dienstleistungen an Unternehmen, innergemeinschaftliche Lieferungen, innergemeinschaftliche Erwerbe, Dienstleistungsbezüge aus der EU, Zusammenfassende Meldung, Intrastat, Lager im Ausland.\n- Abschnitt 3 (B2C): Fernverkäufe von Waren und elektronische Leistungen an Privatpersonen, 10.000-€-Schwelle, OSS, Marktplätze.\n- Abschnitt 4: Kleinunternehmer-Sonderfälle, Import aus Drittländern (EORI, Einfuhrumsatzsteuer, IOSS), Zeitplan.\n\nSchwellen, die später gebraucht werden (alle vor der Nennung per web_search auf bmf.gv.at, usp.gv.at oder statistik.at für 2026 und 2027 prüfen, Werte können sich ändern):\n- 10.000 € netto EU-weit pro Jahr für B2C-Fernverkäufe und elektronische Leistungen zusammen (Vorjahr oder laufendes Jahr).\n- 11.000 € Erwerbsschwelle für Kleinunternehmer und andere Halbunternehmer.\n- Intrastat-Schwellen (Statistik Austria, jährlich neu festgelegt): ab Berichtsjahr 2026 Versendungen 1.200.000 €, Eingänge 5.000.000 € (statistik.at/intrastat); Wert für 2027 prüfen.\n- 55.000 € brutto Kleinunternehmergrenze (Toleranz bis 60.500 €), 100.000 € EU-weit für die EU-Kleinunternehmerregelung, 100.000 € Vorjahresumsatz für monatliche UVA.\n\nFrag zum Schluss nach, ob die Erfassung stimmt; korrigiere sie bei Bedarf. Liste die Annahmen auf.\n\nWartezeit: keine. Die bisher gesammelten Wartezeiten (FinanzOnline-Zugang, UID) stehen in der Liste „Zeitplan“.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem der Fahrplan mit der Person abgestimmt ist"
+        }
+      ]
+    },
+    "s1_start": {
+      "title": "UID-Bedarf klären: Hat die Person schon eine UID, braucht sie eine?",
+      "instructions": "Übernimm die Fakten aus Abschnitt 0 (Kleinunternehmer ja/nein, hat_uid, Richtung, Waren/Dienstleistungen, B2B/B2C, Länder). Kläre jetzt die eigene österreichische Umsatzsteuer-Identifikationsnummer (UID, Format ATU + 8 Ziffern).\n\n1. Hat die Person schon eine UID? Frag nach. Bei Unklarheit: Regelbesteuerte Einzelunternehmer bekommen die UID laut USP mit dem Fragebogen Verf24 bei der Vergabe der Steuernummer von Amts wegen (sie steht im Bescheid bzw. in der FinanzOnline-Databox; in FinanzOnline in den Grunddaten bzw. am Abgabenkonto nachsehen lassen, genauen Menüpunkt per Websuche/Browser prüfen). Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG) bekommen sie NICHT automatisch.\n2. Wichtig: Nummern mit dem Präfix EU, IM oder IN bzw. mit dem Suffix -EX (Identifikationsnummer der EU-Kleinunternehmerregelung) sind KEINE UID und können nicht im UID-Bestätigungsverfahren abgefragt werden (USP, Stand 1.1.2026). Die Steuernummer ersetzt die UID nicht.\n3. Braucht die Person eine UID? Ja, wenn mindestens eines zutrifft:\n   - Regelbesteuerung (dann ohnehin Anspruch, Art. 28 Abs. 1 UStG-BMR);\n   - Verkauf von Waren an Unternehmer in anderen EU-Staaten (steuerfreie ig Lieferung: auf der Rechnung müssen beide UIDs stehen, Art. 11 UStG-BMR);\n   - Dienstleistungen an Unternehmer in anderen EU-Staaten (Reverse-Charge-Rechnung mit beiden UIDs);\n   - Bezug von Dienstleistungen aus der EU (z. B. Google Ads, Meta-Werbung, Software-Abos aus Irland): Leistungsort Österreich, Steuerschuld geht auf die Person über, auch als Kleinunternehmer;\n   - Einkauf von Waren aus der EU, die als ig Erwerb versteuert werden (Regelbesteuerung, oder Kleinunternehmer über der Erwerbsschwelle 11.000 € bzw. mit Verzicht).\n   Kleinunternehmer haben laut USP nur dann Anspruch auf eine UID, wenn sie sie für Geschäfte mit Unternehmen in anderen EU-Staaten benötigen (Antrag mit U15; der Kleinunternehmerstatus bleibt).\n4. Kein UID-Bedarf: nur B2C-Verkäufe (Privatkundschaft) in der EU als Kleinunternehmer, keine EU-Einkäufe von Dienstleistungen oder Waren mit Erwerbsteuer. Dann diesen Abschnitt überspringen (B2C/OSS kommt in Abschnitt 3).\nIst die Lage unklar, nimm an: Die Person braucht eine UID (sicherer Fall), und vermerke die Annahme.\n\nQuellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer.html (Stand 1.1.2026); Art. 28 UStG-BMR (ris.bka.gv.at). Keine eigene Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s1_eigene_uid_einsetzen",
+          "when": "Die Person hat bereits eine gültige österreichische UID (ATU…)"
+        },
+        {
+          "to": "s1_uid_antrag",
+          "when": "Die Person hat noch keine UID (oder es ist unklar) und braucht eine nach Punkt 3, auch als Kleinunternehmer"
+        },
+        {
+          "to": "s2_start",
+          "when": "Die Person braucht keine UID (Kleinunternehmer mit B2C-Verkäufen in die EU, die unter der 10.000-€-Schwelle bleiben und nicht über OSS gemeldet werden, und ohne EU-Einkäufe mit Steuerschuld; wer OSS nutzen muss oder will, braucht eine UID) – weiter zu Abschnitt 2, der sich bei reinem B2C selbst überspringt"
+        }
+      ]
+    },
+    "s1_uid_antrag": {
+      "title": "UID beim Finanzamt beantragen (Formular U15)",
+      "instructions": "Rechtsgrundlage: Art. 28 Abs. 1 UStG-BMR. Der Antrag ist schriftlich zu stellen und muss Name, Anschrift und Steuernummer enthalten. Formular: U15 „Antrag auf Erteilung einer Umsatzsteuer-Identifikationsnummer“ (USP: „Wird die UID nicht von Amts wegen erteilt, ist sie beim Finanzamt mit dem Formular U15 zu beantragen“).\n\nSonderfall noch keine Steuernummer: Dann zuerst Verf24 (steuerliche Erfassung) einreichen und dort die UID mitbeantragen; bei Regelbesteuerung wird sie von Amts wegen vergeben. Das ist Teil der Gründung (Graph gruendung_einzelunternehmen) – kurz darauf verweisen und die Wartezeit für die Steuernummer (Schätzung 2–4 Wochen) einplanen.\n\nWege für den U15-Antrag (aktuellen Menüpfad per Browser/Websuche auf bmf.gv.at bzw. in der FinanzOnline-Hilfe prüfen, nicht verifiziert):\n- FinanzOnline (Einstieg über usp.gv.at mit ID Austria oder direkt): unter „Eingaben“ → „Anträge“ den UID-Antrag wählen, falls angeboten; sonst eine formlose Eingabe/Anbringen an das Finanzamt mit dem ausgefüllten Formular U15 als Beilage.\n- Papier: Formular U15 von bmf.gv.at (Formulare) ausfüllen, unterschreiben und an das Finanzamt Österreich schicken.\nInhalt: Name, Anschrift, Steuernummer, Begründung. Kleinunternehmer begründen konkret, wofür die UID gebraucht wird (z. B. „Bezug von Werbeleistungen von Google Ireland Ltd. – Steuerschuld nach § 19 Abs. 1 UStG“ oder „Erbringung von Dienstleistungen an Unternehmer in Deutschland“). Kosten: keine Gebühr bekannt (Schätzung; prüfen).\n\nDas Finanzamt prüft, ob eine echte unternehmerische Tätigkeit vorliegt, und kann ein Ergänzungsersuchen schicken (Tätigkeitsbeschreibung, Aufträge, Website, Verträge). Innerhalb der dort gesetzten Frist antworten oder vor Ablauf Fristverlängerung (§ 110 BAO) beantragen.\n\nFolgen für Kleinunternehmer, vor dem Antrag erklären: Die UID ändert den Kleinunternehmerstatus nicht. Wer aber Reverse-Charge-Leistungen bezieht, schuldet 20 % USt ohne Vorsteuerabzug und muss diese melden/zahlen (Details Abschnitt 2 und 4). Wird die UID beim Einkauf von WAREN gegenüber einem EU-Lieferanten verwendet, gilt das als Verzicht auf die Erwerbsschwelle und bindet mindestens zwei Kalenderjahre (Art. 1 Abs. 5 UStG-BMR, ris.bka.gv.at).\n\nFür den Zeitplan festhalten:\n- Wartezeit auf den UID-Bescheid (Zustellung in die FinanzOnline-Databox bzw. per Post): keine amtliche Frist; Schätzung 1–4 Wochen (wie im Gründungsgraph), mit Ergänzungsersuchen länger.\n- Parallel möglich: Kundenstammdaten und deren UIDs sammeln, Rechnungsvorlagen vorbereiten (Abschnitt 2), Umsätze und EU-Einkäufe der letzten 12 Monate zusammenstellen (Abschnitt 3/4).\n- Auslöser für den nächsten Schritt: UID-Bescheid in der Databox.\n- Verzögerung: nach etwa 6 Wochen ohne Bescheid beim Finanzamt nachfragen (Schätzung).\n\nQuellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer.html (Stand 1.1.2026); Art. 28 und Art. 1 Abs. 5 UStG-BMR (ris.bka.gv.at, Gesetzesnummer 10004929).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_uid_warten",
+          "when": "Der U15-Antrag (oder der Verf24 mit UID) ist eingereicht oder die Person hat zugesagt, ihn einzureichen"
+        }
+      ]
+    },
+    "s1_uid_warten": {
+      "title": "Bis zur UID: was schon geht und was warten soll",
+      "instructions": "Du kannst nicht real warten. Erkläre, was die Person bis zum UID-Bescheid tun darf und was nicht, und trage es in den Zeitplan ein.\n\n- Tätigkeit und B2C-Rechnungen: erlaubt, kein Rechnungsverbot.\n- B2B-Rechnungen an EU-Unternehmer (Reverse Charge bzw. steuerfreie ig Lieferung): Auf der Rechnung müssen die UIDs beider Parteien stehen. Empfehlung: Rechnung bis zum Eingang der UID kurz zurückstellen. Rechnungsfrist: bis zum 15. des Folgemonats nach Leistung/Lieferung (USP, Stand 1.1.2026); ist absehbar, dass die UID später kommt, die Rechnung ausstellen und nach Erhalt berichtigen (Rechnungsberichtigung durch den Aussteller). Die Zusammenfassende Meldung ist trotzdem fristgerecht abzugeben (Abschnitt 2).\n- Einkäufe von Dienstleistungen in der EU (Werbung, Software): Die Steuerschuld liegt rechtlich bei der Person, weil sie Unternehmerin ist. Ohne UID verrechnen Anbieter aber oft ihre eigene ausländische USt (z. B. 23 % Irland). Diese ist in Österreich keine Vorsteuer; Regelbesteuerte können sie höchstens über die Vorsteuererstattung (EU-Portal in FinanzOnline) zurückholen, Kleinunternehmer gar nicht. Daher größere EU-Käufe möglichst nach Erhalt der UID tätigen.\n- Einkäufe von Waren aus der EU: ohne UID verrechnet der Lieferant seine Landes-USt. Für Kleinunternehmer unter der Erwerbsschwelle kann das sogar gewünscht sein (siehe nächster Schritt).\n\nWartezeit für den Zeitplan: UID-Bescheid, keine amtliche Frist, Schätzung 1–4 Wochen ab Antrag; nach ca. 6 Wochen beim Finanzamt nachfragen. Auslöser für den nächsten Schritt: Die Person hat die UID (oder geht die nächsten Schritte schon mit der Annahme durch, dass sie bald kommt; dann vermerken, dass alles mit der UID erst nach Eingang gilt).",
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_eigene_uid_einsetzen",
+          "when": "Die UID ist da, oder die Person will die weiteren Schritte schon vorbereiten (Annahme: UID kommt im Schätzzeitraum)"
+        }
+      ]
+    },
+    "s1_eigene_uid_einsetzen": {
+      "title": "Eigene UID prüfen und gegenüber EU-Lieferanten richtig einsetzen",
+      "instructions": "1. Eigene UID gegenprüfen: im EU-System VIES (ec.europa.eu/taxation_customs/vies) eingeben. Erst wenn sie dort als gültig erscheint, akzeptieren Lieferanten und Plattformen sie. Wie lange es nach der Vergabe dauert, bis eine neue österreichische UID in VIES sichtbar ist, ist nicht amtlich angegeben (Schätzung: meist wenige Tage; per Websuche prüfen). Ist sie nach etwa 1 Woche noch nicht gültig: beim Finanzamt nachfragen.\n2. UID auf Rechnungen: Regelbesteuerte führen die eigene UID auf jeder Rechnung über 400 € brutto an (§ 11 Abs. 1 UStG); bei Rechnungen über 10.000 € brutto zusätzlich die UID der Kundin bzw. des Kunden, wenn die Leistung für deren Unternehmen erfolgt. Bei Reverse Charge und ig Lieferungen immer beide UIDs. Kleinunternehmer brauchen die UID nur auf diesen EU-B2B-Rechnungen.\n3. Eigene UID an EU-Lieferanten geben:\n   a) Dienstleistungen (Google Ads, Meta, SaaS u. a.): UID in den Konto-/Rechnungseinstellungen als Unternehmen hinterlegen. Folge: Rechnung ohne ausländische USt mit Hinweis auf Reverse Charge; die Person versteuert in Österreich (Regelbesteuerte: 20 % USt und gleich hohe Vorsteuer, also meist 0 € Zahllast; Kleinunternehmer: 20 % USt zahlen, KEIN Vorsteuerabzug). Details Abschnitt 2/4.\n   b) Waren: Mit UID verkauft der Lieferant steuerfrei, die Person versteuert einen ig Erwerb in Österreich (USP, innergemeinschaftlicher Erwerb, Stand 1.1.2026). ACHTUNG Kleinunternehmer: Unter der Erwerbsschwelle von 11.000 € (Vorjahr nicht und laufendes Jahr noch nicht überschritten, Art. 1 Abs. 4 UStG-BMR) gibt es keinen ig Erwerb. Gibt die Person trotzdem ihre UID beim Wareneinkauf an, gilt das als Verzicht auf die Erwerbsschwelle und bindet mindestens zwei Kalenderjahre (Art. 1 Abs. 5 UStG-BMR). Dann sind alle EU-Wareneinkäufe mit 20 % bzw. dem österreichischen Satz zu versteuern, ohne Vorsteuerabzug. Daher: Kleinunternehmer unter 11.000 € EU-Wareneinkäufen geben die UID bei Waren NICHT an, wenn sie nicht ausdrücklich verzichten wollen (bei Lieferländern mit niedrigerer USt kann der Verzicht günstiger sein; mit run_js vergleichen).\n4. Pflichten aus der UID: Änderungen von Name oder Anschrift sowie die Aufgabe der Tätigkeit binnen eines Kalendermonats dem Finanzamt melden (Art. 28 Abs. 1 UStG-BMR), sonst bekommen Geschäftspartner bei der Stufe-2-Abfrage falsche Daten.\n\nFür den Zeitplan: Sichtbarkeit in VIES (Schätzung wenige Tage). Quellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer.html; ris.bka.gv.at (UStG-BMR, Gesetzesnummer 10004929).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_kunden_uid_pruefen",
+          "when": "Die Person verkauft Waren oder Dienstleistungen an Unternehmer in anderen EU-Staaten (B2B-Kundschaft) oder es ist unklar"
+        },
+        {
+          "to": "s2_start",
+          "when": "Die Person hat keine EU-B2B-Kundschaft (nur EU-Einkäufe und/oder B2C-Verkäufe)"
+        }
+      ]
+    },
+    "s1_kunden_uid_pruefen": {
+      "title": "UID der EU-Geschäftskundschaft prüfen und dokumentieren (Stufe 2)",
+      "instructions": "Vor jeder steuerfreien ig Lieferung und jeder Reverse-Charge-Rechnung an EU-Unternehmer: UID der Kundin bzw. des Kunden prüfen. Seit 1.1.2020 ist die mitgeteilte UID der Kundschaft materielle Voraussetzung für die Steuerfreiheit der ig Lieferung (USP); bei Dienstleistungen ist sie der wichtigste Nachweis der Unternehmereigenschaft (B2B-Regel § 3a Abs. 6 UStG).\n\nAblauf (UID-Bestätigungsverfahren, Art. 28 Abs. 2 UStG-BMR):\n1. Die UID-Abfrage ist laut USP „verpflichtend über FinanzOnline durchzuführen“. In FinanzOnline die UID-Abfrage öffnen (Menüpunkt per Browser prüfen, z. B. unter „Abfragen“ bzw. „Weitere Services“).\n2. Stufe 1 prüft nur, ob die UID gültig ist. Stufe 2 prüft UID, Name und Anschrift zusammen. Für neue Geschäftsbeziehungen und bei Zweifeln Stufe 2 verwenden (USP-Empfehlung). Hinweis aus der Praxis (nicht amtlich verifiziert): Manche Mitgliedstaaten (z. B. Deutschland) liefern Name/Adresse nicht zurück; dann Stufe-1-Ergebnis plus Firmenbuch-/Handelsregisterauszug oder Website-Impressum ablegen.\n3. Nachweis: Die Antwort kommt elektronisch, den Ausdruck (bzw. PDF) erstellt die Person selbst. Die ausgedruckte Bestätigung gilt als Beleg und ist nach § 132 BAO aufzubewahren (7 Jahre, länger bei laufenden Verfahren). Ablage bei der Rechnung bzw. im Buchnachweis (für ig Lieferungen gehören Name, Anschrift und UID des Abnehmers zum Buchnachweis).\n4. Häufigkeit: gesetzlich nicht vorgeschrieben. Empfehlung: jede neue Kundin bzw. jeden neuen Kunden vor der ersten Rechnung mit Stufe 2, bestehende Kundschaft regelmäßig (z. B. quartalsweise vor der ZM, Schätzung) mit Stufe 1. Eine Bestätigung gilt für den ganzen Abfragetag.\n5. Alternative: Selbstabfrage im EU-System VIES/MIAS ist laut USP ebenfalls möglich. Dabei die eigene UID als anfragende Stelle eingeben, damit eine Abfragenummer (Consultation Number) als Nachweis entsteht. Abfrage beim Finanzamt nur, wenn die elektronische Abfrage technisch unzumutbar ist (dann schriftliche Bestätigung).\n6. Kosten: keine bekannt (prüfen).\n\nErgebnis festhalten: gültig ja/nein, Datum, Stufe, Ablageort. Keine Wartezeit (Abfrage sofort); bei Abfrage über das Finanzamt: Schätzung einige Tage.\n\nQuellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer/uid-bestaetigungsverfahren.html (Stand 1.1.2026); https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/ausfuhr-innergemeinschaftliche-lieferung.html (Stand 1.1.2026); Art. 28 Abs. 2 UStG-BMR.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_uid_ungueltig",
+          "when": "Mindestens eine Kunden-UID ist ungültig, Name/Anschrift passen nicht, oder die Kundschaft nennt keine UID"
+        },
+        {
+          "to": "s2_start",
+          "when": "Alle Kunden-UIDs sind gültig und dokumentiert"
+        }
+      ]
+    },
+    "s1_uid_ungueltig": {
+      "title": "Ungültige oder fehlende Kunden-UID: richtig reagieren",
+      "instructions": "1. Zuerst Tippfehler ausschließen: Länderpräfix (z. B. DE, IT, FR; Griechenland EL statt GR), Ziffernzahl, Leerzeichen. Abweichende Schreibweise von Name/Adresse bei Stufe 2 (z. B. Rechtsform, Abkürzungen) kann harmlos sein; Kundschaft um Klärung und einen aktuellen Registerauszug bitten und erneut abfragen.\n2. Kundin bzw. Kunde schriftlich um die korrekte, gültige UID bitten. Hinweis: Eine soeben erteilte UID kann in VIES noch nicht sichtbar sein (Schätzung wenige Tage); dann Rechnung kurz zurückstellen (Rechnungsfrist 15. des Folgemonats beachten) und neu abfragen.\n3. Bleibt die UID ungültig oder fehlt sie:\n   - Waren: KEINE steuerfreie ig Lieferung. „Wird die UID nicht mitgeteilt, ist die Lieferung nicht steuerfrei“ (USP). Rechnung mit österreichischer USt (Regelbesteuerte, meist 20 %) bzw. als Kleinunternehmer ohne USt mit Kleinunternehmerhinweis. Wird die UID später nachgereicht und war die Kundschaft beim Erwerb Unternehmer, ist eine Rechnungsberichtigung auf steuerfrei möglich (USP; UStR 2000 Rz 3992a). Bei Versand an Privatkundschaft/Unternehmer ohne UID gelten ggf. die Fernverkaufsregeln (Abschnitt 3).\n   - Dienstleistungen: Ohne Nachweis der Unternehmereigenschaft ist von B2C auszugehen; Leistungsort und Steuer nach den B2C-Regeln (in der Regel Österreich; bei elektronischen Dienstleistungen ggf. Bestimmungsland/OSS, Abschnitt 3). Keine Reverse-Charge-Rechnung ausstellen.\n4. Vertrauensschutz (Art. 7 Abs. 4 UStG-BMR): Hat die Person eine Lieferung als steuerfrei behandelt, weil die Kundschaft falsche Angaben gemacht hat, und war das trotz Sorgfalt eines ordentlichen Kaufmanns nicht erkennbar, bleibt die Lieferung steuerfrei; die Kundschaft schuldet die entgangene Steuer. Das gilt nur mit dokumentierter Prüfung (Stufe-2-Ausdruck), daher Schritt s1_kunden_uid_pruefen nicht überspringen.\n\nFür den Zeitplan: Warten auf korrigierte UID der Kundschaft (Schätzung einige Tage), Rechnungsfrist 15. des Folgemonats nach Lieferung/Leistung als Deadline. Danach weiter mit den B2B-Regeln.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s1_kunden_uid_pruefen",
+          "when": "Die Kundschaft hat eine korrigierte UID geliefert, die erneut geprüft werden soll"
+        },
+        {
+          "to": "s2_start",
+          "when": "Die Behandlung ist geklärt (UID gültig, oder Rechnung mit USt bzw. nach B2C-Regeln, oder Rechnung zurückgestellt bis zur Klärung)"
+        }
+      ]
+    },
+    "s2_start": {
+      "title": "B2B-Geschäfte mit der EU einordnen",
+      "instructions": "In diesem Abschnitt geht es um Geschäfte mit Unternehmen in anderen EU-Staaten (B2B), bei denen die Person ihre UID und die UID des Geschäftspartners verwendet. Die UID der Person und die Prüfung der Kunden-UID (Stufe 2 in FinanzOnline) sind in Abschnitt 1 erledigt bzw. eingeplant. Übernimm die Ergebnisse von dort.\n\nKläre mit der Person, welche der vier Fallgruppen zutreffen (mehrere sind möglich):\n(A) Sie erbringt Dienstleistungen an Unternehmen in anderen EU-Staaten.\n(B) Sie verkauft Waren an Unternehmen in anderen EU-Staaten, und die Ware verlässt Österreich (innergemeinschaftliche Lieferung).\n(C) Sie kauft Waren bei Unternehmen in anderen EU-Staaten, und die Ware kommt nach Österreich (innergemeinschaftlicher Erwerb).\n(D) Sie bezieht Dienstleistungen von Unternehmen aus anderen EU-Staaten (z. B. Software-Abos, Werbung bei Meta/Google mit Sitz in Irland, Freelancer, Cloud-Dienste). Das trifft auf fast alle Unternehmen zu, oft unbemerkt.\nFrage auch nach den Ländern, dem ungefähren Volumen pro Jahr (für Intrastat bei Waren) und ob die Person monatlich oder vierteljährlich UVA abgibt (Abschnitt 0).\n\nStandardannahme, wenn die Person es nicht weiß: (D) trifft zu (praktisch jedes Unternehmen nutzt ausländische Online-Dienste), (A) bis (C) nur, wenn sie konkrete EU-Geschäftskunden oder EU-Lieferanten nennt. Vermerke die Annahme.\n\nKleinunternehmer (§ 6 Abs 1 Z 27 UStG): Die Fallgruppen gelten im Grundsatz auch, aber mit Abweichungen (Steuerschuld bei (D) ohne Vorsteuerabzug, Erwerbsschwelle 11.000 € bei (C), eigene UID nur auf Antrag). Erwähne das hier nur kurz; die Details stehen in Abschnitt 4. Nichts doppelt erklären.\n\nUngültige Kunden-UID (Ergebnis aus Abschnitt 1): Dann darf in den Fallgruppen (A) und (B) nicht ohne österreichische USt fakturiert werden, bis eine gültige UID vorliegt (siehe die jeweiligen Schritte).\n\nTrage in die Liste „Zeitplan“ ein: In diesem Abschnitt gibt es keine Behörden-Wartezeit, nur laufende Fristen (Rechnung, ZM, UVA, Intrastat). Sie werden in den folgenden Schritten gesammelt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_dl_ausgang",
+          "when": "Fallgruppe (A) trifft zu: Die Person erbringt Dienstleistungen an Unternehmen in anderen EU-Staaten"
+        },
+        {
+          "to": "s2_ig_lieferung",
+          "when": "(A) trifft nicht zu, aber (B): Die Person verkauft Waren an Unternehmen in anderen EU-Staaten"
+        },
+        {
+          "to": "s2_einkauf_eu",
+          "when": "(A) und (B) treffen nicht zu, aber (C) oder (D): Die Person kauft Waren oder bezieht Dienstleistungen aus anderen EU-Staaten"
+        },
+        {
+          "to": "s3_start",
+          "when": "Keine der Fallgruppen trifft zu: Die Person hat keinerlei B2B-Geschäfte mit Unternehmen in anderen EU-Staaten (weiter mit B2C/OSS)"
+        }
+      ]
+    },
+    "s2_dl_ausgang": {
+      "title": "Dienstleistungen an EU-Unternehmen: Leistungsort, Reverse Charge, Rechnung",
+      "instructions": "Grundregel (§ 3a Abs 6 UStG, RIS, Fassung 18.12.2026): Eine Dienstleistung an einen Unternehmer wird dort ausgeführt, wo der Empfänger sein Unternehmen betreibt (bei Leistung an eine Betriebsstätte: dort). Die Leistung ist in Österreich nicht steuerbar. Die Steuer schuldet der Kunde in seinem Land (Reverse Charge, Art 196 MwSt-RL). Als Unternehmer zählt auch eine nichtunternehmerische juristische Person mit UID (§ 3a Abs 5 Z 2). Nachweis der Unternehmereigenschaft: die gültige UID des Kunden (Stufe-2-Prüfung aus Abschnitt 1).\n\nPrüfe die Ausnahmen, bei denen der Leistungsort NICHT beim Kunden liegt, auch B2B:\n- Leistungen im Zusammenhang mit einem Grundstück (§ 3a Abs 9): dort, wo das Grundstück liegt (z. B. Bau-, Planungs- und Maklerleistungen, Beherbergung).\n- Personenbeförderung (§ 3a Abs 10): dort, wo befördert wird (nach Strecken aufgeteilt).\n- Eintrittsberechtigungen zu kulturellen, sportlichen, wissenschaftlichen, unterhaltenden Veranstaltungen, Messen und Ausstellungen samt Nebenleistungen (§ 3a Abs 11a): dort, wo die Veranstaltung stattfindet.\n- Restaurant- und Verpflegungsdienstleistungen (§ 3a Abs 11 lit d): dort, wo die Leistung tatsächlich erbracht wird.\n- Kurzfristige Vermietung von Beförderungsmitteln (§ 3a Abs 12 Z 1; höchstens 30 Tage, bei Wasserfahrzeugen 90 Tage): dort, wo das Fahrzeug übergeben wird.\nTrifft eine Ausnahme zu und liegt der Ort in Österreich, wird mit österreichischer USt fakturiert. Liegt er in einem anderen EU-Staat, kann dort eine Registrierung nötig sein (in vielen Staaten gilt auch dafür Reverse Charge). Rate in diesem Fall zur Steuerberatung und vermerke es als offenen Punkt.\n\nRechnung (§ 11 Abs 1a UStG; Frist § 11 Abs 1 Z 2):\n- keine österreichische USt ausweisen;\n- Hinweis auf die Steuerschuld des Leistungsempfängers, z. B. „Steuerschuldnerschaft des Leistungsempfängers / Reverse Charge“. Das Gesetz schreibt keinen Wortlaut vor; „Übergang der Steuerschuld“ ist ebenfalls üblich. Nach Art 226 Z 11a MwSt-RL muss der Vermerk „Steuerschuldnerschaft des Leistungsempfängers“ (oder sinngleich) lauten.\n- UID der Person und UID des Kunden;\n- die übrigen Pflichtangaben nach § 11 Abs 1 Z 3 UStG (Name und Anschrift beider, Menge/Art bzw. Umfang der Leistung, Leistungsdatum oder -zeitraum, Entgelt, Ausstellungsdatum, fortlaufende Nummer);\n- Ausstellung spätestens am 15. des Monats, der auf den Monat der Leistung folgt.\nRun_js kann eine Rechnungsvorlage mit Platzhaltern erzeugen.\n\nUngültige oder fehlende Kunden-UID: Behandle den Kunden vorsichtshalber als Nichtunternehmer. Dann gilt die B2C-Regel (Abschnitt 3; meist österreichische USt, bei elektronischen Leistungen Bestimmungsland). Fakturiere ohne USt erst, wenn eine gültige UID vorliegt; eine später berichtigte Rechnung ist möglich.\n\nMeldungen (Details im Schritt s2_meldungen): Die Leistung kommt in die Zusammenfassende Meldung (ZM, Art 21 Abs 3 UStG-BMR) für den Monat bzw. das Quartal, in dem sie erbracht wurde. In der UVA wird sie nach Verwaltungspraxis NICHT in Kz 000 erfasst, weil sie in Österreich nicht steuerbar ist (Ausfüllhilfe U30 prüfen; nicht aktuell bestätigt). Die Vorsteuer aus den dazugehörigen Eingangsrechnungen bleibt abziehbar (§ 12 Abs 3 Z 3 UStG; prüfen).\n\nKleinunternehmer: Der Leistungsort liegt genauso beim Kunden. Die ZM-Pflicht besteht auch, dafür ist eine UID nötig (Abschnitt 1). Details in Abschnitt 4.\n\nZeitplan: Rechnung bis 15. des Folgemonats; ZM bis Ende des Folgemonats bzw. des Monats nach dem Quartal.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_ig_lieferung",
+          "when": "Die Person verkauft auch Waren an Unternehmen in anderen EU-Staaten (Fallgruppe B)"
+        },
+        {
+          "to": "s2_einkauf_eu",
+          "when": "Keine Warenverkäufe in die EU, aber Wareneinkäufe oder Dienstleistungsbezüge aus anderen EU-Staaten (Fallgruppe C oder D)"
+        },
+        {
+          "to": "s2_meldungen",
+          "when": "Weder Warenverkäufe noch Einkäufe aus der EU, nur Dienstleistungen an EU-Unternehmen"
+        }
+      ]
+    },
+    "s2_ig_lieferung": {
+      "title": "Steuerfreie innergemeinschaftliche Lieferung prüfen und richtig fakturieren",
+      "instructions": "Eine Lieferung an ein Unternehmen in einem anderen EU-Staat ist steuerfrei (Art 6 Abs 1 iVm Art 7 Abs 1 UStG-BMR, RIS Fassung 18.12.2026), wenn ALLE fünf Voraussetzungen erfüllt sind:\n1. Die Ware wird von der Person, vom Kunden oder in deren Auftrag (Spedition, Post) in einen anderen EU-Staat befördert oder versendet; sie verlässt Österreich tatsächlich.\n2. Der Kunde ist ein Unternehmer, der für sein Unternehmen kauft (oder eine juristische Person mit UID).\n3. Der Erwerb ist im Bestimmungsland steuerbar (Erwerbsteuer).\n4. Der Kunde hat eine im Bestimmungsland erteilte UID angegeben (seit den Quick Fixes 2020 eine materielle Voraussetzung, also Stufe-2-Prüfung aus Abschnitt 1).\n5. Die Person hat die Lieferung korrekt in der Zusammenfassenden Meldung (ZM) gemeldet oder eine Unterlassung ausreichend begründet (Art 7 Abs 1 Z 5 UStG-BMR). Fehlt oder irrt die ZM, kann die Steuerfreiheit verloren gehen; daher ZM vollständig und rechtzeitig abgeben (s2_meldungen).\nIst eine Voraussetzung nicht erfüllt (z. B. ungültige UID, Ware bleibt in Österreich, Kunde ist Privatperson): mit österreichischer USt fakturieren (B2C-Fernverkauf siehe Abschnitt 3).\n\nRechnung (Art 11 UStG-BMR): Hinweis auf die Steuerfreiheit, z. B. „Steuerfreie innergemeinschaftliche Lieferung“, UID der Person und UID des Kunden, keine USt, alle Pflichtangaben nach § 11 UStG. Ausstellung spätestens am 15. des Monats, der auf die Lieferung folgt (Art 11 Abs 1 Z 1). Für Anzahlungen auf eine solche Lieferung braucht es keine Rechnung (Art 11 Abs 4).\n\nSonderfälle (bei Bedarf erklären und auf Steuerberatung verweisen):\n- Reihengeschäft mit mehreren Unternehmen und einer Warenbewegung: Nur eine Lieferung in der Kette ist die steuerfreie „bewegte“ Lieferung. Wer ist Lieferer, wer transportiert? Prüfen.\n- Dreiecksgeschäft (Art 25 UStG-BMR): Ist die Person mittlerer Unternehmer (kauft in Staat A, verkauft an Staat C, Ware geht direkt von A nach C), braucht ihre Rechnung einen ausdrücklichen Hinweis auf das „innergemeinschaftliche Dreiecksgeschäft“ und die UID des Empfängers (Art 25 Abs 4); die ZM enthält eigene Angaben (Art 25 Abs 6). Dann schuldet der Endkunde die Steuer (Art 25 Abs 5).\n- Konsignationslager im anderen Staat (Art 1a UStG-BMR, seit 2020): eigene ZM-Angaben, Fristen prüfen.\n- Verbringen eigener Ware in einen anderen Staat (z. B. eigenes Lager): gilt als fiktive ig Lieferung; meist Registrierung im Zielstaat nötig.\n- Neue Fahrzeuge an Privatpersonen: immer Sonderregel (Art 2 UStG-BMR); nicht hier behandeln.\n\nKleinunternehmer: Ob die ig Lieferung bei Kleinunternehmern überhaupt als solche gilt bzw. die Kleinunternehmerbefreiung vorgeht, wird in Abschnitt 4 behandelt.\n\nUVA: ig Lieferungen in Kz 000 (Gesamtbetrag) und zusätzlich in Kz 017 (steuerfreie ig Lieferungen). Die Kennzahlen stammen aus dem Formular U30 bis 2025 und sind nicht aus dem aktuellen Formular bestätigt: Prüfe sie vor der ersten Meldung per Websuche im aktuellen Formular U30 2026/2027 bzw. in der Ausfüllhilfe auf bmf.gv.at (formulare.bmf.gv.at) und korrigiere sie, wenn sie abweichen.\n\nZeitplan: Rechnung bis 15. des Folgemonats; ZM bis Ende des Folgemonats bzw. des Monats nach dem Quartal; Belegnachweis laufend (nächster Schritt).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_belegnachweis",
+          "when": "Immer, nachdem Voraussetzungen und Rechnung geklärt sind"
+        }
+      ]
+    },
+    "s2_belegnachweis": {
+      "title": "Beleg- und Buchnachweis für innergemeinschaftliche Lieferungen einrichten",
+      "instructions": "Die Steuerfreiheit muss nachgewiesen werden (Art 7 Abs 3 UStG-BMR). Die Einzelheiten regelt die Verordnung des BMF über den Nachweis der Beförderung oder Versendung und den Buchnachweis bei innergemeinschaftlichen Lieferungen (BGBl. Nr. 401/1996) sowie UStR 2000 Rz 4002 ff. Die folgenden Inhalte sind aus dem Wissensstand und nicht aktuell geprüft: Prüfe sie per Websuche auf findok.bmf.gv.at (UStR Rz 4002 ff, „Nachweis innergemeinschaftliche Lieferung“) und usp.gv.at.\n\nIn Österreich gibt es KEINE vorgeschriebene „Gelangensbestätigung“ wie in Deutschland. Nachweis je nach Fall:\n- Versendung (Spedition, Post, Paketdienst): Durchschrift der Rechnung plus Versendungsbeleg, z. B. CMR-Frachtbrief, Posteinlieferungsschein, Konnossement, Spediteursbescheinigung.\n- Beförderung durch die Person selbst oder Abholung durch den Kunden: Durchschrift der Rechnung, Lieferschein, eine vom Abnehmer oder seinem Beauftragten unterschriebene Empfangsbestätigung bzw. Erklärung, dass die Ware ins andere EU-Land befördert wird. Bei Abholung durch einen Beauftragten: Identität des Abholers (Ausweis) und Vollmacht festhalten. Abholfälle sind am riskantesten; rate zu sorgfältiger Dokumentation oder zur Versendung.\n\nEU-Vermutungsregel (Art 45a MwSt-DVO, seit 1.1.2020 direkt anwendbar, auch in Österreich): Die Beförderung in einen anderen EU-Staat wird vermutet, wenn die Person mindestens zwei einander nicht widersprechende Nachweise von zwei voneinander unabhängigen Parteien besitzt (z. B. CMR plus Versicherungspolizze oder Bankbeleg für die Transportzahlung) bzw. bei Abholung zusätzlich eine schriftliche Erklärung des Erwerbers bis zum 10. Tag des Folgemonats. Die Finanzverwaltung kann die Vermutung widerlegen. Daneben bleiben die nationalen Nachweise oben zulässig. Prüfe die österreichische Verwaltungsauffassung zum Verhältnis beider Regeln (UStR) per Websuche.\n\nBuchnachweis: In der Buchhaltung müssen Name, Anschrift und UID des Abnehmers, Menge und Bezeichnung der Ware, Tag der Lieferung, Entgelt und Bestimmungsort sowie die UID-Prüfung (Bestätigung aus Abschnitt 1) eindeutig und leicht nachprüfbar aufgezeichnet sein.\n\nAufbewahrung: 7 Jahre (§ 132 BAO), bei Grundstücksbezug länger; Bestätigungen der UID-Abfrage mit ablegen.\n\nPraxis: Lege einen Ablauf fest, z. B. „pro Lieferung: Rechnung, Lieferschein, CMR/Trackingnachweis, unterschriebene Empfangsbestätigung, UID-Bestätigung in einem Ordner; fehlende Belege monatlich nachfordern“.\n\nZeitplan: keine Behördenwartezeit; Belege laufend sammeln, spätestens vor der UVA des Monats (bei Abholung: Erwerbererklärung bis 10. des Folgemonats für die Vermutung nach Art 45a MwSt-DVO).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_einkauf_eu",
+          "when": "Die Person kauft auch Waren oder bezieht Dienstleistungen aus anderen EU-Staaten (Fallgruppe C oder D)"
+        },
+        {
+          "to": "s2_meldungen",
+          "when": "Keine Einkäufe aus anderen EU-Staaten"
+        }
+      ]
+    },
+    "s2_einkauf_eu": {
+      "title": "Einkauf aus der EU: innergemeinschaftlicher Erwerb und Reverse Charge als Empfänger",
+      "instructions": "Teil 1 – Waren aus anderen EU-Staaten (innergemeinschaftlicher Erwerb, Art 1 und Art 3 UStG-BMR):\n- Die Person gibt dem EU-Lieferanten ihre österreichische UID. Der Lieferant liefert dann steuerfrei; die Person versteuert den Erwerb in Österreich (Erwerbsteuer, Steuersatz wie im Inland, meist 20 %) und zieht dieselbe Steuer bei vollem Vorsteuerabzug gleichzeitig als Vorsteuer ab (§ 12 Abs 1 Z 3 UStG). Ergebnis: in der Regel keine Zahllast, aber Meldepflicht.\n- Die Steuerschuld entsteht mit Ausstellung der Rechnung, spätestens am 15. Tag des Monats, der auf den Erwerb folgt (Art 19 Abs 2 Z 1 UStG-BMR).\n- Hat der Lieferant fälschlich ausländische USt verrechnet: In Österreich gibt es dafür keinen Vorsteuerabzug. Korrekte Rechnung ohne USt anfordern oder die fremde USt über das Vorsteuererstattungsverfahren im anderen Staat (über FinanzOnline) zurückholen.\n- Halbunternehmer, also Kleinunternehmer und unecht befreite Unternehmer: Erwerbsschwelle 11.000 € (Art 1 Abs 4 Z 2 UStG-BMR). Darunter (im Vorjahr nicht und im laufenden Jahr noch nicht überschritten) kein ig Erwerb; der Lieferant verrechnet seine USt. Verzicht ist möglich und bindet für mindestens 2 Kalenderjahre (Art 1 Abs 5). ACHTUNG: Schon die Verwendung der UID gegenüber dem Lieferanten gilt als Verzicht. Neue Fahrzeuge und verbrauchsteuerpflichtige Waren unterliegen immer der Erwerbsteuer. Details für Kleinunternehmer in Abschnitt 4.\n- Verwendet die Person eine österreichische UID, die Ware geht aber in einen anderen Staat, droht doppelte Erwerbsbesteuerung (Art 3 Abs 8 UStG-BMR). Hinweis geben, wenn die Ware nicht nach Österreich kommt.\n- UVA (Formular U30): Kz 070 Gesamtbetrag der ig Erwerbe, davon steuerfrei Kz 071, zu versteuern mit 20 % Kz 072, 10 % Kz 073, 13 % Kz 008; Vorsteuer aus ig Erwerb Kz 065; Erwerbe im Dreiecksgeschäft (Art 25 Abs 2) gesondert. Die Kennzahlen stammen aus dem Formular U30 bis 2025 und sind nicht aus dem aktuellen Formular bestätigt: Prüfe sie vor der ersten Meldung per Websuche im aktuellen Formular U30 2026/2027 bzw. in der Ausfüllhilfe auf bmf.gv.at (formulare.bmf.gv.at) und korrigiere sie, wenn sie abweichen.\n\nTeil 2 – Dienstleistungen von EU-Unternehmen (Reverse Charge als Empfänger, § 19 Abs 1 zweiter Satz UStG):\n- Hat der Leistende weder Sitz noch Betriebsstätte in Österreich und ist die Person Unternehmer (§ 3a Abs 5), schuldet die Person die österreichische USt (meist 20 %). Bei vollem Vorsteuerabzug zieht sie sie gleichzeitig als Vorsteuer ab. Typische Fälle: Google Ads, Meta Ads (Irland), Software-Abos, Cloud, Freelancer aus der EU. Die Person gibt dem Anbieter dafür ihre UID an (im Kundenkonto hinterlegen), sonst verrechnet dieser oft ausländische USt.\n- Die Steuerschuld entsteht mit Ablauf des Kalendermonats, in dem die Leistung erbracht wurde (§ 19 Abs 2 Z 1 lit b UStG), unabhängig vom Rechnungseingang. Ob sich der Zeitpunkt bei späterer Rechnung verschiebt, prüfe in den UStR (nicht abschließend verifiziert).\n- UVA: Steuerschuld nach § 19 Abs 1 zweiter Satz in Kz 057, dazugehörige Vorsteuer in Kz 066. Die Kennzahlen stammen aus dem Formular U30 bis 2025 und sind nicht aus dem aktuellen Formular bestätigt: Prüfe sie vor der ersten Meldung per Websuche im aktuellen Formular U30 2026/2027 bzw. in der Ausfüllhilfe auf bmf.gv.at (formulare.bmf.gv.at) und korrigiere sie, wenn sie abweichen.\n- Kleinunternehmer: Steuerschuld trotz Kleinunternehmerbefreiung, KEIN Vorsteuerabzug, also echte Kosten von 20 %. Dafür sind eine UVA bzw. eine Jahreserklärung nötig. Details in Abschnitt 4.\n- Bezüge sind beim Empfänger NICHT in die ZM aufzunehmen (die ZM meldet nur der Leistende).\n\nFrage, welche EU-Anbieter die Person nutzt, und erstelle mit ihr eine Liste (Anbieter, Land, UID im Konto hinterlegt ja/nein, typische Monatsbeträge). Mit run_js kann eine Beispiel-UVA für einen Monat berechnet werden.\n\nZeitplan: Erwerbsteuer und Reverse-Charge-Steuer in der UVA des Entstehungsmonats; UVA bis 15. des zweitfolgenden Monats.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 8,
+      "next": [
+        {
+          "to": "s2_meldungen",
+          "when": "Immer, nachdem Erwerbe und bezogene Dienstleistungen geklärt sind"
+        }
+      ]
+    },
+    "s2_meldungen": {
+      "title": "Laufende Meldungen einrichten: Zusammenfassende Meldung und UVA",
+      "instructions": "Zusammenfassende Meldung (ZM, Formular U13; Art 21 Abs 3 bis 10 UStG-BMR, RIS Fassung 18.12.2026). Nur nötig bei Fallgruppe (A) oder (B):\n- Inhalt: steuerfreie ig Lieferungen (UID des Abnehmers und Summe der Bemessungsgrundlagen je Abnehmer), B2B-Dienstleistungen nach § 3a Abs 6 in andere EU-Staaten (UID des Empfängers und Summe), Verbringen in Konsignationslager, Angaben zu Dreiecksgeschäften.\n- Meldezeitraum: Kalendermonat. Wer die UVA vierteljährlich abgibt, meldet vierteljährlich. Vierteljährlich ist der Voranmeldungszeitraum, wenn der Vorjahresumsatz 100.000 € nicht überstiegen hat (§ 21 Abs 2 UStG); freiwillig monatlich ist möglich. Den eigenen Zeitraum aus Abschnitt 0 übernehmen.\n- Frist: bis Ende des Monats, der auf den Meldezeitraum folgt (also früher als die UVA!). Beispiel: Lieferung im März, monatlich → ZM bis 30. April; vierteljährlich (Q1) → bis 30. April.\n- Zuordnung: Die Umsätze gehören in den Zeitraum, in dem die Rechnung ausgestellt wurde, spätestens in den Zeitraum, in dem der Monat nach der Lieferung endet (Art 21 Abs 7).\n- Abgabe: elektronisch über FinanzOnline (Eingaben → Erklärungen → U13). Papier nur, wenn elektronisch technisch unzumutbar (Art 21 Abs 10).\n- Berichtigung: Fehler innerhalb eines Monats nach Erkennen berichtigen (Art 21 Abs 8).\n- Verspätung: Verspätungszuschlag bis 1 % der Summe der gemeldeten Bemessungsgrundlagen, höchstens 2.200 € (Art 21 Abs 9 iVm § 135 BAO). Die Steuerfreiheit der ig Lieferung hängt zusätzlich an der korrekten ZM (Art 7 Abs 1 Z 5).\n- Keine Umsätze im Zeitraum: Ob eine Leermeldung nötig ist, per Websuche auf bmf.gv.at prüfen (nach bisherigem Wissensstand keine Nullmeldung erforderlich; nicht verifiziert).\n\nUmsatzsteuervoranmeldung (UVA, Formular U30, § 21 Abs 1 UStG): Frist bis 15. des zweitfolgenden Monats (Mai → 15. Juli), gleichzeitig Zahlung. Zusammenstellung der EU-Kennzahlen aus den vorigen Schritten:\n- Dienstleistungen an EU-Unternehmen (A): nicht in Kz 000 (nicht steuerbar), nur in der ZM.\n- ig Lieferungen (B): Kz 000 und Kz 017.\n- ig Erwerbe (C): Kz 070 bzw. 071/072/073/008, Vorsteuer Kz 065.\n- bezogene EU-Dienstleistungen (D): Kz 057, Vorsteuer Kz 066.\nDie Kennzahlen stammen aus dem Formular U30 bis 2025 und sind nicht aus dem aktuellen Formular bestätigt: Prüfe sie vor der ersten Meldung per Websuche im aktuellen Formular U30 2026/2027 bzw. in der Ausfüllhilfe auf bmf.gv.at (formulare.bmf.gv.at) und korrigiere sie, wenn sie abweichen.\n- Kleinunternehmer: Sonderregeln zur UVA-Pflicht (Abschnitt 4; Befreiung nach § 21 Abs 6 UStG nur, wenn keine Steuer geschuldet wird).\n\nErkläre den Monatsrhythmus an einem Beispiel und lass run_js für das laufende Jahr 2026 und für 2027 die ZM- und UVA-Termine je Monat bzw. Quartal berechnen. Fällt ein Termin auf ein Wochenende oder einen Feiertag, verschiebt er sich auf den nächsten Werktag (§ 108 Abs 3 BAO).\n\nZeitplan: ZM laufend bis Ende des Folgemonats bzw. Monats nach dem Quartal; UVA bis 15. des zweitfolgenden Monats; erste Meldung für den Monat bzw. das Quartal des ersten EU-Umsatzes. Bei Verzögerung: rechtzeitig abgeben und danach berichtigen, statt die Frist zu versäumen.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_intrastat",
+          "when": "Die Person liefert Waren in andere EU-Staaten oder bezieht Waren aus anderen EU-Staaten (Fallgruppe B oder C)"
+        },
+        {
+          "to": "s3_start",
+          "when": "Keine Warenbewegungen über die Grenze, nur Dienstleistungen"
+        }
+      ]
+    },
+    "s2_intrastat": {
+      "title": "Intrastat-Meldepflicht (Statistik Austria) prüfen",
+      "instructions": "Intrastat ist eine statistische Meldung an Statistik Austria (nicht an das Finanzamt) über Warenbewegungen innerhalb der EU. Dienstleistungen sind nicht betroffen.\n\nSchwellen (Assimilationsschwellen) laut statistik.at/intrastat (Seite aktualisiert 27.11.2026), ab Berichtsjahr 2026, getrennt je Richtung:\n- Versendungen (Warenausgang in andere EU-Staaten): 1.200.000 € pro Jahr;\n- Eingänge (Warenbezug aus anderen EU-Staaten): 5.000.000 € pro Jahr.\nDie Werte im Sketch (ca. 1,1 bzw. 1,0 Mio. €) sind überholt. Für 2027 nennt die Seite noch keine eigenen Werte: prüfe per Websuche bzw. auf statistik.at, ob sich die Schwellen für das Berichtsjahr 2027 ändern.\n\nPflicht: Meldepflichtig ist, wer die Schwelle im Vorjahr überschritten hat (dann das ganze Jahr), oder ab dem Monat, in dem sie im laufenden Jahr überschritten wird. Mit run_js die Jahreswerte aus der Angabe der Person hochrechnen und mit den Schwellen vergleichen. Für die meisten Einzelunternehmen liegt das weit darunter. Dann kurz vermerken, dass keine Meldepflicht besteht, und den Wert im Auge behalten (mindestens jährlich prüfen).\n\nWenn meldepflichtig:\n- monatliche Meldung je Richtung über RTIC (Reporting Tool Intra Collect) im Portal von Statistik Austria;\n- Frist: 10. Arbeitstag des Folgemonats (gesetzlicher Abgabetermin laut statistik.at);\n- Daten (laut INTRASTAT-Leitlinien auf statistik.at, nicht im Detail geprüft): 8-stellige KN-Warennummer, Partnerland, Art des Geschäfts, Rechnungsbetrag bzw. statistischer Wert, Eigenmasse bzw. besondere Maßeinheit, bei Versendungen Ursprungsland und UID des Partners. Prüfe das in den aktuellen Leitlinien;\n- Strafen bei Verstößen: auf statistik.at bzw. im Handelsstatistischen Gesetz (RIS) prüfen; auf der Intrastat-Seite nicht genannt.\n- Viele Buchhaltungs- oder ERP-Programme und Spediteure erstellen die Meldung; Statistik Austria bietet Support.\n\nZeitplan: Wenn meldepflichtig, monatlich bis zum 10. Arbeitstag des Folgemonats, beginnend mit dem Monat der Schwellenüberschreitung. Eine Registrierung bzw. Zugang zum Portal vorab einrichten; Dauer laut Statistik Austria prüfen (Schätzung: wenige Tage).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer, nachdem die Intrastat-Pflicht geklärt ist (weiter mit B2C/OSS)"
+        }
+      ]
+    },
+    "s3_start": {
+      "title": "B2C-Geschäfte mit Privatkund:innen in anderen EU-Ländern erfassen",
+      "instructions": "Kläre, ob die Person an Privatpersonen bzw. Nichtunternehmer (B2C, Kund:in ohne gültige UID) in ANDEREN EU-Mitgliedstaaten verkauft oder das plant. Frage konkret ab und halte fest: (1) Warenverkäufe, bei denen die Ware von Österreich (durch die Person oder in ihrem Auftrag, z. B. Post/Paketdienst) in ein anderes EU-Land zu einer Privatperson gelangt = innergemeinschaftlicher Fernverkauf (Art 3 Abs 3 UStG-Binnenmarktregelung). Abholung durch die Kundin/den Kunden in Österreich ist KEIN Fernverkauf (österreichische USt). (2) Telekommunikations-, Rundfunk- und elektronisch erbrachte Dienstleistungen (TBE, z. B. Downloads, E-Books, Software/Apps, automatisierte Online-Kurse, Streaming, Webhosting, Abos auf Online-Inhalte). (3) Andere Dienstleistungen an Privatpersonen im EU-Ausland (Beratung, Coaching, Design, Handwerk, Veranstaltungen, Leistungen an Grundstücken usw.). (4) Verkaufsweg: eigener Webshop, Marktplatz/Plattform (Amazon, Etsy, eBay, App-Stores), Lager im Ausland (z. B. Amazon FBA/Pan-EU). (5) Erwartetes und bisheriges Volumen dieser EU-B2C-Umsätze (netto) im Vorjahr und im laufenden Jahr, Länder. (6) Ob die Person Kleinunternehmerin ist (aus s0 übernehmen). Fehlen Angaben, gehe von 'Webshop, Waren an Privatkund:innen in DE/IT, unter 10.000 € pro Jahr, kein Auslandslager' aus und halte die Annahme fest. Wichtig: Wer eine UID-Nummer der Kundin/des Kunden hat und gültig geprüft hat (Abschnitt 1), ist B2B und gehört NICHT in diesen Abschnitt. Hier entstehen keine Wartezeiten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_einordnung",
+          "when": "Es gibt (geplante) B2C-Verkäufe oder -Leistungen an Privatpersonen in anderen EU-Ländern"
+        },
+        {
+          "to": "s4_start",
+          "when": "Keine B2C-Umsätze in andere EU-Länder (nur B2B oder nur Einkauf) – Abschnitt überspringen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_einordnung": {
+      "title": "Leistungsort je B2C-Umsatzart bestimmen",
+      "instructions": "Ordne jeden B2C-Umsatz einer Gruppe zu und erkläre der Person kurz die Folge: (A) Innergemeinschaftliche Fernverkäufe von Waren (Art 3 Abs 3 UStG-BMR) und (B) TBE-Leistungen (§ 3a Abs 13 UStG; elektronisch erbracht heißt: über das Internet automatisiert mit minimaler menschlicher Beteiligung, Art 7 und Anhang I MwSt-DVO 282/2011 – z. B. Download, App, vorgefertigter Online-Kurs; eine Live-Beratung per Video oder individuell erstellte Leistung per E-Mail ist KEINE elektronische Dienstleistung): Beide teilen sich die EU-weite 10.000-€-Schwelle; darunter österreichische USt, darüber USt des Landes der Kundin/des Kunden über den One-Stop-Shop (OSS). (C) Sonstige B2C-Dienstleistungen: Grundregel § 3a Abs 7 UStG – Leistungsort am Sitz der leistenden Unternehmerin, also österreichische USt, egal wo die Kundin wohnt; KEINE 10.000-€-Schwelle, kein OSS. Ausnahmen mit Leistungsort im anderen Land prüfst du im nächsten Schritt. (D) Waren aus einem Lager im EU-Ausland (Amazon FBA/Pan-EU) oder Lieferungen mit Montage beim Kunden im Ausland: KEIN Fernverkauf aus Österreich – meist ist eine lokale USt-Registrierung im Lagerland nötig, das Verbringen der Ware ins Lager ist ein innergemeinschaftliches Verbringen (Abschnitt 2); weise ausdrücklich darauf hin und empfiehl Steuerberatung im Lagerland. Verbrauchsteuerpflichtige Waren (Alkohol, Tabak) und neue Fahrzeuge sind Sonderfälle (keine Fernverkaufsregel bzw. Erwerbsbesteuerung beim Kunden) – dann Steuerberatung empfehlen. Fernverkauf von Waren mit Montage oder gebrauchte Waren mit Differenzbesteuerung (§ 24 UStG): auf Steuerberatung verweisen. Halte das Ergebnis als Liste fest (Gruppe, Länder, Volumen). Hier entstehen keine Wartezeiten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_sonstige_dl",
+          "when": "Es gibt sonstige B2C-Dienstleistungen (Gruppe C) im EU-Ausland"
+        },
+        {
+          "to": "s3_schwelle",
+          "when": "Nur Fernverkäufe von Waren und/oder TBE-Leistungen (Gruppen A/B)"
+        },
+        {
+          "to": "s4_start",
+          "when": "Es bleiben nur Fälle mit österreichischer USt oder nur Auslandslager-Fälle, die lokal geregelt werden müssen (Hinweis festgehalten)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_sonstige_dl": {
+      "title": "Sonstige B2C-Dienstleistungen: Ausnahmen vom Leistungsort Österreich",
+      "instructions": "Prüfe für jede sonstige Dienstleistung an Privatpersonen im EU-Ausland, ob eine Ausnahme von der Grundregel (§ 3a Abs 7 UStG, Ort Österreich) greift; dann gilt die USt des anderen Landes ab dem ersten Euro (keine 10.000-€-Schwelle): Leistungen im Zusammenhang mit einem Grundstück im Ausland (§ 3a Abs 9: z. B. Handwerk, Architektur, Vermittlung, Ferienwohnung) → Lageort; Personenbeförderung → anteilig nach Strecke; kulturelle, künstlerische, sportliche, wissenschaftliche, unterrichtende, unterhaltende Tätigkeiten und Veranstaltungen samt Eintrittsberechtigungen (§ 3a Abs 11 lit a UStG) → Ort der tatsächlichen Durchführung; Restaurant- und Verpflegungsleistungen → Ort der Erbringung; kurzfristige Vermietung von Beförderungsmitteln (bis 30 Tage) → Ort der Übergabe, langfristige an Private → Wohnsitz der Kundin; Arbeiten an beweglichen Gegenständen und Begutachtungen → Ort der Ausführung; Vermittlungsleistungen → Ort des vermittelten Umsatzes. NEU seit 1.1.2025 (Richtlinie (EU) 2022/542, in Österreich mit dem Abgabenänderungsgesetz 2023 umgesetzt – mit web_search auf ris.bka.gv.at/findok.bmf.gv.at bestätigen): Werden solche Veranstaltungen/Leistungen virtuell (Livestream, Online-Teilnahme) an Privatpersonen erbracht, liegt der Leistungsort am Wohnsitz der Kundin/des Kunden. Ob ein reiner Livestream-Kurs stattdessen als TBE gilt, hängt vom Ausmaß menschlicher Beteiligung ab – im Zweifel als Annahme festhalten. Abwicklung: Seit 1.7.2021 können EU-ansässige Unternehmer ALLE B2C-Dienstleistungen, die in einem EU-Land steuerbar sind, in dem sie nicht ansässig sind, über den EU-OSS erklären (Unionsregelung, Europäische Kommission 'Register OSS', vat-one-stop-shop.ec.europa.eu); eine Registrierung im anderen Land ist dafür nicht nötig. Achtung: Für diese Leistungen gilt KEINE Kleinunternehmerbefreiung im Ausland, außer die Person nutzt dort die EU-Kleinunternehmerregelung (Abschnitt 4). Bei Grundstücksleistungen an Unternehmer kann im Ausland Reverse Charge gelten (nicht hier). Halte fest: welche Leistungen im Ausland steuerpflichtig sind und ob dadurch eine OSS-Registrierung nötig wird.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_schwelle",
+          "when": "Es gibt zusätzlich Fernverkäufe von Waren oder TBE-Leistungen (Gruppen A/B)"
+        },
+        {
+          "to": "s3_oss_registrierung",
+          "when": "Nur sonstige Dienstleistungen, mindestens eine davon mit Leistungsort im EU-Ausland (OSS nötig)"
+        },
+        {
+          "to": "s4_start",
+          "when": "Alle sonstigen Dienstleistungen bleiben in Österreich steuerbar (Grundregel) – kein OSS nötig"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_schwelle": {
+      "title": "10.000-€-Schwelle berechnen und Option prüfen",
+      "instructions": "Berechne mit run_js die Summe der Netto-Entgelte (ohne USt) aus innergemeinschaftlichen Fernverkäufen von Waren PLUS TBE-Leistungen an Privatpersonen in ALLEN anderen EU-Ländern zusammen (Inlandsumsätze in Österreich und B2B zählen nicht mit), getrennt für das Vorjahr und das laufende Kalenderjahr (Art 3 Abs 5 UStG-BMR bzw. § 3a Abs 5 Z 3 UStG; Voraussetzung: Sitz/Betriebsstätten nur in Österreich). Regel: Wurden die 10.000 € im Vorjahr überschritten ODER werden sie im laufenden Jahr überschritten, gilt die USt des Bestimmungslandes – im laufenden Jahr ab genau dem Umsatz, mit dem die Schwelle überschritten wird (dieser Umsatz selbst bereits im Bestimmungsland). Andernfalls bleibt es bei österreichischer USt (bzw. Kleinunternehmerbefreiung). Kein Wahlrecht nach Ländern: die Schwelle ist EU-weit. Option: Man kann auf die Schwelle verzichten und von Anfang an im Bestimmungsland versteuern (z. B. weil der dortige Steuersatz niedriger ist oder um bei steigenden Umsätzen nicht mitten im Jahr umstellen zu müssen); der Verzicht bindet für mindestens 2 Kalenderjahre – Bindungsdauer und Form der Erklärung (in der Praxis durch Registrierung/Erklärung im OSS) mit web_search auf usp.gv.at bzw. findok.bmf.gv.at (UStR 2000, Abschnitt Versandhandel/Fernverkauf) bestätigen. Kleinunternehmer (§ 6 Abs 1 Z 27 UStG): Unter der Schwelle sind die Fernverkäufe in Österreich steuerbar und damit befreit. Über der Schwelle sind sie im Ausland steuerpflichtig – die österreichische Befreiung gilt dort NICHT; die Person muss dann über den OSS die ausländische USt abführen (die EU-Kommission bestätigt, dass Kleinunternehmer die Unionsregelung nutzen dürfen, ohne auf die Befreiung zu verzichten; nötig ist eine UID) oder die EU-Kleinunternehmerregelung im Zielland nutzen (Details Abschnitt 4). Ob ausländische Umsätze in die österreichische 55.000-€-Kleinunternehmergrenze einrechnen, klärt Abschnitt 4. Warte- und Überwachungspunkt für den Zeitplan: Die Person muss die Summe laufend (z. B. monatlich) überwachen; die Schwelle kann mitten im Jahr reißen.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_unter_schwelle",
+          "when": "Vorjahr und laufendes Jahr jeweils unter 10.000 € und die Person will nicht optieren"
+        },
+        {
+          "to": "s3_oss_registrierung",
+          "when": "Schwelle im Vorjahr oder laufenden Jahr überschritten, Überschreiten absehbar, oder die Person will auf die Schwelle verzichten"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_unter_schwelle": {
+      "title": "Unter der Schwelle: österreichische USt und Überwachung",
+      "instructions": "Erkläre: Solange die EU-weiten B2C-Fernverkäufe und TBE-Leistungen unter 10.000 € netto bleiben (Vorjahr und laufendes Jahr), wird mit österreichischer USt verrechnet (20 % bzw. ermäßigte Sätze nach § 10 UStG) und alles in der normalen UVA/Jahreserklärung erklärt; Kleinunternehmer:innen bleiben befreit (Hinweis 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung' auf Rechnungen). Richte mit der Person ein: (1) Monatliche Kontrolle der Summe (Tabelle oder Shop-Auswertung nach Land); sobald absehbar ist, dass 10.000 € überschritten werden, VOR dem überschreitenden Verkauf zur OSS-Registrierung zurückkehren, denn die Registrierung muss spätestens bis zum 10. Tag des Monats nach dem ersten OSS-pflichtigen Umsatz erfolgen. (2) Bei TBE-Leistungen auch unter der Schwelle den Wohnsitz der Kund:innen dokumentieren, um das Überschreiten später nachweisen bzw. abgrenzen zu können. (3) Belegnachweis, dass die Ware ins Ausland gelangt ist, ist unter der Schwelle nicht zwingend, aber für spätere Abgrenzung sinnvoll (Versandbeleg). Keine Wartezeit; laufende Fristen bleiben die der UVA (15. des zweitfolgenden Monats, § 21 UStG).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_digital_nachweis",
+          "when": "Die Person erbringt TBE-Leistungen (digitale Produkte)"
+        },
+        {
+          "to": "s3_marktplatz",
+          "when": "Keine TBE-Leistungen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_oss_registrierung": {
+      "title": "Registrierung für den EU-OSS (Unionsregelung) in FinanzOnline",
+      "instructions": "Voraussetzung: österreichische UID-Nummer (sonst zuerst Abschnitt 1, Antrag U15; Kleinunternehmer brauchen ebenfalls eine UID). Ablauf: In FinanzOnline (über usp.gv.at mit ID Austria) die Registrierung für den One-Stop-Shop 'EU-Regelung'/'Unionsregelung' (§ 25a UStG bzw. Art 25a UStG-BMR) elektronisch beantragen – den genauen Menüpfad mit web_search auf bmf.gv.at bzw. usp.gv.at ('One-Stop-Shop Registrierung FinanzOnline') prüfen; angegeben werden u. a. UID, Kontaktdaten, Bankverbindung, Webseiten/Shop-URLs, Beginn der Teilnahme. Zuständig ist in Österreich das Finanzamt Österreich (mit web_search bestätigen). Wirksamkeit (Art 57d MwSt-DVO 282/2011, bestätigt durch die EU-Kommission auf vat-one-stop-shop.ec.europa.eu 'Register OSS'): Normalfall ab dem ersten Tag des Kalenderquartals, das auf die Anzeige folgt (Beispiel: Anzeige am 15. Februar → Beginn 1. April). Ausnahme: Wurde der erste OSS-Umsatz schon vorher ausgeführt, gilt die Registrierung ab diesem ersten Umsatz, wenn sie spätestens bis zum 10. Tag des Folgemonats angezeigt wird (z. B. Schwelle reißt am 20. März → Anzeige bis 10. April). Wird diese Frist versäumt, muss sich die Person bis zum Wirksamwerden in JEDEM betroffenen Land direkt für die USt registrieren – deshalb die Frist im Zeitplan rot markieren. Wartezeit: Bestätigung meist binnen weniger Tage in der Databox (SCHÄTZUNG, keine offizielle Frist); verkaufen darf die Person sofort weiter – die Registrierung wirkt rückwirkend ab dem ersten Umsatz, die Rechnungen sind ab diesem Umsatz mit dem Steuersatz des Bestimmungslandes zu stellen. Verzögert sich die Bestätigung über 2 Wochen, beim Finanzamt Österreich nachfragen und den fristgerechten Antrag (Screenshot/Protokoll) aufbewahren. Abmeldung: spätestens 15 Tage vor Quartalsende für das Folgequartal (mit web_search bestätigen); Ausschluss bei 2 Jahren ohne OSS-Umsätze oder wiederholten Verstößen (Erinnerungen für 3 aufeinanderfolgende Zeiträume ohne Abgabe/Zahlung binnen 10 Tagen), danach 2 Jahre Sperre (Quarantäne). Halte für den Zeitplan fest: Datum des ersten OSS-Umsatzes, späteste Registrierungsfrist, Antragsdatum, erwartete Bestätigung (Schätzung), erstes OSS-Quartal.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_oss_erklaerung",
+          "when": "Registrierung ist beantragt oder der Termin dafür ist fixiert"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_oss_erklaerung": {
+      "title": "Quartalsweise OSS-Erklärung, Zahlung, Korrekturen, Aufzeichnungen",
+      "instructions": "Erkläre die laufenden Pflichten (Quelle: EU-Kommission 'Declare and pay OSS', vat-one-stop-shop.ec.europa.eu; österreichische Details mit web_search auf bmf.gv.at prüfen): (1) Erklärung je Kalenderquartal elektronisch über FinanzOnline bis zum Ende des Folgemonats: Q1 bis 30. April, Q2 bis 31. Juli, Q3 bis 31. Oktober, Q4 bis 31. Jänner. Fällt das Fristende auf ein Wochenende/Feiertag, verschiebt es sich NICHT. Abgabe erst nach Quartalsende möglich. Inhalt: je Bestimmungsland und Steuersatz die Netto-Bemessungsgrundlage und die Steuer, in Euro. (2) Nullmeldung: Gab es im Quartal keine OSS-Umsätze und keine Korrekturen, ist trotzdem eine Erklärung mit 0 abzugeben. (3) Zahlung: gesamte Steuer an Österreich als Mitgliedstaat der Identifizierung, spätestens bis zum Abgabetermin (eingelangt am Konto), mit der eindeutigen Referenznummer (Ländercode, UID, Erklärungszeitraum); Bankverbindung und Verwendungszweck mit web_search auf bmf.gv.at prüfen. Die OSS-Zahlung läuft getrennt vom normalen Abgabenkonto – nicht mit der UVA-Zahlung vermischen. Bei Säumnis erinnern Österreich bzw. danach die Verbrauchsländer; deren Säumnisfolgen (Zinsen, Strafen) richten sich nach deren Recht. (4) Korrekturen: Nach Abgabe werden Fehler in einer SPÄTEREN OSS-Erklärung innerhalb von 3 Jahren ab dem ursprünglichen Abgabetermin korrigiert (nicht durch Änderung der alten Erklärung); Mehrbeträge an Österreich zahlen, Überzahlungen erstattet das Verbrauchsland. (5) OSS-Umsätze gehören NICHT in die österreichische UVA (die österreichischen Umsätze laufen dort normal weiter). (6) Vorsteuern aus anderen EU-Ländern können nicht über OSS abgezogen werden – dafür das Vorsteuererstattungsverfahren über FinanzOnline (Frist 30. September des Folgejahres). (7) Aufzeichnungen: 10 Jahre ab Ende des Jahres des Umsatzes, so detailliert, dass jedes Verbrauchsland die Richtigkeit prüfen kann (Art 63c MwSt-DVO: Land, Datum, Bemessungsgrundlage, Steuersatz, Zahlungen, Belege über Versand bzw. Wohnsitz), elektronisch auf Anfrage vorzulegen. (8) Ausblick ViDA: Ab 1.7.2028 wird der OSS erweitert (u. a. Einzelregistrierung); mit web_search prüfen, ob für die Person schon etwas gilt. Halte für den Zeitplan fest: alle OSS-Abgabe- und Zahlungstermine ab dem ersten OSS-Quartal, plus die laufenden UVA-Termine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_steuersaetze_rechnung",
+          "when": "Pflichten erklärt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_steuersaetze_rechnung": {
+      "title": "Steuersätze je Bestimmungsland und Rechnungen",
+      "instructions": "Ermittle mit der Person für jedes Bestimmungsland den richtigen Steuersatz pro Produkt: offizielle Quelle ist die EU-Datenbank TEDB (Taxes in Europe Database, ec.europa.eu/taxation_customs/tedb) sowie die Seiten der jeweiligen Steuerverwaltung; ermäßigte Sätze unterscheiden sich stark (z. B. Bücher/E-Books, Lebensmittel, Kinderkleidung) – Satz je Produktkategorie und Land in einer Tabelle festhalten und vor 2027 nach Änderungen suchen. Webshop: Preise und Steuersatz nach Lieferland einstellen (Shop-Systeme wie Shopify, WooCommerce haben OSS-Einstellungen); Bruttopreise entweder je Land anpassen oder einheitlich halten (dann sinkt/steigt die Marge). Rechnungen: Für OSS-Umsätze gelten die Rechnungsvorschriften Österreichs als Mitgliedstaat der Identifizierung (Art 219a MwStSystRL); eine Rechnungspflicht gegenüber Privatpersonen besteht bei OSS-Umsätzen grundsätzlich nicht (mit web_search auf findok.bmf.gv.at bestätigen) – stellt die Person eine aus, dann nach § 11 UStG mit dem Steuersatz und Steuerbetrag des Bestimmungslandes (bis 400 € brutto Kleinbetragsrechnung zulässig). Keine österreichische USt ausweisen – sonst schuldet die Person sie zusätzlich (§ 11 Abs 12 UStG). Belegerteilungs- und Registrierkassenpflicht (§ 132a BAO, ab 15.000 € Jahresumsatz und 7.500 € Barumsätze) für Barzahlungen bleibt davon unberührt. Belegnachweis bei Waren: Versandbeleg/Tracking aufbewahren, das zeigt, dass die Ware ins Bestimmungsland gelangt ist. Keine Wartezeit.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_digital_nachweis",
+          "when": "Die Person erbringt TBE-Leistungen"
+        },
+        {
+          "to": "s3_marktplatz",
+          "when": "Keine TBE-Leistungen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_digital_nachweis": {
+      "title": "Digitale Leistungen: Wohnsitz der Kund:innen nachweisen",
+      "instructions": "Für TBE-Leistungen (elektronische Dienstleistungen, Telekommunikation, Rundfunk) an Privatpersonen ist der Ort der Wohnsitz bzw. gewöhnliche Aufenthalt der Kundin/des Kunden (sobald die 10.000-€-Schwelle überschritten ist oder optiert wurde). Nachweis (Art 24a, 24b und 24f MwSt-DVO 282/2011): grundsätzlich zwei einander nicht widersprechende Beweismittel, z. B. Rechnungsadresse, IP-Adresse des verwendeten Geräts, Bankverbindung bzw. Land der Bank, Ländercode der SIM-Karte, Ort des Festnetzanschlusses, sonstige wirtschaftlich relevante Informationen. Vereinfachung: Übersteigen die TBE-Leistungen der Person EU-weit insgesamt nicht 100.000 € pro Jahr (Vorjahr und laufendes Jahr), genügt EIN Beweismittel eines Dritten (z. B. Bank oder Zahlungsdienstleister) – mit web_search auf eur-lex.europa.eu bzw. findok.bmf.gv.at bestätigen. Vermutungen: bei WLAN-Hotspot/Internetcafé der Ort des Hotspots; bei Mobilfunk das Land der SIM-Karte. Praktisch: Shop/Zahlungsanbieter so einstellen, dass Land der Rechnungsadresse und IP-Land bzw. Kartenland gespeichert werden; bei Widerspruch nachfragen oder den Kauf nicht abschließen. Plattformfall: Werden Apps oder digitale Inhalte über einen App-Store oder eine Plattform verkauft, die Abrechnung, Bedingungen und Auslieferung steuert, gilt die Plattform als Leistungserbringerin an die Endkund:innen (Art 9a MwSt-DVO); die Person leistet dann B2B an die Plattform (meist Reverse Charge oder Plattform-Sitz beachten) und hat insoweit keine OSS-Pflicht. Aufzeichnungen 10 Jahre. Keine Wartezeit.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_marktplatz",
+          "when": "Nachweisverfahren festgelegt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_marktplatz": {
+      "title": "Marktplätze, Plattformen und Abschluss des B2C-Teils",
+      "instructions": "Prüfe den Verkaufsweg: (1) Fiktive Lieferer-Regel für Marktplätze (Art 14a MwStSystRL, § 3 Abs 3a UStG): Die Plattform gilt nur dann als Verkäuferin gegenüber der Privatkundin, wenn Waren aus Drittländern in Sendungen bis 150 € eingeführt werden oder ein NICHT in der EU ansässiger Händler innerhalb der EU liefert. Für eine in Österreich ansässige Einzelunternehmerin, die aus Österreich verkauft, gilt die Regel NICHT – sie bleibt selbst Lieferantin und muss Schwelle, OSS und Steuersätze selbst beachten, auch wenn sie über Amazon, Etsy oder eBay verkauft. Die Plattformen haben aber Aufzeichnungspflichten und melden ab 2024 Verkäufer-Daten an die Finanzverwaltung (DAC7/Digitale Plattformen-Meldepflichtgesetz; mit web_search bestätigen) – die Person sollte ihre Daten dort korrekt hinterlegen. (2) Lager im EU-Ausland (Amazon FBA/Pan-EU, CEE-Programm): Verkäufe aus dem ausländischen Lager sind dort Inlandslieferungen, kein Fernverkauf; nötig ist eine lokale USt-Registrierung in jedem Lagerland plus Meldung des innergemeinschaftlichen Verbringens (Abschnitt 2). Diese Registrierung kann je nach Land mehrere Wochen bis Monate dauern (SCHÄTZUNG) – Lager erst nach Registrierung nutzen; Steuerberatung empfehlen. (3) Fasse für die Person zusammen: Leistungsort je Umsatzgruppe, Schwellenstatus, ob OSS-Registrierung nötig ist (mit Frist), Steuersatztabelle, Nachweise, und alle Wartezeiten/Fristen dieses Abschnitts für den Zeitplan (Registrierungsfrist 10. des Folgemonats, Bestätigung wenige Tage Schätzung, OSS-Erklärung/Zahlung Ende des Folgemonats nach Quartal, Nullmeldungen, Korrekturfrist 3 Jahre, Aufbewahrung 10 Jahre). Ist die Person Kleinunternehmerin, vermerke, dass Abschnitt 4 die Wechselwirkung (österreichische Grenze 55.000 €, EU-Kleinunternehmerregelung) klärt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Zusammenfassung des B2C-Teils festgehalten"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_start": {
+      "title": "Sonderfälle: Kleinunternehmer und Drittland-Import prüfen",
+      "instructions": "Prüfe anhand der bisher erfassten Angaben (Abschnitt 0) zwei voneinander UNABHÄNGIGE Fragen. Beide, eine oder keine können zutreffen; abgearbeitet wird immer zuerst (A), dann (B), dann der Zeitplan. (A) Ist die Person umsatzsteuerlicher Kleinunternehmer (§ 6 Abs 1 Z 27 UStG, keine Option zur Regelbesteuerung mit U12 abgegeben)? Unecht steuerbefreite Unternehmer (z. B. Ärzt:innen, § 6 Abs 1 Z 19 UStG) und alle anderen ohne Vorsteuerabzug werden hier wie Kleinunternehmer behandelt, soweit es um Reverse Charge und die Erwerbsschwelle geht. (B) Kauft die Person Waren aus Nicht-EU-Ländern (z. B. China, USA, Schweiz, Vereinigtes Königreich, Norwegen) ein oder lässt sie direkt aus einem Drittland an EU-Privatkund:innen versenden? Achtung: Seit dem Brexit ist das Vereinigte Königreich Drittland (Nordirland nur für Waren Sonderstatus 'XI'). Dienstleistungen aus Drittländern (z. B. US-Software, Werbung bei US-Konzernen ohne EU-Gesellschaft) sind KEIN Import im Sinn dieses Abschnitts; sie unterliegen wie EU-Dienstleistungen dem Reverse Charge (§ 19 Abs 1 UStG) und sind im Kleinunternehmer-Schritt mit zu behandeln. Fehlen Angaben: nimm für (A) den in Abschnitt 0 festgehaltenen Status (sonst Annahme: Regelbesteuerung) und für (B) 'kein Drittland-Import' an; halte die Annahme für die Schlussantwort fest.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_ku_status",
+          "when": "Die Person ist Kleinunternehmer bzw. hat keinen Vorsteuerabzug (unabhängig davon, ob zusätzlich Drittland-Importe vorliegen)"
+        },
+        {
+          "to": "s4_drittland_import",
+          "when": "Die Person ist NICHT Kleinunternehmer, kauft aber Waren aus Drittländern ein oder versendet aus einem Drittland"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Weder Kleinunternehmer noch Drittland-Import"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_ku_status": {
+      "title": "Kleinunternehmer: Grenze prüfen und Folgen der EU-Geschäfte einordnen",
+      "instructions": "Prüfe zuerst, ob der Kleinunternehmerstatus überhaupt noch gilt. Stand seit 1.1.2025 (Abgabenänderungsgesetz 2024): Umsatzgrenze 55.000 € BRUTTO (vorher 35.000 € netto) im Vorjahr UND im laufenden Jahr; im laufenden Jahr bleibt die Befreiung bei Überschreiten um höchstens 10 % (bis 60.500 €) noch für dieses Jahr bestehen, im Folgejahr nicht mehr. Über 60.500 € entfällt die Befreiung sofort ab dem Umsatz, mit dem die Grenze überschritten wird (ab dann USt verrechnen, UID beantragen, UVA abgeben). Verifiziere die Grenze für 2026/2027 per web_search auf bmf.gv.at oder usp.gv.at (Suchbegriff 'Kleinunternehmerregelung 55.000 brutto 2027'), da Grenzen angepasst werden können. Wichtig für EU-Geschäfte: In die 55.000 € zählen nur Umsätze mit Leistungsort Österreich (z. B. B2C-Fernverkäufe unter der 10.000-€-EU-Schwelle); B2B-Dienstleistungen an EU-Unternehmer (Leistungsort beim Kunden, § 3a Abs 6 UStG) zählen NICHT dazu, Hilfsgeschäfte und bestimmte steuerfreie Umsätze ebenfalls nicht – Details per web_search prüfen. Wird die Grenze überschritten: der Person sagen, dass für die Zukunft die Regeln der Abschnitte 1–3 für Regelbesteuerte gelten, und auf einen eigenen Ablauf 'Kleinunternehmergrenze überschritten' bzw. Steuerberatung verweisen. Danach klären: (1) Bezieht die Person Dienstleistungen von EU- oder Drittland-Unternehmern (Google Ads, Meta, SaaS-Abos, Freelancer aus dem Ausland) oder kauft sie Waren in anderen EU-Ländern ein? (2) Erbringt sie Leistungen an Kund:innen in anderen EU-Ländern (B2B-Dienstleistungen, Warenverkäufe, B2C-Fernverkäufe)? Fehlt die Angabe, frage nach; Annahme bei 'weiß nicht': bezieht Online-Werbung/Software aus der EU (sehr häufig), verkauft nicht ins Ausland. Für den Zeitplan festhalten: Grenzprüfung jährlich und laufend (Umsätze monatlich mitrechnen).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_ku_einkauf_eu",
+          "when": "Die Person bezieht Dienstleistungen aus dem Ausland oder kauft Waren in anderen EU-Ländern ein (oder Annahme mangels Angabe)"
+        },
+        {
+          "to": "s4_ku_verkauf_eu",
+          "when": "Kein Einkauf aus dem Ausland, aber Verkäufe/Leistungen an Kund:innen in anderen EU-Ländern"
+        },
+        {
+          "to": "s4_drittland_import",
+          "when": "Weder Einkauf noch Verkauf im EU-Ausland, aber Wareneinkauf aus Drittländern"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Kleinunternehmer ohne grenzüberschreitende Geschäfte oder Kleinunternehmergrenze überschritten und keine weiteren Sonderfälle"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_ku_einkauf_eu": {
+      "title": "Kleinunternehmer kauft im Ausland ein: Reverse Charge und Erwerbsschwelle",
+      "instructions": "DIENSTLEISTUNGEN von ausländischen Unternehmern (EU und Drittland) an die Person als Unternehmerin: Leistungsort ist Österreich (§ 3a Abs 6 UStG), die Steuerschuld geht auf die Empfängerin über (§ 19 Abs 1 UStG) – auch beim Kleinunternehmer. Folge: 20 % USt selbst abführen, KEIN Vorsteuerabzug (Kleinunternehmer sind vom Vorsteuerabzug ausgeschlossen), also echte Mehrkosten von 20 %. Dafür nötig: (1) UID-Nummer: Kleinunternehmer bekommen sie nur auf Antrag (Formular U15 in FinanzOnline bzw. über usp.gv.at; der Kleinunternehmerstatus bleibt). Wartezeit: keine amtliche Angabe, Schätzung 1–4 Wochen (Zustellung des Bescheids in die Databox); falls schon in Abschnitt 1 beantragt, nicht doppelt beantragen. Bis zur UID verrechnen manche EU-Anbieter ihre eigene Landes-USt (z. B. irische 23 %) – das ist dann nicht rückholbar; nach Erhalt UID im Anbieterkonto hinterlegen (z. B. Google-Ads-Steuerinfo, Meta Business). (2) Steuer melden und zahlen: Fälligkeit wie eine UVA-Zahllast am 15. des zweitfolgenden Monats (§ 21 Abs 1 UStG) bzw. bei Quartalszeitraum am 15. des zweitfolgenden Monats nach Quartalsende. Nach der UVA-Verordnung (BGBl II 206/1998) entfällt die Pflicht zur Abgabe der UVA bei kleinen Umsätzen, wenn die Zahllast rechtzeitig entrichtet wird – die Umsatzgrenze dieser Befreiung (bisher 35.000 €, ab 2025 möglicherweise an 55.000 € angepasst) per web_search auf bmf.gv.at prüfen. Empfehlung in jedem Fall: UVA in FinanzOnline abgeben (Reverse-Charge-Bemessungsgrundlage Kz 057, KEINE Vorsteuer Kz 066), damit die Zahlung richtig verbucht wird, oder mindestens mit Verrechnungsweisung 'U [Zeitraum]' zahlen. Zusätzlich Pflicht zur Umsatzsteuer-Jahreserklärung (U1) für das Jahr, weil Steuer anfällt (Frist: 30. April des Folgejahres, bei FinanzOnline 30. Juni). Keine Zusammenfassende Meldung (ZM) für BEZOGENE Leistungen – die ZM betrifft nur eigene Leistungen/Lieferungen ins EU-Ausland. WAREN aus anderen EU-Ländern: Kleinunternehmer sind 'Halbunternehmer' (Art 1 Abs 4 UStG-BMR). Solange die Erwerbe im Vorjahr 11.000 € netto nicht überstiegen haben und im laufenden Jahr nicht übersteigen, liegt kein innergemeinschaftlicher Erwerb vor: der Lieferant verrechnet seine Landes-USt (bzw. bei B2C-Fernverkauf über 10.000 € die österreichische USt via OSS). Über 11.000 € oder bei Verzicht auf die Erwerbsschwelle (Art 1 Abs 5 UStG-BMR, bindet mindestens 2 Kalenderjahre; die Verwendung der UID gegenüber dem Lieferanten kann als Verzicht gewertet werden – per web_search auf findok.bmf.gv.at bzw. UStR Rz 3561ff verifizieren): Erwerbsteuer 20 % (bzw. ermäßigter Satz) in Österreich schulden, ohne Vorsteuerabzug; Meldung in der UVA (Kz 070/072) und U1. Neue Fahrzeuge und verbrauchsteuerpflichtige Waren (Alkohol, Tabak, Mineralöl) unterliegen immer der Erwerbsteuer. Rate der Person: UID NICHT reflexhaft bei Warenbestellungen angeben, wenn die Erwerbsschwelle nicht überschritten wird, außer sie will das bewusst (z. B. weil österreichische 20 % günstiger sind als der Satz im Lieferland). Rechne bei Bedarf mit run_js die jährliche Reverse-Charge-Mehrbelastung (Summe Auslandsleistungen × 20 %). Für den Zeitplan festhalten: U15-Antrag (Tag X) → UID (Schätzung 1–4 Wochen) → UID bei Anbietern hinterlegen; Reverse-Charge-Zahllast je Monat/Quartal am 15. des zweitfolgenden Monats; U1 bis 30.4./30.6. des Folgejahres; laufende Überwachung der Erwerbsschwelle 11.000 €.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_ku_verkauf_eu",
+          "when": "Die Person verkauft oder erbringt auch Leistungen an Kund:innen in anderen EU-Ländern"
+        },
+        {
+          "to": "s4_drittland_import",
+          "when": "Kein EU-Verkauf, aber Wareneinkauf aus Drittländern"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Keine weiteren Sonderfälle"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_ku_verkauf_eu": {
+      "title": "Kleinunternehmer verkauft in andere EU-Länder: UID, ZM, Fernverkauf",
+      "instructions": "Ordne die Ausgangsumsätze des Kleinunternehmers: (1) B2B-DIENSTLEISTUNGEN an EU-Unternehmer (Generalklausel § 3a Abs 6 UStG): Leistungsort im Land des Kunden, dort Reverse Charge; die österreichische Kleinunternehmerbefreiung spielt dafür keine Rolle. Rechnung ohne USt mit Hinweis 'Reverse Charge – Steuerschuldnerschaft des Leistungsempfängers' und UID des Kunden UND der eigenen UID (Art 11 Abs 1a UStG). Dafür braucht auch der Kleinunternehmer eine UID (U15, siehe Abschnitt 1) und muss nach Auffassung der Finanzverwaltung eine Zusammenfassende Meldung (ZM) abgeben (Frist: Ende des auf den Meldezeitraum folgenden Kalendermonats; Meldezeitraum Kalendermonat bzw. Kalendervierteljahr, wenn auch die UVA quartalsweise ist) – diese ZM-Pflicht für Kleinunternehmer per web_search auf bmf.gv.at oder usp.gv.at bestätigen. Kunden-UID vorher mit Stufe 2 in FinanzOnline prüfen (Abschnitt 1). (2) WAREN an EU-Unternehmer: Für Kleinunternehmer gibt es KEINE steuerfreie innergemeinschaftliche Lieferung (die Kleinunternehmerbefreiung geht vor; Art 6 UStG-BMR ist nicht anwendbar); die Lieferung ist in Österreich nach § 6 Abs 1 Z 27 UStG befreit, keine ZM dafür. Der Kunde hat ggf. keinen ig Erwerb – darauf hinweisen und per web_search (UStR) verifizieren. (3) B2C-FERNVERKÄUFE und digitale Leistungen an EU-Privatpersonen: Unter der EU-weiten 10.000-€-Schwelle (netto, Vorjahr und laufendes Jahr) bleibt der Leistungsort Österreich → befreit wie Inlandsumsatz (zählt zur 55.000-€-Grenze). Ab Überschreiten von 10.000 € liegt der Leistungsort im Bestimmungsland: dort gilt NICHT die österreichische Befreiung. Dann entweder (a) EU-Kleinunternehmerregelung im Bestimmungsland nutzen (nur wenn Unionsumsatz ≤ 100.000 € und Umsatz im jeweiligen Land unter dessen nationaler Kleinunternehmergrenze; nächster Schritt), oder (b) im Bestimmungsland steuerpflichtig werden und über EU-OSS melden (Abschnitt 3). Laut EU-Kommission (vat-one-stop-shop.ec.europa.eu, Seite 'Register for OSS') dürfen Kleinunternehmer den OSS (Unionsregelung) nutzen, ohne auf die österreichische Kleinunternehmerbefreiung zu verzichten; Voraussetzung ist eine UID (Abschnitt 1). Die inländischen Umsätze bleiben befreit, die ausländischen B2C-Umsätze über der 10.000-€-Schwelle werden über den OSS mit der USt des Bestimmungslandes erklärt (Details Abschnitt 3). Ob die Nutzung von OSS für einzelne Länder neben der EU-KU-Regelung für andere Länder zulässig ist und wie das BMF das praktisch handhabt, per web_search ('OSS Kleinunternehmer Österreich' auf bmf.gv.at, usp.gv.at, wko.at) prüfen und bei Unklarheit Steuerberatung empfehlen. (4) Andere Leistungen mit Ort im Ausland (z. B. Grundstücksleistungen, Veranstaltungen, Personenbeförderung): Steuerpflicht nach Recht des anderen Landes; dort ggf. Registrierung nötig oder EU-KU-Regelung. Frage die Person: Will sie in anderen EU-Ländern als Kleinunternehmer steuerfrei bleiben? Annahme bei fehlender Angabe: nur B2B-Dienstleistungen und B2C unter 10.000 € → EU-KU-Regelung nicht nötig. Für den Zeitplan festhalten: UID (falls noch nicht vorhanden, Schätzung 1–4 Wochen) vor der ersten B2B-Rechnung ins EU-Ausland; ZM monatlich bzw. quartalsweise bis Ende Folgemonat; laufende Überwachung der 10.000-€-Schwelle.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_ku_eu_regelung",
+          "when": "Die Person überschreitet (voraussichtlich) die 10.000-€-Fernverkaufsschwelle oder hat andere Umsätze mit Leistungsort in einem anderen EU-Land und möchte dort als Kleinunternehmer befreit bleiben"
+        },
+        {
+          "to": "s4_drittland_import",
+          "when": "Keine EU-KU-Regelung nötig, aber Wareneinkauf aus Drittländern"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Keine weiteren Sonderfälle"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_ku_eu_regelung": {
+      "title": "EU-Kleinunternehmerregelung (seit 1.1.2025) beantragen",
+      "instructions": "Seit 1.1.2025 (Richtlinie (EU) 2020/285, in Österreich § 6 Abs 1 Z 27 und Art 6a UStG – Paragrafenangabe per web_search auf ris.bka.gv.at verifizieren) können in Österreich ansässige Kleinunternehmer die Befreiung auch in anderen EU-Mitgliedstaaten nutzen. Voraussetzungen: (1) Unionsumsatz (Summe aller Umsätze in der gesamten EU inkl. Österreich) im Vorjahr und im laufenden Jahr höchstens 100.000 € netto; (2) im jeweiligen Zielland wird dessen nationale Kleinunternehmergrenze eingehalten (sehr unterschiedlich, z. B. Deutschland 25.000 € Vorjahr / 100.000 € laufendes Jahr – Werte je Land per web_search auf der EU-Seite taxation-customs.ec.europa.eu 'VAT rules for small businesses' bzw. in der dortigen Länderübersicht prüfen); (3) Sitz in Österreich. Ablauf: Vorabmitteilung an das österreichische Finanzamt elektronisch über FinanzOnline (genaues Formular/Menü per web_search auf bmf.gv.at oder usp.gv.at 'EU-Kleinunternehmerregelung Vorabmitteilung' prüfen), mit Angabe der Länder, in denen die Befreiung genutzt werden soll, und der Umsätze je Land im Vor- und laufenden Jahr. Das Finanzamt vergibt eine eigene KU-Identifikationsnummer mit dem Suffix 'EX' (keine UID!). Wartezeit: die Befreiung im Zielland gilt laut Richtlinie spätestens 35 Arbeitstage nach Eingang der Vorabmitteilung (Verlängerung für Prüfungen möglich), frühestens ab Mitteilung der EX-Nummer – Wert per web_search verifizieren; bis dahin im Zielland noch nicht befreit. Laufende Pflicht: Quartalsmeldung über FinanzOnline mit den Umsätzen je Mitgliedstaat und dem gesamten Unionsumsatz, binnen eines Monats nach Quartalsende (also bis 30.4., 31.7., 31.10., 31.1.); auch wenn im Quartal kein Umsatz angefallen ist, ist nach derzeitigem Verständnis eine Meldung (Nullmeldung) abzugeben – per web_search prüfen. Überschreiten der 100.000 €: binnen 15 Arbeitstagen ans Finanzamt melden; die grenzüberschreitende Befreiung endet sofort ab dem überschreitenden Umsatz, dann Regelbesteuerung bzw. Registrierung im Zielland/OSS. Änderungen (z. B. weiteres Land) vorab melden. Rechnungen: Hinweis auf die Befreiung nach dem Recht des Ziellandes und die EX-Nummer angeben (genaue Pflichtangaben je Land prüfen). Rechne mit run_js anhand der Angaben der Person, ob Unionsumsatz und Landesgrenzen eingehalten sind. Für den Zeitplan festhalten: Vorabmitteilung (Tag X), Wartezeit bis EX-Nummer bzw. Wirksamkeit (bis zu 35 Arbeitstage, Quelle Richtlinie 2020/285, Österreich-Praxis Schätzung), Quartalsmeldungen bis Ende des Folgemonats, Meldung bei Überschreiten binnen 15 Arbeitstagen.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_drittland_import",
+          "when": "Zusätzlich Wareneinkauf aus Drittländern"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Keine weiteren Sonderfälle"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_drittland_import": {
+      "title": "Import aus Drittländern: EORI, Einfuhrumsatzsteuer, Zoll",
+      "instructions": "Waren aus Nicht-EU-Ländern sind eine Einfuhr (§ 1 Abs 1 Z 3 UStG): die Einfuhrumsatzsteuer (EUSt, 20 % bzw. 10 %/13 % je Ware, auf Zollwert inkl. Fracht bis zur EU-Grenze plus Zoll) erhebt das Zollamt Österreich, ggf. zusätzlich Zoll nach Zolltarif (TARIC). (1) EORI-Nummer: Wer selbst oder über einen Spediteur Zollanmeldungen abgibt, braucht eine EORI-Nummer (Economic Operators Registration and Identification). Antrag elektronisch über das Unternehmensserviceportal (usp.gv.at, Bereich Zoll/e-Zoll) bzw. FinanzOnline mit ID Austria; kostenlos. Wartezeit: keine amtliche Angabe, Schätzung wenige Werktage bis 2 Wochen – per web_search auf bmf.gv.at ('EORI Nummer beantragen') aktuellen Weg und Formular prüfen. Bei gelegentlichen Kleinsendungen per Kurier/Post erledigt meist der Paketdienst die Verzollung (oft als indirekter Vertreter) und verrechnet EUSt, Zoll und eine Bearbeitungsgebühr (Höhe je Dienst, Schätzung 5–30 €, auf der Website des Dienstes prüfen); trotzdem empfiehlt sich die EORI bei regelmäßigen Importen. (2) EUSt und Vorsteuer: Regelbesteuerte Unternehmer können die EUSt als Vorsteuer abziehen (§ 12 Abs 1 Z 2 UStG), sobald sie entrichtet bzw. auf dem Abgabenkonto verbucht ist; Beleg ist die Zollanmeldung/der Abgabenbescheid des Zollamts (Kurier-Rechnung allein reicht nicht – Zollbeleg anfordern, wenn der Unternehmer nicht selbst Anmelder ist). (3) Verbuchung am Abgabenkonto (§ 26 Abs 3 Z 2 UStG): Ist die Person beim Finanzamt zur USt erfasst, die Ware für ihr Unternehmen bestimmt und erfolgt die Zollanmeldung mit ihren Daten (UID/Steuernummer), wird die EUSt nicht an den Zoll bezahlt, sondern auf dem Abgabenkonto verbucht und in derselben UVA als Vorsteuer abgezogen (Kz 083 statt Kz 061 für bezahlte EUSt) – liquiditätsneutral. Voraussetzungen und ob ein Antrag nötig ist bzw. wie der Spediteur das angeben muss, per web_search auf bmf.gv.at prüfen; Fälligkeit der verbuchten EUSt ist der 15. des zweitfolgenden Monats. (4) Kleinunternehmer: zahlen die EUSt, können sie aber NICHT als Vorsteuer abziehen (echte Kosten); keine Verbuchung am Abgabenkonto mit Vorsteuer-Effekt. (5) Kauf bei einem Drittland-Onlinehändler mit IOSS (Import-One-Stop-Shop): IOSS gilt nur für Verkäufe an PRIVATPERSONEN (B2C) bis 150 € Sachwert; beim Einkauf als Unternehmen (B2B) gilt die normale Einfuhr mit EUSt. Kauft die Person privat bzw. über Marktplätze, hat der Händler die USt bereits im Preis verrechnet, an der Grenze fällt keine EUSt an. (6) Zoll-Freigrenze 150 € und EU-Zollreform: Bisher Zollbefreiung für Sendungen bis 150 € Sachwert (EUSt fiel schon immer an). Die EU hat die Abschaffung dieser Zollbefreiung für E-Commerce-Kleinsendungen beschlossen; der Rat hat sich Ende 2025 auf einen vorübergehenden pauschalen Zoll von 3 € je Artikel(kategorie) in Kleinsendungen ab 1.7.2026 verständigt, bis die EU-Zolldatenplattform (Customs Data Hub, ca. 2028) die reguläre Verzollung ermöglicht; zusätzlich ist eine Bearbeitungsgebühr ('handling fee') für Kleinsendungen geplant bzw. in Verhandlung. Diese Angaben sind NICHT verifiziert: prüfe per web_search (taxation-customs.ec.europa.eu, consilium.europa.eu, bmf.gv.at Zoll) den Stand für Dezember 2026/2027 – gilt der 3-€-Pauschalzoll bereits, gibt es eine Bearbeitungsgebühr (EU-weit oder national) und ab wann. (7) Sonstiges: Ursprungsnachweise (z. B. Präferenzursprung UK/Schweiz → ggf. 0 % Zoll), Verbote und Beschränkungen (CE-Kennzeichnung, Produktsicherheit, Lebensmittel, Marken-Fälschungen), Zolltarifnummer per TARIC ermitteln. Fehlt die Angabe zum Volumen, nimm an: gelegentliche Kleinsendungen per Kurier. Für den Zeitplan festhalten: EORI-Antrag (Tag X) → EORI-Nummer (Schätzung wenige Tage bis 2 Wochen) vor der ersten eigenen Zollanmeldung; EUSt-Abzug in der UVA des Monats bzw. Quartals der Entrichtung/Verbuchung; Fälligkeit verbuchte EUSt am 15. des zweitfolgenden Monats; Stand Zollreform offen bis verifiziert.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_drittland_ioss",
+          "when": "Die Person verkauft selbst Waren, die aus einem Drittland direkt an EU-Privatkund:innen versendet werden (z. B. Dropshipping aus China), mit Sachwert bis 150 € je Sendung"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Nur Einkauf aus Drittländern für das eigene Unternehmen, kein Direktversand an EU-Privatkund:innen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_drittland_ioss": {
+      "title": "Sonderfall: Direktversand aus Drittland an EU-Privatkund:innen (IOSS)",
+      "instructions": "Verkauft die Person Waren mit einem Sachwert bis 150 € je Sendung, die aus einem Drittland direkt an Privatpersonen in der EU versendet werden (Fernverkauf von aus dem Drittlandsgebiet eingeführten Gegenständen, § 3 Abs 8a UStG / Art 3 Abs 3a UStG-BMR – Paragrafen per web_search verifizieren), gilt KEINE 10.000-€-Schwelle: die USt des Bestimmungslandes fällt ab dem ersten Euro an. Optionen: (a) IOSS (Import-One-Stop-Shop): Registrierung in FinanzOnline (in der EU ansässige Unternehmer brauchen keinen Vertreter/Intermediär), Vergabe einer IOSS-Nummer (beginnt mit 'IM'), die dem Spediteur/Kurier für die Zollanmeldung mitgeteilt wird; dann ist die Einfuhr EUSt-frei und die Person meldet die USt des Bestimmungslandes MONATLICH in der IOSS-Erklärung bis Ende des Folgemonats und zahlt gleichzeitig; Nullmeldung nötig; Aufzeichnungen 10 Jahre. Registrierung wirkt ab dem Tag der Vergabe der Nummer – Wartezeit Schätzung wenige Tage. (b) Ohne IOSS: Kund:in bzw. Kurier zahlt EUSt bei der Einfuhr (schlechtes Kundenerlebnis, Zustellgebühren) oder Sonderregelung für Post/Kurier (§ 26a UStG). (c) Verkauf über einen Marktplatz (Amazon, eBay, Temu-artige Plattformen): die Plattform gilt bei Sendungen bis 150 € als fiktiver Lieferer und führt die USt ab (§ 3 Abs 3a UStG); dann keine eigene IOSS-Pflicht, aber Aufzeichnungen behalten. Kleinunternehmer: IOSS-Umsätze sind keine österreichischen Inlandsumsätze; die Kleinunternehmerbefreiung greift für Lieferorte im Ausland nicht – bei solchen Geschäftsmodellen Steuerberatung dringend empfehlen. Hinweis auf geplante Änderungen (Abschaffung der 150-€-Zollbefreiung, Pauschalzoll, Bearbeitungsgebühr, mögliche Erweiterungen von IOSS) – Stand per web_search auf taxation-customs.ec.europa.eu prüfen. Für den Zeitplan festhalten: IOSS-Registrierung vor dem ersten Verkauf (Wartezeit Schätzung wenige Tage), monatliche IOSS-Erklärung + Zahlung bis Ende des Folgemonats.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer, nachdem IOSS bzw. die Alternative geklärt ist"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan und Meldekalender zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Schritten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Freigabe-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Tag, an dem die Person mit der Umstellung beginnt (bzw. erstes EU-/Drittland-Geschäft geplant). Ist ein Datum bekannt, rechne echte Kalenderdaten aus (fällt eine Frist auf Wochenende/Feiertag, endet sie am nächsten Werktag), sonst relative Angaben. Kategorien: (a) Vorbereitung (FinanzOnline-/USP-Zugang mit ID Austria; ohne ID Austria Zugangscode per Post, Schätzung ca. 1 Woche); (b) Aktion mit Datum (U15-Antrag, Kunden-UID-Prüfung Stufe 2 vor jeder ersten Rechnung, OSS-Registrierung, EU-KU-Vorabmitteilung, EORI-Antrag, ggf. IOSS-Registrierung); (c) Wartezeit mit Spanne und Quelle bzw. 'Schätzung' (UID: Schätzung 1–4 Wochen; OSS-Bestätigung: Schätzung wenige Tage; EU-KU-Wirksamkeit: bis zu 35 Arbeitstage laut RL 2020/285; EORI: Schätzung wenige Tage bis 2 Wochen; IOSS-Nummer: Schätzung wenige Tage); (d) gesetzliche, wiederkehrende Fristen: UVA und Zahlung am 15. des zweitfolgenden Monats (§ 21 UStG; monatlich oder quartalsweise je Vorjahresumsatz laut Abschnitt 0–2), ZM bis Ende des Folgemonats (monatlich bzw. quartalsweise wie UVA), OSS-Erklärung und Zahlung bis Ende des Monats nach Quartalsende (Nullmeldung nötig), Registrierung im OSS spätestens bis zum 10. des Folgemonats nach der ersten Lieferung bei Sofortbeginn, Intrastat (nur über Schwelle; ab Berichtsjahr 2026 laut statistik.at: Versendungen 1.200.000 €, Eingänge 5.000.000 €; Wert für 2027 per web_search prüfen; Meldung über RTIC) bis zum 10. Arbeitstag des Folgemonats, EU-KU-Quartalsmeldung binnen 1 Monat nach Quartalsende, Meldung bei Überschreiten der 100.000 € binnen 15 Arbeitstagen, IOSS-Erklärung monatlich bis Ende des Folgemonats, U1-Jahreserklärung bis 30.4. (Papier) bzw. 30.6. (FinanzOnline) des Folgejahres; (e) Freigaben ('steuerfreie ig Lieferung bzw. Reverse-Charge-Rechnung erst mit eigener UID und geprüfter Kunden-UID', 'OSS-Verkäufe mit Bestimmungsland-USt ab Überschreiten der 10.000 €', 'EU-KU-Befreiung im Zielland erst ab Wirksamkeit', 'eigene Zollanmeldung erst mit EORI'). Kennzeichne Paralleles: UID-, OSS-, EU-KU- und EORI-Anträge laufen unabhängig voneinander und können am selben Tag gestellt werden; OSS setzt in der Praxis eine UID voraus. Kritischer Pfad: für B2B-EU-Geschäfte die eigene UID (bei Regelbesteuerten oft schon vorhanden); für B2C über 10.000 € die OSS-Registrierung; für Kleinunternehmer mit EU-Befreiung die EX-Nummer; für eigene Importe die EORI. Status je Eintrag: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'wiederkehrend', 'nur falls zutreffend'. Für jede Wartezeit: was sie auslöst (z. B. 'UID in Databox → in Rechnungsvorlage und bei Google/Meta hinterlegen') und ab wann nachgefragt wird (Faustregel: obere Spanne überschritten → beim Finanzamt Österreich telefonisch bzw. per FinanzOnline-Nachricht nachfragen). Erstelle außerdem einen Meldekalender für die nächsten 12 Monate (welche Meldung in welchem Monat fällig ist).",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: persönliche Checkliste, Zeitplan und Meldekalender",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (0–4) zusammengeführt. Behaupte NICHT 'alles eingerichtet', solange UID-, OSS-, EX- oder EORI-Nummer bzw. Bestätigungen noch ausständig sind; formuliere z. B.: 'Die EU-Geschäfte sind umsatzsteuerlich vorbereitet. Steuerfreie bzw. Reverse-Charge-Rechnungen sind ab [Datum/Erhalt der UID] möglich. Noch offen: …'. Aufbau: 1) Kurzfazit: Kleinunternehmer oder Regelbesteuerung; welche Geschäftsarten (EU-B2B Dienstleistungen/Waren, EU-B2C/OSS, digitale Leistungen, Einkauf EU, Import Drittland); welche Nummern vorhanden bzw. beantragt (UID, OSS, EX-Nummer, EORI, IOSS). 2) ZEITPLAN als Tabelle aus dem vorigen Schritt (Spalten: Zeitpunkt/Zeitraum, Aufgabe/Ereignis, Stelle/Portal, Art (Aktion/Wartezeit/gesetzliche Frist/Freigabe), Dauer mit Spanne und Quelle bzw. 'Schätzung', Status). Danach zwei, drei Sätze zu Parallelem, kritischem Pfad und was bei Überschreiten einer Wartezeit zu tun ist. 3) Rechnungsregeln je Geschäftsart (Vermerke wie 'Steuerfreie innergemeinschaftliche Lieferung', 'Reverse Charge – Steuerschuldnerschaft des Leistungsempfängers', 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung', UID beider Parteien, ausländische USt-Sätze bei OSS) und Nachweispflichten (UID-Prüfprotokoll Stufe 2, Gelangensnachweis, zwei Belege zum Kundenwohnsitz bei digitalen Leistungen, Zollbelege für EUSt-Abzug). 4) Meldekalender der nächsten 12 Monate (UVA, ZM, OSS, Intrastat falls zutreffend, EU-KU-Quartalsmeldung, IOSS, U1). 5) Personalisierte Checkliste mit Portal (FinanzOnline, usp.gv.at, Statistik Austria, Zoll), Unterlagen, Kosten (sofern bekannt; Anträge beim Finanzamt und EORI kostenlos) und Frist; Übersprungenes mit Grund kennzeichnen. 6) Noch offen: alle ausstehenden Nummern und Bestätigungen mit erwartetem Eingang und nächstem Schritt. 7) Annahmen: jede fehlende Angabe und was angenommen wurde. 8) Unsicherheiten und jährlich zu prüfende Werte: Kleinunternehmergrenze (55.000 € brutto), 10.000-€-Fernverkaufsschwelle, Erwerbsschwelle 11.000 €, EU-KU-Unionsschwelle 100.000 € und Landesgrenzen, Intrastat-Schwellen, Monats-/Quartals-UVA-Grenze, Stand der EU-Zollreform (Pauschalzoll/Bearbeitungsgebühr für Kleinsendungen), nicht amtlich belegte Wartezeiten; Empfehlung, wann Steuerberatung bzw. WKO (Außenwirtschaft, Steuerservice) hinzugezogen werden sollte (z. B. Reihen- oder Dreiecksgeschäfte, Lager im Ausland, Dropshipping aus Drittländern, Kleinunternehmer mit OSS/EU-KU). 9) Quellen-Links (offizielle Seiten). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

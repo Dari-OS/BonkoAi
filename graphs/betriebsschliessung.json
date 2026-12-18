@@ -1,0 +1,787 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage erfassen: Grund und Eckdaten der Betriebsschließung",
+      "instructions": "Lies aus der Aufgabe heraus, was über die Person und den Betrieb schon bekannt ist, und frag gezielt nach dem, was fehlt. Halte alles fest.\n\n1. Grund für das Ende: Pensionsantritt, Wechsel in eine Anstellung, unrentabel, Krankheit, Übergabe/Verkauf an jemand anderen, nur vorübergehend pausieren, Sonstiges.\n2. Geplanter Stichtag (letzter Betriebstag). Ist er unbekannt, nimm vorläufig das Ende des nächsten Kalendermonats an und vermerke das.\n3. Art der Tätigkeit: (a) Gewerbe (Gewerbeberechtigung, GISA-Zahl, WKO-Mitglied), (b) Neue Selbständige ohne Gewerbeschein oder (c) Freiberuf mit eigener Kammer. Ist das unklar, nimm (a) an und vermerke es.\n4. Firmenbucheintragung als e.U. (ja/nein; Standard: nein, außer der Firmenwortlaut endet auf „e.U.“).\n5. Mitarbeiterinnen und Mitarbeiter (Anzahl, Arbeiter/Angestellte, Lehrlinge, Betriebsrat, Eintritt vor 2003 wegen Abfertigung alt).\n6. Steuerliches: Gewinnermittlung (E/A-Rechnung, Bilanz, Pauschalierung), Umsatzsteuer (Kleinunternehmerregelung oder Regelbesteuerung, UID-Nummer), Registrierkasse ja/nein, wer die Buchhaltung macht (selbst, Steuerberatung, Buchhaltungsbüro).\n7. Betriebsvermögen: Gebäude/Grundstücke (auch Teil des eigenen Wohnhauses), Fahrzeuge, Waren, Inventar, Maschinen, Beteiligungen. Was davon wird verkauft, was privat behalten (Entnahme)?\n8. Laufende Verträge: Mietvertrag für das Geschäftslokal, Leasing, Kredite, Versicherungen, Telefon/Internet, Software-Abos, Domain, Betriebskonto.\n9. Offene Schulden und Forderungen grob in Euro, Rückstände bei Finanzamt, SVS, ÖGK oder Lieferanten.\n10. Alter und Geburtsdatum (für Pension und Hälftesteuersatz), seit wann der Betrieb besteht (Eröffnung/Erwerb), Hauptwohnsitz.\n11. ID Austria vorhanden? Mit Vollfunktion oder nur Basisfunktion? FinanzOnline-Zugang vorhanden?\n\nSind Angaben unbekannt, verwende diese Standardannahmen und vermerke sie: kein Firmenbuch, keine Mitarbeiter, keine Registrierkasse, E/A-Rechnung, Kleinunternehmerregelung, kein Gebäude im Betriebsvermögen, keine Rückstände.\n\nLege zwei Listen für die Schlussantwort an. In den „Zeitplan“ trägst du ab jetzt bei jedem Schritt mit Wartezeit oder Frist ein: was gewartet wird, wie lange (mit Quelle oder als „Schätzung“ markiert), was parallel laufen kann, was den nächsten Schritt auslöst und was bei Verzögerung zu tun ist. In die „Annahmen“ kommen alle Standardannahmen.\n\nErkläre der Person kurz, wie der Ablauf aussieht: Vorbereitung, dann Mitarbeiter und Verträge, dann Gewerbe und Firmenbuch, dann Sozialversicherung und Pension, dann Finanzamt, Registrierkasse und Aufbewahrung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_insolvenz",
+          "when": "Die Eckdaten sind erfasst oder mit Standardannahmen ergänzt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_insolvenz": {
+      "title": "Zahlungsfähigkeit prüfen (Insolvenz ausschließen)",
+      "instructions": "Bevor der Betrieb geordnet geschlossen wird, prüfe, ob die Person zahlungsunfähig ist. Eine Schließung beendet die Schulden nicht: Als Einzelunternehmerin oder Einzelunternehmer haftet die Person mit ihrem gesamten Privatvermögen unbeschränkt für alle Betriebsschulden, auch nach der Gewerbezurücklegung.\n\nFrag nach: Können alle fälligen Rechnungen, Steuern (Finanzamt), SVS-Beiträge, Löhne, Miete und Kreditraten jetzt und in den nächsten Wochen bezahlt werden? Laufen Exekutionen, Mahnklagen oder Ratenvereinbarungen, die nicht eingehalten werden können? Reicht der erwartete Erlös aus dem Abverkauf von Waren und Inventar, um alle Schulden zu decken?\n\nRechtslage (vor Gebrauch auf ris.bka.gv.at und justiz.gv.at nachprüfen):\n- Bei natürlichen Personen, auch Einzelunternehmern, ist nur die Zahlungsunfähigkeit ein Insolvenzgrund (§ 66 IO). Die Überschuldung zählt bei ihnen nicht (§ 67 IO gilt für juristische Personen und Gesellschaften ohne natürliche Person als unbeschränkt haftende Gesellschafterin).\n- Zahlungsunfähig ist, wer seine fälligen Schulden mangels flüssiger Mittel nicht mehr bezahlen kann und sie sich auch nicht in absehbarer Zeit beschaffen kann; eine bloße Zahlungsstockung genügt nicht.\n- Der Antrag ist ohne schuldhaftes Zögern, spätestens 60 Tage nach Eintritt der Zahlungsunfähigkeit zu stellen (§ 69 Abs 2 IO). Wer zu spät dran ist und dadurch Gläubiger schädigt, riskiert eine Strafe nach § 159 StGB (grob fahrlässige Beeinträchtigung von Gläubigerinteressen).\n- Zuständig ist, solange ein Unternehmen betrieben wird, das Landesgericht (in Wien das Handelsgericht) als Insolvenzgericht. Nach der Schließung ist meist das Bezirksgericht im Schuldenregulierungsverfahren („Privatkonkurs“) zuständig. Formulare gibt es auf justiz.gv.at.\n- Seit 2021 (IRÄG 2021) kann die Entschuldung über einen Tilgungsplan bei unternehmerischen Schulden nach 3 Jahren erreicht werden, sonst nach 5 Jahren (Abschöpfungsverfahren). Nicht verifiziert für 2026/2027, per Websuche prüfen.\n- Wird ein Insolvenzantrag mangels kostendeckenden Vermögens abgewiesen, ist das ein Gewerbeausschlussgrund für eine spätere Gewerbeanmeldung (§ 13 Abs 3 GewO), solange der Eintrag in der Insolvenzdatei steht.\n\nBei Anzeichen einer Zahlungsunfähigkeit: Rate dringend und sofort zu kostenloser Beratung bei einer staatlich anerkannten Schuldenberatung (Liste auf schuldenberatung.at), beim Gründer-/Insolvenzservice der WKO-Landeskammer oder bei einem Kreditschutzverband (KSV1870, AKV, ÖVC). Bei Schuldenberatungen gibt es oft Wartezeiten auf einen Termin (Schätzung 1 bis 6 Wochen). Die 60-Tage-Frist läuft trotzdem weiter. Trag ins „Zeitplan“ ein: Beginn der Zahlungsunfähigkeit (Schätzung), 60-Tage-Frist, Beratungstermin.\n\nGibt es Schulden, die aus dem Abverkauf sicher gedeckt werden können oder für die eine einhaltbare Ratenvereinbarung besteht, ist das keine Zahlungsunfähigkeit; vermerke offene Schulden als Punkt für Schritt 1 (Abwicklung) und Schritt 4 (Finanzamt).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_abbruch_insolvenz",
+          "when": "Die Person ist zahlungsunfähig oder kann es nicht ausschließen, und die fälligen Schulden sind auch durch Abverkauf und Ratenvereinbarungen nicht in absehbarer Zeit zu decken"
+        },
+        {
+          "to": "s0_weg_waehlen",
+          "when": "Die Person kann alle fälligen Schulden bezahlen oder hat einhaltbare Ratenvereinbarungen; eine geordnete Schließung ist möglich"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_abbruch_insolvenz": {
+      "title": "Abbruch: Insolvenz vor Betriebsschließung klären",
+      "instructions": "Schreib der Person eine klare Antwort auf Deutsch:\n\n1. Warum hier abgebrochen wird: Bei Zahlungsunfähigkeit ist eine geordnete Schließung allein nicht der richtige Weg. Die Schulden bleiben persönlich bestehen, und es läuft die Antragsfrist von spätestens 60 Tagen ab Eintritt der Zahlungsunfähigkeit (§ 69 Abs 2 IO). Wer sie versäumt, kann sich nach § 159 StGB strafbar machen.\n2. Was jetzt zu tun ist, in dieser Reihenfolge: (a) sofort einen Termin bei einer staatlich anerkannten Schuldenberatung (schuldenberatung.at, kostenlos), beim Kreditschutzverband (KSV1870, AKV, ÖVC) oder bei der WKO-Landeskammer ausmachen; (b) keine einzelnen Gläubiger mehr bevorzugt bezahlen (Anfechtungsrisiko); (c) Unterlagen sammeln: Gläubigerliste mit Beträgen, Vermögensverzeichnis, letzte Bilanz oder E/A-Rechnung, Kontoauszüge; (d) mit der Beratung entscheiden, ob ein Sanierungsverfahren (Weiterführung mit Sanierungsplan) oder ein Konkursverfahren (Schließung) beantragt wird. Der Antrag geht ans Landesgericht bzw. in Wien ans Handelsgericht, solange der Betrieb läuft, nach der Schließung meist ans Bezirksgericht (Schuldenregulierungsverfahren). Formulare auf justiz.gv.at.\n3. Alternativen: außergerichtlicher Ausgleich mit allen Gläubigern (gelingt meist nur mit Beratung); Zahlungserleichterung (Ratenzahlung, Stundung) beim Finanzamt nach § 212 BAO über FinanzOnline und bei der SVS, wenn die Lage nur vorübergehend ist.\n4. Was nach dem Insolvenzverfahren kommt: Gewerbezurücklegung, SVS-Abmeldung und Finanzamt-Meldungen sind trotzdem nötig, werden aber mit der Insolvenzverwalterin oder dem Insolvenzverwalter abgestimmt. Die Person kann danach mit diesem Leitfaden neu beginnen.\n\nListe die erfassten Fakten, Annahmen und Fristen auf, mit Quellen (ris.bka.gv.at Insolvenzordnung, justiz.gv.at, schuldenberatung.at), und markiere nicht verifizierte Angaben.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s0_weg_waehlen": {
+      "title": "Weg wählen: Aufgabe, Ruhendmeldung, Übergabe/Verkauf oder Verpachtung",
+      "instructions": "Kläre mit der Person, welcher Weg zu ihrem Ziel passt. Erkläre die Unterschiede kurz und prüfe Details auf wko.at und usp.gv.at.\n\n1. Endgültige Aufgabe (dieser Leitfaden): Die Gewerbeberechtigung wird zurückgelegt. Das ist unwiderruflich und wirkt mit Einlangen der Anzeige bei der Gewerbebehörde oder zum darin genannten späteren Tag (§ 86 GewO). Wer später wieder anfangen will, muss das Gewerbe neu anmelden (bei reglementierten Gewerben mit neuem Befähigungsnachweis bzw. Prüfung, außer die Befähigung gilt weiter). Steuerlich ist das eine Betriebsaufgabe (§ 24 EStG): stille Reserven im Betriebsvermögen werden versteuert, auch auf Dinge, die privat behalten werden.\n\n2. Ruhendmeldung (nur Pause): Das Ruhen und die Wiederaufnahme werden binnen 3 Wochen der WKO-Landeskammer (Fachorganisation) gemeldet (§ 93 Abs 1 GewO). Die Gewerbeberechtigung bleibt bestehen, ist kostenlos und zeitlich nicht begrenzt (Ruhendmeldung beim USP mit ID Austria oder formlos bei der WKO). Die GSVG-Pflichtversicherung endet in der Regel mit dem Ende des Monats, in dem das Ruhen gemeldet wird; die SVS bekommt die Meldung von der WKO (Ablauf nicht verifiziert, auf svs.at prüfen). Grundumlage: je nach Landeskammer und Fachorganisation entfällt sie oder ist reduziert, wenn das Gewerbe das ganze Jahr ruht (nicht verifiziert, bei der Landeskammer nachfragen). Steuerlich ist Ruhen noch keine Betriebsaufgabe, solange die Wiederaufnahme ernsthaft möglich ist. Steuererklärungen bleiben nötig, solange Einkünfte anfallen oder das Finanzamt sie verlangt.\n\n3. Übergabe oder Verkauf an jemand anderen: Die Gewerbeberechtigung ist höchstpersönlich und kann nicht übertragen werden. Wer übernimmt, braucht eine eigene Gewerbeanmeldung und kann die Neugründungsförderung (NeuFöG, Formular NeuFö 3 für Betriebsübertragungen) nutzen. Für die übergebende Person sind trotzdem fast alle Schritte dieses Leitfadens nötig: Gewerbezurücklegung, SVS-Abmeldung, Meldung ans Finanzamt, Firmenbuchlöschung. Steuerlich entsteht ein Veräußerungsgewinn statt eines Aufgabegewinns (beide § 24 EStG, gleiche Begünstigungen). Arbeitsverhältnisse gehen beim Betriebsübergang automatisch auf die übernehmende Person über (§ 3 AVRAG); Kündigungen wegen der Übergabe sind unwirksam. Hinweise zur Haftung der übernehmenden Person: § 38 UGB (Firmenfortführung), § 1409 ABGB, § 14 BAO (Betriebssteuern), § 67 Abs 4 ASVG (Beitragsrückstände). Unterstützung gibt es bei der Nachfolgebörse und dem Gründerservice der WKO.\n\n4. Verpachtung des Betriebs: Steuerlich ist sie keine Betriebsaufgabe, solange die Wiederaufnahme möglich bleibt. Die Pachteinnahmen bleiben betriebliche Einkünfte. Die Gewerbeberechtigung kann ruhen oder auf die pachtende Person übertragen werden (hier mit Steuerberatung abstimmen, nicht verifiziert).\n\nStandardannahme, wenn die Person nichts anderes sagt: endgültige Aufgabe.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_abbruch_ruhend",
+          "when": "Die Person will nur vorübergehend pausieren und das Gewerbe ruhend melden, oder verpachten statt aufgeben"
+        },
+        {
+          "to": "s0_uebergabe",
+          "when": "Die Person will den Betrieb an jemand anderen übergeben oder verkaufen"
+        },
+        {
+          "to": "s0_pension",
+          "when": "Die Person gibt den Betrieb endgültig auf, und der Grund ist ein Pensionsantritt (auch vorzeitige Pension, Korridor- oder Schwerarbeitspension)"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Die Person gibt den Betrieb endgültig auf aus einem anderen Grund als Pension (Anstellung, unrentabel, Krankheit, Sonstiges)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_abbruch_ruhend": {
+      "title": "Abbruch: Ruhendmeldung oder Verpachtung statt Schließung",
+      "instructions": "Schreib der Person eine klare Antwort auf Deutsch, warum dieser Leitfaden für die endgültige Schließung hier endet: Sie will nur pausieren (oder verpachten), und damit sind Gewerbezurücklegung, Firmenbuchlöschung und Aufgabebesteuerung nicht nötig und auch nicht ratsam.\n\nGib ihr die konkreten nächsten Schritte für die Ruhendmeldung (Details auf wko.at und usp.gv.at verifizieren):\n1. Ruhendmeldung binnen 3 Wochen ab Einstellung an die WKO-Landeskammer (§ 93 Abs 1 GewO), online im USP mit ID Austria oder formlos per E-Mail oder Formular an die Landeskammer. Kostenlos. Angaben: Name, GISA-Zahl, Standort, Gewerbewortlaut, Beginn des Ruhens.\n2. Die SVS-Pflichtversicherung nach GSVG endet in der Regel mit Ende des Monats, in dem das Ruhen gemeldet wird. Bei der SVS nachprüfen, ob die Meldung angekommen ist und ab wann keine Beiträge mehr vorgeschrieben werden. Krankenversicherung danach selbst klären (Anstellung, Mitversicherung, Selbstversicherung).\n3. Bei Mitarbeiterinnen oder Mitarbeitern: Sie müssen vorher gekündigt und bei der ÖGK abgemeldet werden. Ein ruhendes Gewerbe darf niemanden beschäftigen.\n4. Finanzamt: Eine Meldung ist nicht zwingend nötig, aber sinnvoll, wenn keine Umsätze mehr anfallen; Vorauszahlungen herabsetzen lassen. Laufende Verträge (Miete, Leasing, Versicherungen) prüfen.\n5. Wiederaufnahme: binnen 3 Wochen wieder der WKO melden. Die SVS-Pflichtversicherung beginnt dann neu.\n6. Grundumlage: bei der Landeskammer klären, ob sie während des Ruhens entfällt oder reduziert ist (nicht verifiziert).\n7. Bei Verpachtung: Pachtvertrag, steuerliche Behandlung und Gewerbefrage mit einer Steuerberatung abstimmen.\n8. Wer Pension bezieht: Für eine vorzeitige Pension (Korridor-, Schwerarbeits-, Langzeitversichertenpension) reicht die Ruhendmeldung zum Stichtag in der Regel. Auf svs.at verifizieren.\n\nWenn die Person später doch endgültig schließen will, kann sie diesen Leitfaden neu starten. Liste Fakten, Annahmen, Fristen und Quellen auf und markiere nicht verifizierte Angaben.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s0_uebergabe": {
+      "title": "Übergabe oder Verkauf vorbereiten (Besonderheiten vermerken)",
+      "instructions": "Die Schließungsschritte gelten weiterhin für die übergebende Person. Vermerke für die nächsten Abschnitte folgende Besonderheiten und kläre sie mit der Person:\n\n1. Stichtag der Übergabe (Übergang von Nutzen und Lasten laut Vertrag). Er ist zugleich der Stichtag für Gewerbezurücklegung, SVS-Ende und Gewinnermittlung. Die Person sollte keinen Tag ohne Gewerbeberechtigung auf beiden Seiten einplanen: Die übernehmende Person meldet ihr eigenes Gewerbe idealerweise mit Wirkung zum Folgetag an.\n2. Vertrag: schriftlicher Übergabe- oder Kaufvertrag (Kaufpreis, Inventarliste, Warenlager, Kundenstock, Übernahme von Verträgen). Bei Liegenschaften Notar oder Rechtsanwalt und Grundbuch, Grunderwerbsteuer und Immobilienertragsteuer beachten. Empfiehl eine Steuerberatung, besonders bei Gebäuden.\n3. Mitarbeiter: Bei einer Übergabe gehen die Arbeitsverhältnisse automatisch über (§ 3 AVRAG); vermerke für Abschnitt 1, dass keine Kündigungen wegen des Übergangs ausgesprochen werden. Die Dienstnehmer werden informiert, und die ÖGK-Meldungen werden umgestellt (Abmeldung beim alten, Anmeldung beim neuen Dienstgeberkonto).\n4. Haftung: Die übergebende Person haftet für Altschulden weiter. Die übernehmende Person kann nach § 1409 ABGB, § 14 BAO (Betriebssteuern bis zum Ende des Vorjahres), § 67 Abs 4 ASVG und bei Firmenfortführung nach § 38 UGB haften. Wichtig für Kaufpreisverhandlungen.\n5. Firmenbuch: Übernimmt jemand die Firma (Firmenname), ist das eine Änderung statt einer Löschung. Vermerke das für Abschnitt 2.\n6. Registrierkasse und Signatur- bzw. Siegelerstellungseinheit sind an die Steuernummer gebunden; die übernehmende Person meldet eigene an. Vermerke das für Abschnitt 4.\n7. Steuer: Veräußerungsgewinn nach § 24 EStG (Kaufpreis minus Buchwert minus Veräußerungskosten), Freibetrag und Hälftesteuersatz wie bei einer Aufgabe (siehe Schritt zum Stichtag). Bei Regelbesteuerung ist die Geschäftsveräußerung im Ganzen umsatzsteuerbar (§ 4 Abs 7 UStG); mit Steuerberatung prüfen.\n8. Ist die übernehmende Person ein Angehöriger (Kind, Ehegatte), ist die Übergabe oft eine Schenkung (unentgeltlich). Dann gibt es keinen Veräußerungsgewinn, die Buchwerte werden fortgeführt. Vermerke das.\n\nWenn sich herausstellt, dass die Person eigentlich nur verpachten oder pausieren will, gehe zurück zur Wegwahl.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_weg_waehlen",
+          "when": "Die Person will doch nicht übergeben, sondern pausieren, verpachten oder ganz aufgeben"
+        },
+        {
+          "to": "s0_pension",
+          "when": "Die Übergabe ist vermerkt, und die Person geht im Zuge der Übergabe in Pension"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Die Übergabe ist vermerkt, und die Person geht nicht in Pension"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_pension": {
+      "title": "Pensionsantritt abstimmen: Pensionsart, Antrag und Zuverdienst",
+      "instructions": "Kläre die Pensionsart und die Regeln für Weiterarbeit. Alle Werte (Pensionsalter, Monate, Geringfügigkeitsgrenze 2027) per Websuche auf svs.at, pv.at und oesterreich.gv.at prüfen; die folgenden Werte stammen aus dem Wissensstand Mitte 2026 und sind nicht frisch verifiziert.\n\n1. Pensionsart bestimmen (Geburtsdatum und Versicherungsmonate nötig; Versicherungsdatenauszug über meinesv.at oder svs.at mit ID Austria abrufen, ansonsten bei der SVS anfordern):\n- Reguläre Alterspension: Männer mit 65. Frauen je nach Geburtsdatum zwischen 60 und 65; das Alter wird seit 2024 halbjährlich angehoben, 65 gilt für Frauen, die nach dem 30.6.1968 geboren sind. Mindestens 180 Versicherungsmonate, davon 84 aus Erwerbstätigkeit.\n- Korridorpension: bisher ab 62 mit 480 Versicherungsmonaten. Ab 2026 wird das Alter schrittweise auf 63 und die Zahl der Monate auf 504 angehoben (Budgetbegleitgesetz 2025, nicht verifiziert, unbedingt prüfen).\n- Schwerarbeitspension: ab 60, mit 540 Versicherungsmonaten, davon mindestens 120 Schwerarbeitsmonate in den letzten 20 Jahren. Für Selbständige ist das nur in Ausnahmefällen möglich.\n- Langzeitversichertenpension („Hacklerregelung“): Männer ab 62 mit 540 Beitragsmonaten, für Frauen gelten Übergangsregeln.\n- Erwerbsunfähigkeitspension (bei Krankheit, § 133 GSVG): eigener Antrag und Begutachtung.\n\n2. Zuständigkeit und Antrag: Zuständig ist der Pensionsversicherungsträger, bei dem in den letzten 15 Jahren die meisten Versicherungsmonate liegen; bei Selbständigen meist die SVS, sonst die PVA. Der Antrag ist online (svs.at bzw. pv.at mit ID Austria), schriftlich oder persönlich möglich. Der Stichtag ist der 1. des Monats nach Antragstellung bzw. der Monatserste, wenn der Antrag an einem Monatsersten eingeht. Empfehlung: etwa 3 Monate vor dem gewünschten Pensionsbeginn einreichen. Wartezeit auf den Bescheid: Schätzung 1 bis 3 Monate; die Pension wird nachträglich ab Stichtag gezahlt. In den „Zeitplan“ eintragen.\n\n3. Was mit dem Gewerbe passieren muss:\n- Bei einer vorzeitigen Pension (Korridor-, Schwerarbeits-, Langzeitversichertenpension) darf am Stichtag keine Pflichtversicherung aus selbständiger Erwerbstätigkeit über der Geringfügigkeit bestehen. Das Gewerbe muss spätestens zum Stichtag zurückgelegt oder ruhend gemeldet sein. Laut SVS-Praxis reicht die Ruhendmeldung (nicht frisch verifiziert, auf svs.at prüfen).\n- Nach Pensionsbeginn gilt: Liegt der Zuverdienst aus Erwerbstätigkeit über der Geringfügigkeitsgrenze (2026: 551,10 € pro Monat, nicht verifiziert; 2027-Wert per Websuche prüfen), fällt die vorzeitige Pension für diese Monate weg. Das gilt bis zum Regelpensionsalter.\n- Bei der regulären Alterspension ist Zuverdienst unbegrenzt erlaubt. Das Gewerbe kann also weiterlaufen, aber dann besteht weiter Pflichtversicherung, und für den Hälftesteuersatz muss die Erwerbstätigkeit eingestellt sein (siehe Stichtag-Schritt). Neue Regeln zur Teilpension (seit 2026) und zu begünstigten Beiträgen für arbeitende Pensionistinnen und Pensionisten (ab 2027 geplant) per Websuche prüfen; nicht verifiziert.\n\n4. Wenn die Person nach Pensionsantritt doch noch etwas weitermachen will: Bei einer vorzeitigen Pension empfiehl die Ruhendmeldung statt der Zurücklegung nur, wenn tatsächlich eine spätere Wiederaufnahme nach Erreichen des Regelpensionsalters geplant ist. Sonst ist die Zurücklegung sauberer (und Voraussetzung für die volle Aufgabebesteuerung).\n\nErgebnis festhalten: Pensionsart, geplanter Pensionsstichtag, Antragsdatum, ob zurückgelegt oder ruhend gemeldet wird. Der Betriebsstichtag sollte spätestens am letzten Tag vor dem Pensionsstichtag liegen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_abbruch_ruhend",
+          "when": "Die Person will das Gewerbe für die Pension nur ruhend melden und nicht endgültig schließen"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Pensionsart und Pensionsstichtag sind geklärt, und das Gewerbe wird endgültig aufgegeben"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_id_austria": {
+      "title": "Digitalen Zugang sicherstellen (ID Austria, FinanzOnline, USP)",
+      "instructions": "Die meisten Meldungen der nächsten Abschnitte (Gewerbezurücklegung im USP bzw. GISA, SVS-Portal, FinanzOnline, ELDA für Mitarbeiter, Pensionsantrag) gehen online am schnellsten. Kläre den Zugang (Details auf oesterreich.gv.at und id-austria.gv.at prüfen):\n\n1. ID Austria mit Vollfunktion vorhanden: weiter.\n2. Nur Basisfunktion: Sie reicht für viele Portale nicht. Die Aufwertung auf Vollfunktion erfolgt kostenlos und persönlich bei einer Registrierungsbehörde: Passbehörde (Bezirkshauptmannschaft, Magistrat), viele Gemeinden, Landespolizeidirektionen. Mitzunehmen sind ein amtlicher Lichtbildausweis und das Smartphone. Wartezeit auf einen Termin: Schätzung 1 bis 14 Tage, je nach Behörde. Mit einem aktuellen österreichischen biometrischen Reisepass ist die Registrierung teils auch selbst über die App möglich (nicht verifiziert, auf id-austria.gv.at prüfen).\n3. Keine ID Austria: wie in Punkt 2 bei einer Registrierungsbehörde beantragen. Die alte Handy-Signatur gibt es seit Ende 2023 nicht mehr.\n\nAlternativen, wenn die ID Austria nicht rechtzeitig kommt: FinanzOnline-Zugangscodes per Post anfordern (Zustellung mit RSa-Brief, Schätzung 3 bis 10 Tage); Gewerbezurücklegung formlos schriftlich an die Gewerbebehörde (BH/Magistrat) oder über die WKO-Landeskammer; SVS-Meldungen per Formular, Brief oder E-Mail; Steuerberatung mit Vollmacht.\n\nTrag die Wartezeit in den „Zeitplan“ ein. Parallel dazu können schon die Schritte von Abschnitt 1 (Kündigungen, Verträge) vorbereitet werden, weil sie zum Teil auf Papier laufen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_stichtag",
+          "when": "Der digitale Zugang ist geklärt (vorhanden, beantragt oder es wird mit Papier/Vertretung gearbeitet)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_stichtag": {
+      "title": "Stichtag festlegen und Steuerfolgen grob abschätzen",
+      "instructions": "Lege mit der Person den Stichtag der Betriebsaufgabe fest und schätze die Steuerfolgen grob ab, damit keine teuren Überraschungen kommen. Werte und Bedingungen per Websuche auf bmf.gv.at, findok.bmf.gv.at (EStR) und ris.bka.gv.at prüfen.\n\n1. Aufgabegewinn (§ 24 EStG): Beim Ende werden alle stillen Reserven versteuert. Der Aufgabegewinn ist der Verkaufserlös bzw. der gemeine Wert der privat behaltenen Wirtschaftsgüter minus Buchwert minus Aufgabekosten. Bei E/A-Rechnung kommt ein Übergangsgewinn bzw. -verlust aus dem Wechsel zur Bilanzierung hinzu. Mit run_js eine grobe Schätzung rechnen, wenn die Person Werte nennen kann.\n2. Freibetrag: 7.300 € (§ 24 Abs 4 EStG), anteilig bei Teilbetrieben. Er entfällt, wenn der Hälftesteuersatz oder die Verteilung auf 3 Jahre beantragt wird.\n3. Hälftesteuersatz (§ 37 Abs 5 EStG) auf Antrag, wenn seit Eröffnung oder Erwerb mindestens 7 Jahre vergangen sind und einer dieser Gründe vorliegt: Tod, Erwerbsunfähigkeit, oder das 60. Lebensjahr ist vollendet und die Erwerbstätigkeit wird eingestellt. Laut EStR ist eine geringfügige Tätigkeit unschädlich (Richtwert: Umsatz bis 22.000 € und Einkünfte bis 730 € im Jahr, nicht verifiziert). Eine Anstellung über diese Grenze oder ein Weiterlaufen des Gewerbes verhindert den Hälftesteuersatz.\n4. Verteilung auf 3 Jahre (§ 37 Abs 2 Z 1 EStG): auf Antrag, wenn seit Eröffnung mindestens 7 Jahre vergangen sind (Alternative zum Hälftesteuersatz).\n5. Gebäude(teile), die bei der Aufgabe ins Privatvermögen übernommen werden: Nach § 24 Abs 6 EStG ist auf Antrag eine begünstigte Bewertung möglich, wenn einer der Fälle des § 37 Abs 5 Z 1 bis 3 vorliegt (Tod, Erwerbsunfähigkeit, 60 Jahre und Einstellung der Erwerbstätigkeit); der Gesetzestext nennt keine Hauptwohnsitz-Bedingung. Details in Abschnitt 4 (s4_beguenstigungen). Sonst Grundstücke mit besonderem Steuersatz (30 %) und Vorsteuerberichtigung prüfen. Immer Steuerberatung empfehlen.\n6. Wahl des Stichtags: Bei Pension spätestens der Tag vor dem Pensionsstichtag. Ein Stichtag am Monatsende vermeidet einen weiteren SVS-Beitragsmonat, weil die GSVG-Pflichtversicherung mit Ende des Monats endet, in dem die Berechtigung erlischt. Ein Stichtag zum Jahresende oder Jahresanfang verschiebt den Aufgabegewinn in ein anderes Veranlagungsjahr (Progression). Die Aufgabe kann sich über einen kurzen Zeitraum erstrecken (Abverkauf). Laut Praxis sind etwa bis zu 6 Monate unschädlich (Schätzung, nicht verifiziert); länger gilt sie als allmähliche Liquidation ohne Begünstigungen.\n7. Rücklage empfehlen: Einkommensteuer auf den Aufgabegewinn und eine SVS-Nachbemessung können noch 1 bis 3 Jahre später kommen. Kläre, ob eine Steuerberatung beauftragt wird. Bei Gebäuden, Bilanzierung oder hohen stillen Reserven unbedingt empfehlen.\n\nHalte fest: endgültiger Stichtag, gewählte Begünstigung (vorläufig), grob geschätzter Aufgabegewinn. Trag in den „Zeitplan“ ein: Stichtag als Tag 0, Pensionsstichtag (falls zutreffend), offene Termine für ID Austria und Beratung.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Stichtag und grobe Steuerfolgen sind festgehalten; weiter mit Mitarbeitern und Verträgen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_start": {
+      "title": "Mitarbeiter und laufende Verträge erfassen",
+      "instructions": "Ziel dieses Abschnitts: alle Dienstverhältnisse und laufenden Verträge des Betriebs sauber beenden, bevor die Gewerbeberechtigung zurückgelegt wird (Abschnitt 2). Grund: Kündigungsfristen bei Mitarbeitern und Mietverträgen sind meist länger als alle Behördenwege und bestimmen deshalb den frühestmöglichen Schließungstag (kritischer Pfad).\n\nFrage nach (falls aus den bisherigen Angaben nicht bekannt):\n1. Gibt es Dienstnehmerinnen und Dienstnehmer (auch geringfügig Beschäftigte, Lehrlinge, freie Dienstnehmer)? Wenn ja, für jede Person: Eintrittsdatum, Angestellte/Arbeiter/Lehrling/geringfügig, Wochenstunden, Monatsentgelt brutto, offene Urlaubstage, anwendbarer Kollektivvertrag, Alter (50+?), Sonderkündigungsschutz (Schwangerschaft, Karenz/Elternteilzeit, Präsenz-/Zivildienst, begünstigte Behinderung, Betriebsratsmitglied), befristet oder Probezeit.\n2. Gibt es einen Betriebsrat? (Bei Einzelunternehmen selten; Annahme: nein.)\n3. Wie viele Personen werden insgesamt im Betrieb beschäftigt?\n4. Ist der Grund „Übergabe/Verkauf“ und übernimmt jemand den Betrieb mit Personal?\n5. Welche Verträge laufen: Mietvertrag Geschäftslokal (befristet/unbefristet, Kündigungsfrist lt. Vertrag), Leasing, Versicherungen, Telefon/Internet, Software/Abos, Domain, Strom/Gas, Bankkonto, Wartungsverträge, Lieferantenverträge, Franchise?\n6. Gibt es offene Kundenaufträge, nicht verrechnete Leistungen oder offene Forderungen?\n\nWeiß die Person etwas nicht: Annahme „keine Mitarbeiter, kein Betriebsrat, keine besonderen Verträge außer den genannten“ und in „Annahmen“ eintragen.\n\nWichtig: Stellt sich hier heraus, dass Löhne, Abfertigungen, Miete oder Lieferanten nicht mehr bezahlt werden können (Zahlungsunfähigkeit), ist eine normale Schließung nicht der richtige Weg (siehe Abbruchschritt).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_betriebsuebergang",
+          "when": "Grund ist Übergabe/Verkauf und der Übernehmer führt den Betrieb mit dem Personal weiter (Betriebsübergang)"
+        },
+        {
+          "to": "s1_kuendigungsschutz",
+          "when": "Es gibt Mitarbeiterinnen oder Mitarbeiter (inkl. Lehrlinge oder geringfügig Beschäftigte) und der Betrieb wird endgültig geschlossen bzw. ohne Personal übergeben"
+        },
+        {
+          "to": "s1_mietvertrag",
+          "when": "Es gibt keine Mitarbeiterinnen und Mitarbeiter (oder Annahme: keine)"
+        },
+        {
+          "to": "s1_abbruch_insolvenz",
+          "when": "Die Person kann laufende Löhne, Abfertigungen, Miete oder andere fällige Schulden nicht mehr bezahlen (Zahlungsunfähigkeit) oder die Schulden übersteigen das Vermögen deutlich"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_betriebsuebergang": {
+      "title": "Betriebsübergang: Dienstverhältnisse gehen auf den Übernehmer über",
+      "instructions": "Bei einer Übergabe bzw. einem Verkauf des Betriebs (oder Betriebsteils) gehen die Dienstverhältnisse automatisch mit allen Rechten und Pflichten auf den Erwerber über (§ 3 AVRAG). Eine Kündigung WEGEN des Betriebsübergangs ist unwirksam. Nicht kündigen!\n\nErkläre der Person:\n- Der Erwerber tritt in die Arbeitsverträge ein (Dienstzeiten, offene Urlaube, Abfertigungsansprüche bleiben erhalten). Für Abfertigung-alt-Ansprüche und andere Verpflichtungen aus der Zeit vor dem Übergang haftet der Veräußerer nach § 6 AVRAG weiter mit (Details auf ris.bka.gv.at prüfen).\n- Mitarbeiter haben unter Umständen ein Widerspruchsrecht (z. B. wenn der Erwerber den kollektivvertraglichen Bestandschutz oder betriebliche Pensionszusagen nicht übernimmt, § 3 Abs. 4 AVRAG) – prüfen per Websuche, falls relevant.\n- Die Mitarbeiter sind vorab schriftlich über Zeitpunkt, Grund und Folgen des Übergangs zu informieren (§ 3a AVRAG; ggf. Betriebsrat).\n- Sozialversicherung: Der bisherige Dienstgeber meldet die Personen bei der ÖGK per ELDA ab (Abmeldegrund Betriebsübergang/Dienstgeberwechsel), der Erwerber meldet sie vor Arbeitsantritt neu an. Letzte mBGM für den Übergabemonat bis 15. des Folgemonats; Lohnzettel L16 für den Zeitraum beim alten Dienstgeber bis Ende Februar des Folgejahres (§ 84 EStG). Exakte Abmeldecodes auf gesundheitskasse.at prüfen.\n- Lohnabgaben (DB, DZ, Kommunalsteuer) für die Monate bis zur Übergabe zahlt noch die Person, fällig jeweils bis 15. des Folgemonats.\n- Mitarbeiter, die NICHT übergehen sollen (z. B. weil der Erwerber nur einen Teil übernimmt), sind wie bei einer Schließung zu behandeln – dann im Anschluss deren Kündigung mit den Fristen im nächsten Schritt prüfen.\n\nEmpfiehl, den Übergabevertrag (Personal, Mietrecht nach § 12a MRG, Verträge) von Steuerberatung oder Rechtsanwalt prüfen zu lassen; Beratung auch bei der WKO.\n\nZeitplan: Übergabestichtag eintragen; Abmeldung ÖGK binnen 7 Tagen danach; letzte mBGM bis 15. des Folgemonats; L16 bis Ende Februar Folgejahr.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_kuendigungsschutz",
+          "when": "Einzelne Mitarbeiter gehen nicht mit über und müssen gekündigt werden"
+        },
+        {
+          "to": "s1_mietvertrag",
+          "when": "Alle Mitarbeiter gehen auf den Erwerber über; weiter mit den Verträgen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_kuendigungsschutz": {
+      "title": "Vor der Kündigung: Kündigungsschutz, Betriebsrat, AMS-Frühwarnsystem",
+      "instructions": "Prüfe vor jeder Kündigungserklärung drei Hürden. Eine Kündigung, die eine davon missachtet, ist unwirksam – das Dienstverhältnis läuft dann weiter und verursacht weiter Kosten.\n\n1. Besonderer Kündigungsschutz (nur mit vorheriger Zustimmung):\n- Schwangere und Eltern in Karenz/Elternteilzeit (MSchG, VKG): Kündigung nur nach Zustimmung des Arbeits- und Sozialgerichts. Bei Stilllegung des gesamten Betriebs ist die Zustimmung zu erteilen (§ 10 MSchG – per Websuche auf ris.bka.gv.at verifizieren). Klage einbringen, Dauer: Schätzung 1–3 Monate.\n- Präsenz-, Ausbildungs- und Zivildienst (APSG): ebenfalls gerichtliche Zustimmung.\n- Begünstigte Behinderte (BEinstG § 8): Zustimmung des Behindertenausschusses beim Sozialministeriumservice; bei Betriebsstilllegung wird sie in der Regel erteilt. Für Dienstverhältnisse ab 2011 gilt der Schutz grundsätzlich erst nach 4 Jahren Dauer (prüfen). Dauer: Schätzung 1–3 Monate.\n- Lehrlinge: Die normale Kündigung ist ausgeschlossen. Bei Schließung des Betriebs endet das Lehrverhältnis bzw. kann es aufgelöst werden (§§ 14, 15 BAG; genaue Bestimmung und Fristen per Websuche auf ris.bka.gv.at bzw. wko.at „Lehrverhältnis Auflösung Betriebsstilllegung“ verifizieren). Lehrlingsstelle der WKO verständigen; der Lehrling kann die Lehre in einem anderen Betrieb oder einer überbetrieblichen Lehrausbildung fortsetzen.\n- Betriebsratsmitglieder: Zustimmung des Gerichts (§§ 120 f. ArbVG); bei Stilllegung möglich.\n\n2. Betriebsrat (falls vorhanden): Vor jeder Kündigung verständigen (§ 105 ArbVG). Der Betriebsrat kann binnen einer Woche Stellung nehmen (§ 105 Abs. 1 ArbVG idF BGBl. I 115/2022); eine vor Ablauf dieser Woche ausgesprochene Kündigung ist unwirksam, außer der Betriebsrat hat bereits Stellung genommen (§ 105 Abs. 2 ArbVG). Nach der Kündigung ist der Betriebsrat erneut zu verständigen; hat er ausdrücklich widersprochen, kann er binnen einer Woche anfechten. Bei Betriebsänderungen zusätzlich Informations- und Beratungspflicht, ggf. Sozialplan (§ 109 ArbVG).\n\n3. AMS-Frühwarnsystem (§ 45a AMFG): Die zuständige regionale AMS-Geschäftsstelle ist mindestens 30 Tage vor der ersten Kündigungserklärung schriftlich zu verständigen, wenn innerhalb von 30 Tagen aufgelöst werden sollen:\n- mindestens 5 Dienstverhältnisse in Betrieben mit in der Regel mehr als 20 und weniger als 100 Beschäftigten,\n- mindestens 5 % in Betrieben mit 100–600 Beschäftigten,\n- mindestens 30 in Betrieben mit mehr als 600 Beschäftigten,\n- mindestens 5 Personen ab 50 Jahren (unabhängig von der Betriebsgröße).\nKündigungen vor Ablauf der 30 Tage sind unwirksam (außer mit Zustimmung des AMS). Bei typischen Einzelunternehmen mit höchstens 20 Beschäftigten greift meist nur der Fall „5 Personen ab 50“. Schwellenwerte und Formular (eAMS-Konto für Unternehmen bzw. Formular „Anzeige gemäß § 45a AMFG“) per Websuche auf ams.at verifizieren.\n\nErgebnis festhalten: für jede Person, ob und ab wann gekündigt werden darf. In „Zeitplan“ eintragen: AMS-Sperrfrist 30 Tage (Quelle § 45a AMFG), Betriebsrat 1 Woche (§ 105 ArbVG), Gerichts-/Behindertenausschuss-Zustimmung Schätzung 1–3 Monate. Parallel kann die Person schon den Mietvertrag prüfen und kündigen. Verzögert sich eine Zustimmung, verschiebt sich das Ende dieses Dienstverhältnisses und damit der Schließungstag; das Entgelt ist bis zum tatsächlichen Ende weiter zu zahlen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_kuendigung",
+          "when": "Die Prüfung ist abgeschlossen (Zustimmungen beantragt oder nicht nötig, AMS-Anzeige erstattet oder nicht nötig)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_kuendigung": {
+      "title": "Kündigungsfristen berechnen und Kündigungen aussprechen",
+      "instructions": "Berechne für jede Person das frühestmögliche Ende mit run_js und lass die Kündigung danach aussprechen.\n\nGesetzliche Arbeitgeber-Kündigungsfristen (§ 20 AngG, für Arbeiterinnen und Arbeiter seit 1.10.2021 gleich nach § 1159 ABGB):\n- bis 2. Dienstjahr: 6 Wochen\n- ab dem 3. Dienstjahr: 2 Monate\n- ab dem 6. Dienstjahr: 3 Monate\n- ab dem 16. Dienstjahr: 4 Monate\n- ab dem 26. Dienstjahr: 5 Monate\n(Quelle: wko.at „Kündigungsfristen“, Stand 01.01.2026)\nKündigungstermin: Ende eines Kalendervierteljahres; im Dienstvertrag kann vereinbart sein, dass auch zum 15. oder Letzten eines Monats gekündigt werden kann. Für Arbeiter in Saisonbranchen darf der Kollektivvertrag kürzere Fristen/andere Termine vorsehen (§ 1159 Abs. 2 ABGB; als Saisonbranche gilt laut WKO eine Branche, deren KV zwischen 1.1.2018 und 30.6.2025 eine solche Abweichung enthielt, z. B. mehrere Baunebengewerbe) – im anwendbaren KV nachsehen (kollektivvertrag.at bzw. wko.at). Günstigere Vereinbarungen im Dienstvertrag gehen vor. Werte vor der Verwendung per Websuche auf oesterreich.gv.at oder arbeiterkammer.at verifizieren.\n\nSonderfälle:\n- Probezeit (max. 1 Monat): jederzeit ohne Frist lösbar.\n- Befristete Dienstverhältnisse enden mit Ablauf der Frist; vorzeitig nur, wenn eine Kündigungsmöglichkeit vereinbart ist.\n- Geringfügig Beschäftigte: gleiche Fristen wie oben.\n- Einvernehmliche Auflösung ist jederzeit möglich (schriftlich, zu jedem vereinbarten Termin) und vermeidet Fristen; bei Schwangeren, Eltern in Karenz und Präsenzdienern nur mit Rechtsbelehrung durch Gericht oder AK (prüfen).\n\nKündigung aussprechen: schriftlich (Beweis), mit Datum, Ende des Dienstverhältnisses und Bestätigung des Erhalts. Die Frist beginnt mit Zugang. Wird die Frist nicht eingehalten, steht der Person Kündigungsentschädigung bis zum richtigen Ende zu (§ 29 AngG / § 1162b ABGB) – das verlängert auch die Sozialversicherung.\n\nFreistellung: Die Person kann bis zum Ende dienstfrei gestellt werden (Entgelt weiter zahlen). Offener Urlaub kann im Einvernehmen während der Kündigungsfrist verbraucht werden; ein einseitiges Anordnen ist nicht möglich.\n\nKündigungen sollten so ausgesprochen werden, dass alle Dienstverhältnisse spätestens zum geplanten Stichtag enden; sonst Stichtag nach hinten verschieben.\n\nZeitplan: je Person Kündigungsdatum, Fristende (Ergebnis run_js). Das späteste Fristende ist der frühestmögliche Tag ohne Personal. Parallel laufen Mietvertrag-Kündigung und Kundenabwicklung.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_endabrechnung",
+          "when": "Alle Kündigungen bzw. Auflösungen sind ausgesprochen und die Enddaten berechnet"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_endabrechnung": {
+      "title": "Endabrechnung: Urlaubsersatzleistung, Sonderzahlungen, Abfertigung",
+      "instructions": "Erstelle mit der Person (bzw. Lohnverrechnung/Steuerberatung) für jede ausscheidende Person die Endabrechnung. Rechne Beispielwerte mit run_js; die verbindliche Abrechnung macht die Lohnverrechnung.\n\n1. Laufendes Entgelt bis zum letzten Tag.\n2. Aliquote Sonderzahlungen (Urlaubs- und Weihnachtsgeld lt. KV) für das laufende Jahr; bereits zu viel bezahlte Sonderzahlungen je nach KV ggf. rückverrechnen.\n3. Urlaubsersatzleistung (§ 10 UrlG) für nicht verbrauchten Urlaub: aliquoter Anspruch des laufenden Urlaubsjahres minus verbrauchter Urlaub plus offene Resturlaube aus Vorjahren (Verjährung 2 Jahre nach Ende des Urlaubsjahres). Wichtig: Die Urlaubsersatzleistung verlängert die Pflichtversicherung um die entsprechenden Tage (§ 11 Abs. 2 ASVG) – bei der Abmeldung angeben.\n4. Abfertigung:\n- Abfertigung neu (BMSVG; alle Dienstverhältnisse ab 1.1.2003): Der Arbeitgeber zahlt nur die laufenden Beiträge von 1,53 % des Entgelts an die Betriebliche Vorsorgekasse (über die ÖGK mit der mBGM), auch auf Urlaubsersatzleistung und Kündigungsentschädigung. Die Auszahlung macht die Vorsorgekasse an den Mitarbeiter. Keine Zahlung durch den Betrieb.\n- Abfertigung alt (Dienstverhältnis vor 1.1.2003 begonnen und nicht ins neue System übertragen; bei Kündigung durch den Arbeitgeber): nach 3 Jahren 2, nach 5 Jahren 3, nach 10 Jahren 4, nach 15 Jahren 6, nach 20 Jahren 9, nach 25 Jahren 12 Monatsentgelte (inkl. anteiliger Sonderzahlungen) (§ 23 AngG). Fällig mit Ende des Dienstverhältnisses; Beträge über 3 Monatsentgelte dürfen ab dem 4. Monat in Monatsraten gezahlt werden (§ 23 Abs. 4 AngG – prüfen). Steuer: 6 % fester Satz (§ 67 Abs. 3 EStG). Sonderfall: Bei Auflösung des Unternehmens kann die Abfertigung ganz oder teilweise entfallen, wenn sich die persönliche Wirtschaftslage des Arbeitgebers so verschlechtert hat, dass die Zahlung nicht zumutbar ist (§ 23 Abs. 2 AngG) – nur mit Rechtsberatung, im Streitfall entscheidet das Gericht.\n5. Kündigungsentschädigung, falls Fristen nicht eingehalten wurden.\n6. Dienstzeugnis auf Verlangen ausstellen (einfaches Zeugnis über Dauer und Art der Tätigkeit, § 39 AngG / § 1163 ABGB). Eine Arbeitsbescheinigung für das Arbeitslosengeld ausstellen, wenn Mitarbeiter oder AMS sie anfordern (aktuellen Stand auf ams.at prüfen; ein Teil der Daten kommt elektronisch über die Sozialversicherung).\n7. Auszahlung: Endabrechnung grundsätzlich mit Ende des Dienstverhältnisses fällig (KV prüfen).\n\nErgebnis: Summe aller Endabrechnungen notieren – sie ist für die Liquiditätsplanung und die Betriebsausgaben des letzten Jahres (Abschnitt 4) wichtig. Reicht das Geld nicht für Endabrechnungen/Abfertigungen, ist der Abbruchschritt Insolvenz zu prüfen.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_meldungen",
+          "when": "Die Endabrechnungen sind berechnet und die Auszahlung ist gesichert"
+        },
+        {
+          "to": "s1_abbruch_insolvenz",
+          "when": "Die Person kann die Endabrechnungen oder Abfertigungen nicht bezahlen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_meldungen": {
+      "title": "Abmeldung ÖGK, letzte mBGM, Lohnzettel L16 und Lohnabgaben",
+      "instructions": "Melde die Dienstverhältnisse sozialversicherungs- und steuerrechtlich ab. Alles läuft elektronisch über ELDA (elda.at; Login mit ID Austria bzw. ELDA-Zugang, oder über die Lohnverrechnungssoftware bzw. Steuerberatung). Formulare und Fristen vor dem Absenden auf gesundheitskasse.at verifizieren.\n\n1. Abmeldung bei der ÖGK: binnen 7 Tagen nach Ende der Pflichtversicherung (§ 33 ASVG). Anzugeben: Ende des Beschäftigungsverhältnisses, Ende des Entgeltanspruchs, Abmeldegrund (z. B. Kündigung durch Dienstgeber, einvernehmliche Lösung), Zeitraum der Urlaubsersatzleistung bzw. Kündigungsentschädigung (verlängert die Pflichtversicherung), ob Abfertigung alt bezahlt wird. Bei verspäteter Meldung drohen Säumniszuschläge (§ 113 ASVG; aktuelle Höhe auf gesundheitskasse.at prüfen).\n2. Letzte monatliche Beitragsgrundlagenmeldung (mBGM) für den letzten Beschäftigungsmonat bis 15. des Folgemonats (§ 34 ASVG); die Beiträge sind bis zum 15. des Folgemonats zu überweisen. Auch die BV-Beiträge (1,53 %) für den letzten Monat, die Urlaubsersatzleistung und eine Kündigungsentschädigung sind darin enthalten.\n3. Lohnzettel L16: für jede Person elektronisch übermitteln (bei SV-pflichtigen Personen über ELDA an die ÖGK, sonst an das Finanzamt über FinanzOnline). Gesetzliche Frist: bis Ende Februar des Folgejahres (§ 84 EStG). Empfehlung: gleich mit der Endabrechnung übermitteln und der Person eine Kopie geben, da der Betrieb danach nicht mehr existiert. Prüfe per Websuche (bmf.gv.at „Lohnzettel Frist Betriebseinstellung“), ob für eingestellte Betriebe eine kürzere Frist gilt.\n4. Lohnabgaben für den letzten Monat bis 15. des Folgemonats zahlen:\n- Lohnsteuer, Dienstgeberbeitrag zum FLAF (DB; zuletzt 3,7 % – Wert für 2027 auf bmf.gv.at prüfen) und Zuschlag zum DB (DZ; je Bundesland unterschiedlich, ca. 0,3–0,7 %) an das Finanzamt (FinanzOnline/Abgabenkonto).\n- Kommunalsteuer 3 % an die Gemeinde. Bei Schließung der (einzigen) Betriebsstätte in einer Gemeinde ist binnen einem Monat ab Schließung eine Kommunalsteuererklärung bei der Gemeinde abzugeben (§ 11 Abs. 4 KommStG – verifizieren), sonst die Jahreserklärung bis 31. März des Folgejahres.\n- In Wien zusätzlich Dienstgeberabgabe („U-Bahn-Steuer“): letzte Zahlung und Abmeldung beim Magistrat (Betrag pro Woche und Mitarbeiter aktuell auf wien.gv.at prüfen).\n5. Dienstgeberkonto bei der ÖGK: Nach der letzten mBGM der ÖGK mitteilen, dass keine Dienstnehmer mehr beschäftigt werden, und das Beitragskonto auf 0 bringen (Kontoauszug im WEBEKU prüfen). Ob eine eigene Abmeldung des Dienstgeberkontos nötig ist, per Websuche auf gesundheitskasse.at klären; Annahme: formlose Mitteilung genügt.\n6. Lohnkonten, Arbeitszeitaufzeichnungen und Lohnunterlagen 7 Jahre aufbewahren (§ 132 BAO).\n\nZeitplan eintragen: Abmeldung spätestens 7 Tage nach Ende jeder Pflichtversicherung; mBGM und Lohnabgaben bis 15. des Folgemonats; Kommunalsteuererklärung binnen 1 Monat nach Schließung; L16 spätestens Ende Februar des Folgejahres. Diese Schritte laufen parallel zur Vertragsabwicklung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_mietvertrag",
+          "when": "Abmeldungen und Meldungen sind erledigt oder mit Termin im Zeitplan eingetragen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_mietvertrag": {
+      "title": "Mietvertrag Geschäftslokal beenden",
+      "instructions": "Falls es kein gemietetes Geschäftslokal gibt (z. B. Betrieb von zu Hause, eigenes Gebäude), diesen Schritt kurz vermerken und weitergehen. Eigenes Betriebsgebäude: wird in Abschnitt 4 als Entnahme bzw. Veräußerung behandelt.\n\nLass die Person zuerst den Mietvertrag lesen: Befristung, vereinbarte Kündigungsfrist und -termin, Form (schriftlich), Kaution, Rückstellungspflichten (Rückbau, Ausmalen), Investitionsablöse.\n\nRegeln:\n- Unbefristeter Vertrag: Es gilt die vereinbarte Frist. Ist nichts vereinbart, gelten die gesetzlichen Fristen (§ 560 ZPO, § 1116 ABGB). Für Geschäftsräume nimmt man üblicherweise 3 Monate zum Quartalsende an – das ist NICHT verifiziert und per Websuche (ris.bka.gv.at § 560 ZPO, wko.at „Geschäftsraummiete Kündigung“) zu bestätigen. Die Faustregel „1 Monat zum Monatsende“ gilt für Wohnungen, nicht ohne Weiteres für Geschäftslokale. Im MRG-Anwendungsbereich muss die Mieterkündigung schriftlich erfolgen (§ 33 MRG).\n- Befristeter Vertrag: Das vorzeitige Kündigungsrecht nach einem Jahr (§ 29 Abs. 2 MRG) gilt nur für Wohnungen, nicht für Geschäftsräume. Ohne vertragliche Kündigungsmöglichkeit läuft der Vertrag bis zum Ablauf. Lösungen: einvernehmliche Auflösung mit dem Vermieter, Nachmieter vorschlagen, Untervermietung (wenn erlaubt).\n- Übergabe/Verkauf: Bei Unternehmensveräußerung geht das Mietrecht nach § 12a MRG auf den Erwerber über (Vermieter verständigen; er darf den Mietzins auf das angemessene Maß anheben). Dann nicht kündigen.\n\nKündigung schriftlich, eingeschrieben oder gegen Bestätigung zustellen. Rückgabe: Übergabeprotokoll mit Fotos, Zählerstände (Strom, Gas, Wasser) für die Energieversorger, Schlüssel. Kaution zurückfordern (Frist lt. Vertrag bzw. § 16b MRG).\n\nZeitplan: Kündigungsdatum, Mietende, Rückgabetermin. Das Mietende bestimmt neben den Mitarbeiterfristen den frühestmöglichen Schließungstag; die Gewerbeberechtigung muss aber nicht bis Mietende bestehen (Abschnitt 2). Miete bis zum Mietende ist Betriebsausgabe; Kosten nach der Betriebsaufgabe sind nachträgliche Betriebsausgaben (Abschnitt 4).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_sonstige_vertraege",
+          "when": "Der Mietvertrag ist gekündigt, aufgelöst, übertragen oder es gibt keinen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_sonstige_vertraege": {
+      "title": "Leasing, Versicherungen, Abos und Gemeindeabgaben beenden",
+      "instructions": "Gehe mit der Person eine Liste aller laufenden Verträge durch (Kontoauszüge der letzten 12 Monate helfen, Daueraufträge und Lastschriften zu finden). Für jeden Vertrag: Kündigungsfrist, Termin, Kosten.\n\n1. Leasing (Kfz, Maschinen, EDV): Optionen sind (a) bis Laufzeitende weiterzahlen, (b) vorzeitige Auflösung mit Schlussabrechnung (offene Raten abgezinst plus Restwert minus Verwertungserlös; Angebot der Leasinggesellschaft einholen), (c) Kauf zum Restwert und Übernahme ins Privatvermögen – das ist eine Entnahme und erhöht ggf. den Aufgabegewinn (für Abschnitt 4 vormerken), (d) Übertragung auf einen Übernehmer.\n2. Versicherungen: Betriebshaftpflicht, Betriebsunterbrechung, Inventar/Einbruch, Rechtsschutz, Kfz. Fällt das versicherte Risiko weg (Betrieb eingestellt), endet der Vertrag nach § 68 VersVG; der Versicherer erhält die Prämie nur bis zur Kenntnis. Versicherer schriftlich mit Datum der Einstellung informieren. Achtung: Für Schäden aus früheren Arbeiten (Gewährleistung, Produkthaftung) haftet die Person weiter persönlich – fragen, ob eine Nachhaftungs-/Nachdeckungsregelung der Betriebshaftpflicht sinnvoll ist. Betriebs-Kfz: wird es privat weiterverwendet, Versicherung umstellen (Entnahme!); sonst Kennzeichen bei der Zulassungsstelle abmelden, dann enden Haftpflicht und motorbezogene Versicherungssteuer.\n3. Telefon/Internet, Software/Cloud-Abos, Registrierkassen-Software (Außerbetriebnahme der Kasse erst in Abschnitt 4, Daten vorher sichern), Domain/Webhosting (Domain ggf. behalten oder übertragen), Strom/Gas für das Lokal, Wartungs- und Lieferverträge, Mitgliedschaften (außer WKO – endet mit dem Gewerbe), AKM (bei Musiknutzung) abmelden.\n4. Gemeinde- und Landesabgaben: Gebrauchsabgabe (z. B. Schanigarten, Werbeschild), Ortstaxe bzw. Tourismusabgabe/Tourismusbeitrag (Landesrecht, je Bundesland verschieden) und ggf. Werbeabgabe (5 %, Erklärung bis 31. März Folgejahr) bei der zuständigen Stelle abmelden; per Websuche je Gemeinde bzw. Bundesland klären.\n5. Bankkonto: NICHT sofort schließen. Es braucht noch: Eingänge offener Forderungen, Kautionsrückzahlung, Lohnabgaben, letzte Umsatzsteuer, SVS-Nachbemessung und Einkommensteuernachzahlung (bis zu 3 Jahre später). Empfehlung: Geschäftskonto in ein Privatkonto umwandeln oder erst nach den letzten Zahlungen schließen; Lastschriften für Finanzamt und SVS dann auf ein Privatkonto umstellen.\n\nZeitplan: je Vertrag Kündigungsdatum und Vertragsende; Antworten der Vertragspartner: Schätzung 1–4 Wochen. Alles kann parallel laufen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_forderungen",
+          "when": "Alle Verträge sind gekündigt oder mit Enddatum vermerkt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_forderungen": {
+      "title": "Schlussrechnungen, offene Forderungen und Gewährleistung",
+      "instructions": "1. Offene Aufträge fertigstellen oder einvernehmlich beenden; Kunden über die Schließung informieren (auch, an wen sie sich bei Gewährleistung wenden).\n2. Schlussrechnungen für alle erbrachten Leistungen stellen (Rechnungsmerkmale nach § 11 UStG; Leistungen bis zum Aufgabetag). Anzahlungen abrechnen.\n3. Offene Forderungen eintreiben: Zahlungserinnerung, Mahnung, ggf. Mahnklage (gerichtliches Mahnverfahren über justiz.gv.at). Forderungen verjähren grundsätzlich in 3 Jahren (§ 1486 ABGB). Uneinbringliche Forderungen ausbuchen bzw. für Abschnitt 4 vermerken. Forderungen, die erst nach der Aufgabe eingehen, sind steuerlich relevant (nachträgliche Betriebseinnahmen bzw. Teil des Übergangs-/Aufgabegewinns) – für Abschnitt 4 notieren.\n4. Eigene Verbindlichkeiten: Lieferanten-Schlussrechnungen anfordern und bezahlen.\n5. Haftung nach der Schließung: Als Einzelunternehmer haftet die Person mit dem Privatvermögen auch nach Zurücklegung und Löschung weiter. Gewährleistung läuft bei beweglichen Sachen 2 Jahre, bei unbeweglichen 3 Jahre ab Übergabe (§ 933 ABGB); Schadenersatz länger. Unterlagen dazu aufbewahren.\n6. Waren- und Inventarbestand erfassen (Liste mit Wert): Abverkauf, Rückgabe oder Übernahme ins Privatvermögen – Grundlage für den Aufgabegewinn in Abschnitt 4.\n\nZeitplan: Zahlungsziele der Schlussrechnungen (z. B. 14–30 Tage), Mahnfristen; bis zum Eingang offener Forderungen Schätzung 1–3 Monate. Das Gewerbe kann schon vorher zurückgelegt werden; das Eintreiben ist auch danach erlaubt.\n\nDanach weiter mit Abschnitt 2 (Gewerbe zurücklegen und Firmenbuchlöschung).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Schlussrechnungen sind gestellt, offene Forderungen erfasst bzw. im Eintreiben, und der Waren-/Inventarbestand ist notiert"
+        },
+        {
+          "to": "s1_abbruch_insolvenz",
+          "when": "Es zeigt sich, dass die Verbindlichkeiten nicht mehr bezahlt werden können"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_abbruch_insolvenz": {
+      "title": "Abbruch: Zahlungsunfähigkeit – Insolvenz statt geordneter Schließung",
+      "instructions": "Gib eine abschließende Antwort. Erkläre, dass eine geordnete Betriebsschließung voraussetzt, dass Löhne, Abfertigungen, Miete, Abgaben und Lieferanten bezahlt werden können. Ist die Person zahlungsunfähig, muss sie als Einzelunternehmerin bzw. Einzelunternehmer ohne schuldhaftes Zögern, spätestens 60 Tage nach Eintritt der Zahlungsunfähigkeit, die Eröffnung eines Insolvenzverfahrens beantragen (§ 69 IO; per Websuche auf justiz.gv.at verifizieren).\n\nWas die Person jetzt tun kann:\n- Sofort eine kostenlose staatlich anerkannte Schuldenberatung (asb-gmbh.at), einen Gläubigerschutzverband (KSV1870, AKV) oder eine Rechtsanwaltskanzlei kontaktieren.\n- Mögliche Verfahren: Sanierungsverfahren beim zuständigen Landesgericht, falls der Betrieb weitergeführt werden soll; bei Schließung Konkursverfahren; für ehemalige Unternehmer ohne laufenden Betrieb unter Umständen Schuldenregulierungsverfahren beim Bezirksgericht – Abgrenzung beraten lassen.\n- Mitarbeiter: offene Ansprüche (Löhne, Abfertigung) sind über den Insolvenz-Entgelt-Fonds (IEF) abgesichert; Mitarbeiter wenden sich an AK und IEF-Service.\n- Keine einzelnen Gläubiger bevorzugen (Anfechtung, strafrechtliche Risiken nach §§ 156 ff. StGB).\n- Gewerbe nicht vorschnell zurücklegen, sondern das Vorgehen mit der Beratung abstimmen.\n\nNenne alle getroffenen Annahmen und die bisher erhobenen Fakten (Mitarbeiter, Fristen, Verträge), damit sie in der Beratung genutzt werden können.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s2_start": {
+      "title": "Gewerbe und Firmenbuch: Ausgangslage klären",
+      "instructions": "Kläre, welche Berechtigungen und Registereinträge beendet werden müssen. Übernimm, was aus Schritt 0 und 1 schon bekannt ist, und frage nur nach, was fehlt.\n\nZu klären:\n1. Art der Tätigkeit: (a) gewerblich mit Gewerbeberechtigung(en) im GISA, (b) Neue Selbständige ohne Gewerbeschein oder (c) Kammerberuf (z. B. Ärztin/Arzt, Rechtsanwältin/Rechtsanwalt, Ziviltechnikerin/Ziviltechniker, Steuerberatung). Gemischte Fälle (z. B. Gewerbe plus Vortragstätigkeit) gibt es auch: Dann wird jeder Teil auf seinem Weg beendet. Ist das unklar, nimm (a) an und vermerke die Annahme.\n2. Bei (a): Wie viele Gewerbeberechtigungen bestehen (GISA-Zahlen, Wortlaute)? Werden alle beendet oder nur einzelne? Gibt es weitere Betriebsstätten (Filialen, zweiter Standort)? Ist eine gewerberechtliche Geschäftsführerin oder ein gewerberechtlicher Geschäftsführer bestellt (§ 39 GewO)? Gibt es eine genehmigte Betriebsanlage? Die GISA-Zahlen stehen im GISA-Auszug. Ohne Auszug kann die Person ihn kostenlos abfragen: im USP, auf gisa.gv.at (öffentliche Abfrage) oder bei der Gewerbebehörde.\n3. Ist das Unternehmen als e.U. im Firmenbuch eingetragen (Firmenbuchnummer FN … auf Briefpapier, Rechnungen oder im Impressum)? Ist das unbekannt, lass die Person auf justizonline.gv.at oder firmenbuch.at nach Name bzw. Firmenwortlaut suchen. Ohne Ergebnis nimm „nicht eingetragen“ an.\n4. Grund aus Schritt 0: Bei einer Übergabe bzw. einem Verkauf erlischt die Gewerbeberechtigung NICHT automatisch mit dem Verkauf. Die Person legt ihr eigenes Gewerbe zurück, und die Übernehmerin oder der Übernehmer meldet ein eigenes Gewerbe an. Die Zurücklegung kann an die Bedingung geknüpft werden, dass eine bestimmte Person dasselbe Gewerbe erlangt (§ 86 Abs. 2 GewO). Ein e.U. kann vom Erwerber mit Firmenfortführung übernommen werden; das ist dann ein Inhaberwechsel im Firmenbuch und keine Löschung (Haftung des Erwerbers für Altschulden nach § 38 UGB beachten, ein Haftungsausschluss muss eingetragen oder mitgeteilt werden).\n5. Bei Pensionsantritt: Das gewählte Pensionsstichtag-Datum aus Schritt 0 bestimmt, bis wann das Gewerbe zurückgelegt oder ruhend gemeldet sein muss (bei vorzeitigen Pensionsarten; Details in Schritt 3).\n\nHinweis zur Reihenfolge: Gewerbezurücklegung und Firmenbuchlöschung sind zwei getrennte Verfahren bei zwei verschiedenen Stellen (Gewerbebehörde bzw. Firmenbuchgericht). Keines setzt rechtlich das andere voraus (nicht amtlich bestätigt, laut Fachpraxis; per web_search auf usp.gv.at prüfen). Praktisch sinnvoll ist: zuerst alle Geschäftsfälle unter der Firma abwickeln (Schlussrechnungen aus Schritt 1), dann beides etwa gleichzeitig zum Stichtag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_gewerbe_stichtag",
+          "when": "Die Person hat mindestens eine Gewerbeberechtigung (Fall a oder gemischt), oder das ist unklar (Annahme: Gewerbe)"
+        },
+        {
+          "to": "s2_kammer_neue_selbstaendige",
+          "when": "Die Person hat keine Gewerbeberechtigung, weil sie Neue Selbständige ist oder einen Kammerberuf ausübt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_gewerbe_stichtag": {
+      "title": "Zurücklegungsdatum festlegen (§ 86 GewO)",
+      "instructions": "Lege mit der Person das Datum fest, an dem die Gewerbeberechtigung(en) enden sollen. Rechtslage (§ 86 GewO, RIS, geltende Fassung, abgefragt 18.12.2026):\n- Abs. 1: Die Zurücklegung wird mit dem Tag wirksam, an dem die Anzeige bei der Behörde einlangt, AUSSER die Person nennt einen späteren Tag oder knüpft sie an eine Bedingung. Ein Datum in der Vergangenheit ist nicht möglich. Wer vergessen hat zurückzulegen, kann das nicht rückwirkend nachholen.\n- Abs. 2: Nach dem Einlangen bei der Behörde ist die Anzeige UNWIDERRUFLICH. Wer später doch weitermachen will, muss das Gewerbe neu anmelden (bei reglementierten Gewerben mit neuem Befähigungsnachweis bzw. Prüfung der Voraussetzungen). Frage daher ausdrücklich: Ist die Entscheidung endgültig? Wenn nicht, ist die Ruhendmeldung bei der WKO die Alternative (siehe unten).\n- Abs. 3: Ein Fortbetriebsrecht der Insolvenzmasse, eines Zwangsverwalters oder Zwangspächters bleibt unberührt. Bei laufender Insolvenz ist dieser Weg nicht der richtige (Abbruch in Schritt 0).\n\nEmpfehlung zum Datum:\n- Letzter Tag eines Monats. Die GSVG-Pflichtversicherung endet mit Ende des Kalendermonats, in dem die Gewerbeberechtigung erlischt (§ 7 GSVG; in Schritt 3 per web_search auf svs.at prüfen). Ein Datum mitten im Monat spart also keine SVS-Beiträge, die Person darf aber ab dem Folgetag nicht mehr gewerblich tätig sein.\n- Ein Jahresende (31.12.) bzw. ein Datum vor dem 1.1. kann wegen der Grundumlage der WKO sinnvoll sein (siehe s2_wko). Bei Pensionsantritt: spätestens der Tag vor dem Pensionsstichtag, wenn die Pensionsart das verlangt (Schritt 3).\n- Bis einschließlich zum Stichtag darf noch gearbeitet und verrechnet werden; ab dem Folgetag keine gewerblichen Leistungen mehr (sonst unbefugte Gewerbeausübung, Verwaltungsstrafe nach § 366 GewO). Bloße Abwicklungshandlungen (offene Forderungen eintreiben, Restwaren an einen Händler im Ganzen verkaufen, Inventar verkaufen) sind keine neue Gewerbeausübung (Fachmeinung; bei Abverkauf an Endkundinnen und Endkunden vor dem Stichtag erledigen).\n\nRuhendmeldung als Alternative (nur bei Unsicherheit): Die Person meldet das Ruhen der Gewerbeausübung bei der WKO (Fachorganisation) und die Wiederaufnahme später ebenfalls dort. Die Gewerbeberechtigung bleibt bestehen, die GSVG-Pflichtversicherung endet aber (in Schritt 3 prüfen), die WKO-Mitgliedschaft bleibt (Grundumlage kann weiter anfallen; Höhe per web_search auf wko.at prüfen, nicht verifiziert). Will die Person ruhend melden statt zurücklegen, passt der Abbruchzweig „ruhend“ aus Abschnitt 0 (s0_abbruch_ruhend) besser; dieser Graph führt nicht dorthin zurück. Erkläre das kurz und gehe dann dennoch weiter, damit Firmenbuch und SVS behandelt werden.\n\nHalte für den Zeitplan fest: „Gewerbe-Stichtag = [Datum]“, „Zurücklegungsanzeige muss spätestens AM Stichtag bei der Behörde eingelangt sein; empfohlen 1–2 Wochen vorher mit späterem Wirksamkeitsdatum einreichen“.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_gewerbe_zuruecklegen",
+          "when": "Immer, sobald der Stichtag feststeht (oder die Annahme getroffen ist: letzter Tag des Monats, in dem der Betrieb eingestellt wird)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_gewerbe_zuruecklegen": {
+      "title": "Gewerbe zurücklegen: Anzeige einbringen",
+      "instructions": "Erkläre die Einbringung der Zurücklegungsanzeige bei der Gewerbebehörde des Standorts (Bezirkshauptmannschaft bzw. Magistrat, in Wien das Magistratische Bezirksamt; in Statutarstädten der Magistrat). Prüfe die aktuellen Wege per web_search auf usp.gv.at (Suchbegriff „Gewerbe zurücklegen“) und gisa.gv.at; der genaue Formularname war bei der Recherche nicht verifizierbar.\n\nWege:\n1. Mit ID Austria (Vollfunktion) oder EU-Login: im USP (usp.gv.at) bzw. im GISA das Online-Verfahren zur Zurücklegung einer Gewerbeberechtigung wählen. Angeben: GISA-Zahl(en), Wirksamkeitsdatum (heute oder später), ggf. Bedingung nach § 86 Abs. 2 GewO. Eine Unterschrift oder Beilage ist nicht nötig.\n2. Ohne ID Austria: formlose schriftliche Anzeige an die Gewerbebehörde per Post, E-Mail oder persönlich (Inhalt: Name, Geburtsdatum, Standortadresse, GISA-Zahl und Wortlaut, „Ich lege die Gewerbeberechtigung mit Wirkung zum [Datum] zurück“, Datum, Unterschrift). Bei Einbringung per E-Mail eine Eingangsbestätigung anfordern, denn wirksam wird die Anzeige erst mit dem Einlangen (Beweisfrage). Auch die WKO-Gründer- bzw. Nachfolgeservices bzw. die Bezirksstellen der WKO helfen bei der Anzeige (per web_search prüfen, ob die WKO die Anzeige weiterleitet).\n3. Für jede Gewerbeberechtigung ist eine eigene Zurücklegung nötig bzw. alle GISA-Zahlen müssen in der Anzeige stehen. Werden nur einzelne zurückgelegt, bleiben die anderen samt WKO-Mitgliedschaft und GSVG-Versicherung bestehen; vermerke das ausdrücklich.\n\nKosten: Die Zurücklegung ist gebührenfrei (keine Bundesgebühr, keine Verwaltungsabgabe). Das entspricht der Gebührenfreiheit der Gewerbeanmeldung im Gründungsgraphen; per web_search auf usp.gv.at bestätigen, nicht amtlich verifiziert.\n\nWartezeit (für den Zeitplan): Rechtlich ist die Zurücklegung mit Einlangen bzw. zum genannten Tag wirksam. Es wird nichts genehmigt, die Person muss also auf nichts warten. Die Behörde trägt das Endigungsdatum im GISA ein. Die Bestätigung bzw. ein aktualisierter GISA-Auszug kommt nach SCHÄTZUNG binnen 1 bis 4 Wochen (keine amtliche Frist gefunden), beim Online-Weg oft schneller. Parallel laufen Firmenbuch, SVS (Schritt 3) und Finanzamt (Schritt 4). Kommt nach 4 Wochen nichts, im GISA (öffentliche Abfrage) nachsehen, ob die Berechtigung als beendet aufscheint; sonst bei der Gewerbebehörde nachfragen und die Eingangsbestätigung vorlegen. Die SVS und die WKO erhalten die GISA-Änderung über den Datenaustausch (in Schritt 3 prüfen); trotzdem die GISA-Bestätigung für SVS und Finanzamt aufbewahren.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_betriebsstaetten_gf",
+          "when": "Es gibt weitere Betriebsstätten, eine bestellte gewerberechtliche Geschäftsführung oder eine genehmigte Betriebsanlage"
+        },
+        {
+          "to": "s2_wko",
+          "when": "Nichts davon trifft zu (nur ein Standort, keine Geschäftsführung, keine genehmigte Betriebsanlage) oder es ist unbekannt (Annahme: trifft nicht zu)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_betriebsstaetten_gf": {
+      "title": "Weitere Betriebsstätten, Geschäftsführung und Betriebsanlage",
+      "instructions": "Behandle nur die zutreffenden Punkte. Paragrafen und Fristen per web_search auf ris.bka.gv.at (GewO) und usp.gv.at prüfen; die Details unten sind nicht amtlich verifiziert.\n\n1. Weitere Betriebsstätten: Wird die Gewerbeberechtigung insgesamt zurückgelegt, endet die Ausübung auch in allen weiteren Betriebsstätten. Wird nur eine Filiale geschlossen, das Gewerbe aber weitergeführt, ist das kein Fall der Zurücklegung: Dann wird die Auflassung der weiteren Betriebsstätte der Gewerbebehörde angezeigt (§ 46 iVm § 345 GewO, prüfen). Bei einer weiteren Betriebsstätte in einem anderen Bezirk ist die dortige Behörde zuständig bzw. ins GISA-Verfahren einzubeziehen.\n2. Gewerberechtliche Geschäftsführerin bzw. gewerberechtlicher Geschäftsführer (§ 39 GewO): Mit dem Erlöschen der Gewerbeberechtigung endet auch die Bestellung. Die Person informiert die Geschäftsführung schriftlich und klärt das Ende des Dienstverhältnisses in Schritt 1 (die Geschäftsführung muss in der Regel mindestens zur Hälfte der Normalarbeitszeit beschäftigt und bei der ÖGK versichert sein). Wird die Geschäftsführung VOR dem Stichtag abberufen, darf ein reglementiertes Gewerbe ohne eigenen Befähigungsnachweis bis zur Bestellung einer neuen Geschäftsführung nicht mehr ausgeübt werden (ggf. Frist von 6 Monaten zur Neubestellung nach § 9 Abs. 2 GewO prüfen). Ein Ausscheiden ist der Behörde anzuzeigen; daher am einfachsten Abberufung und Zurücklegung zum selben Stichtag.\n3. Betriebsanlage: Die Betriebsanlagengenehmigung erlischt nicht automatisch mit der Zurücklegung, sondern nach § 80 GewO, wenn der Betrieb der Anlage länger als 5 Jahre unterbrochen ist (prüfen). Die Auflassung einer genehmigten Anlage ist der Behörde anzuzeigen; die Behörde kann Vorkehrungen auftragen (z. B. Räumung von Lagerstoffen, Sicherung, Entsorgung gefährlicher Abfälle; § 83 GewO, prüfen). Für eine Vermietung oder einen Verkauf des Lokals kann eine bestehende Genehmigung ein Vorteil für die Nachnutzerin bzw. den Nachnutzer sein.\n\nWartezeit für den Zeitplan: keine eigene Wartezeit für die Anzeigen (Schätzung). Allfällige behördliche Auflassungsvorkehrungen bei Betriebsanlagen: Dauer offen, nach Bescheid der Behörde.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_wko",
+          "when": "Immer, nachdem die zutreffenden Punkte erklärt sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_wko": {
+      "title": "WKO-Mitgliedschaft, Grundumlage und Bestätigung",
+      "instructions": "Erkläre, was mit der Wirtschaftskammer passiert. Prüfe Beträge und Regeln per web_search auf wko.at (Suchbegriffe „Grundumlage“, „Ende der Mitgliedschaft“, „Ruhen“, „Betriebsaufgabe“) und in der Grundumlagenordnung der zuständigen Fachgruppe bzw. Fachvertretung des Bundeslandes. Die Details sind bei der Recherche nicht amtlich verifiziert.\n\n1. Mitgliedschaft: Sie hängt an der Gewerbeberechtigung und endet ohne eigenen Antrag mit dem Erlöschen der letzten Berechtigung, die eine Mitgliedschaft in der jeweiligen Fachorganisation begründet. Bei mehreren Gewerben in verschiedenen Fachgruppen endet jede Fachgruppenmitgliedschaft einzeln. Eine Abmeldung bei der WKO ist nicht nötig; empfohlen ist aber eine kurze Mitteilung an die Landeskammer bzw. Bezirksstelle (Kundennummer, Stichtag), damit keine Vorschreibung für das Folgejahr kommt.\n2. Grundumlage: Sie wird je Fachgruppe jährlich vorgeschrieben. Ob sie im Jahr der Beendigung voll, anteilig oder (bei Ende kurz nach dem 1.1.) gar nicht anfällt, regelt die jeweilige Grundumlagenordnung. In vielen Fachgruppen ist sie für das Kalenderjahr zu zahlen, in dem die Mitgliedschaft (auch nur kurz) bestand (Schätzung, nicht verifiziert). Daraus folgt: Wer ohnehin um den Jahreswechsel aufhört, sollte mit Stichtag 31.12. zurücklegen, damit keine Grundumlage für das neue Jahr entsteht. Bereits vorgeschriebene Grundumlage für das laufende Jahr bleibt fällig. Frage die Fachgruppe bei Zweifeln direkt.\n3. Kammerumlage 1 (nur bei Umsätzen über 150.000 € netto und Vorsteuern) und Kammerumlage 2 (Zuschlag zum Dienstgeberbeitrag, nur mit Mitarbeitenden) werden mit den letzten UVA- bzw. Lohnabgaben abgerechnet (Schritte 1 und 4); hier keine eigene Meldung.\n4. WKO-Services: Die WKO bietet Beratung zur Betriebsaufgabe bzw. Betriebsnachfolge (Nachfolgebörse für Übergaben). Bei einer Übergabe auf die Nachfolgebörse hinweisen.\n\nWarten (für den Zeitplan): GISA-Bestätigung bzw. aktualisierter GISA-Auszug binnen ca. 1 bis 4 Wochen (Schätzung, aus s2_gewerbe_zuruecklegen); eine allfällige letzte Grundumlagen-Vorschreibung kommt mit der üblichen Jahresvorschreibung der WKO (Zeitpunkt je Bundesland verschieden, Schätzung: im ersten Halbjahr). Wann es zu Schritt 3 weitergeht: sofort, nicht auf die Bestätigung warten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_firmenbuch_pruefen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_kammer_neue_selbstaendige": {
+      "title": "Ohne Gewerbe: Neue Selbständige bzw. Kammerberuf beenden",
+      "instructions": "Für Neue Selbständige gibt es keine Gewerbeberechtigung, keine Gewerbebehörde und keine WKO-Mitgliedschaft; dieser Teil entfällt. Das Ende der Tätigkeit wird bei der SVS gemeldet (Schritt 3) und dem Finanzamt (Schritt 4). Vermerke: „Gewerbe: übersprungen, da Neue Selbständige“.\n\nKammerberufe (z. B. Ärzte- oder Zahnärztekammer, Rechtsanwaltskammer, Kammer der Steuerberater und Wirtschaftsprüfer, Kammer der Ziviltechniker, Apothekerkammer, Tierärztekammer): Die Berufsberechtigung wird durch Verzicht bzw. Austragung aus der Kammerliste oder durch Abmeldung der Berufsausübung bei der jeweiligen Kammer beendet. Form, Frist und Folgen (z. B. Weiterbestehen einer freiwilligen Mitgliedschaft, Wohlfahrtsfonds- bzw. Versorgungsbeiträge, Abmeldung einer Ordination bei Behörde und Sozialversicherungsträgern, Übergabe von Akten bzw. Patientenunterlagen) regelt das jeweilige Berufsgesetz. Recherchiere das per web_search auf der Website der jeweiligen Kammer und nenne der Person die konkrete Stelle. Weise auf berufsrechtliche Aufbewahrungspflichten hin (z. B. ärztliche Dokumentation 10 Jahre nach § 51 ÄrzteG; Rechtsanwälte: Akten in der Regel 5 Jahre nach § 12 RAO; prüfen). Wartezeit: Kammerbestätigung, SCHÄTZUNG 1 bis 4 Wochen.\n\nGemischte Fälle (Gewerbe plus Neue Selbständige): Der gewerbliche Teil wurde bereits behandelt bzw. wird über s2_gewerbe_stichtag behandelt; hier nur den nicht gewerblichen Teil ergänzen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_firmenbuch_pruefen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_firmenbuch_pruefen": {
+      "title": "Firmenbuch: Löschung nötig?",
+      "instructions": "Prüfe anhand von s2_start, ob ein e.U. im Firmenbuch eingetragen ist.\n\n- Nicht eingetragen (häufigster Fall bei kleinen Einzelunternehmen): Firmenbuch entfällt. Vermerke „keine Firmenbuchlöschung, da nicht eingetragen“.\n- Eingetragen und der Betrieb wird endgültig eingestellt: Die Firma erlischt mit der Einstellung des Unternehmens. Das Erlöschen ist zum Firmenbuch anzumelden; die Löschung erfolgt nur auf Antrag (bzw. von Amts wegen nach Aufforderung). Wer die Anmeldung unterlässt, kann vom Gericht mit Zwangsstrafen dazu angehalten werden (§ 24 FBG, per web_search auf ris.bka.gv.at prüfen).\n- Eingetragen, und der Betrieb wird mit Firma an eine Nachfolgerin bzw. einen Nachfolger übergeben: keine Löschung, sondern Antrag auf Eintragung des Inhaberwechsels durch die Erwerberseite (gemeinsam mit dem bisherigen Inhaber); auf § 38 UGB (Unternehmensübergang, Haftung für Altschulden) und den möglichen Haftungsausschluss hinweisen. Das gehört in den Kaufvertrag; rechtliche Beratung (Notariat, Rechtsanwalt) empfehlen. Dann ebenfalls direkt zu Schritt 3.\n\nHinweis: Die Löschung als e.U. ändert NICHTS an der persönlichen Haftung. Ein Einzelunternehmer haftet für alle betrieblichen Schulden mit dem Privatvermögen weiter, auch nach Gewerbezurücklegung und Löschung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_firmenbuch_loeschung",
+          "when": "Ein e.U. ist eingetragen und das Unternehmen wird endgültig eingestellt (keine Fortführung der Firma durch eine Nachfolgerin bzw. einen Nachfolger)"
+        },
+        {
+          "to": "s3_start",
+          "when": "Kein e.U. eingetragen (oder unbekannt und Suche ohne Treffer), oder die Firma wird von einer Nachfolgerin bzw. einem Nachfolger fortgeführt (Inhaberwechsel erklärt)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_firmenbuch_loeschung": {
+      "title": "Löschung des e.U. beim Firmenbuchgericht beantragen",
+      "instructions": "Erkläre den Antrag auf Löschung der Firma. Prüfe Form, Weg und Gebühren aktuell per web_search auf usp.gv.at (Firmenbuch-Services für Einzelunternehmen), justiz.gv.at bzw. justizonline.gv.at und ris.bka.gv.at (GGG, Tarifpost 10). Diese Punkte waren bei der Recherche NICHT amtlich verifizierbar; markiere sie in der Antwort als „zu prüfen“.\n\n1. Zeitpunkt: erst nach dem letzten Geschäftsfall unter der Firma (Schlussrechnungen, letzte Zahlungseingänge möglichst über das Konto). Offene Forderungen dürfen nach der Löschung weiter eingetrieben werden; das läuft dann unter dem bürgerlichen Namen. Praktisch: Antrag mit dem Gewerbe-Stichtag oder kurz danach.\n2. Zuständig: das Firmenbuchgericht am Sitz (Landesgericht bzw. Landesgericht als Handelsgericht; in Wien das Handelsgericht Wien, in Graz das Landesgericht für ZRS).\n3. Form und Wege:\n   a) Online: Laut Gründungsgraph (USP, Stand 1.8.2026) können Einzelunternehmer die Ersteintragung des e.U. über USP bzw. JustizOnline mit ID Austria ohne Beglaubigung beantragen. Prüfe per web_search, ob derselbe Weg (z. B. „Firmenbuch-Änderung bzw. Löschung für Einzelunternehmen“ im USP) auch für die Löschung angeboten wird. Wenn ja, ist das der einfachste und günstigste Weg.\n   b) Papier: Antrag auf Löschung der Firma mit Firmenbuchnummer, Firmenwortlaut, Erklärung, dass das Unternehmen mit [Datum] eingestellt wurde, Unterschrift. Die Unterschrift ist notariell oder gerichtlich zu beglaubigen (§ 11 UGB; prüfen). Beglaubigung beim Notariat (Kosten nach Notariatstarif, SCHÄTZUNG ca. 20 bis 60 € zzgl. USt) oder beim Bezirksgericht. Das Firmenbuchgericht nimmt keine Anträge per E-Mail oder Fax.\n   c) Über ein Notariat oder eine Rechtsanwaltskanzlei, die elektronisch einreicht (SCHÄTZUNG ca. 100 bis 300 € zzgl. USt und Barauslagen).\n4. Gerichtsgebühren: Für Eingaben und Eintragungen im Firmenbuch gilt GGG Tarifpost 10. Den aktuellen Betrag für die Löschung eines Einzelunternehmers per web_search prüfen (GGG-Beträge werden regelmäßig valorisiert; Wert 2026/2027 nicht verifiziert). SCHÄTZUNG: niedriger zweistelliger Eurobetrag; elektronische Eingaben sind in der Regel günstiger. Die Gebühr wird bei elektronischer Einreichung per Abbuchung bzw. Einzug eingehoben. Ist keine Zahl auffindbar, nenne „Gerichtsgebühr laut GGG TP 10, Betrag offen“.\n5. Sonderfall: Der Betrieb läuft weiter, das e.U. soll aber gelöscht werden, weil die Rechnungslegungspflicht weggefallen ist (Umsatz unter den Schwellen des § 189 UGB in zwei aufeinanderfolgenden Jahren; per web_search auf usp.gv.at prüfen, ob für 2027 neue Schwellen gelten). Eine freiwillige Löschung ist dann möglich, gehört aber nicht zur Betriebsschließung. Hier nur erwähnen.\n\nWartezeit (für den Zeitplan): Das Gericht entscheidet per Beschluss (Löschungsbeschluss, Zustellung an die Person bzw. elektronisch); die Löschung ist ab dem Folgetag im Firmenbuch ersichtlich und wird in der Ediktsdatei veröffentlicht. Eine amtliche Bearbeitungsdauer gibt es nicht. SCHÄTZUNG: elektronisch wenige Tage bis 2 Wochen, auf Papier bzw. nach einem Verbesserungsauftrag 2 bis 4 Wochen oder länger. Das ist nicht auf dem kritischen Pfad: SVS (Schritt 3) und Finanzamt (Schritt 4) laufen parallel. Kommt nach 4 Wochen kein Beschluss, beim Firmenbuchgericht (Geschäftsabteilung laut Firmenbuchauszug) nachfragen. Kommt ein Verbesserungsauftrag, innerhalb der darin genannten Frist antworten. Nach der Löschung: Den Zusatz „e.U.“ und die FN nicht mehr verwenden (Briefpapier, Website, Impressum, Stempel); Website und Impressum abschalten oder anpassen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_abschluss",
+          "when": "Immer, nachdem der Antragsweg erklärt ist"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_abschluss": {
+      "title": "Gewerbe und Firmenbuch: Ergebnis für den Zeitplan festhalten",
+      "instructions": "Recherchiere nicht weiter. Halte für die Liste „Zeitplan“ und die Schlussantwort fest:\n- Gewerbe-Stichtag (Wirksamkeit der Zurücklegung) bzw. „kein Gewerbe“ mit Grund; Einbringungsweg; Datum des Einlangens bzw. geplantes Einbringungsdatum; erwartete GISA-Bestätigung (Schätzung 1 bis 4 Wochen).\n- Ab Folgetag des Stichtags: keine gewerbliche Tätigkeit mehr.\n- WKO: Mitgliedschaft endet mit dem Stichtag; mögliche letzte Grundumlage (Regel der Fachgruppe offen bzw. geklärt).\n- Firmenbuch: Löschungsantrag (Datum, Weg, Gebühr laut GGG TP 10 bzw. offen), erwarteter Löschungsbeschluss (Schätzung wenige Tage bis 4 Wochen); bzw. „keine Löschung, da nicht eingetragen“ oder „Inhaberwechsel“.\n- Kammerberufe: Verzicht bzw. Austragung und Kammerbestätigung.\n- Offene Punkte (z. B. Gebührenbetrag, Grundumlagenregel, Bestätigungen ausständig).\nDer Gewerbe-Stichtag ist auch das Datum, das Schritt 3 (Ende der GSVG-Pflichtversicherung) und Schritt 4 (Meldung der Betriebsaufgabe an das Finanzamt) verwenden.",
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s3_start": {
+      "title": "Ende der Pflichtversicherung (SVS) bestimmen",
+      "instructions": "Kläre, wann die Pflichtversicherung nach GSVG (Kranken-, Pensions- und Unfallversicherung bei der SVS) endet. Das bestimmt auch, ab wann Arbeitslosengeld, eine Pension oder eine andere Krankenversicherung nötig ist.\n\n1. Gewerbetreibende (§ 2 Abs. 1 Z 1 GSVG): Die Pflichtversicherung endet mit dem Letzten des Kalendermonats, in dem die Berechtigung erloschen ist (§ 7 Abs. 1 Z 1 GSVG). Laut usp.gv.at („Beendigung eines Einzelunternehmens“, Stand 09.03.2026) ist das der letzte Tag des Monats, in dem ALLE Gewerbeberechtigungen erloschen sind. Frag nach, ob die Person mehrere Gewerbeberechtigungen hat (z. B. Handel und Dienstleistung, weitere Standorte). Solange auch nur eine aktiv ist, läuft die Pflichtversicherung weiter. Ist das unbekannt, nimm genau eine Berechtigung an und vermerke das.\n   Beispiel: Zurücklegung wirksam am 10. März, Versicherungsende 31. März. Die Beiträge für März sind voll zu zahlen. Eine Zurücklegung zum Monatsletzten verschenkt also nichts. Weise darauf hin, falls der Stichtag aus Abschnitt 2 noch frei wählbar ist.\n   Wenn ein Fortbetriebsrecht besteht (z. B. Witwe/Witwer nach Tod), endet die Berechtigung erst mit dem Fortbetriebsrecht.\n2. Neue Selbständige (§ 2 Abs. 1 Z 4 GSVG, ohne Gewerbeschein, z. B. Vortragende, Kunstschaffende): Die Versicherung endet mit dem Letzten des Monats, in dem die betriebliche Tätigkeit beendet wird (§ 7 Abs. 4 Z 1 GSVG). Wird die Abmeldefrist nach § 18 GSVG versäumt, endet sie erst mit Ende des Kalenderjahres, außer die Person weist ein früheres Ende nach. Bei Freiberufen mit eigener Kammer endet sie mit dem Wegfall der berufsrechtlichen Berechtigung (§ 7 Abs. 4 Z 2 GSVG). Quelle: § 7 GSVG auf ris.bka.gv.at.\n3. Ruhendmeldung statt Zurücklegung: Das Ruhen beendet die Pflichtversicherung ebenfalls mit Monatsende, wenn alle Berechtigungen ruhen. Das ist UNVERIFIZIERT, also auf svs.at prüfen. Dieser Weg wurde in Abschnitt 0 behandelt. Hier nur vermerken, falls die Person doch ruhend meldet.\n\nHalte für den Zeitplan fest: das Datum „Ende Pflichtversicherung SVS“ (Monatsletzter). Ab dem Folgetag braucht die Person eine andere Krankenversicherung, Arbeitslosengeld oder eine Pension. Lies den Grund der Schließung aus Abschnitt 0: Pensionsantritt, Wechsel in Anstellung oder sonstiges.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_meldung_gewerbe",
+          "when": "Die Person hatte eine oder mehrere Gewerbeberechtigungen (Normalfall; auch wenn unklar)"
+        },
+        {
+          "to": "s3_meldung_neue_selbstaendige",
+          "when": "Die Person war Neue Selbständige oder Freiberuflerin/Freiberufler ohne Gewerbeschein"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_meldung_gewerbe": {
+      "title": "SVS über das Betriebsende informieren (Gewerbetreibende)",
+      "instructions": "Rechtslage (usp.gv.at, „Beendigung eines Einzelunternehmens“, Stand 09.03.2026; §§ 4, 7, 18 GSVG):\n- Jede Änderung, die zum Ende der Pflichtversicherung führt, muss der SVS binnen einem Monat gemeldet werden.\n- In der Regel verständigt die Gewerbebehörde die SVS über die Zurücklegung. Die Meldung läuft über GISA, die Person muss also nicht zwingend selbst melden. Ist es dringend, oder will die Person sichergehen, kann sie die Meldung per E-Mail oder Post bei der SVS einbringen. Beilegen muss sie die Bestätigung der Zurücklegung bzw. den GISA-Auszug.\n- Die Meldung kostet nichts.\n- Wer Meldepflichten verletzt, muss zu Unrecht bezogene Leistungen zurückzahlen.\n\nEmpfehlung: Wenn die Zurücklegung im GISA eingetragen ist (aus Abschnitt 2), schickt die Person eine kurze Meldung an die SVS. Das geht über das SVS-Portal „meineSVS“ (Login mit ID Austria) als Nachricht, per E-Mail an die zuständige Landesstelle oder per Post. Inhalt: Name, Sozialversicherungsnummer, GISA-Zahl, Datum der Zurücklegung, Kopie der Bestätigung. Beantrage gleich mit:\n(a) Einstellung der Vorschreibung ab dem Folgequartal und Abbuchung stoppen, falls ein SEPA-Lastschriftmandat besteht. Das Mandat selbst erst nach der Endabrechnung widerrufen.\n(b) Eine Versicherungszeitenbestätigung (für AMS, neuen Arbeitgeber, Pension).\nFormuliere den Meldetext für die Person vor.\n\nSelbständigenvorsorge (Abfertigung neu, BMSVG): Die Beiträge von 1,53 % enden mit der Pflichtversicherung. Das Guthaben bleibt bei der Vorsorgekasse. Eine Auszahlung ist nach § 67 BMSVG laut WKO nur unter Bedingungen möglich: mindestens 3 Einzahlungsjahre (36 Beitragsmonate) und zusätzlich mindestens 2 Jahre ohne GSVG-Pflichtversicherung, ODER Pensionsantritt, ODER 5 Jahre ohne Beiträge. Das ist UNVERIFIZIERT, die Quellen sind uneinheitlich. Prüfe es auf ris.bka.gv.at (BMSVG § 67, geltende Fassung) bzw. wko.at („Abfertigung neu für Selbständige“). Bei Wechsel in eine Anstellung kann das Guthaben in die Vorsorgekasse des neuen Arbeitgebers übertragen werden. Der Antrag läuft bei der eigenen Vorsorgekasse; deren Name steht im Kontoauszug bzw. auf meineSVS.\n\nWKO: Die Kammermitgliedschaft endet mit dem Erlöschen der letzten Gewerbeberechtigung. Die Grundumlage für das laufende Jahr bleibt in der Regel geschuldet (UNVERIFIZIERT; je nach Land und Fachorganisation verschieden, auf wko.at prüfen).\n\nWartezeiten für den Zeitplan:\n- Weitergabe GISA → SVS: Schätzung 1–4 Wochen.\n- Bestätigungsschreiben der SVS: Schätzung 2–6 Wochen.\nParallel laufen kann alles andere. Kommt nach 6 Wochen keine Bestätigung, ruft die Person bei der SVS-Landesstelle an.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_beitraege",
+          "when": "Meldung ist vorbereitet oder abgeschickt, oder die Person verlässt sich bewusst auf die automatische Verständigung durch die Gewerbebehörde"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_meldung_neue_selbstaendige": {
+      "title": "Abmeldung als Neue Selbständige bei der SVS",
+      "instructions": "Neue Selbständige müssen das Ende der Tätigkeit selbst bei der SVS melden. Es gibt keine Gewerbebehörde, die das automatisch weitergibt. Frist: binnen einem Monat (§ 18 GSVG). Wer die Frist versäumt, bleibt bis zum Jahresende versichert, außer ein früheres Ende wird nachgewiesen (§ 7 Abs. 4 Z 1 GSVG). Dann wären Beiträge bis Dezember fällig.\n\nVorgehen: Abmeldung über meineSVS (ID Austria) oder formlos per E-Mail/Post an die SVS-Landesstelle. Inhalt: Name, Sozialversicherungsnummer, Datum der Einstellung der Tätigkeit, kurze Begründung. Als Nachweise dienen z. B. die letzte Honorarnote, die Kündigung von Werkverträgen oder die Abmeldung beim Finanzamt (Abschnitt 4). Bei Freiberufen mit eigener Kammer (Ärztinnen und Ärzte, Rechtsanwältinnen und Rechtsanwälte usw.) zusätzlich den Verzicht bzw. die Streichung bei der Kammer melden. Dann endet die Versicherung mit Wegfall der Berechtigung (§ 7 Abs. 4 Z 2 GSVG). Manche Kammerberufe sind gar nicht bei der SVS versichert (Opting-out, eigene Versorgungswerke): frag nach und prüfe das.\n\nAlternative: Lag das Einkommen ohnehin unter der Versicherungsgrenze, kann eine Erklärung nach § 7 Abs. 4 Z 3 GSVG die Versicherung beenden. Bei endgültiger Einstellung ist aber die Abmeldung der richtige Weg.\n\nSelbständigenvorsorge wie bei Gewerbetreibenden: Guthaben bleibt bei der Vorsorgekasse. Auszahlung laut WKO nach mind. 3 Einzahlungsjahren plus 2 Jahren ohne Pflichtversicherung oder bei Pensionsantritt. UNVERIFIZIERT, auf ris.bka.gv.at (§ 67 BMSVG) prüfen.\n\nFormuliere den Abmeldetext vor. Zeitplan: SVS-Bestätigung Schätzung 2–6 Wochen, parallel zu allem anderen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_beitraege",
+          "when": "Abmeldung ist vorbereitet oder abgeschickt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_beitraege": {
+      "title": "Letzte SVS-Beiträge und endgültige Beitragsberechnung",
+      "instructions": "Erkläre, wie die SVS die Beiträge für das letzte Jahr abrechnet, und hilf beim Bilden einer Rücklage.\n\n1. Vorläufige Beiträge: Die SVS schreibt vierteljährlich vor, auf Basis des Einkommens von vor drei Jahren (valorisiert). Fällig sind sie jeweils Ende Februar, Mai, August und November. Nach der Meldung des Endes rechnet sie nur noch bis zum Monat des Versicherungsendes. Wenn das Einkommen im letzten Jahr deutlich geringer ist, kann die Person eine Herabsetzung der vorläufigen Beitragsgrundlage beantragen (formlos über meineSVS, mit Glaubhaftmachung, z. B. Zwischenabschluss oder Prognose). Der Antrag muss in dem Jahr gestellt werden, für das herabgesetzt werden soll; auf svs.at prüfen.\n2. Endgültige Beitragsgrundlage (§ 25 GSVG): Das Finanzamt übermittelt die Einkünfte aus dem Einkommensteuerbescheid elektronisch an die SVS. Die SVS rechnet daraufhin die Beiträge für jedes Versicherungsjahr neu. Für das Schließungsjahr zählen nur die versicherten Monate: Mindest- und Höchstbeitragsgrundlage gelten anteilig pro Monat. Ergebnis ist eine Nachbemessung, also eine Nachzahlung oder eine Gutschrift.\n   - Ein Aufgabe- bzw. Veräußerungsgewinn (Abschnitt 4) zählt als Einkunft im Sinne des EStG grundsätzlich zur Beitragsgrundlage (§ 25 Abs. 1 GSVG), begrenzt durch die Höchstbeitragsgrundlage. Eine Minderung gibt es nach § 25 Abs. 2 Z 3 GSVG nur auf Antrag und nur soweit der Gewinn in Sachanlagevermögen eines eigenen Betriebs (oder einer GmbH mit über 25 % Beteiligung) reinvestiert wird; Antrag binnen 1 Jahr ab Fälligkeit des ersten Teilbetrags der endgültigen Beiträge (ris.bka.gv.at, § 25 GSVG, abgerufen 18.12.2026). Bei einer endgültigen Schließung ohne Reinvestition ist daher mit einer SVS-Nachbemessung auch auf den Aufgabegewinn zu rechnen; Rücklage einplanen. Ein laufender Übergangsgewinn beim Wechsel von E/A-Rechnung zur Bilanz kann dagegen beitragspflichtig sein. Weise darauf hin, dass die Steuerberatung beides getrennt ausweisen soll.\n   - Die SVS-Beiträge des Jahres werden für die Beitragsgrundlage wieder hinzugerechnet (§ 25 Abs. 1 GSVG).\n3. Werte: Hol die aktuellen Werte für 2026 und 2027 per web_search von svs.at („Beiträge Gewerbetreibende“ / „Werte 2027“): Beitragssätze (KV 6,8 %, PV 18,5 %, Selbständigenvorsorge 1,53 %, UV fixer Monatsbetrag), Mindest- und Höchstbeitragsgrundlage (monatlich und jährlich). Rechne mit run_js eine grobe Schätzung der Nachzahlung: (endgültige Grundlage − vorläufige Grundlage) × (6,8 % + 18,5 % + 1,53 %), mit Deckelung auf die anteilige Höchstbeitragsgrundlage. Empfiehl eine Rücklage in dieser Höhe, mindestens aber 25–30 % des Gewinns der letzten Monate (Schätzung).\n4. Zahlung: Eine Nachzahlung ist mit der Vorschreibung fällig (Zahlungsfrist auf dem Bescheid). Ratenzahlung oder Stundung kann bei der SVS beantragt werden. Eine Gutschrift wird zuerst gegen offene Beiträge verrechnet. Danach beantragt die Person die Rückzahlung über meineSVS und gibt ihr IBAN an. Das SVS-Beitragskonto bleibt bis zur Endabrechnung offen.\n\nWartezeit für den Zeitplan: Endgültige SVS-Beitragsberechnung. Sie folgt erst nach dem Einkommensteuerbescheid für das Schließungsjahr. Die Erklärung ist bis 30.06. des Folgejahres fällig (elektronisch; mit Steuerberatung länger), der Bescheid kommt Schätzung 1–6 Monate später. Die SVS-Nachbemessung kommt Schätzung weitere 1–6 Monate danach, also typischerweise 1–2 Jahre nach der Schließung. Die Bemessung kann bis zu 3 Jahre später erfolgen (Schätzung; das Vorjahr wird ebenfalls nachbemessen, falls noch offen). Auslöser ist der ESt-Bescheid (Abschnitt 4). Kommt ein Jahr nach dem ESt-Bescheid nichts, fragt die Person bei der SVS nach. Offen bleibt der Punkt bis zur Endabrechnung; erwähne ihn so in der Schlussantwort.",
+      "tools": [
+        "web_search",
+        "run_js",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_pension_voraussetzungen",
+          "when": "Grund der Schließung ist Pensionsantritt (Alters-, Korridor-, Schwerarbeits- oder Langzeitversichertenpension)"
+        },
+        {
+          "to": "s3_anstellung",
+          "when": "Grund ist der Wechsel in eine unselbständige Anstellung, und das Dienstverhältnis beginnt spätestens am Tag nach dem Versicherungsende oder kurz danach"
+        },
+        {
+          "to": "s3_ams",
+          "when": "Anderer Grund (unrentabel, Krankheit, Übergabe, Sonstiges) oder die Anstellung beginnt erst später, und die Person hat danach weder Pension noch Anstellung"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s3_pension_voraussetzungen": {
+      "title": "Pensionsart und Voraussetzungen prüfen",
+      "instructions": "Kläre, welche Pension in Frage kommt. Erfrage das Geburtsdatum, das Geschlecht (für das Regelpensionsalter von Frauen) und die Versicherungsmonate. Die Versicherungsmonate stehen im Versicherungsdatenauszug, abrufbar über meineSVS oder meinesv.at mit ID Austria; er ist sofort online verfügbar. Ohne Angaben nimm an, dass die Regelalterspension geplant ist, und vermerke das.\n\n1. Regelalterspension: Männer 65. Bei Frauen steigt das Alter seit 2024 schrittweise auf 65 (ab 01.07.2033). Laut WKO-Tabelle gilt z. B. für Geburten 01.01.–30.06.1965 ein Alter von 61,5 Jahren, für 01.07.–31.12.1965 von 62 Jahren (wko.at „Alterspension“, Stand 01.01.2026). Voraussetzung: 180 Versicherungsmonate, davon 84 aus Erwerbstätigkeit. Die Erwerbstätigkeit muss nicht beendet werden; der Zuverdienst ist unbegrenzt. Gewerbe und Betrieb dürfen also weiterlaufen. Erkläre: Die Schließung ist für eine Regelpension NICHT nötig. Will die Person aber ohnehin schließen, gilt der Rest dieses Abschnitts. Aktuelle Regeln für Beiträge bei Weiterarbeit nach Pensionsantritt (2026/2027) per web_search auf svs.at bzw. sozialministerium.gv.at prüfen.\n2. Korridorpension: Seit 01.01.2026 steigt das Mindestalter für Geburtsjahrgänge ab 1964 um 2 Monate pro Quartal von 62 auf 63 Jahre. Ebenso steigen die nötigen Versicherungsmonate von 480 auf 504 (42 Jahre). 63 Jahre und 504 Monate gelten ab Geburt 01.10.1966; z. B. Geburt 01.01.–31.03.1964 braucht 62 J. 2 M. und 482 Monate (wko.at „Korridorpension“, oesterreich.gv.at, Stand 18.06.2026). Für Frauen ab Jahrgang 1964 kommt die Korridorpension erst ab 2030 in Betracht. Es gibt Abschläge pro Jahr vor Regelalter. Die genaue Zeile per Geburtsdatum aus der Tabelle des Sozialministeriums („Überblick Pensionsarten 2025–2034“) holen.\n3. Langzeitversicherte (ab 62 mit 540 Beitragsmonaten) und Schwerarbeitspension (ab 60): Voraussetzungen auf pv.at bzw. svs.at prüfen, wenn die Person viele Beitragsjahre hat. Prüfe auch die Teilpension, falls die Person nur teilweise aufhören will (Neuerung seit 2026; Details per web_search auf svs.at verifizieren).\n4. Bei allen vorzeitigen Pensionen (Korridor, Langzeitversicherte, Schwerarbeit) darf am Stichtag keine Pflichtversicherung in der Pensionsversicherung nach GSVG oder ASVG bestehen. Das Gewerbe muss bis spätestens zum Monatsletzten vor dem Stichtag zurückgelegt (oder ruhend gemeldet) sein, damit die GSVG-Versicherung endet. Selbständiger Zuverdienst ist während des Bezugs nur bis zur Geringfügigkeitsgrenze erlaubt: 2026 sind das 551,10 € monatlich (oesterreich.gv.at, wko.at). Den Wert für 2027 per web_search auf oesterreich.gv.at/sozialversicherung.at prüfen. Seit 2024 schadet ein geringes Überschreiten bis 40 % der Monatsgrenze pro Jahr nicht (2026: 220,44 €). Darüber fällt die Pension für die betroffenen Monate weg.\n\nRechne mit run_js aus Geburtsdatum und Monaten, welche Pension wann frühestens möglich ist. Stimme den Stichtag mit dem Ende der Pflichtversicherung ab: Pensionsbeginn = erster Tag des Monats nach dem Versicherungsende.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_pension_antrag",
+          "when": "Eine Pensionsart ist erreichbar (Voraussetzungen erfüllt oder voraussichtlich erfüllt zum geplanten Stichtag)"
+        },
+        {
+          "to": "s3_ams",
+          "when": "Die Voraussetzungen sind zum geplanten Stichtag noch nicht erfüllt, und die Lücke bis zur Pension muss überbrückt werden (Arbeitslosengeld, Krankenversicherung)"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s3_pension_antrag": {
+      "title": "Pensionsantrag stellen",
+      "instructions": "1. Zuständigkeit: Über die Pension entscheidet der Träger, bei dem in den letzten 15 Jahren vor dem Stichtag die meisten Versicherungsmonate erworben wurden. Überwiegend selbständig heißt SVS, überwiegend unselbständig heißt PVA. Das ist die „Leistungszugehörigkeit“ (§ 129 GSVG / § 245 ASVG; Wortlaut auf ris.bka.gv.at prüfen). Ein Antrag beim falschen Träger schadet nicht: Er wird weitergeleitet und gilt als rechtzeitig gestellt.\n2. Antrag: Online über meineSVS bzw. „PVA Online“ mit ID Austria, oder mit dem Formular „Antrag auf Alterspension“ (svs.at bzw. pv.at) per Post oder persönlich. Mitgeben: Bankverbindung, Kinder (Kindererziehungszeiten), Schul- und Studienzeiten (Nachkauf?), Dienstzeugnisse für fehlende Zeiten. Eine Bestätigung der Gewerbezurücklegung beilegen, besonders bei vorzeitiger Pension.\n3. Stichtag: Die Pension fällt mit dem Stichtag an. Der Stichtag ist der Monatserste nach Erfüllung der Voraussetzungen bzw. nach Antragstellung; fällt die Antragstellung auf einen Monatsersten, gilt dieser Tag (§ 113 GSVG / § 223 ASVG; prüfen). Ohne Antrag gibt es keine Pension, rückwirkend ist sie nicht möglich. Laut oesterreich.gv.at muss der Antrag spätestens bis Ende des Monats vor dem gewünschten Pensionsantritt eingebracht sein. Empfehlung: Antrag ca. 3 Monate vor dem gewünschten Stichtag stellen (Schätzung, gängige Empfehlung von SVS/PVA).\n4. Nach dem Pensionsantritt läuft die Krankenversicherung als Pensionistin/Pensionist automatisch weiter, die KV-Beiträge werden von der Pension abgezogen. Bei der SVS bleibt die Person in der Regel SVS-krankenversichert; prüfe auf svs.at. So gibt es keine Lücke, wenn der Stichtag direkt an das Versicherungsende anschließt.\n\nWartezeiten für den Zeitplan: Pensionsbescheid ca. 1–3 Monate nach Antrag (Schätzung). Erste Auszahlung: Pensionen werden monatlich im Nachhinein bzw. lt. Bescheid ausbezahlt; bei Verzögerung gibt es eine Nachzahlung ab dem Stichtag. Parallel laufen Abschnitt 4 (Finanzamt) und die SVS-Endabrechnung. Kommt nach 3 Monaten kein Bescheid, beim Träger nachfragen; gegebenenfalls einen Vorschuss beantragen. Gegen den Bescheid ist eine Klage beim Arbeits- und Sozialgericht binnen 3 Monaten möglich.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_zusammenfassung",
+          "when": "Pensionsantrag ist vorbereitet oder eingebracht, und der Stichtag schließt an das Ende der GSVG-Versicherung an"
+        },
+        {
+          "to": "s3_ams",
+          "when": "Zwischen Versicherungsende und Pensionsstichtag bleibt eine Lücke von einem Monat oder mehr, die abgesichert werden muss"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_anstellung": {
+      "title": "Wechsel in eine Anstellung",
+      "instructions": "Bei einem Dienstverhältnis über der Geringfügigkeitsgrenze meldet der neue Arbeitgeber die Person vor Arbeitsbeginn bei der ÖGK an (ASVG). Damit ist sie ab dem ersten Arbeitstag kranken-, pensions-, unfall- und arbeitslosenversichert. Die Geringfügigkeitsgrenze beträgt 2026 551,10 € pro Monat; den Wert für 2027 per web_search prüfen. Die Person selbst muss nichts anmelden. Bitte sie, nach ca. 1 Woche auf meinesv.at bzw. über die ELDA-Anmeldebestätigung zu prüfen, ob die Anmeldung erfolgt ist.\n\nPrüfe die Lücke: Endet die GSVG-Versicherung am Monatsletzten und beginnt die Anstellung erst später, besteht dazwischen keine Krankenversicherung. Eine Schutzfrist bzw. Leistungsanspruch nach Ende der Versicherung (laut WKO-Broschüre 6 Wochen, UNVERIFIZIERT) ist kein voller Versicherungsschutz. Bei einer Lücke über wenige Tage die Mitversicherung oder das Arbeitslosengeld prüfen (nächster Schritt). Auch eine nur geringfügige Anstellung bietet nur Unfallversicherung; dann ebenfalls weiter zum nächsten Schritt.\n\nHinweise:\n- Beginnt die Anstellung, während das Gewerbe noch läuft, besteht Mehrfachversicherung. Beiträge über der Höchstbeitragsgrundlage können auf Antrag erstattet werden (Differenzvorschreibung bzw. Rückerstattung, auf svs.at prüfen).\n- Selbständigenvorsorge-Guthaben: Übertragung an die Vorsorgekasse des neuen Arbeitgebers ist möglich; sonst bleibt es dort.\n- Eine Arbeitslosen-Anwartschaft entsteht durch die Anstellung neu (52 Wochen in 24 Monaten).\n\nZeitplan: keine eigene Wartezeit. Die Anmeldung erfolgt durch den Arbeitgeber vor Dienstbeginn.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_zusammenfassung",
+          "when": "Das Dienstverhältnis (über der Geringfügigkeitsgrenze) schließt lückenlos an das Ende der GSVG-Versicherung an"
+        },
+        {
+          "to": "s3_ams",
+          "when": "Es bleibt eine Lücke bis zum Dienstbeginn oder die Anstellung ist nur geringfügig"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_ams": {
+      "title": "Arbeitslosengeld prüfen (AMS)",
+      "instructions": "Prüfe, ob die Person nach der Schließung Arbeitslosengeld bekommt. Damit wäre sie auch über das AMS bei der ÖGK krankenversichert. Quellen: wko.at „Arbeitslosenversicherungsschutz für Unternehmer“ und „Arbeitslosengeld bei Aufnahme oder Beendigung einer selbständigen Tätigkeit“ (beide Stand 01.01.2026). Die AMS-Seite „Arbeitslosigkeit selbständig Erwerbstätiger“ auf ams.at aktuell prüfen.\n\n1. Grundvoraussetzung: Während einer GSVG-Pensionsversicherung aus einer Gewerbeberechtigung gibt es kein Arbeitslosengeld. Das Gewerbe muss zurückgelegt oder ruhend gemeldet sein. Leistungen gibt es erst ab Ende der Pflichtversicherung, meist ab dem 1. des Folgemonats. Solange kein Bescheid des AMS vorliegt, kann eine rückwirkende Ruhendmeldung noch helfen.\n2. Anwartschaft aus früherer Anstellung: Die Rahmenfrist von normal 24 Monaten verlängert sich um Zeiten der Selbständigkeit.\n   - Selbständig vor dem 01.01.2009, oder mindestens 5 Jahre angestellt vor der Selbständigkeit: unbegrenzt gewahrt.\n   - Selbständig ab 01.01.2009 mit weniger als 5 Jahren Anstellung: gewahrt für höchstens 5 Jahre, durch die 52-Wochen-Regel effektiv ca. 6 Jahre. Beispiel WKO: angestellt bis 31.01.2021, selbständig ab 01.02.2021, gesichert bis 31.01.2027.\n   Frag nach: Wann und wie lange war die Person zuletzt angestellt? Wann begann die Selbständigkeit? Ohne Angaben: unklar, AMS fragen.\n3. Freiwillige Arbeitslosenversicherung für Selbständige (§ 3 AlVG): Frag nach, ob die Person seinerzeit hineinoptiert hat. Die Option gibt es binnen 6 Monaten ab Verständigung durch die SVS bzw. in Eintrittsfenstern (zuletzt 01.07.–31.12.2026). Sie bindet 8 Jahre. Beitragsgrundlage ist ein Viertel, die Hälfte oder drei Viertel der GSVG-Höchstbeitragsgrundlage. Laut WKO-Tabelle ergibt das z. B. Monatsbeiträge von 59,63 € / 238,51 € / 357,76 € und Tagsätze von 32,21 € / 52,33 € / 72,18 €; das sind ältere Werte, aktuelle per web_search auf svs.at prüfen. Damit entsteht eine eigene Anwartschaft auch ohne frühere Anstellung.\n4. Gibt es keine Anwartschaft, gibt es kein Arbeitslosengeld und keine Notstandshilfe. Allenfalls kommt Sozialhilfe infrage (Gemeinde/BH). Dann weiter mit den Krankenversicherungs-Alternativen.\n5. Antrag: Online über das eAMS-Konto (ID Austria) oder persönlich bei der regionalen AMS-Geschäftsstelle. Am besten schon vor dem Versicherungsende arbeitslos melden, spätestens am ersten Tag danach. Das Arbeitslosengeld gebührt frühestens ab dem Tag der Geltendmachung, nicht rückwirkend (prüfen). Mitbringen: Bestätigung der Zurücklegung bzw. Ruhendmeldung (GISA), SVS-Versicherungszeitenbestätigung, letzte Einkommensteuerbescheide. Bei Krankheit als Schließungsgrund: zuerst die Arbeitsfähigkeit klären; bei Arbeitsunfähigkeit eher Krankengeld (SVS-Unterstützungsleistung) bzw. Invaliditätspension prüfen.\n6. Sonderfall Pension in Sicht: Laut WKO kann bis zu ein Jahr Arbeitslosengeld bezogen werden, längstens bis die Voraussetzungen für eine vorzeitige Alterspension erfüllt sind.\n\nWartezeit für den Zeitplan: AMS-Bescheid/Mitteilung über den Leistungsanspruch, Schätzung 2–4 Wochen, Auszahlung monatlich im Nachhinein. Parallel laufen Abschnitt 4 und die SVS-Endabrechnung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_zusammenfassung",
+          "when": "Die Person hat voraussichtlich Anspruch auf Arbeitslosengeld (damit über das AMS krankenversichert), oder eine kurze Lücke bis Anstellung/Pension ist damit überbrückt"
+        },
+        {
+          "to": "s3_krankenversicherung",
+          "when": "Kein Anspruch auf Arbeitslosengeld, Anspruch unklar, oder die Person will kein AMS"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s3_krankenversicherung": {
+      "title": "Krankenversicherung ohne Erwerb, Pension oder AMS sichern",
+      "instructions": "Ohne Pflichtversicherung, Pension oder Arbeitslosengeld fehlt nach dem Versicherungsende (Monatsletzter) die Krankenversicherung. Prüfe die Optionen in dieser Reihenfolge:\n\n1. Mitversicherung bei Angehörigen (ÖGK, BVAEB oder SVS, je nach Versicherung der Angehörigen): Für Ehe- oder eingetragene Partnerinnen und Partner ist sie beitragsfrei bei Kindererziehung (aktuell oder mind. 4 Jahre), Pflegegeld ab Stufe 3 bzw. Pflege eines Angehörigen. Sonst kostet sie einen Zusatzbeitrag von 3,4 % des Einkommens der/des Versicherten; bei sozialer Schutzbedürftigkeit gibt es eine Befreiung auf Antrag. Kinder sind bis 18, in Ausbildung bis 27 mitversichert. Antrag beim Träger der/des Angehörigen.\n2. Selbstversicherung in der Krankenversicherung bei der ÖGK (§ 16 ASVG): Den monatlichen Beitrag für 2026/2027 per web_search auf gesundheitskasse.at prüfen. Er liegt bei rund 500 €/Monat (Schätzung, Wert prüfen); eine Herabsetzung bei geringem Einkommen ist auf Antrag möglich. Bei Antrag binnen 6 Wochen nach Ende der Pflichtversicherung gibt es keine Wartezeit (prüfen). Sonst kann eine Wartezeit von bis zu 6 Monaten gelten.\n3. Freiwillige Weiterversicherung bei der SVS: Die Krankenversicherung kann nach § 8 GSVG weitergeführt werden; Frist und Beitrag auf svs.at prüfen (UNVERIFIZIERT).\n4. Weiterversicherung in der Pensionsversicherung (§ 12 GSVG / § 17 ASVG): Damit lassen sich Versicherungsmonate für die Pension sammeln, z. B. wenn bis zur Korridorpension Monate fehlen. Voraussetzung: Vorversicherungszeiten; Antrag binnen 6 Monaten nach Ende der Pflichtversicherung (prüfen auf svs.at). Beitrag nach der bisherigen Beitragsgrundlage, Herabsetzung möglich.\n5. Nach dem Ende der Versicherung besteht ein Leistungsanspruch aus der SVS-Krankenversicherung noch 6 Wochen (Schutzfrist; laut WKO-Broschüre „Betriebsschließung“, UNVERIFIZIERT). Das ist keine Dauerlösung.\n\nFrag nach, wer in der Familie wie versichert ist und ob die Person Kinder erzogen hat oder Pflege leistet. Empfiehl die günstigste lückenlose Lösung und formuliere den Antrag vor. Zeitplan: Antrag Mitversicherung/Selbstversicherung vor bzw. spätestens binnen 6 Wochen nach Versicherungsende (Frist prüfen). Bearbeitung Schätzung 1–4 Wochen. Die e-card bleibt gültig, wenn ein Anspruch besteht.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_zusammenfassung",
+          "when": "Eine Krankenversicherungslösung ist gewählt (oder die Person entscheidet bewusst, sie später zu klären; dann als offener Punkt vermerken)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_zusammenfassung": {
+      "title": "Sozialversicherung: Ergebnis festhalten",
+      "instructions": "Fasse für die Schlussantwort zusammen und trage es in die Listen „Zeitplan“ und „Annahmen“ ein:\n- Ende der GSVG-Pflichtversicherung (Datum, Monatsletzter) und Rechtsgrundlage (§ 7 GSVG).\n- SVS-Meldung: erledigt oder offen, Frist 1 Monat (§ 18 GSVG), automatisch über die Gewerbebehörde oder selbst.\n- Wartezeit Endabrechnung SVS: erst nach dem ESt-Bescheid des Schließungsjahres, Schätzung 1–2 Jahre nach Schließung; Rücklage in geschätzter Höhe; Gutschrift muss über meineSVS zurückgefordert werden.\n- Selbständigenvorsorge: Guthaben, Auszahlungsvoraussetzungen (UNVERIFIZIERT bis geprüft).\n- Anschlussabsicherung, eine von: Pension (Antrag, Stichtag, Bescheid Schätzung 1–3 Monate), Anstellung (ASVG ab Dienstbeginn), Arbeitslosengeld (Anwartschaft, Antrag eAMS, Bescheid Schätzung 2–4 Wochen) oder Mitversicherung/Selbstversicherung.\n- Zuverdienstgrenzen, falls vorzeitige Pension (Geringfügigkeitsgrenze 2026: 551,10 €/Monat; 2027 geprüft?).\n- Alle Werte, die nicht verifiziert wurden, als offene Punkte.\n\nWeise darauf hin, dass der Einkommensteuerbescheid aus Abschnitt 4 die SVS-Endabrechnung auslöst. Weiter mit Abschnitt 4 (Finanzamt).",
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Zusammenfassung Sozialversicherung ist festgehalten"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_start": {
+      "title": "Finanzamt-Teil: Ausgangslage erfassen",
+      "instructions": "Jetzt geht es um Finanzamt, Registrierkasse und Aufbewahrung. Kläre zuerst die Fakten, die in den Abschnitten 0–3 noch nicht feststehen. Frage nur, was fehlt:\n1. Stichtag der Betriebsaufgabe (Tag 0): letzter Tag der betrieblichen Tätigkeit. Achtung: Steuerlich endet der Betrieb erst, wenn die wesentlichen Betriebsgrundlagen in einem einheitlichen Vorgang (in kurzer Zeit, Faustregel der Praxis: wenige Monate) verkauft oder ins Privatvermögen übernommen sind. Ein Abverkauf über viele Monate kann als laufender Gewinn statt als Aufgabegewinn gelten. Annahme ohne Angabe: Stichtag = Datum der Gewerbezurücklegung aus Abschnitt 2.\n2. Art des Endes: Aufgabe (Wirtschaftsgüter werden verkauft oder privat behalten), Veräußerung des ganzen Betriebs an eine andere Person (Verkauf) oder unentgeltliche Übergabe (Schenkung, Erbe). Bei unentgeltlicher Übergabe gibt es KEINEN Aufgabegewinn: Die übernehmende Person führt die Buchwerte fort (§ 6 Z 9 EStG). Ohne Angabe: Aufgabe.\n3. Gewinnermittlung: Einnahmen-Ausgaben-Rechnung (E/A), Bilanz (doppelte Buchhaltung) oder Pauschalierung (Basispauschalierung § 17 EStG bzw. Kleinunternehmerpauschalierung). Ohne Angabe: E/A-Rechnung.\n4. Umsatzsteuer: Kleinunternehmer (Umsatzgrenze seit 2025: 55.000 € brutto, § 6 Abs 1 Z 27 UStG; aktuellen Wert für 2027 auf bmf.gv.at prüfen) oder Regelbesteuerung; UVA monatlich oder vierteljährlich (vierteljährlich, wenn der Vorjahresumsatz 100.000 € nicht überstiegen hat, § 21 Abs 2 UStG); UID vorhanden; innergemeinschaftliche Umsätze (Zusammenfassende Meldung).\n5. Registrierkasse im Einsatz (ja/nein).\n6. Was ist noch im Betrieb: Waren/Vorräte, Inventar und Maschinen, Fahrzeuge, Gebäude oder Grundstücke im Betriebsvermögen, offene Forderungen und Verbindlichkeiten. Für jedes Wirtschaftsgut: wird es verkauft oder privat behalten?\n7. Alter der Person am Stichtag, Grund (Pension, Krankheit/Erwerbsunfähigkeit, Tod bei Verlassenschaft) und Datum der Betriebseröffnung bzw. des letzten entgeltlichen Erwerbs (wichtig für die 7-Jahres-Frist in § 37 EStG).\n8. Steuerberatung vorhanden (wichtig für die Fristen der Erklärungen)?\n9. Plant die Person nach dem Stichtag noch irgendeine Erwerbstätigkeit (Anstellung, Nebenjob, andere Selbständigkeit)?\n\nHalte die Antworten fest. Wartezeiten in diesem Schritt: keine.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_finanzamt_meldung",
+          "when": "Immer, sobald die Fakten erfasst oder Annahmen festgehalten sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_finanzamt_meldung": {
+      "title": "Betriebsaufgabe dem Finanzamt melden, Vorauszahlungen herabsetzen",
+      "instructions": "1. Meldung der Betriebsaufgabe (Pflicht): § 120 Abs 2 BAO verlangt, die Aufgabe eines gewerblichen Betriebs oder einer sonstigen selbständigen Tätigkeit dem für die Umsatzsteuer zuständigen Finanzamt anzuzeigen. Frist: binnen einem Monat ab dem Ereignis (§ 121 BAO), also spätestens Tag 0 + 1 Monat. Ein eigenes Pflichtformular gibt es dafür nicht. Weg: in FinanzOnline (ID Austria) unter 'Weitere Services' bzw. 'Eingaben' → 'Anbringen' / 'Sonstige Anbringen' ein formloses Schreiben senden (Menüpfad vor Ort prüfen, er ändert sich gelegentlich), oder per Post bzw. persönlich beim Finanzamt Österreich. Inhalt: Name, Steuernummer, Datum der Betriebsaufgabe, Art (Aufgabe/Veräußerung/Übergabe), Hinweis auf Gewerbezurücklegung bzw. Firmenbuchlöschung, Bitte um Stilllegung der UID (falls vorhanden) und um Herabsetzung der Vorauszahlungen (Punkt 2). Kopie bzw. Screenshot der Übermittlung aufbewahren.\nHinweis: Die Gewerbebehörde meldet die Zurücklegung über GISA an andere Stellen; das ersetzt die Anzeige an das Finanzamt NICHT.\n\n2. Einkommensteuer-Vorauszahlungen: Das Finanzamt schreibt Vorauszahlungen auf Basis des letzten Bescheids vor (Fälligkeit 15.2., 15.5., 15.8., 15.11.). Nach der Aufgabe fällt der laufende Gewinn weg; die Person beantragt in FinanzOnline ('Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen') die Herabsetzung für das laufende Jahr und für Folgejahre auf 0 € bzw. auf den voraussichtlichen Betrag. Frist: Für das laufende Jahr nur, wenn der Antrag bis 30. September gestellt wird (§ 45 Abs 3 und 4 EStG). Achtung: Im Jahr der Aufgabe fällt meist ein Aufgabegewinn an (Schritt s4_aufgabegewinn); dann NICHT auf 0 herabsetzen, sondern die voraussichtliche Steuer (mit run_js grob schätzen) als Vorauszahlung belassen oder zurücklegen, sonst droht eine hohe Nachzahlung und ggf. Anspruchszinsen (§ 205 BAO, ab 1. Oktober des Folgejahres). Für Jahre NACH dem Aufgabejahr: Herabsetzung auf 0 beantragen, wenn keine anderen Einkünfte mit Vorauszahlungspflicht bestehen (Pension und Lohn werden über Lohnsteuer abgerechnet).\n\n3. Steuernummer: Sie bleibt bestehen, bis alle Veranlagungen (auch für das Aufgabejahr) und allfällige Nachforderungen erledigt sind. FinanzOnline-Zugang behalten; Bescheide kommen in die Databox. Abgabenkonto im Auge behalten (Guthaben: Rückzahlungsantrag über FinanzOnline).\n\nWartezeiten für den Zeitplan: Meldung Betriebsaufgabe: Frist Tag 0 + 1 Monat (§ 121 BAO). Bescheid über Herabsetzung der Vorauszahlungen: Schätzung 1–4 Wochen (keine offizielle Angabe). Antrag für das laufende Jahr nur bis 30.9. möglich. Läuft parallel zu Gewerbe, SVS und Firmenbuch; wartet auf nichts. Verifiziere Menüpfade und Fristen auf bmf.gv.at bzw. usp.gv.at.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_registrierkasse",
+          "when": "Die Person hat eine Registrierkasse im Einsatz"
+        },
+        {
+          "to": "s4_aufgabegewinn",
+          "when": "Keine Registrierkasse im Einsatz"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_registrierkasse": {
+      "title": "Registrierkasse außer Betrieb nehmen",
+      "instructions": "Nur wenn eine Registrierkasse (RKSV) im Einsatz war. Reihenfolge:\n1. Letzten Barumsatz erfassen. Danach den Schlussbeleg erstellen: Bei planmäßiger Außerbetriebnahme ist ein Schlussbeleg mit Betrag Null (0) zu erstellen, auszudrucken und gemäß § 132 BAO aufzubewahren (§ 17 Abs 8 RKSV). Bei manchen Kassen ersetzt ein Monats-/Jahresbeleg den Schlussbeleg nicht; im Kassenhandbuch bzw. beim Kassenhersteller nachsehen, wie der Schlussbeleg ausgelöst wird.\n2. Datenerfassungsprotokoll (DEP) vollständig exportieren und unveränderbar auf einem externen Medium sichern (§ 7 Abs 3 RKSV verlangt laufend mindestens vierteljährliche Sicherung; am Ende eine vollständige Endsicherung machen). Bei Cloud-/Mietkassen: Export VOR Kündigung des Vertrags anfordern, weil der Zugang danach oft gesperrt wird.\n3. Außerbetriebnahme in FinanzOnline melden: Registrierkasse und Signatur-/Siegelerstellungseinheit (Signaturkarte bzw. HSM/Online-Siegel) jeweils als 'außer Betrieb genommen' melden (FinanzOnline → 'Eingaben' → 'Registrierkassen'; Menüpfad prüfen). Frist laut § 17 Abs 1 RKSV: 'ohne unnötigen Aufschub'. In der Praxis wird oft 'binnen einer Woche' genannt (wie bei der Registrierung, § 6 Abs 3 RKSV); diesen Wert mit web_search auf bmf.gv.at (Registrierkassenerlass, FAQ) prüfen. Ohne FinanzOnline: amtliches Formular (RK 1) beim Finanzamt.\n4. Zertifikat bzw. Siegel beim Vertrauensdiensteanbieter (z. B. A-Trust, GlobalTrust) kündigen, damit keine laufenden Kosten mehr anfallen; Kassensoftware-Abo und Kassen-Leasing kündigen (Kündigungsfristen lt. Vertrag, Abschnitt 1).\n5. Aufbewahren: Startbeleg-Prüfprotokoll, Schlussbeleg, DEP-Export, Monats- und Jahresbelege mindestens 7 Jahre (§ 132 BAO); die Daten müssen lesbar bleiben (Exportformat, ggf. Lesesoftware mit aufheben).\nWird die Kasse verkauft, muss sie vorher zurückgesetzt und außer Betrieb gemeldet sein; die Signaturkarte bleibt der Person zugeordnet und wird nicht mitverkauft.\n\nWartezeiten für den Zeitplan: Schlussbeleg und DEP-Export am Tag 0 (letzter Kassentag). Meldung in FinanzOnline: ohne unnötigen Aufschub, praktisch binnen etwa 1 Woche (Schätzung, siehe oben). Keine Behördenantwort nötig; die Meldung ist mit Übermittlung erledigt. Kündigung Zertifikat/Software: lt. Vertrag. Läuft parallel zu allen anderen Schritten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_aufgabegewinn",
+          "when": "Immer, nachdem Schlussbeleg, DEP-Sicherung und Meldung geklärt sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_aufgabegewinn": {
+      "title": "Aufgabegewinn bzw. Veräußerungsgewinn ermitteln",
+      "instructions": "Ermittle mit run_js eine Schätzung; die genaue Rechnung gehört in die Hände einer Steuerberatung, wenn größere Werte (Gebäude, Fahrzeuge, Firmenwert) betroffen sind.\n1. Grundregel (§ 24 EStG): Aufgabegewinn = (Veräußerungserlöse der verkauften Wirtschaftsgüter + gemeiner Wert der ins Privatvermögen übernommenen Wirtschaftsgüter im Zeitpunkt der Überführung, § 24 Abs 3 EStG) − Aufgabekosten − Buchwert des Betriebsvermögens am Stichtag. Gemeiner Wert = Verkehrswert (Einzelveräußerungspreis), z. B. Fahrzeug nach Eurotax-Wert oder vergleichbaren Inseraten, Waren zum Verkaufspreis abzüglich Aufwand. Buchwert = Anschaffungskosten minus bisherige AfA (aus dem Anlagenverzeichnis).\n2. E/A-Rechner: Zum Stichtag ist auf Betriebsvermögensvergleich (Bilanzierung) überzugehen. Es entsteht ein Übergangsgewinn bzw. -verlust: Zuschläge für offene Forderungen und Warenvorräte (wenn bereits als Ausgabe abgesetzt), Abschläge für offene Verbindlichkeiten (§ 4 Abs 10 EStG). Ein Übergangsgewinn wird bei Aufgabe beim Gewinn des letzten Gewinnermittlungszeitraums vor der Aufgabe erfasst, also im Aufgabejahr, nicht verteilt; ein restlicher Übergangsverlust ebenfalls (§ 4 Abs 10 Z 1 EStG). Der Übergangsgewinn ist laufender Gewinn und bekommt den Freibetrag nach § 24 Abs 4 nicht; nur bei § 37 Abs 5 ist er ebenfalls 'außerordentliche Einkünfte' (Hälftesteuersatz, Schritt s4_beguenstigungen).\n3. Pauschalierte: Auch bei Basispauschalierung entsteht ein Aufgabegewinn; der Übergang ist ebenso zu rechnen. Im Zweifel Steuerberatung.\n4. Grundstücke und Gebäude im Betriebsvermögen: Gewinne aus Veräußerung oder Entnahme von Grundstücken unterliegen grundsätzlich dem besonderen Steuersatz von 30 % (§ 30a Abs 3 EStG) bzw. auf Antrag der Regelbesteuerung (Option gilt dann für alle so besteuerten Einkünfte); Ausnahmen z. B. bei Umlaufvermögen oder Teilwertabschreibungen vor 1.4.2012. Gebäude, die ins Privatvermögen übernommen werden, dürfen auf Antrag mit dem gemeinen Wert angesetzt werden, wenn ein Fall des § 37 Abs 5 Z 1–3 vorliegt (Tod, Erwerbsunfähigkeit, ab 60 und Einstellung der Erwerbstätigkeit) – die stillen Reserven bleiben dann unversteuert (§ 24 Abs 6 EStG; Nachversteuerung bei späterem Verkauf möglich, Details mit Steuerberatung). Ohne Antrag gilt der Entnahmewert nach § 6 Z 4 EStG.\n5. Verkauf des ganzen Betriebs an eine andere Person: Veräußerungsgewinn nach § 24 EStG, gleiche Begünstigungen. Unentgeltliche Übergabe: kein Aufgabegewinn (Buchwertfortführung).\n6. Nach der Aufgabe noch eingehende Forderungen oder nachträgliche Ausgaben sind nachträgliche betriebliche Einkünfte (§ 32 Abs 1 Z 2 EStG) im Jahr des Zuflusses; in der Erklärung des betreffenden Jahres angeben.\n\nBerechne mit run_js: Buchwert gesamt, Erlöse/gemeine Werte gesamt, Aufgabegewinn, Übergangsgewinn (E/A), Grundstücksanteil separat. Fehlen Werte, frage nach und nenne die Annahme.\n\nWartezeiten für den Zeitplan: keine Behördenwartezeit. Bewertung (Gutachten für Gebäude): Schätzung 2–6 Wochen, falls nötig. Die Berechnung muss bis zur Einkommensteuererklärung für das Aufgabejahr fertig sein (Schritt s4_erklaerungen).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_beguenstigungen",
+          "when": "Immer, sobald der Aufgabe- bzw. Veräußerungsgewinn (oder eine Schätzung) vorliegt; auch wenn er 0 oder negativ ist"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_beguenstigungen": {
+      "title": "Steuerbegünstigungen für den Aufgabegewinn wählen",
+      "instructions": "Es gibt drei Begünstigungen; sie schließen sich teilweise aus. Prüfe mit run_js, was günstiger ist (Einkommensteuertarif 2026/2027 auf bmf.gv.at nachsehen; die Tarifstufen werden jährlich valorisiert).\nA) Freibetrag 7.300 € (§ 24 Abs 4 EStG) für die Aufgabe des ganzen Betriebs (bei Teilbetrieb anteilig). Er steht NICHT zu, wenn die Verteilung nach § 37 Abs 2 oder Abs 3 beantragt wird, wenn die Aufgabe unter § 37 Abs 5 fällt (Hälftesteuersatz-Fälle) oder wenn die Progressionsermäßigung nach § 37 Abs 7 ausgeschlossen ist.\nB) Dreijahresverteilung (§ 37 Abs 2 Z 1 EStG): Auf Antrag wird der Veräußerungs- bzw. Aufgabegewinn gleichmäßig auf drei Jahre verteilt, beginnend mit dem Aufgabejahr. Voraussetzung: seit Eröffnung oder letztem entgeltlichen Erwerb sind sieben Jahre verstrichen. Dann kein Freibetrag. Sinnvoll, wenn die Person in den Folgejahren geringe Einkünfte hat.\nC) Hälftesteuersatz (§ 37 Abs 5 EStG): Veräußerungs- UND Übergangsgewinne sind außerordentliche Einkünfte, wenn der Betrieb aufgegeben bzw. veräußert wird wegen (1) Tod, (2) Erwerbsunfähigkeit, die eine Fortführung verhindert, oder (3) die Person hat das 60. Lebensjahr vollendet und stellt ihre Erwerbstätigkeit ein. Eine Erwerbstätigkeit liegt nicht vor, wenn der Gesamtumsatz aus den ausgeübten Tätigkeiten 22.000 € und die gesamten Einkünfte daraus 730 € im Kalenderjahr nicht übersteigen. Nur auf Antrag und nur, wenn seit Eröffnung bzw. letztem entgeltlichen Erwerb sieben Jahre verstrichen sind. Dann gilt der halbe Durchschnittssteuersatz für diese Gewinne; Freibetrag entfällt. Achtung bei Z 3: Eine spätere unselbständige Tätigkeit über diesen Grenzen (z. B. Anstellung nach der Aufgabe) gefährdet die Begünstigung; die Pension selbst ist keine Erwerbstätigkeit. Grundstücksgewinne mit 30 %-Sondersteuersatz bleiben beim Sondersteuersatz.\nEntscheidungshilfe: Fällt die Person unter C, ist C fast immer am günstigsten. Sonst B gegen A rechnen: kleiner Gewinn (wenige Tausend €) → meist A; großer Gewinn und niedrige Einkünfte in den Folgejahren → B prüfen. Ist das Alter oder die 7-Jahres-Frist unklar, frage nach; ohne Angabe: Freibetrag A annehmen und Steuerberatung empfehlen.\nDie Wahl erfolgt in der Einkommensteuererklärung (E1 bzw. Beilage E1a für betriebliche Einkünfte; Kennzahlen für Veräußerungsgewinn, Freibetrag, § 37-Anträge). Kennzahlen im aktuellen Formular prüfen.\nHinweis SVS: Ein Aufgabe- bzw. Veräußerungsgewinn zählt nach § 25 GSVG grundsätzlich zur Beitragsgrundlage (Einkünfte im Sinne des EStG; eine Minderung gibt es nur auf Antrag bei Reinvestition), begrenzt durch die Höchstbeitragsgrundlage. Das kann Monate später zu einer SVS-Nachbemessung führen (siehe Abschnitt 3); Rücklage einplanen und den aktuellen Stand bei der SVS (svs.at) erfragen.\n\nWartezeiten für den Zeitplan: keine eigene; die Anträge werden mit der Einkommensteuererklärung gestellt. Bei Dreijahresverteilung wirken Teile des Gewinns in den zwei Folgejahren nach (Erklärungen und Bescheide für diese Jahre bleiben offen).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_umsatzsteuer",
+          "when": "Die Person war umsatzsteuerlich regelbesteuert oder hat irgendwann Vorsteuern abgezogen (auch früher, vor einem Wechsel in die Kleinunternehmerregelung)"
+        },
+        {
+          "to": "s4_erklaerungen",
+          "when": "Die Person war immer Kleinunternehmer ohne Vorsteuerabzug"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_umsatzsteuer": {
+      "title": "Umsatzsteuer beim Betriebsende: Eigenverbrauch, Vorsteuerberichtigung, letzte Meldungen",
+      "instructions": "1. Unternehmerende: Die Unternehmereigenschaft endet erst mit der letzten unternehmerischen Tätigkeit, also auch dem Abverkauf von Restbeständen und Inventar. Bis dahin sind Verkäufe umsatzsteuerpflichtig (normale Rechnungen mit USt).\n2. Entnahmeeigenverbrauch (§ 3 Abs 2 UStG): Behält die Person Gegenstände privat (Waren, Inventar, Fahrzeug, Computer), ist das eine steuerpflichtige Lieferung, wenn für den Gegenstand ein Vorsteuerabzug zustand. Bemessungsgrundlage: Einkaufspreis zuzüglich Nebenkosten bzw. Selbstkosten im Zeitpunkt der Entnahme (§ 4 Abs 8 lit a UStG), also der heutige Wiederbeschaffungswert, nicht der ursprüngliche Preis. Kein Vorsteuerabzug (z. B. PKW ohne Vorsteuer) → keine Eigenverbrauchsbesteuerung.\n3. Vorsteuerberichtigung (§ 12 Abs 10 UStG): Für Anlagevermögen gilt ein Berichtigungszeitraum von vier Kalenderjahren nach dem Jahr der erstmaligen Verwendung (insgesamt 5 Jahre, je 1/5), für Grundstücke 19 Folgejahre (insgesamt 20 Jahre, je 1/20; für Altfälle vor dem 1.4.2012 andere Zeiträume – mit Steuerberatung prüfen). Wird z. B. ein Grundstück oder Gebäude unecht steuerfrei entnommen oder verkauft, ist die Vorsteuer für den restlichen Berichtigungszeitraum auf einmal zurückzuzahlen; die Berichtigung ist spätestens in der letzten Voranmeldung des Jahres der Lieferung vorzunehmen. Bagatellgrenze: keine Berichtigung, wenn der Betrag je Kalenderjahr 60 € nicht übersteigt (§ 12 Abs 13 UStG). Für Umlaufvermögen gilt § 12 Abs 11 UStG (Berichtigung im Jahr der Änderung). Ob eine Option zur Steuerpflicht bei der Entnahme eines Grundstücks möglich ist, mit Steuerberatung bzw. auf findok.bmf.gv.at (UStR) prüfen.\n4. Letzte UVA: für den Voranmeldungszeitraum (Monat oder Quartal), in den das Betriebsende fällt, bzw. den letzten mit Umsätzen; fällig am 15. des zweitfolgenden Monats (§ 21 Abs 1 UStG), Zahllast am selben Tag. Beispiel: Ende am 31.3. bei Quartalszahler → UVA Q1 bis 15.5. Auch Nachzahlungen aus Eigenverbrauch und Vorsteuerberichtigung gehören hinein.\n5. Zusammenfassende Meldung (ZM): Bei innergemeinschaftlichen Lieferungen oder Dienstleistungen bis Ende des Folgemonats für den letzten Meldezeitraum abgeben.\n6. UID: Mit der Meldung der Betriebsaufgabe (Schritt s4_finanzamt_meldung) um Stilllegung der UID ersuchen; nach dem letzten Umsatz nicht mehr verwenden.\n7. Umsatzsteuerjahreserklärung U1 für das Aufgabejahr: bis 30. April des Folgejahres, elektronisch bis 30. Juni (§ 134 Abs 1 BAO). Mit Steuerberatung gelten längere Quotenfristen (auf bmf.gv.at prüfen). Kleinunternehmer mit Umsatz bis 55.000 € und ohne Steuerschuld sind von der Erklärungspflicht befreit (§ 21 Abs 6 UStG); wer aber durch Eigenverbrauch oder Vorsteuerberichtigung eine Steuerschuld hat, muss erklären.\n\nMit run_js: USt auf Eigenverbrauch (je Gegenstand), Vorsteuerberichtigung (ursprüngliche Vorsteuer × Restjahre / 5 bzw. / 20) und Summe für die letzte UVA berechnen.\n\nWartezeiten für den Zeitplan: letzte UVA am 15. des zweitfolgenden Monats nach dem letzten Voranmeldungszeitraum; ZM bis Ende des Folgemonats; U1 bis 30.4./30.6. des Folgejahres; UID-Stilllegung: Schätzung 1–4 Wochen nach der Meldung (keine offizielle Angabe). Prüfe aktuelle Werte für 2027 (Kleinunternehmergrenze, Quartalsgrenze) auf bmf.gv.at bzw. usp.gv.at.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_erklaerungen",
+          "when": "Immer, nachdem die Umsatzsteuer-Folgen und Termine geklärt sind"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_erklaerungen": {
+      "title": "Letzte Steuererklärungen und ausstehende Bescheide",
+      "instructions": "1. Einkommensteuererklärung E1 mit Beilage E1a (betriebliche Einkünfte) für das Aufgabejahr, inkl. laufendem Gewinn bis zum Stichtag, Übergangsgewinn (E/A), Aufgabe- bzw. Veräußerungsgewinn und den gewählten Begünstigungen (Schritt s4_beguenstigungen). Frist: 30. April des Folgejahres, bei elektronischer Abgabe in FinanzOnline 30. Juni (§ 134 Abs 1 BAO). Beispiel: Aufgabe 2026 → bis 30.6.2027 in FinanzOnline; Aufgabe 2027 → bis 30.6.2028. Mit Steuerberatung (Quotenregelung) später; aktuelle Termine auf bmf.gv.at prüfen. Ist auch die Erklärung für das Vorjahr noch offen, beide abgeben.\n2. Umsatzsteuer: U1 für das Aufgabejahr (falls nötig, siehe s4_umsatzsteuer), Frist wie oben.\n3. Spätere Jahre: Nachträgliche betriebliche Einkünfte (Zahlungseingänge nach dem Stichtag, § 32 EStG) oder Dreijahresverteilung → auch in den Folgejahren eine Erklärung bzw. Beilage E1a nötig. Sonst wird die Person ab dem Folgejahr ggf. nur noch als Arbeitnehmerin oder Pensionist veranlagt (Arbeitnehmerveranlagung L1).\n4. Bescheide: Der Einkommensteuerbescheid kommt in die FinanzOnline-Databox. Wartezeit: keine gesetzliche Frist für das Finanzamt; Schätzung wenige Wochen bis etwa 6 Monate nach Einreichung, bei Nachfragen (Ergänzungsersuchen) länger. Prüfen: Wurden Freibetrag bzw. § 37-Antrag berücksichtigt? Rechtsmittel: Beschwerde binnen 1 Monat ab Zustellung (§ 245 BAO), verlängerbar auf Antrag. Nachzahlung: Fälligkeit lt. Bescheid (in der Regel 1 Monat).\n5. SVS-Folgen: Das Finanzamt übermittelt die Einkünfte elektronisch an die SVS; diese berechnet die endgültigen Beiträge für das Aufgabejahr neu (Nachbemessung, siehe Abschnitt 3). Das kann eine Nachzahlung auslösen, oft viele Monate nach dem Steuerbescheid. Rücklage für ESt und SVS bilden.\n6. Steuernummer und FinanzOnline-Zugang bleiben aktiv, bis alles veranlagt und bezahlt ist; Databox regelmäßig prüfen (Zustellung gilt auch ohne Lesen).\n\nWartezeiten für den Zeitplan: E1/E1a und U1 bis 30.6. des Folgejahres (elektronisch); ESt-Bescheid: Schätzung bis 6 Monate nach Einreichung; Beschwerdefrist 1 Monat ab Zustellung; SVS-Nachbemessung nach Eingang der Steuerdaten bei der SVS: Schätzung einige Monate (siehe Abschnitt 3). Kritisch: Wer die Erklärung früh abgibt, bekommt Bescheid und SVS-Abrechnung früher.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_aufbewahrung",
+          "when": "Immer, nachdem Erklärungen, Fristen und offene Bescheide geklärt sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_aufbewahrung": {
+      "title": "Aufbewahrungspflichten nach dem Betriebsende",
+      "instructions": "Die Aufbewahrungspflicht endet NICHT mit dem Betrieb.\n1. Bücher, Aufzeichnungen und Belege (Rechnungen, Kontoauszüge, Kassenbuch, Anlagenverzeichnis, Inventurliste zum Stichtag, Berechnung des Aufgabegewinns): 7 Jahre, gerechnet vom Schluss des Kalenderjahres, für das die Eintragungen vorgenommen wurden (§ 132 Abs 1 BAO). Darüber hinaus so lange, wie sie für ein anhängiges Abgabenverfahren (z. B. Beschwerde, Außenprüfung) von Bedeutung sind. Beispiel: Unterlagen für 2026 → bis mindestens 31.12.2033.\n2. Grundstücke: Unterlagen, die Grundstücke im Sinne des § 6 Abs 1 Z 9 lit a UStG betreffen (wegen der Vorsteuerberichtigung), 22 Jahre (§ 18 Abs 10 UStG).\n3. Registrierkasse: Schlussbeleg, Startbeleg-Prüfprotokoll, DEP-Export und Monats-/Jahresbelege 7 Jahre (§ 132 BAO, §§ 7, 17 RKSV), lesbar halten.\n4. Lohnunterlagen (falls Mitarbeiter, Abschnitt 1): Lohnkonten und Belege ebenfalls 7 Jahre; Abfertigungs- und Pensionsunterlagen der Mitarbeiter länger aufheben (Empfehlung).\n5. Firmenbuch-Unternehmen (e.U., rechnungslegungspflichtig): Bücher, Inventare, Bilanzen 7 Jahre (§ 212 UGB). Diese Pflicht trifft die Person auch nach der Löschung.\n6. Form: Papier oder elektronisch, wenn vollständig, geordnet, inhaltsgleich und jederzeit lesbar (§ 132 Abs 2 BAO). Bei Buchhaltungs-Software in der Cloud: VOR der Kündigung alle Daten exportieren (Belege als PDF, Journal, Kassendaten), sonst gehen sie verloren.\n\nWartezeiten für den Zeitplan: keine Wartezeit, aber Fristende als Termin eintragen (z. B. 'Aufbewahrung bis 31.12.2033', bei Grundstücken 22 Jahre). Export der Cloud-Daten vor Ende der Software-Abos (Abschnitt 1).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Schritten 0 bis 4 festgehaltenen Wartezeiten, Fristen und offenen Bescheide zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Stichtag der Betriebsaufgabe (letzter Betriebstag; bei Gewerbe in der Regel das Datum der Zurücklegung). Ist das Datum bekannt, rechne echte Kalenderdaten aus (Fristen, die auf Wochenende oder Feiertag fallen, enden am nächsten Werktag); sonst relative Angaben ('Tag 0', 'bis Tag 30', 'Folgejahr 30.6.').\nOrdne jeden Eintrag einer Kategorie zu:\n(a) Vorbereitung VOR Tag 0: z. B. ID Austria, Pensionsantrag (ca. 3 Monate vorher, Abschnitt 0/3), Kündigungen von Mitarbeitern mit Kündigungsfristen und Kündigungsterminen, Betriebsrat (1 Woche vorher), AMS-Frühwarnsystem (30 Tage vorher, falls zutreffend), Kündigung Mietvertrag, Leasing, Abos, Daten-Export (Abschnitt 1).\n(b) Aktionen am Tag 0: Gewerbezurücklegung (wirksam mit Einlangen bzw. späterem angegebenem Datum), Schlussbeleg und DEP-Export der Registrierkasse, Inventur und Wertermittlung für den Aufgabegewinn.\n(c) Gesetzliche Fristen nach Tag 0: ÖGK-Abmeldung der Mitarbeiter binnen 7 Tagen, letzte mBGM bis 15. des Folgemonats, Lohnzettel L16 bis Ende Februar des Folgejahres (Abschnitt 1); SVS-Meldung binnen 1 Monat (Abschnitt 3); Finanzamt-Meldung binnen 1 Monat (§ 121 BAO); Registrierkasse ohne unnötigen Aufschub; letzte UVA am 15. des zweitfolgenden Monats; ZM; Antrag Herabsetzung Vorauszahlungen bis 30.9.; E1/E1a und U1 bis 30.4. bzw. elektronisch 30.6. des Folgejahres.\n(d) Wartezeiten auf Behörden mit Spanne und Quelle bzw. 'Schätzung': Bestätigung Gewerbe/GISA, Firmenbuch-Löschungsbeschluss (Abschnitt 2), Pensionsbescheid (Abschnitt 3), Bescheid über Vorauszahlungen, ESt-Bescheid, SVS-Nachbemessung.\n(e) Langfristige Termine: Aufbewahrung bis 31.12. des 7. Jahres nach dem letzten Wirtschaftsjahr (Grundstücke 22 Jahre); Dreijahresverteilung wirkt zwei weitere Jahre; nachträgliche Einkünfte.\nKennzeichne, was parallel laufen kann: Nach Tag 0 laufen Gewerbe/GISA, SVS, Finanzamt-Meldung, Registrierkasse, Mitarbeiter-Abmeldungen und Firmenbuch unabhängig voneinander. Ausnahme: Die Firmenbuch-Löschung setzt praktisch voraus, dass der Betrieb abgewickelt ist (Abschnitt 2).\nBestimme den kritischen Pfad bis zum vollständigen Abschluss: in der Regel Tag 0 → Einreichung E1/E1a (bis spätestens 30.6. des Folgejahres) → ESt-Bescheid → Übermittlung an die SVS → SVS-Nachbemessung und letzte Zahlung. Der Abschluss liegt damit typischerweise ein bis zwei Jahre nach Tag 0; bei Dreijahresverteilung oder Beschwerde länger. Bei Pensionsantritt ist der Pensionsbescheid ein zweiter, unabhängiger Pfad.\nMarkiere jeden Eintrag mit Status: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'Frist läuft', 'nur falls zutreffend'. Lege für jede Wartezeit fest, was sie auslöst (z. B. 'ESt-Bescheid in Databox → prüfen, ggf. Beschwerde binnen 1 Monat; Nachzahlung bezahlen'; 'Löschungsbeschluss → kein Zusatz e.U. mehr verwenden') und ab wann nachgefragt werden soll, wenn es länger dauert (Faustregel: wenn die obere Spanne überschritten ist).",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (0–4) zusammengeführt. Behaupte NICHT, der Betrieb sei 'vollständig abgeschlossen', solange Bescheide oder Zahlungen ausstehen (typisch: ESt-Bescheid für das Aufgabejahr, SVS-Nachbemessung, ggf. Firmenbuch-Löschungsbeschluss, Pensionsbescheid, Bescheid über Vorauszahlungen, UID-Stilllegung). Formuliere z. B.: 'Der Betrieb ist mit [Datum] aufgegeben. Folgende Punkte sind noch offen: …'.\nAufbau:\n1) Kurzfazit: Art des Endes (Aufgabe/Veräußerung/Übergabe), Stichtag, Grund, Firmenbuch ja/nein, Mitarbeiter ja/nein, Registrierkasse ja/nein, USt-Status, Gewinnermittlung; geschätzter Aufgabegewinn und gewählte Begünstigung (Freibetrag 7.300 €, Dreijahresverteilung oder Hälftesteuersatz) mit Hinweis, dass es eine Schätzung ist.\n2) ZEITPLAN als Tabelle (aus dem vorigen Schritt), chronologisch ab Tag 0 bzw. mit echten Daten. Spalten: Zeitpunkt bzw. Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist), Dauer mit Spanne und Quelle oder 'Schätzung', Status. Danach zwei, drei Sätze: was parallel läuft, welcher Pfad kritisch ist, was zu tun ist, wenn eine Wartezeit die obere Spanne überschreitet.\n3) Personalisierte Checkliste: jede Aufgabe mit Stelle bzw. Portal (Gewerbebehörde/USP, Firmenbuchgericht/Notar, SVS, ÖGK/ELDA, FinanzOnline, Registrierkasse/Vertrauensdiensteanbieter, Vermieter/Vertragspartner), Unterlagen, Kosten (falls bekannt) und konkreter Frist. Erledigtes und Übersprungenes kennzeichnen, mit Grund (z. B. 'keine Registrierkasse', 'Kleinunternehmer: keine UVA').\n4) Noch offen: alle Punkte, auf die gewartet wird, mit erwartetem Eingang und nächstem Schritt; dazu empfohlene Rücklage für ESt-Nachzahlung und SVS-Nachbemessung.\n5) Langfristige Pflichten: Aufbewahrung bis [Jahr] (7 Jahre, Grundstücke 22 Jahre), nachträgliche Einkünfte, Folgejahre bei Dreijahresverteilung, FinanzOnline-Databox weiter prüfen.\n6) Annahmen: jede fehlende Angabe und was angenommen wurde.\n7) Unsicherheiten: geschätzte Wartezeiten, nicht verifizierte Beträge (Tarif, Grenzen 2027), Punkte für Steuerberatung (z. B. Gebäude, Grundstücke, § 37-Wahl, Vorsteuerberichtigung). Empfehle Steuerberatung bzw. WKO-Beratung bei Gebäuden/Grundstücken im Betriebsvermögen oder einem Aufgabegewinn über einigen Tausend Euro.\n8) Quellen-Links (offizielle Seiten: usp.gv.at, bmf.gv.at, findok.bmf.gv.at, ris.bka.gv.at, svs.at, gesundheitskasse.at, justiz.gv.at, wko.at).\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage erheben: Fakten zum Einzelunternehmen",
+      "instructions": "Ziel dieses Abschnitts: klären, ob die Einbringung des Einzelunternehmens in eine GmbH (oder FlexCo) für diese Person sinnvoll und rechtlich möglich ist, und die Voraussetzungen (ID Austria, Rechtsformwahl, Steuerberatung, Notariat) schaffen. Das eigentliche Einbringungsverfahren nach Art. III Umgründungssteuergesetz (UmgrStG) beginnt erst in Abschnitt 1.\n\nLies aus der Aufgabe heraus, was bekannt ist, und frage gezielt nach dem Rest. Halte jede Antwort und jede getroffene Annahme fest; sie werden in allen späteren Schritten gebraucht.\n\nZu erhebende Fakten (Default-Annahme in Klammern, falls die Person es nicht weiß):\n1. Gewinn (steuerlicher Gewinn vor Gewinnfreibetrag) der letzten 2-3 Jahre und erwarteter Gewinn der nächsten Jahre (Default: Gewinn des letzten Jahres bleibt gleich). Umsatz des letzten Jahres.\n2. Welcher Teil des Gewinns wird privat zum Leben gebraucht, welcher Teil könnte im Unternehmen bleiben (Default: der gesamte Gewinn wird entnommen; das ist der für die GmbH ungünstigste Fall).\n3. Gewinnermittlung: Einnahmen-Ausgaben-Rechnung, Pauschalierung (Basispauschalierung, Kleinunternehmerpauschalierung) oder doppelte Buchhaltung/Bilanz (Default: Einnahmen-Ausgaben-Rechnung). Wichtig für Abschnitt 1 (Übergang auf Bilanzierung zum Einbringungsstichtag).\n4. Ist das Einzelunternehmen als e.U. im Firmenbuch eingetragen? (Default: nein)\n5. Art der Tätigkeit: freies Gewerbe, reglementiertes Gewerbe (Befähigungsnachweis bei wem?), Neue Selbständige, oder Freiberuf mit Kammer (Ärztin/Arzt, Rechtsanwältin/Rechtsanwalt, Ziviltechnik, Wirtschaftstreuhand, Apotheke usw.). Bei Kammerberufen gelten eigene berufsrechtliche Regeln für Gesellschaften (z. B. Gruppenpraxis-GmbH, Rechtsanwalts-GmbH, Primärversorgung); vermerke das als Prüfpunkt für Abschnitt 2 und lass es von der Kammer bestätigen. Das ist kein Abbruchgrund.\n6. Mitarbeiterinnen und Mitarbeiter (Anzahl, Lehrlinge), Betriebsrat (Default: keine).\n7. Liegenschaften oder Gebäude im Betriebsvermögen (wichtig wegen Grunderwerbsteuer und Eintragungsgebühr in Abschnitt 1), Mietvertrag für Betriebsräume.\n8. Kredite, Leasing, Förderungen mit Behaltefristen (z. B. aws, Landesförderungen), Bürgschaften.\n9. Grobe Vermögenslage: Wert von Anlagen, Vorräten, Forderungen, Kundenstock gegenüber Schulden; negatives Kapitalkonto? Abgabenrückstände beim Finanzamt oder bei der SVS? Laufendes Insolvenz- oder Exekutionsverfahren?\n10. Sollen weitere Gesellschafterinnen oder Gesellschafter beteiligt werden (auch Mitarbeiterbeteiligung, Investoren)?\n11. Gründe für den Wechsel: Steuerersparnis, Haftungsbeschränkung, Investoren/Mitarbeiterbeteiligung, Nachfolge, Image bei Kunden/Banken.\n12. ID Austria vorhanden und mit Vollfunktion? (Default: unbekannt, siehe s0_id_austria)\n13. Gibt es schon eine Steuerberatung, die die Buchhaltung kennt? (Default: nein)\n14. Gibt es bereits eine GmbH der Person (z. B. Holding), in die eingebracht werden könnte? (Default: nein; dann Neugründung durch Sacheinlage)\n\nWenn die Person nur grobe Werte kennt, rechne mit Bandbreiten weiter und kennzeichne die Ergebnisse als Schätzung.\n\nGrobe Rechtslage (Stand Dezember 2026): Die Einbringung eines Betriebs in eine Kapitalgesellschaft ist nach Art. III UmgrStG (§§ 12 bis 22) steuerneutral möglich, also ohne Aufdeckung stiller Reserven (Buchwertfortführung), wenn der Betrieb am Einbringungsstichtag und am Tag des Abschlusses des Einbringungsvertrags einen positiven Verkehrswert hat (§ 12 Abs. 1 UmgrStG). Eine FlexCo ist eine Kapitalgesellschaft; Art. III gilt für sie genauso. Prüfe aktuelle Fassungen bei Bedarf im RIS (ris.bka.gv.at).\n\nWartezeiten: keine. Das Erheben der Fakten dauert ein Gespräch. Unterlagen, die die Person schon jetzt suchen kann (parallel zu allen weiteren Schritten): Einkommensteuerbescheide und Steuererklärungen der letzten 3 Jahre, Einnahmen-Ausgaben-Rechnungen bzw. Bilanzen, Anlagenverzeichnis, Kredit-, Leasing-, Miet- und Versicherungsverträge, SVS-Beitragsbescheide, Gewerbeberechtigung (GISA-Auszug), ggf. Firmenbuchauszug des e.U.",
+      "next": [
+        {
+          "to": "s0_abbruch_insolvenz",
+          "when": "Über das Vermögen der Person ist ein Insolvenzverfahren eröffnet oder der Betrieb ist zahlungsunfähig bzw. überschuldet ohne Aussicht auf Sanierung"
+        },
+        {
+          "to": "s0_steuervergleich",
+          "when": "Die Fakten sind erhoben (oder mit Default-Annahmen ergänzt)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_steuervergleich": {
+      "title": "Steuer- und Kostenvergleich: Einzelunternehmen gegen GmbH rechnen",
+      "instructions": "Rechne mit run_js einen Vergleich für die nächsten Jahre. Verwende die Gewinnwerte aus s0_start. Rechne mindestens drei Varianten: (A) Einzelunternehmen wie bisher, (B) GmbH mit Vollausschüttung, (C) GmbH mit Geschäftsführerbezug in Höhe des privaten Bedarfs und Thesaurierung des Rests. Verifiziere vorher die Werte per Websuche (bmf.gv.at, ris.bka.gv.at, svs.at, usp.gv.at), weil sich Tarifstufen jährlich ändern.\n\nWerte (Stand Dezember 2026, Quelle RIS):\n- Einkommensteuertarif § 33 Abs. 1 EStG, Kalenderjahr 2026: bis 13.539 € 0 %, bis 21.992 € 20 %, bis 36.458 € 30 %, bis 70.365 € 40 %, bis 104.859 € 48 %, bis 1 Mio. € 50 %, darüber 55 % (55 % befristet bis 2029). Für 2027 laut Anmerkungen im RIS: 13.846 € / 22.491 € / 37.285 € / 71.960 € / 107.236 € (vor Verwendung im RIS bestätigen; Fassung ab 1.1.2027).\n- Gewinnfreibetrag § 10 EStG (nur Einzelunternehmen, NICHT GmbH): 15 % der ersten 33.000 € (Grundfreibetrag max. 4.950 € ohne Investition), 13 % der nächsten 145.000 €, 7 % der nächsten 175.000 €, 4,5 % der nächsten 230.000 €, insgesamt max. 46.400 €; über 33.000 € nur bei Investition in begünstigte Wirtschaftsgüter oder Wertpapiere. Ein Geschäftsführergehalt aus der GmbH bekommt keinen Gewinnfreibetrag mehr; bei Einkünften als wesentlich beteiligte Gesellschafter-Geschäftsführerin bzw. -Geschäftsführer (selbständige Einkünfte nach § 22 Z 2 EStG) steht nur der Grundfreibetrag zu (per Websuche verifizieren).\n- Körperschaftsteuer § 22 Abs. 1 KStG: 23 % (seit 2024). KESt auf Gewinnausschüttungen: 27,5 %. Gesamtbelastung ausgeschütteter Gewinne: 1 - 0,77 x 0,725 = 44,175 %. Für thesaurierte Gewinne nur 23 %.\n- Mindestkörperschaftsteuer § 24 Abs. 4 KStG: 5 % eines Viertels des gesetzlichen Mindeststammkapitals je vollem Kalendervierteljahr, bei 10.000 € Mindeststammkapital also 125 € je Quartal = 500 € pro Jahr, für GmbH und FlexCo gleich. Seit 2024 gibt es keine ermäßigten Beträge in den ersten Jahren mehr (Z 3 aufgehoben). Sie wird auf spätere KöSt angerechnet, soweit diese die Mindeststeuer übersteigt (§ 24 Abs. 4 Z 4 KStG). Im RIS ist eine ab 1.1.2028 geltende neue Fassung (BGBl. I Nr. 62/2026) angekündigt: per Websuche prüfen, ob sich der Betrag ab 2028 ändert.\n- Sozialversicherung: Eine wesentlich beteiligte Gesellschafter-Geschäftsführerin bzw. ein -Geschäftsführer (Beteiligung über 25 %) bleibt in der Regel GSVG-versichert (SVS), Beitragsgrundlage ist der GF-Bezug, Ausschüttungen sind beitragsfrei. Beitragssätze GSVG (Pension 18,5 %, KV 6,8 %, Selbständigenvorsorge 1,53 %) und Höchstbeitragsgrundlage 2026/2027 auf svs.at verifizieren. Auf den GF-Bezug fallen bei wesentlich Beteiligten außerdem Dienstgeberbeitrag (DB), Zuschlag zum DB (DZ) und Kommunalsteuer (3 %) an; aktuellen DB-Satz und DZ des Bundeslands per Websuche prüfen.\n\nVorlage für run_js (anpassen; Ergebnis in einer Tabelle zeigen):\nfunction est(e,t){let s=0,p=0;for(const[g,r]of t){if(e>p){s+=(Math.min(e,g)-p)*r;p=g}}return s}\nconst T26=[[13539,0],[21992,.2],[36458,.3],[70365,.4],[104859,.48],[1e6,.5],[1e12,.55]];\nVariante A: Bemessung = Gewinn - SV-Beiträge - Gewinnfreibetrag, dann est(). Variante B: Gewinn - GmbH-Mehrkosten - Mindest-KöSt-Effekt, x 0,44175. Variante C: GF-Bezug (abzüglich SV, DB/DZ/KommSt als Aufwand der GmbH) nach Tarif + Restgewinn x 23 % (plus 27,5 % KESt bei späterer Ausschüttung).\n\nLaufende Mehrkosten der GmbH einrechnen (Schätzungen, als solche kennzeichnen): doppelte Buchhaltung und Jahresabschluss sind für jede GmbH Pflicht, unabhängig vom Umsatz (§ 189 UGB); Steuerberatung für Bilanz, KöSt-Erklärung und Lohnverrechnung GF ca. 2.500-6.000 € pro Jahr mehr als bei einer Einnahmen-Ausgaben-Rechnung (Schätzung, Angebot einholen); Offenlegung des Jahresabschlusses beim Firmenbuch binnen 9 Monaten nach Bilanzstichtag (§ 277 UGB, sonst Zwangsstrafen ab 700 €; verifizieren); Mindest-KöSt 500 € pro Jahr auch bei Verlust; einmalige Kosten (Notariat, Firmenbuch, Bewertung, Einbringungsvertrag) grob 3.000-10.000 € (Schätzung, siehe s0_berater).\n\nBewertung (Faustregel, keine Rechtsauskunft): Wird fast der ganze Gewinn privat gebraucht, lohnt sich die GmbH steuerlich meist erst bei dauerhaft hohen Gewinnen (Größenordnung ab ca. 80.000-100.000 € Gewinn, Schätzung); können Gewinne im Unternehmen bleiben, oft schon früher. Nichtsteuerliche Gründe (Haftungsbeschränkung, Investoren, Mitarbeiterbeteiligung, Nachfolge) können die Einbringung auch ohne Steuervorteil rechtfertigen. Sage klar, dass die endgültige Rechnung die Steuerberatung macht.\n\nWartezeiten: keine (Rechnung im Gespräch).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_empfehlung",
+          "when": "Die GmbH bringt laut Rechnung keinen klaren Vorteil (Steuerersparnis deckt die Mehrkosten nicht oder kaum) und es gibt keine starken nichtsteuerlichen Gründe"
+        },
+        {
+          "to": "s0_verkehrswert",
+          "when": "Die GmbH ist steuerlich vorteilhaft oder es gibt gewichtige nichtsteuerliche Gründe (Haftung, Investoren, Nachfolge)"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s0_empfehlung": {
+      "title": "Empfehlung besprechen und Alternativen zeigen",
+      "instructions": "Erkläre der Person das Ergebnis aus s0_steuervergleich in einfachen Worten: erwartete Steuer- und Abgabenlast pro Jahr in beiden Varianten, laufende Mehrkosten der GmbH, einmalige Umstellungskosten, und ab welchem Gewinn sich die GmbH rechnen würde.\n\nZeige Alternativen, die ohne Einbringung viel erreichen:\n- Haftung: Betriebshaftpflicht-, Produkthaftpflicht- oder Berufshaftpflichtversicherung, Haftungsbegrenzung in AGB und Verträgen.\n- Steuer: Gewinnfreibetrag voll nutzen (investitionsbedingter Teil über 33.000 € Gewinn), Pauschalierungen prüfen, Ausgaben planen; Rechnung jährlich wiederholen.\n- Firmenbuch: Eintragung als e.U. (freiwillig oder Pflicht ab Rechnungslegungspflicht nach § 189 UGB), wenn es um Auftreten und Firmenname geht.\n- Später wechseln: Die Einbringung nach Art. III UmgrStG ist auch in einigen Jahren möglich, z. B. wenn Gewinn oder Risiko steigen.\n\nFrage dann ausdrücklich, ob die Person die Einbringung trotzdem durchziehen will (z. B. aus persönlichen Gründen). Das entscheidet die Person, nicht du.\n\nWartezeiten: keine.",
+      "next": [
+        {
+          "to": "s0_abbruch_nicht_sinnvoll",
+          "when": "Die Person folgt der Empfehlung und will das Einzelunternehmen vorerst behalten"
+        },
+        {
+          "to": "s0_verkehrswert",
+          "when": "Die Person will die Einbringung trotzdem durchführen"
+        }
+      ]
+    },
+    "s0_abbruch_nicht_sinnvoll": {
+      "title": "Ende: Einzelunternehmen behalten",
+      "instructions": "Schließe ab und schreibe die Antwort auf Deutsch:\n1. Kurzes Ergebnis: Eine Einbringung in eine GmbH oder FlexCo ist derzeit wirtschaftlich nicht sinnvoll; mit den Zahlen aus s0_steuervergleich (Tabelle: Steuer und Abgaben Einzelunternehmen gegen GmbH, Mehrkosten, einmalige Kosten). Kennzeichne Schätzungen und Annahmen.\n2. Was die Person stattdessen tun kann (aus s0_empfehlung): Versicherungen, Gewinnfreibetrag, e.U.-Eintragung, jährliche Neuberechnung.\n3. Wann die Rechnung neu gemacht werden sollte: wenn der Gewinn dauerhaft deutlich steigt, wenn Gewinne im Unternehmen bleiben sollen, wenn Haftungsrisiken steigen oder Mitgesellschafterinnen/Investoren dazukommen.\n4. Hinweis: Das ist eine Orientierung, keine Steuerberatung; für eine verbindliche Rechnung Steuerberatung oder das kostenlose Gründerservice bzw. die Steuerberatung der WKO (wko.at) nutzen.\n5. Quellen: § 33 EStG, § 10 EStG, §§ 22, 24 KStG (ris.bka.gv.at), usp.gv.at, svs.at.",
+      "next": []
+    },
+    "s0_verkehrswert": {
+      "title": "Positiven Verkehrswert des Betriebs abschätzen",
+      "instructions": "Die steuerneutrale Einbringung nach Art. III UmgrStG setzt voraus, dass der eingebrachte Betrieb (Betrieb, Teilbetrieb oder Mitunternehmeranteil, § 12 Abs. 2 UmgrStG) einen positiven Verkehrswert hat, und zwar am Einbringungsstichtag UND am Tag des Abschlusses des Einbringungsvertrags (§ 12 Abs. 1 UmgrStG). Der Verkehrswert ist der Wert des ganzen Betriebs (Ertragswert inkl. Firmenwert/Kundenstock und stiller Reserven), nicht der Buchwert. Ein negatives Kapitalkonto bzw. negativer Buchwert schadet daher nicht, solange der Verkehrswert positiv ist. Das Finanzamt kann einen Nachweis verlangen (Bewertung durch Steuerberatung oder Wirtschaftsprüfung; bei Zweifeln Gutachten). Die genauen Anforderungen in den Umgründungssteuerrichtlinien (UmgrStR, findok.bmf.gv.at) per Websuche verifizieren.\n\nFehlt der positive Verkehrswert, ist Art. III nicht anwendbar: Die Übertragung gilt als Tausch (§ 6 Z 14 EStG), stille Reserven und Firmenwert werden versteuert, und die Begünstigungen (Buchwertfortführung, Rückwirkung) entfallen.\n\nGesellschaftsrechtlich muss außerdem bei einer Sachgründung der Wert der Sacheinlage mindestens den Betrag der dafür übernommenen Stammeinlage decken (Kapitalaufbringung; das Firmenbuchgericht prüft das). Ist der Wert positiv, aber kleiner als das gewünschte Stammkapital (Mindeststammkapital GmbH 10.000 €), kann der Rest bar eingezahlt werden (gemischte Bar- und Sachgründung). Details klärt Abschnitt 1/2.\n\nGrobe Prüfung mit der Person (mit run_js schätzen):\n- Nachhaltiger Gewinn der letzten Jahre positiv? Ein Betrieb mit stabilem Gewinn und positiven Zukunftsaussichten hat praktisch immer einen positiven Ertragswert.\n- Übersteigen die Schulden des Betriebs (Kredite, Lieferanten, Abgabenrückstände) die Verkehrswerte der Vermögensgegenstände deutlich UND ist der Betrieb verlustbringend? Dann ist der Verkehrswert vermutlich negativ.\n- Lösungsmöglichkeiten bei knappem oder negativem Wert: Schulden vor dem Stichtag aus Privatvermögen tilgen bzw. Einlagen leisten; privat genutzte oder verlustbringende Teile zurückbehalten; mit der Steuerberatung prüfen, ob Verbindlichkeiten zurückbehalten werden können (nur eingeschränkt zulässig). Vorbehaltene Entnahmen nach § 16 Abs. 5 UmgrStG dürfen den Verkehrswert nicht ins Negative drücken (verifizieren).\n\nIst der Wert unklar, nimm einen positiven Verkehrswert an, wenn der Betrieb in den letzten Jahren nachhaltig Gewinn gemacht hat, und vermerke, dass die Steuerberatung das in Abschnitt 1 bestätigen muss.\n\nWartezeiten: hier keine; die förmliche Bewertung erfolgt in Abschnitt 1 (Schätzung 2-8 Wochen).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_abbruch_kein_positiver_verkehrswert",
+          "when": "Der Verkehrswert ist klar negativ und lässt sich vor der Einbringung nicht durch Einlagen, Schuldentilgung oder Zurückbehalten von Teilen positiv machen"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Der Verkehrswert ist voraussichtlich positiv (oder kann vor dem Stichtag positiv gemacht werden)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_abbruch_kein_positiver_verkehrswert": {
+      "title": "Ende: Keine steuerneutrale Einbringung möglich (negativer Verkehrswert)",
+      "instructions": "Schließe ab und schreibe die Antwort auf Deutsch:\n1. Ergebnis: Eine steuerneutrale Einbringung nach Art. III UmgrStG ist nicht möglich, weil der Betrieb keinen positiven Verkehrswert hat (§ 12 Abs. 1 UmgrStG). Nenne die Zahlen und Annahmen aus s0_verkehrswert.\n2. Was passieren würde, wenn trotzdem übertragen wird: Tausch nach § 6 Z 14 EStG, Versteuerung stiller Reserven und des Firmenwerts im Einzelunternehmen; außerdem darf eine überschuldete Sacheinlage kein Stammkapital decken.\n3. Alternativen:\n   - Zuerst sanieren (Schulden aus Privatvermögen abbauen, verlustbringende Teile einstellen, Gewinnsituation verbessern), dann später neu prüfen.\n   - GmbH bzw. FlexCo durch Bargründung errichten und die Geschäftstätigkeit schrittweise dort neu aufbauen bzw. einzelne Wirtschaftsgüter zu fremdüblichen Preisen verkaufen (Asset Deal; stille Reserven werden versteuert). Das Einzelunternehmen läuft aus.\n   - Bei Zahlungsunfähigkeit oder Überschuldung: Schuldnerberatung bzw. Sanierungsberatung, ggf. Sanierungsverfahren.\n4. Empfehlung: Steuerberatung beiziehen, bevor Vermögen übertragen wird.\n5. Quellen: § 12 UmgrStG, § 6 Z 14 EStG (ris.bka.gv.at), Umgründungssteuerrichtlinien (findok.bmf.gv.at).",
+      "next": []
+    },
+    "s0_abbruch_insolvenz": {
+      "title": "Ende: Einbringung während Insolvenz bzw. Überschuldung nicht möglich",
+      "instructions": "Schließe ab und schreibe die Antwort auf Deutsch:\n1. Ergebnis: Während eines eröffneten Insolvenzverfahrens verfügt die Insolvenzverwaltung über das Vermögen; die Person kann den Betrieb nicht selbst in eine GmbH einbringen. Ein überschuldeter Betrieb ohne positiven Verkehrswert erfüllt außerdem nicht § 12 Abs. 1 UmgrStG.\n2. Was jetzt zu tun ist: mit der Insolvenzverwaltung bzw. einer Schuldnerberatung (staatlich anerkannte Schuldenberatungen, schuldenberatung.at) oder Sanierungsberatung sprechen; ein Sanierungsplan kann die Fortführung ermöglichen.\n3. Wann neu prüfen: nach Aufhebung des Verfahrens bzw. Sanierung, wenn der Betrieb wieder nachhaltig Gewinne macht.\n4. Hinweis: Ein mangels Masse abgewiesener Insolvenzantrag kann auch ein Gewerbeausschlussgrund für die Geschäftsführung einer GmbH sein (§ 13 GewO); das ist mit der Gewerbebehörde zu klären.",
+      "next": []
+    },
+    "s0_id_austria": {
+      "title": "ID Austria mit Vollfunktion sicherstellen",
+      "instructions": "Die Person braucht als künftige Geschäftsführerin bzw. künftiger Geschäftsführer eine ID Austria mit Vollfunktion: für FinanzOnline, USP (usp.gv.at, Gewerbeanmeldung der GmbH, WiEReG-Meldung), die Musterzeichnung bzw. Gründung per Videokonferenz beim Notariat (sofern angeboten) und die elektronische Signatur. Ist unbekannt, ob sie vorhanden ist, nimm an, dass keine vorhanden ist, und plane die Wartezeit ein.\n\nFall A: Vollfunktion vorhanden: Gültigkeit des Signaturzertifikats prüfen (App „ID Austria“ zeigt das an); keine Wartezeit.\nFall B: nur Basisfunktion oder alte Handy-Signatur: Upgrade online auf oesterreich.gv.at, wenn die Registrierung damals behördlich war und ein österreichischer Reisepass/Personalausweis vorliegt (wenige Minuten); sonst Behördengang wie Fall C. Quelle: id-austria.gv.at/de/registrieren.\nFall C: keine ID Austria: Registrierung bei einer Registrierungsbehörde (Passbehörde: Bezirkshauptmannschaft oder Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste auf id-austria.gv.at). Mitnehmen: amtlicher Lichtbildausweis, Smartphone. Bei Nicht-Österreicherinnen und -Österreichern Inlandsbezug nachweisen.\n\nPrüfe die aktuellen Abläufe kurz auf id-austria.gv.at bzw. oesterreich.gv.at.\n\nWartezeiten: Fall A keine; Fall B wenige Minuten (Schätzung); Fall C Termin bei der Behörde je nach Ort sofort bis ca. 2 Wochen (Schätzung), Registrierung selbst ca. 15-30 Minuten, danach Aktivierung in der App am selben Tag. Parallel möglich: Rechtsformwahl (s0_rechtsform) und Suche nach Steuerberatung und Notariat (s0_berater). Auslöser für den nächsten Schritt: ID Austria aktiv (der Ablauf kann aber schon weitergehen, sie wird erst in Abschnitt 2 dringend). Bei Verzögerung: andere Registrierungsbehörde (z. B. Finanzamt) wählen; Notariatsakte können auch mit persönlicher Anwesenheit unterschrieben werden.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_rechtsform",
+          "when": "ID Austria mit Vollfunktion ist vorhanden oder die Registrierung ist geplant bzw. erledigt"
+        }
+      ]
+    },
+    "s0_rechtsform": {
+      "title": "Zielrechtsform wählen: GmbH oder FlexCo",
+      "instructions": "Hilf der Person bei der Wahl zwischen GmbH und Flexibler Kapitalgesellschaft (FlexCo, FlexKapGG, in Kraft seit 1.1.2024). Steuerlich sind beide gleich (KöSt 23 %, Mindest-KöSt 500 € pro Jahr, Art. III UmgrStG gilt für beide). Verifiziere Details per Websuche auf usp.gv.at, oesterreich.gv.at und ris.bka.gv.at (FlexKapGG, GmbHG).\n\nGemeinsam:\n- Mindeststammkapital 10.000 € (seit 1.1.2024; § 6 GmbHG); bei Bareinlagen ist mindestens die Hälfte des Mindeststammkapitals (5.000 €) einzuzahlen. Bei Einbringung des Betriebs als Sacheinlage wird das Stammkapital ganz oder teilweise durch den Betrieb aufgebracht. Die frühere Gründungsprivilegierung ist mit der Senkung auf 10.000 € weggefallen (verifizieren).\n- Gesellschaftsvertrag bzw. Errichtungserklärung: Notariatsakt. Die vereinfachte Gründung ohne Notariat (§ 9a GmbHG, über die Bank mit Mustersatzung) gibt es nur für eine Ein-Personen-GmbH mit Bareinlage; bei Einbringung eines Betriebs (Sacheinlage) ist sie NICHT möglich.\n- Haftung grundsätzlich auf das Gesellschaftsvermögen beschränkt; Geschäftsführerhaftung bleibt (z. B. Abgaben, SV-Beiträge, Insolvenzverschleppung).\n\nFlexCo-Besonderheiten:\n- Mindest-Stammeinlage 1 € je Gesellschafterin bzw. Gesellschafter (GmbH: 70 €).\n- Unternehmenswert-Anteile für Mitarbeitende und Investoren (ohne Stimmrecht, mit Gewinnbeteiligung; insgesamt weniger als 25 % des Stammkapitals).\n- Anteilsübertragungen auch per Privaturkunde, die ein Notariat oder eine Rechtsanwaltskanzlei errichtet (statt Notariatsakt); Umlaufbeschlüsse in Textform; Ausgabe eigener Anteile, bedingte Kapitalerhöhung, genehmigtes Kapital einfacher.\n- Gründung selbst und Sacheinlagen: wie bei der GmbH (Notariatsakt; Bewertung bzw. Gründungsprüfung der Sacheinlage nach GmbH-Recht). Die Annahme im ursprünglichen Plan, die FlexCo-Gründung könne per Privaturkunde erfolgen, stimmt nicht: Die Privaturkunde gilt für Anteilsübertragungen und Übernahmeerklärungen, nicht für den Gesellschaftsvertrag (per Websuche in §§ 12 ff. FlexKapGG bestätigen).\n- Ab bestimmter Größe Aufsichtsrat (mittelgroße FlexCo), bei kleinen Betrieben irrelevant.\n- Ein späterer Wechsel GmbH zu FlexCo (und umgekehrt) ist durch Gesellschafterbeschluss als Umwandlung möglich (FlexKapGG; verifizieren), die Wahl ist also nicht endgültig.\n\nEmpfehlung (Faustregel): Allein-Gesellschafterin bzw. -Gesellschafter ohne Pläne für Investoren oder Mitarbeiterbeteiligung: GmbH (bekannter bei Banken und Kunden, mehr Mustervorlagen). Mitarbeiterbeteiligung oder Start-up-Finanzierung geplant: FlexCo.\n\nKläre auch vorläufig, ob in eine neu zu gründende Gesellschaft (Sachgründung) oder in eine bereits bestehende GmbH der Person eingebracht wird (Kapitalerhöhung oder ohne Anteilsgewährung bei 100 %-Beteiligung, § 19 Abs. 2 Z 5 UmgrStG). Die endgültige Variante legt Abschnitt 1 fest.\n\nWartezeiten: keine (Entscheidung im Gespräch; kann nach Beratung mit Steuerberatung/Notariat in s0_berater noch geändert werden).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_berater",
+          "when": "Die Rechtsform ist gewählt (GmbH oder FlexCo) oder die Person will die Entscheidung mit der Beratung treffen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_berater": {
+      "title": "Steuerberatung und Notariat beauftragen",
+      "instructions": "Die Einbringung kann die Person nicht allein durchführen. Nötig sind:\n1. Steuerberatung (Mitglied der Kammer der Steuerberater:innen und Wirtschaftsprüfer, ksw.or.at, Suche „Berufsanwärter- und Berufsberechtigtensuche“): Einbringungsbilanz, Übergang auf Bilanzierung, Bewertung bzw. Nachweis des positiven Verkehrswerts, Einbringungsvertrag (steuerlicher Teil), Meldung beim Finanzamt, laufende Buchhaltung der GmbH. Bei Bewertung oder Gründungsprüfung kann zusätzlich eine Wirtschaftsprüfung nötig sein (klärt Abschnitt 1/2).\n2. Notariat (notar.at, Notarsuche): Gesellschaftsvertrag bzw. Errichtungserklärung als Notariatsakt, Einbringungsvertrag, Musterzeichnung, Firmenbuchanmeldung. Alternativ kann eine Rechtsanwaltskanzlei Verträge vorbereiten; den Notariatsakt errichtet immer ein Notariat.\n\nWas die Person tun soll:\n- 2-3 Angebote einholen, ausdrücklich für „Einbringung eines Einzelunternehmens nach Art. III UmgrStG in eine neu gegründete GmbH/FlexCo“ (bzw. in die bestehende GmbH). Pauschalhonorar erfragen.\n- Kostenrahmen (Schätzungen, kein offizieller Tarif, per Websuche bzw. Angebot prüfen): Steuerberatung für Einbringungsbilanz, Vertrag und Meldung ca. 2.000-6.000 €; Notariat für Notariatsakt, Beglaubigungen und Firmenbuchanmeldung ca. 1.500-4.000 €; Firmenbuch-Eintragungsgebühren (GGG) und ggf. Gründungsprüfung zusätzlich. Die Gebührenbefreiung nach dem Neugründungs-Förderungsgesetz (NeuFöG) gilt grundsätzlich nur für echte Neugründungen bzw. Betriebsübertragungen an eine neue Betriebsinhaberin bzw. einen neuen Betriebsinhaber; bei einer bloßen Einbringung in die eigene GmbH ist sie in der Regel nicht anwendbar (per Websuche auf usp.gv.at „NeuFöG“ prüfen und mit dem Notariat klären).\n- Kostenlose Erstberatung: WKO-Gründerservice bzw. Steuer- und Rechtsberatung der Landeskammer (wko.at) für Mitglieder.\n- Unterlagen aus s0_start an die Steuerberatung übergeben.\n- Mit der Steuerberatung sofort den Einbringungsstichtag besprechen, weil daran die 9-Monats-Frist hängt (Stichtag höchstens 9 Monate vor Anmeldung zum Firmenbuch bzw. Meldung beim Finanzamt, § 13 Abs. 1 UmgrStG). Beispiel: Stichtag 31.12.2026 → Anmeldung bzw. Meldung spätestens 30.9.2027. Details in Abschnitt 1.\n\nWartezeiten: Erstgespräch Steuerberatung 1-3 Wochen, Notariatstermin 1-3 Wochen (beides Schätzung; um den Jahreswechsel und vor Bilanzterminen eher länger). Parallel möglich: ID Austria (s0_id_austria), Unterlagen sammeln, Rechtsformwahl verfeinern. Auslöser für den nächsten Schritt: Steuerberatung ist beauftragt (das Notariat kann auch später in Abschnitt 2 beauftragt werden, Termin aber früh reservieren). Bei Verzögerung: weitere Kanzleien anfragen; wenn der gewünschte Stichtag dadurch gefährdet ist, einen späteren Stichtag wählen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Steuerberatung ist beauftragt (Notariat angefragt oder beauftragt) und die Unterlagen sind übergeben bzw. in Vorbereitung"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_start": {
+      "title": "Einbringungsvariante festlegen und Anwendungsvoraussetzungen prüfen",
+      "instructions": "Ziel dieses Abschnitts: die steuerneutrale Einbringung nach Art. III Umgründungssteuergesetz (§§ 12–22 UmgrStG) so vorbereiten, dass beim Notar bzw. Firmenbuch (Abschnitt 2) alle Unterlagen fertig sind. Arbeite mit dem Steuerberater der Person; du erklärst, rechnest und prüfst, ersetzt aber keine Steuerberatung.\n\n1. Variante klären (frage die Person, falls aus Abschnitt 0 nicht bekannt):\n   a) Sachgründung: das Einzelunternehmen wird in eine NEU zu gründende GmbH oder FlexCo eingebracht (Einbringungsvertrag + Gesellschaftsvertrag als Notariatsakt, Anmeldung beim Firmenbuch).\n   b) Einbringung in eine BESTEHENDE GmbH/FlexCo mit Kapitalerhöhung gegen Sacheinlage (§ 52 GmbHG; Übernahmserklärung als Notariatsakt, Anmeldung beim Firmenbuch).\n   c) Einbringung in eine bestehende GmbH OHNE Kapitalerhöhung: nur zulässig, wenn die Person bereits Alleingesellschafterin ist bzw. die Beteiligungsverhältnisse den Wertverhältnissen entsprechen (§ 19 Abs. 2 Z 5 UmgrStG). Dann gibt es keine Firmenbucheintragung der Einbringung; statt der Anmeldung zählt die Meldung beim Finanzamt der GmbH.\n   Standardannahme, wenn die Person nichts anderes sagt: Variante a) mit der Person als Alleingesellschafterin.\n\n2. Anwendungsvoraussetzungen nach § 12 UmgrStG durchgehen (alle müssen erfüllt sein, sonst gilt die Übertragung als Tausch nach § 6 Z 14 EStG: alle stillen Reserven inkl. Firmenwert werden versteuert):\n   - Einbringungsfähiges Vermögen: ein ganzer Betrieb oder Teilbetrieb (§ 12 Abs. 2 Z 1), mit einer Bilanz des gesamten Betriebs zum Einbringungsstichtag.\n   - Schriftlicher Einbringungsvertrag.\n   - Einbringungsbilanz zum Stichtag (§ 15); sie kann entfallen, wenn die steuerlich maßgebenden Werte und das Einbringungskapital im Einbringungsvertrag beschrieben sind.\n   - Positiver Verkehrswert am Stichtag UND am Tag des Vertragsabschlusses (wird in s1_verkehrswert geprüft).\n   - Gegenleistung in Anteilen der GmbH (§ 19), außer in Variante c).\n   - Fristgerechte Anmeldung bzw. Meldung binnen 9 Monaten nach dem Stichtag (§ 13 Abs. 1, siehe nächster Schritt).\n\n3. Hinweis Gebühren/Umsatzsteuer: Die Einbringung ist kein steuerbarer Umsatz (§ 22 Abs. 3 UmgrStG, die GmbH tritt umsatzsteuerlich in die Rechtsstellung ein). Die Befreiung von Rechtsgeschäftsgebühren (§ 22 Abs. 4 UmgrStG) gilt nur, wenn das Vermögen bei Vertragsabschluss LÄNGER ALS ZWEI JAHRE dem Einbringenden gehört. Frage, seit wann der Betrieb besteht, und notiere das.\n\nHalte fest: Variante, Rechtsform (GmbH oder FlexCo), Gründungsdatum des Einzelunternehmens, Gewinnermittlungsart, ob Liegenschaften im Betriebsvermögen sind. Wartezeiten dieses Schritts: keine.\nQuellen: § 12, § 19, § 22 UmgrStG (ris.bka.gv.at, Stand Dezember 2026). Bei Unsicherheit die Umgründungssteuerrichtlinien (UmgrStR 2002) auf findok.bmf.gv.at zitieren.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_stichtag",
+          "when": "Variante und Grunddaten sind festgehalten"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_stichtag": {
+      "title": "Einbringungsstichtag wählen und 9-Monats-Frist berechnen",
+      "instructions": "1. Einbringungsstichtag wählen (§ 13 UmgrStG): Er bestimmt, ab wann das Vermögen steuerlich der GmbH gehört. Er darf vor dem Vertragsabschluss liegen (rückwirkend), muss aber ein Tag sein, an dem die Person den Betrieb besaß (§ 13 Abs. 2). Üblich ist der 31.12. bzw. der Bilanzstichtag des Einzelunternehmens, weil dann die Jahresbilanz als Stichtagsbilanz dient und kein Zwischenabschluss nötig ist. Ein unterjähriger Stichtag ist möglich, braucht aber eine eigene Stichtagsbilanz (Mehrkosten beim Steuerberater).\n\n2. Folgen für die Gewinnzurechnung: Das Wirtschaftsjahr des Einzelunternehmens endet mit dem Stichtag (§ 14 Abs. 1). Gewinne bis zum Ende des Stichtags versteuert die Person mit Einkommensteuer (letzte ESt-Erklärung als Einzelunternehmer), ab dem Folgetag die GmbH mit Körperschaftsteuer (§ 14 Abs. 2, § 18 Abs. 1 Z 5).\n\n3. Frist mit run_js berechnen: Die Einbringung muss innerhalb von 9 Monaten nach dem Stichtag beim Firmenbuch zur Eintragung angemeldet werden (Varianten a und b: Sachgründung, Kapitalerhöhung) bzw. dem Finanzamt der übernehmenden Körperschaft gemeldet werden (Variante c), § 13 Abs. 1 UmgrStG; Fristberechnung nach § 108 BAO. Beispiel: Stichtag 31.12.2026 → Frist endet 30.09.2027. Zusätzlich verlangt § 43 Abs. 1 UmgrStG eine elektronische Meldung der Umgründung über FinanzOnline auf amtlichem Formular, ebenfalls innerhalb dieser Frist; das erledigt der Steuerberater in Abschnitt 2.\n   Rechne mit run_js: Fristende = Stichtag + 9 Monate; verbleibende Tage ab heute. Plane einen Puffer von mindestens 6 Wochen für Notartermin und Anmeldung (Schätzung). Die Frist ist gesetzlich und NICHT verlängerbar.\n\n4. Wenn die Frist versäumt wird (§ 13 Abs. 1 letzter Satz): Dann gilt der Tag des Vertragsabschlusses als Stichtag (Ersatzstichtag), sofern innerhalb von 9 Monaten nach diesem Tag gemeldet wird und die Voraussetzungen des § 12 Abs. 1 an diesem Tag erfüllt sind. Folge: Es braucht eine neue Bilanz zum Ersatzstichtag, die Ergebniszurechnung verschiebt sich. Ist auch das nicht möglich, ist Art. III nicht anwendbar (Tausch, Aufdeckung stiller Reserven). Rate in diesem Fall, mit einem neuen, späteren Stichtag neu zu planen.\n\n5. Ist der gewünschte Stichtag noch nicht erreicht (z. B. 31.12.2026 und heute ist der 18.12.2026)? Dann kann die Bilanz erst nach dem Stichtag erstellt werden; der Rest der Vorbereitung läuft parallel.\n\nFür den Zeitplan festhalten: Stichtag, Fristende (9 Monate), interner Zieltermin für die Firmenbuchanmeldung (Fristende minus 6 Wochen, Schätzung).\nPrüfe per web_search auf bmf.gv.at bzw. ris.bka.gv.at, ob § 13 UmgrStG für 2027 geändert wurde (aktueller Stand: Fassung in Kraft seit 22.07.2023).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_uebergang_ea",
+          "when": "Die Person ermittelt ihren Gewinn bisher mit Einnahmen-Ausgaben-Rechnung (§ 4 Abs. 3 EStG) oder weiß es nicht"
+        },
+        {
+          "to": "s1_bilanz_massnahmen",
+          "when": "Die Person bilanziert bereits (doppelte Buchführung, § 4 Abs. 1 oder § 5 EStG)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_uebergang_ea": {
+      "title": "Wechsel von der Einnahmen-Ausgaben-Rechnung zur Bilanz",
+      "instructions": "Eine Einbringung nach § 12 Abs. 2 Z 1 UmgrStG setzt eine Bilanz des gesamten Betriebs zum Einbringungsstichtag voraus. Wer bisher eine Einnahmen-Ausgaben-Rechnung macht, muss daher zum Stichtag auf Betriebsvermögensvergleich wechseln (Eröffnungs-/Stichtagsbilanz durch den Steuerberater). Standardannahme, wenn die Person es nicht weiß: E/A-Rechnung (bei kleinen Einzelunternehmen der Regelfall).\n\nÜbergangsergebnis nach § 4 Abs. 10 Z 1 EStG erklären:\n- Durch Zu- und Abschläge wird sichergestellt, dass nichts doppelt oder gar nicht erfasst wird. Typisch: offene Kundenforderungen erhöhen den Gewinn (Übergangsgewinn), offene Lieferantenrechnungen und Rückstellungen senken ihn.\n- Ein Übergangsgewinn ist voll im ersten Gewinnermittlungszeitraum nach dem Wechsel anzusetzen; ein Übergangsverlust wird grundsätzlich auf sieben Jahre verteilt (je ein Siebentel).\n- Bei Einbringung zum Stichtag besteuert die Person den Übergangsgewinn im letzten Wirtschaftsjahr ihres Einzelunternehmens mit ihrem Einkommensteuertarif. Ob verbleibende Siebentel eines Übergangsverlusts sofort beim Einbringenden anzusetzen sind oder auf die GmbH übergehen, ist im Gesetzestext nicht ausdrücklich geregelt: mit dem Steuerberater klären (UmgrStR 2002 auf findok.bmf.gv.at).\n- Schätze mit run_js die Größenordnung: Übergangsgewinn ≈ offene Forderungen + Vorräte − offene Verbindlichkeiten − Rückstellungen (vereinfachte Schätzung; frage die Person nach den Beträgen, sonst sag, dass der Steuerberater sie aus der Buchhaltung ermittelt). Zeige die Mehrbelastung beim Grenzsteuersatz der Person.\n\nPraxis: Inventur und Bestandsaufnahme zum Stichtag (Kassastand, Bank, Forderungen, Verbindlichkeiten, Anlagenverzeichnis). Diese Daten am oder kurz nach dem Stichtag sammeln, denn später lassen sie sich schwer rekonstruieren.\n\nWartezeit für den Zeitplan: Stichtagsbilanz inkl. Übergangsrechnung typischerweise 2–6 Wochen nach Vorliegen der vollständigen Belege (Schätzung, abhängig von der Auslastung des Steuerberaters; Jänner bis März ist Hochsaison). Läuft parallel zu den Notarterminen aus Abschnitt 0.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_bilanz_massnahmen",
+          "when": "Wechsel zur Bilanzierung und Übergangsergebnis sind erklärt und beim Steuerberater beauftragt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_bilanz_massnahmen": {
+      "title": "Stichtagsbilanz, Einbringungsbilanz und rückwirkende Maßnahmen",
+      "instructions": "1. Stichtagsbilanz und Einbringungsbilanz (§ 15 UmgrStG): Der Steuerberater erstellt zum Stichtag die Bilanz des Einzelunternehmens und daraus die Einbringungsbilanz. Sie zeigt das eingebrachte Vermögen mit den steuerlichen Werten nach § 16 und das daraus folgende Einbringungskapital. Sie ist dem Finanzamt der GmbH vorzulegen (in der Praxis mit der Meldung nach § 43); sie kann entfallen, wenn Werte und Einbringungskapital im Einbringungsvertrag beschrieben sind. Für das Firmenbuch wird zusätzlich eine unternehmensrechtliche Einbringungsbilanz bzw. ein Nachweis über den Wert der Sacheinlage gebraucht (siehe s1_kapitalaufbringung).\n\n2. Buchwertfortführung: Bei einer rein inländischen Einbringung sind die Buchwerte fortzuführen (§ 16 Abs. 1, § 18 Abs. 1 UmgrStG). Die stillen Reserven werden NICHT versteuert, sondern stecken danach in der GmbH bzw. in den Anschaffungskosten der GmbH-Anteile (§ 20). Ausnahme für Grund und Boden: Wahlrecht nach § 16 Abs. 6, wenn ein Altgrundstück vorliegt; muss im Einbringungsvertrag stehen.\n\n3. Rückwirkende Maßnahmen (§ 16 Abs. 5 UmgrStG), nur zulässig, solange der positive Verkehrswert erhalten bleibt (§ 12). Frage die Person, was davon gewünscht ist:\n   - Z 1: Entnahmen und Einlagen zwischen Stichtag und Vertragsabschluss können auf den Stichtag zurückbezogen werden (sonst Forderung/Verbindlichkeit gegenüber der GmbH).\n   - Z 2: Vorbehaltene Entnahmen: Passivposten bis höchstens 50 % des positiven Verkehrswerts am Stichtag; gilt als am Ende des Stichtags entnommen (z. B. um Liquidität für die private Steuerlast herauszunehmen).\n   - Z 3: Zurückbehalten von Anlagevermögen (z. B. privat genutztes Auto, Liegenschaft) samt direkt zugehöriger Schulden. Achtung: Das Zurückbehaltene gilt als ins Privatvermögen entnommen; stille Reserven werden dabei beim Einbringenden steuerpflichtig (bei Grundstücken Immobilienertragsteuer). Schulden gehören nur dann direkt dazu, wenn das Wirtschaftsgut nicht länger als sieben Wirtschaftsjahre Anlagevermögen war.\n   - Z 4: Verschieben von Vermögen in einen verbleibenden Restbetrieb (nur sinnvoll, wenn ein Teil des Einzelunternehmens bleibt).\n   - Z 5: Gewinnausschüttungen, Einlagen und Einlagenrückzahlungen im Rückwirkungszeitraum dem eingebrachten Vermögen zurechnen.\n   Ergibt sich durch Z 1/Z 2 ein negativer Buchwert, gilt dieser Betrag am Tag der Anmeldung als Ausschüttung an die Person (§ 18 Abs. 2): Kapitalertragsteuer prüfen. Rechne den Effekt mit run_js durch, wenn Beträge bekannt sind.\n\n4. Geschäftsführervergütung: Rechtsbeziehungen zwischen Person und GmbH können ab dem Tag nach dem Stichtag rückbezogen werden, wenn sie bis zum Vertragsabschluss fremdüblich schriftlich vereinbart sind (§ 18 Abs. 3). Ausnahme: Ein Geschäftsführer- oder Dienstverhältnis einer natürlichen Person wirkt steuerlich erst ab Vertragsabschluss, nicht rückwirkend. Bis dahin bleibt der Gewinn dem Rückwirkungszeitraum der GmbH zugeordnet.\n\n5. Verlustvorträge (§ 21 Z 1 UmgrStG): Noch nicht verwertete Verluste des Einzelunternehmers bis zum Stichtag gehen auf die GmbH über, aber nur, soweit sie dem eingebrachten Vermögen zuzurechnen sind und dieses Vermögen am Stichtag noch vorhanden ist (Objektbezug). Mantelkaufregel beachten (§ 21 Z 3 iVm § 4 Z 2). Frage nach offenen Verlustvorträgen laut letztem ESt-Bescheid.\n\n6. Pensions- und Abfertigungszusagen an die Person selbst: Ein Einzelunternehmer konnte für sich keine Rückstellung bilden; eine Zusage der GmbH an den Gesellschafter-Geschäftsführer ist erst ab Vertragsabschluss und nur fremdüblich möglich (mit dem Steuerberater klären). Bestehende Abfertigungsrückstellungen für Arbeitnehmer gehen mit dem Betrieb über.\n\nWartezeit für den Zeitplan: Einbringungsbilanz und Einbringungsvertrag 2–6 Wochen nach fertiger Stichtagsbilanz (Schätzung). Kosten: Steuerberater für Einbringungsbilanz und Einbringungsvertrag bei Kleinbetrieben grob 2.000–6.000 € netto (Schätzung, keine offizielle Quelle; Angebot einholen).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_liegenschaften",
+          "when": "Zum Betriebsvermögen gehören Grundstücke, Gebäude oder Baurechte"
+        },
+        {
+          "to": "s1_verkehrswert",
+          "when": "Keine Liegenschaften im Betriebsvermögen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_liegenschaften": {
+      "title": "Liegenschaften: Grunderwerbsteuer, Eintragungsgebühr oder Zurückbehaltung",
+      "instructions": "Gehört eine Liegenschaft zum Betriebsvermögen, gibt es zwei Wege. Frage die Person, welchen sie bevorzugt; ohne Präferenz rechne beide mit run_js.\n\nA) Liegenschaft mit einbringen:\n- Grunderwerbsteuer: 0,5 % vom Grundstückswert bei Vorgängen nach dem Umgründungssteuergesetz (§ 7 Abs. 1 Z 2 lit. c GrEStG iVm § 22 Abs. 5 UmgrStG; Fassung in Kraft seit 01.01.2026). Grundstückswert nach § 4 Abs. 1 GrEStG bzw. der Grundstückswertverordnung (Pauschalwertmodell, Immobilienpreisspiegel oder Gutachten). Selbstberechnung und Abfuhr über einen Parteienvertreter (Notar/Rechtsanwalt) bzw. Anzeige beim Finanzamt. Fälligkeit: am 15. Tag des zweitfolgenden Monats nach Entstehen der Steuerschuld (§ 13 GrEStG; vor Ort prüfen).\n- Grundbuch-Eintragungsgebühr: grundsätzlich 1,1 % (TP 9 lit. b Z 1 GGG). Für Erwerbe aufgrund einer Umgründung nach dem UmgrStG ist die Bemessungsgrundlage begünstigt: dreifacher Einheitswert, höchstens 30 % des Werts (§ 26a Abs. 1 GGG, in Kraft seit 01.05.2022). Die Begünstigung muss GLEICH ZU BEGINN des Grundbuchsantrags unter Hinweis auf § 26a GGG geltend gemacht und belegt werden, sonst ist sie verloren (§ 26a Abs. 2).\n- Hinweis: Auch wenn die Liegenschaft im Firmenbuch-Verfahren nicht vorkommt, muss das Grundbuch nach der Firmenbucheintragung der GmbH berichtigt werden (Einverleibungsantrag; Wartezeit Grundbuch ca. 2–6 Wochen, Schätzung).\n- Bei Liegenschaften und gleichzeitigem Anteilsverkauf oder späteren Anteilsverschiebungen auf 95 % (Anteilsvereinigung, § 1 Abs. 2a/3 GrEStG) beraten lassen.\n\nB) Liegenschaft zurückbehalten und an die GmbH vermieten (§ 16 Abs. 5 Z 3 UmgrStG):\n- Keine Grunderwerbsteuer und keine Eintragungsgebühr, aber das Zurückbehalten gilt als Entnahme ins Privatvermögen: stille Reserven im Gebäude bzw. Grund und Boden werden beim Einbringenden versteuert (Immobilienertragsteuer 30 % bzw. Altvermögensregel; Steuerberater rechnet). Bei bebauten Grundstücken kann alternativ nur der Grund zurückbehalten und das Gebäude über ein Baurecht übertragen werden (§ 16 Abs. 5 Z 3 Schlusssatz).\n- Danach Mietvertrag zwischen Person und GmbH (fremdüblich, schriftlich); Mieteinnahmen sind Einkünfte aus Vermietung.\n- Achtung: Ohne die Liegenschaft muss der Betrieb weiterhin einen positiven Verkehrswert haben, und es muss noch ein Betrieb bzw. Teilbetrieb übertragen werden.\n\nGebe die Ergebnisse von A und B als Tabelle aus (GrESt, Eintragungsgebühr, Ertragsteuer auf Entnahme, laufende Miete). Prüfe Tarife per web_search auf bmf.gv.at und justiz.gv.at, falls 2027 Änderungen angekündigt sind.\nWartezeit für den Zeitplan: Grundstückswert-Ermittlung 1–3 Wochen (Schätzung), Grundbuch-Eintragung 2–6 Wochen nach Firmenbucheintragung (Schätzung).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_verkehrswert",
+          "when": "Entscheidung über die Liegenschaft ist getroffen und die Kosten sind berechnet"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_verkehrswert": {
+      "title": "Positiven Verkehrswert nachweisen (Unternehmensbewertung)",
+      "instructions": "Das eingebrachte Vermögen muss einen positiven Verkehrswert haben, und zwar sowohl am Einbringungsstichtag als auch am Tag des Abschlusses des Einbringungsvertrags (§ 12 Abs. 1 UmgrStG). Maßgeblich ist der Verkehrswert inkl. Firmenwert, nicht der Buchwert: Ein negatives Buchkapital ist kein Ausschlussgrund, wenn stille Reserven bzw. Firmenwert es überdecken. Im Zweifel muss die Person den positiven Verkehrswert durch ein begründetes Gutachten eines Sachverständigen nachweisen (§ 12 Abs. 1).\n\nVorgehen:\n1. Frage nach Eigenkapital laut Stichtagsbilanz, nachhaltigem Gewinn (vor Unternehmerlohn) der letzten 3 Jahre und erwarteter Entwicklung.\n2. Schätze mit run_js grob nach dem Ertragswertverfahren: (nachhaltiger Gewinn − angemessener Unternehmerlohn − Steuern) / Kapitalisierungszins (z. B. 10–15 % für kleine Betriebe, Schätzung) + nicht betriebsnotwendiges Vermögen. Das ist nur eine Plausibilitätsrechnung, kein Gutachten.\n3. Einordnen:\n   - Klar positiv (Eigenkapital positiv und Betrieb profitabel): In der Praxis genügt meist eine Plausibilisierung bzw. Bestätigung des Steuerberaters; ein formelles Gutachten nach dem Fachgutachten KFS/BW 1 ist nicht zwingend, aber auf Verlangen des Finanzamts nachzureichen.\n   - Grenzfall (negatives Buchkapital, Verluste, hohe Schulden): Bewertungsgutachten durch Steuerberater/Wirtschaftsprüfer (KFS/BW 1) einholen. Kosten grob 2.000–10.000 € (Schätzung), Dauer 2–6 Wochen (Schätzung).\n   - Vorbehaltene Entnahmen nach § 16 Abs. 5 Z 2 und andere Entnahmen dürfen den positiven Verkehrswert nicht aufzehren. Falls nötig, die rückwirkenden Maßnahmen aus s1_bilanz_massnahmen reduzieren.\n4. Unternehmensrechtliche Kapitalaufbringung ist ein eigener Maßstab: Der Wert der Sacheinlage muss die dafür übernommene Stammeinlage decken, sonst haftet die Person für die Differenz (Differenzhaftung, § 10a GmbHG). Das wird in s1_kapitalaufbringung behandelt.\n\nWenn der Verkehrswert voraussichtlich negativ ist: Erkläre, dass Art. III UmgrStG dann nicht anwendbar ist. Möglichkeiten: vor dem Vertragsabschluss Kapital zuführen (Einlage, Schulden tilgen bzw. privat übernehmen) und neu prüfen, oder einen anderen Weg wählen.\nWartezeit für den Zeitplan: Gutachten 2–6 Wochen (Schätzung), läuft parallel zur Erstellung der Einbringungsbilanz.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_kapitalaufbringung",
+          "when": "Positiver Verkehrswert ist plausibel bzw. durch Gutachten belegt"
+        },
+        {
+          "to": "s1_bilanz_massnahmen",
+          "when": "Verkehrswert nur knapp oder negativ wegen Entnahmen; Maßnahmen sollen angepasst oder Kapital zugeführt werden"
+        },
+        {
+          "to": "s1_abbruch_negativer_verkehrswert",
+          "when": "Verkehrswert bleibt auch nach Anpassungen negativ"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_abbruch_negativer_verkehrswert": {
+      "title": "Abbruch: kein positiver Verkehrswert, keine Einbringung nach Art. III",
+      "instructions": "Gib eine abschließende Antwort auf Deutsch. Erkläre, dass eine steuerneutrale Einbringung nach Art. III UmgrStG einen positiven Verkehrswert des Betriebs am Einbringungsstichtag und am Tag des Vertragsabschlusses voraussetzt (§ 12 Abs. 1 UmgrStG) und dass diese Voraussetzung nach der Prüfung nicht erfüllt ist. Ohne sie gilt die Übertragung als Tausch (§ 6 Z 14 EStG). Ein Unternehmen mit negativem Wert kann zudem unternehmensrechtlich keine Stammeinlage decken (§ 10a GmbHG Differenzhaftung).\n\nAlternativen:\n- Den Betrieb zuerst sanieren (Schulden reduzieren, Kapital einlegen, Verluste abbauen) und die Einbringung mit einem späteren Stichtag neu planen.\n- Bargründung einer GmbH/FlexCo (vereinfachte Gründung nach § 9a GmbHG möglich) und Verkauf bzw. Vermietung einzelner Wirtschaftsgüter an die GmbH (Asset Deal). Stille Reserven werden dann versteuert; Kaufpreise müssen fremdüblich sein.\n- Einzelunternehmen behalten und Haftung über Versicherungen bzw. Eintragung als e.U. begrenzen oder strukturieren.\nEmpfiehl Steuerberatung und nenne alle getroffenen Annahmen sowie die geschätzten Werte aus der Plausibilitätsrechnung.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 2
+    },
+    "s1_kapitalaufbringung": {
+      "title": "Kapitalaufbringung bei Sacheinlage: Barhälfte, Ausnahmen und Gründungsprüfung",
+      "instructions": "Gesellschaftsrechtlich ist das Einzelunternehmen eine Sacheinlage. Kläre mit der Person und dem Notar, wie das Stammkapital aufgebracht wird (Mindeststammkapital GmbH 10.000 € seit 01.01.2024, § 6 Abs. 1 GmbHG; FlexCo ebenfalls 10.000 €, FlexKapGG; per web_search auf justiz.gv.at bzw. ris.bka.gv.at bestätigen).\n\n1. Der Gesellschaftsvertrag (bzw. bei Kapitalerhöhung der Beschluss) muss die Sacheinlage genau festsetzen: Gesellschafter, eingebrachtes Unternehmen, Geldwert, mit dem es angerechnet wird (§ 6 Abs. 4 GmbHG).\n\n2. Grundregel: Mindestens die Hälfte des Stammkapitals muss durch Bareinlagen aufgebracht werden (§ 6a Abs. 1 GmbHG), bei 10.000 € also mindestens 5.000 € bar; Mindesteinzahlung nach § 10 GmbHG vor der Anmeldung (Bankbestätigung). Der Rest kann durch das Unternehmen als Sacheinlage gedeckt werden. Ausnahmen von der Barhälfte:\n   a) § 6a Abs. 2 GmbHG (Unternehmensfortführung): Die GmbH wird ausschließlich zur Fortführung eines seit MINDESTENS FÜNF JAHREN bestehenden Unternehmens gegründet, und Gesellschafter sind nur der bisherige Inhaber, Ehegatte und Kinder (inkl. Stief-, Wahl- und Schwiegerkinder). Dann kann das Stammkapital vollständig durch das Unternehmen aufgebracht werden, OHNE Gründungsprüfung. Für Kleinunternehmer ist das der häufigste Weg; Nachweis über das Bestehen seit 5 Jahren (Gewerberegister/GISA-Auszug, Steuerbescheide) vorbereiten.\n   b) § 6a Abs. 4 GmbHG: Sachgründung nach den aktienrechtlichen Vorschriften (§ 20, §§ 24–27, § 29 Abs. 2 und 4, §§ 39–44 AktG sinngemäß): Gründungsbericht der Gesellschafter und Gründungsprüfung durch einen vom Firmenbuchgericht bestellten Gründungsprüfer. Dann entfällt die Barhälfte. Kosten Gründungsprüfung grob 2.000–6.000 € (Schätzung), Dauer inkl. Prüferbestellung 3–8 Wochen (Schätzung).\n   Bei Mitgesellschaftern ohne Familienbezug oder einem Betrieb unter 5 Jahren: entweder 5.000 € bar einzahlen oder Weg b).\n\n3. Kapitalerhöhung in bestehender GmbH (Variante b): §§ 6, 6a, 10, 10a GmbHG gelten sinngemäß (§ 52 Abs. 6); die Sacheinlage muss im Beschlussantrag ausdrücklich und fristgerecht angekündigt sein; die Übernahmserklärung braucht einen Notariatsakt (§ 52 Abs. 4).\n\n4. Werthaltigkeit für das Firmenbuch: Das Gericht prüft, ob die Sacheinlage die Stammeinlage deckt. Lege dazu Einbringungsbilanz und gegebenenfalls Bewertung aus s1_verkehrswert vor; bei Unterdeckung haftet der Gesellschafter für die Differenz (§ 10a GmbHG). Die Sacheinlage muss nur ihren Anrechnungsbetrag decken; ein Mehrwert wird als Kapitalrücklage gebucht.\n\n5. Vereinfachte Gründung nach § 9a GmbHG (ohne Notar, über die Bank) ist nur für Bargründungen möglich, nicht für eine Sacheinlage. Die FlexCo-Gründung braucht ebenfalls einen Notariatsakt; die Privaturkunde gilt nur für bestimmte spätere Vorgänge wie Anteilsübertragungen (per web_search auf usp.gv.at verifizieren).\n\nFür den Zeitplan festhalten: gewählter Weg (Barhälfte, § 6a Abs. 2 oder Gründungsprüfung), gegebenenfalls Einzahlung von 5.000 € samt Bankbestätigung (1–5 Werktage, Schätzung), Gründungsprüfung (3–8 Wochen, Schätzung; muss vor der Firmenbuchanmeldung fertig sein, liegt also auf dem kritischen Pfad zur 9-Monats-Frist).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_unterlagen",
+          "when": "Weg der Kapitalaufbringung ist festgelegt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_unterlagen": {
+      "title": "Unterlagenpaket für Notar und Firmenbuch fertigstellen",
+      "instructions": "Fasse den Stand von Abschnitt 1 für die Person zusammen und prüfe, ob alles für den Notartermin (Abschnitt 2) bereitliegt:\n- Stichtagsbilanz/Jahresabschluss zum Einbringungsstichtag (bei bisherigen E/A-Rechnern inklusive Übergangsrechnung).\n- Einbringungsbilanz nach § 15 UmgrStG (oder Werte im Einbringungsvertrag beschrieben), inklusive aller rückwirkenden Maßnahmen nach § 16 Abs. 5.\n- Entwurf des Einbringungsvertrags (schriftlich, § 12 Abs. 1 UmgrStG) vom Steuerberater bzw. Notar: Stichtag, eingebrachtes Vermögen, zurückbehaltene Wirtschaftsgüter, vorbehaltene Entnahmen, Gegenleistung (§ 19), gegebenenfalls Ausübung des Wahlrechts nach § 16 Abs. 6, Vereinbarungen nach § 18 Abs. 3.\n- Nachweis des positiven Verkehrswerts (Plausibilisierung oder Gutachten).\n- Unterlagen zur Kapitalaufbringung: Nachweis 5-jähriges Bestehen (§ 6a Abs. 2), Bankbestätigung über die Bareinzahlung oder Gründungsbericht und Gründungsprüfungsbericht (§ 6a Abs. 4).\n- Bei Liegenschaften: Grundstückswert-Ermittlung, Hinweis auf § 26a GGG für den Grundbuchsantrag.\n- Liste der offenen Verlustvorträge (§ 21 UmgrStG).\n\nGib einen Zwischenstand mit allen Wartezeiten dieses Abschnitts aus, für den Zeitplan am Ende:\n| Schritt | Dauer | Quelle/Schätzung | parallel zu |\nStichtagsbilanz (2–6 Wochen nach Belegen, Schätzung); Einbringungsbilanz und Vertrag (2–6 Wochen, Schätzung); Gutachten falls nötig (2–6 Wochen, Schätzung); Gründungsprüfung falls gewählt (3–8 Wochen, Schätzung); Fristende 9 Monate nach Stichtag (§ 13 UmgrStG, gesetzlich, nicht verlängerbar); interner Zieltermin für die Anmeldung (Frist minus 6 Wochen).\nWenn absehbar ist, dass die 9-Monats-Frist nicht hält: sofort mit Steuerberater und Notar einen früheren Termin vereinbaren oder den Stichtag verschieben (siehe Ersatzstichtag-Regel in s1_stichtag).",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Unterlagen sind fertig oder in Arbeit mit Termin, weiter zu Gesellschaftsvertrag/Kapitalerhöhung und Firmenbuch"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_start": {
+      "title": "Weg zur Gesellschaft wählen (Sachgründung, Kapitalerhöhung oder Einbringung ohne Kapitalerhöhung)",
+      "instructions": "Ziel dieses Abschnitts: die übernehmende Kapitalgesellschaft rechtlich herstellen (Gründung oder Kapitalerhöhung), den Einbringungsvertrag unterschreiben, die Firmenbuch-Anmeldung innerhalb der 9-Monats-Frist erledigen und die GmbH/FlexCo steuerlich und beim WiEReG erfassen. Übernimm aus Abschnitt 1: Variante, Einbringungsstichtag, Rechtsform (GmbH oder FlexCo), Einbringungsbilanz, ob der Betrieb seit mindestens 5 Jahren besteht, und ob außer der Person (und ggf. Ehegatt:in/Kindern) weitere Gesellschafter:innen beteiligt werden. Berechne mit run_js die Frist nach § 13 Abs 1 UmgrStG und halte sie fest: Innerhalb von NEUN MONATEN nach Ablauf des Einbringungsstichtags muss die Einbringung bei Sachgründung/Kapitalerhöhung zur Eintragung im Firmenbuch ANGEMELDET sein (Datum des Einlangens der Anmeldung beim Gericht zählt, nicht die Eintragung), in allen übrigen Fällen beim Finanzamt der übernehmenden Körperschaft GEMELDET sein (Beispiel: Stichtag 31.12.2026 → spätestens 30.09.2027). Wird die Frist versäumt, gilt als Ersatzstichtag der Tag des Vertragsabschlusses – nur wenn das binnen 9 Monaten danach dem Finanzamt gemeldet wird und die Voraussetzungen des § 12 Abs 1 auf diesen Tag vorliegen; sonst ist Art. III UmgrStG nicht anwendbar (Aufdeckung stiller Reserven). Rechne mit Puffer: Notartermin und Unterlagen sollten spätestens ca. 4 Wochen vor Fristende fertig sein (Schätzung). Wichtige Klarstellung zur 'vereinfachten Gründung' (§ 9a GmbHG, elektronisch über Bank und Unternehmensserviceportal ohne Notar): Sie setzt voraus, dass die einzige Gesellschafterin/der einzige Gesellschafter eine natürliche Person und zugleich einzige:r Geschäftsführer:in ist, die Erklärung über die Errichtung auf den Mindestinhalt nach § 4 Abs 1 GmbHG beschränkt ist und 5.000 € BAR eingezahlt werden (RIS, § 9a GmbHG idF BGBl. I 179/2023). Eine Sacheinlage (Einbringung des Betriebs) muss aber im Gesellschaftsvertrag festgesetzt werden (§ 6 Abs 4 GmbHG) – das geht über den Mindestinhalt hinaus. Daher: Für die Einbringung des Einzelunternehmens ist die vereinfachte Gründung NICHT geeignet; es braucht einen Notariatsakt. (Möglicher Umweg, nur mit Steuerberater: zuerst vereinfachte Bargründung, danach Einbringung in die bestehende GmbH – dann gilt der Weg 'bestehende GmbH'.) Frage die Person, falls noch offen: (1) Neue Gesellschaft oder besteht schon eine GmbH/FlexCo, an der sie beteiligt ist? (2) Ist sie dort Alleingesellschafter:in (direkt oder indirekt)? Default, wenn unklar: neue GmbH durch Sachgründung. Wartezeiten dieses Schritts: keine.",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_sachgruendung",
+          "when": "Neue GmbH oder FlexCo soll gegründet werden (Sachgründung durch Einbringung)"
+        },
+        {
+          "to": "s2_kapitalerhoehung",
+          "when": "Es gibt bereits eine GmbH/FlexCo und es sollen neue Anteile ausgegeben werden (Kapitalerhöhung gegen Sacheinlage), z. B. weil weitere Gesellschafter:innen beteiligt sind"
+        },
+        {
+          "to": "s2_ohne_kapitalerhoehung",
+          "when": "Es gibt bereits eine GmbH/FlexCo, an der die Person unmittelbar oder mittelbar Alleingesellschafter:in ist, und es sollen keine neuen Anteile ausgegeben werden"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_sachgruendung": {
+      "title": "Sachgründung beim Notar: Gesellschaftsvertrag, Einbringungsvertrag, Geschäftsführung",
+      "instructions": "Erkläre und plane den Notartermin. FORM: Der Gesellschaftsvertrag (bei Ein-Personen-Gründung die 'Erklärung über die Errichtung der Gesellschaft') braucht einen Notariatsakt (§ 4 Abs 3 GmbHG). Das gilt auch für die FlexCo: Das FlexKapGG erlaubt die Privaturkunde (errichtet von Notar:in oder Rechtsanwält:in) für die Übertragung von Geschäftsanteilen/Unternehmenswert-Anteilen, NICHT für den Gesellschaftsvertrag bei der Gründung – das Sketch-Detail 'FlexCo per Privaturkunde über Rechtsanwalt' ist für die Gründung zu korrigieren (mit web_search auf usp.gv.at bzw. ris.bka.gv.at 'FlexKapGG § 12' bestätigen). INHALT Gesellschaftsvertrag (Mindestinhalt § 4 Abs 1 GmbHG + Sacheinlage): Firma (mit Zusatz 'GmbH' bzw. 'FlexCo'/'FlexKapG'), Sitz (Gemeinde in Österreich), Unternehmensgegenstand, Stammkapital mindestens 10.000 € (seit 1.1.2024, GesRÄG 2023; Wert für 2027 kurz prüfen), Stammeinlage je Gesellschafter:in (GmbH mind. 70 €, FlexCo mind. 1 €), und nach § 6 Abs 4 GmbHG die Sacheinlage genau bezeichnet: 'Einbringung des nicht protokollierten/protokollierten Einzelunternehmens ... laut Einbringungsbilanz zum Stichtag ... nach Art. III UmgrStG' und der Betrag der Stammeinlage, auf den sie angerechnet wird. Ein Mehrwert über das Stammkapital wird meist als Kapitalrücklage gebucht (mit Steuerberater:in abstimmen). Bei der FlexCo zusätzlich: ob Unternehmenswert-Anteile vorgesehen sind (max. unter 25 % des Stammkapitals), Beschlussfassung in Textform. EINBRINGUNGSVERTRAG (§ 12 UmgrStG, schriftlich): wird meist in dieselbe Notariatsurkunde aufgenommen; Inhalt: Einbringende:r, übernehmende Gesellschaft, Einbringungsstichtag, eingebrachtes Vermögen (Teilbetrieb/Betrieb mit allen Aktiva und Passiva laut Einbringungsbilanz), Gegenleistung neue Anteile (§ 19 UmgrStG), ggf. vorbehaltene Entnahmen/Einlagen nach § 16 Abs 5 UmgrStG, Erklärung zum positiven Verkehrswert, Regelung zu Verträgen/Dienstnehmern, zurückbehaltenes Vermögen (z. B. Liegenschaft). BAR-/SACHEINLAGE und Gründungsprüfung (§ 6a GmbHG, RIS): Grundsätzlich muss die Hälfte des Stammkapitals bar aufgebracht werden (§ 6a Abs 1). AUSNAHME (§ 6a Abs 2, 'privilegierte Sachgründung'): Wird die Gesellschaft nur zur Fortführung eines seit mindestens FÜNF Jahren bestehenden Unternehmens gegründet und sind nur die letzte Inhaberin/der letzte Inhaber, Ehegatt:in und Kinder Gesellschafter:innen, gilt die Barpflicht nur für den Teil, der nicht durch das eingebrachte Unternehmen gedeckt ist – dann ist keine aktienrechtliche Gründungsprüfung nötig, das Firmenbuchgericht prüft die Werthaltigkeit anhand der Einbringungsbilanz und kann zusätzliche Nachweise verlangen. In ALLEN anderen Fällen (Betrieb jünger als 5 Jahre, fremde Mitgesellschafter:innen) gilt § 6a Abs 4: Sacheinlage nur mit Einhaltung der aktienrechtlichen Sachgründungsvorschriften (Gründungsbericht, Gründungsprüfung durch eine vom Gericht bestellte Prüferin/einen Prüfer, §§ 24 bis 27 und 39 bis 44 AktG sinngemäß) – oder alternativ mindestens 5.000 € bar einzahlen und den Rest als Sacheinlage nach § 6a Abs 4. Bar zu leistende Stammeinlagen sind vor der Anmeldung zu mindestens einem Viertel, insgesamt mindestens 5.000 € einzuzahlen (§ 10 GmbHG); dafür ein Gründungskonto auf die Gesellschaft in Gründung eröffnen und die Bankbestätigung (§ 10 Abs 3 GmbHG) einholen. Die Sacheinlage ist vor der Anmeldung vollständig zu leisten (Einbringungsvertrag unterschrieben). Die frühere 'Gründungsprivilegierung' (gründungsprivilegiertes Stammkapital) gibt es für Neugründungen seit 1.1.2024 nicht mehr. GESCHÄFTSFÜHRUNG: Geschäftsführer:in bestellen (im Gesellschaftsvertrag oder per Gesellschafterbeschluss), Musterzeichnung/Unterschriftsprobe beim Notar beglaubigen (§ 17 GmbHG). Bei reglementiertem Gewerbe schon jetzt klären, wer gewerberechtliche:r Geschäftsführer:in wird (Abschnitt 3). KOSTEN: Notarhonorar nach Notariatstarifgesetz, abhängig vom Stammkapital/Wert und Umfang (Gesellschaftsvertrag + Einbringungsvertrag + Anmeldung + Beglaubigungen) – Schätzung für eine Ein-Personen-Sachgründung ca. 1.500 bis 4.000 € netto zzgl. Barauslagen; konkretes Angebot beim Notar einholen. Gesellschaftsteuer gibt es seit 1.1.2016 nicht mehr. Rechtsgeschäftsgebühren auf Abtretung von Forderungen (§ 33 TP 21 GebG) entfallen, wenn das eingebrachte Vermögen am Tag des Vertragsabschlusses länger als zwei Jahre der einbringenden Person gehört (§ 22 Abs 4 UmgrStG); Grunderwerbsteuer bei Liegenschaften siehe Abschnitt 1. WARTEZEITEN (für den Zeitplan): Notartermin 1 bis 3 Wochen ab Anfrage (Schätzung), Entwurf des Vertrags parallel zur Einbringungsbilanz; Kontoeröffnung und Bankbestätigung für Bareinlage einige Tage bis 2 Wochen (Schätzung, je nach Bank-KYC). Parallel möglich: Firmenwortlaut über das Firmenbuch/WKO auf Unterscheidbarkeit prüfen lassen, Gewerbe-Vorbereitung (Abschnitt 3).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_gruendungspruefung",
+          "when": "Sacheinlage fällt NICHT unter § 6a Abs 2 (Betrieb jünger als 5 Jahre oder fremde Mitgesellschafter:innen) und es wird nicht so viel bar eingezahlt, dass die Prüfung entfällt"
+        },
+        {
+          "to": "s2_firmenbuch",
+          "when": "Privilegierte Sachgründung nach § 6a Abs 2 GmbHG oder ausreichende Bareinlage – Notariatsakt unterschrieben, Unterlagen vollständig"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_gruendungspruefung": {
+      "title": "Gründungsbericht und Gründungsprüfung bei nicht privilegierter Sacheinlage",
+      "instructions": "Erkläre: Bei einer Sacheinlage nach § 6a Abs 4 GmbHG gelten die aktienrechtlichen Sachgründungsvorschriften sinngemäß (§§ 20, 24 bis 27, 29, 39 bis 44 AktG). Das bedeutet: (1) Die Gesellschafter:innen erstellen einen schriftlichen Gründungsbericht (Hergang der Gründung, Bewertung der Sacheinlage, Ergebnisse der letzten zwei Geschäftsjahre des eingebrachten Unternehmens). (2) Geschäftsführung (und ggf. Aufsichtsrat) prüfen die Gründung. (3) Zusätzlich prüft eine Gründungsprüferin/ein Gründungsprüfer (Wirtschaftsprüfer:in), die/der auf Antrag vom Firmenbuchgericht bestellt wird; der Prüfbericht geht an das Gericht. Hinweis: Die genauen Erleichterungen (z. B. wenn ein geprüfter Jahresabschluss vorliegt) mit web_search auf ris.bka.gv.at (AktG §§ 25, 26) bzw. bei Notar/Steuerberater:in verifizieren – im RIS-Text des § 6a GmbHG selbst ist keine Ausnahme für Einbringungen mit Jahresabschluss genannt. ALTERNATIVEN nur mit Notar/Steuerberater:in entscheiden (nicht selbst festlegen): z. B. Stammkapital zur Gänze bar aufbringen und den Betrieb zusätzlich einbringen (Gegenleistung und § 19 UmgrStG müssen dann steuerlich passen), oder Gründung erst, wenn der Betrieb 5 Jahre besteht (§ 6a Abs 2), falls der Stichtag das zulässt. Frage, ob die Person das mit dem Notar besprechen möchte. KOSTEN: Gründungsprüfung durch Wirtschaftsprüfer:in – Schätzung ca. 2.000 bis 6.000 € je nach Größe des Betriebs. WARTEZEIT (für Zeitplan): Bestellung durch das Gericht 1 bis 3 Wochen, Prüfung 2 bis 6 Wochen (Schätzung, keine offiziellen Zahlen); das verlängert den kritischen Pfad zur 9-Monats-Frist des § 13 UmgrStG – Antrag auf Prüferbestellung früh stellen. Bei Verzögerung: beim Gericht nach dem Stand der Bestellung fragen; droht das Fristende, mit Steuerberater:in Ersatzstichtag (§ 13 Abs 1 letzter Satz UmgrStG) besprechen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_firmenbuch",
+          "when": "Gründungsbericht und Prüfbericht liegen vor bzw. die Person hat mit dem Notar einen anderen Weg gewählt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_kapitalerhoehung": {
+      "title": "Einbringung in eine bestehende GmbH/FlexCo gegen Kapitalerhöhung",
+      "instructions": "Erkläre den Ablauf: (1) Generalversammlungsbeschluss über die Kapitalerhöhung gegen Sacheinlage und die entsprechende Änderung des Gesellschaftsvertrags – als Notariatsakt (§§ 49, 52 GmbHG; bei der FlexCo kann der Beschluss nach FlexKapGG auch im Umlaufweg/Textform gefasst werden, die Satzungsänderung braucht aber weiter die notarielle Form – mit web_search prüfen). (2) Übernahmserklärung der einbringenden Person (notariell beglaubigt, bzw. bei der FlexCo laut FlexKapGG auch als Privaturkunde von Notar oder Rechtsanwält:in möglich – prüfen). (3) Einbringungsvertrag (schriftlich, § 12 UmgrStG) mit Stichtag, Vermögen, Gegenleistung neue Anteile (§ 19 Abs 1 UmgrStG). (4) Bei Sacheinlage auf das erhöhte Kapital: Sacheinlageprüfung durch eine gerichtlich bestellte Prüferin/einen Prüfer nach den aktienrechtlichen Regeln (§ 52 Abs 6 GmbHG iVm § 6a Abs 4; Wartezeit wie bei der Gründungsprüfung: Schätzung 3 bis 8 Wochen gesamt) – mit Notar klären, ob und in welchem Umfang sie nötig ist. (5) Anmeldung der Kapitalerhöhung zum Firmenbuch durch alle Geschäftsführer:innen, beglaubigt, BINNEN 9 MONATEN nach dem Einbringungsstichtag (§ 13 Abs 1 UmgrStG). Ist die Person nicht Alleingesellschafter:in, achte auf Wertverhältnisse: Weichen die Beteiligungen nach der Einbringung von den Werten ab, gilt der Unterschied als unentgeltliche Zuwendung (§ 22 Abs 1 UmgrStG) – Unternehmensbewertung aus Abschnitt 1 verwenden. KOSTEN: Notar Schätzung ca. 1.500 bis 4.000 €, Prüfer ggf. zusätzlich; Gerichtsgebühren für die Eintragung der Kapitalerhöhung nach TP 10 GGG (aktuellen Betrag mit web_search auf justiz.gv.at/ris.bka.gv.at prüfen). WARTEZEITEN: Notartermin 1 bis 3 Wochen (Schätzung); weiter mit Firmenbuch.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_firmenbuch",
+          "when": "Beschluss, Übernahmserklärung und Einbringungsvertrag sind unterschrieben (ggf. Prüfbericht liegt vor)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_ohne_kapitalerhoehung": {
+      "title": "Einbringung ohne Kapitalerhöhung (Alleingesellschafter:in)",
+      "instructions": "Erkläre: Ist die einbringende Person unmittelbar oder mittelbar Alleingesellschafter:in der übernehmenden GmbH/FlexCo, kann die Gewährung neuer Anteile unterbleiben (§ 19 Abs 2 Z 5 UmgrStG). Der Betrieb wird dann als Zuschuss in die Kapitalrücklage eingebracht; eine Kapitalerhöhung und damit eine Firmenbucheintragung der Einbringung ist nicht nötig. Nötig sind: (1) schriftlicher Einbringungsvertrag (§ 12 UmgrStG; Notariatsakt nicht zwingend, aber für Liegenschaften Aufsandungserklärung in beglaubigter Form; mit Steuerberater:in/Notar aufsetzen), Stichtag, Einbringungsbilanz, positiver Verkehrswert. (2) MELDUNG der Einbringung beim Finanzamt, das für die Körperschaftsteuer der GmbH zuständig ist, binnen 9 Monaten nach dem Stichtag (§ 13 Abs 1 2. Teilstrich UmgrStG) – diese Meldung ersetzt hier die Firmenbuch-Anmeldung, ihre Versäumung führt zum Ersatzstichtag bzw. Verlust der Begünstigungen. Die Meldung erfolgt elektronisch über FinanzOnline zusammen mit der Anzeige nach § 43 UmgrStG (nächster Schritt). (3) Hat die GmbH bisher kein Gewerbe/keine Dienstnehmer, gilt Abschnitt 3 voll. Zivilrechtlich geht das Vermögen mit dem Vertrag (bzw. dem darin vereinbarten Übergangstag) einzeln über (Einzelrechtsnachfolge: jede Forderung, jeder Vertrag, jede Liegenschaft einzeln; Verträge mit Dritten brauchen deren Zustimmung, siehe Abschnitt 3). KOSTEN: Vertragserrichtung Schätzung 500 bis 2.000 €; keine Gerichtsgebühren außer bei Grundbuch. WARTEZEITEN: keine behördliche Wartezeit; Vertragsentwurf 1 bis 3 Wochen (Schätzung).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_meldung_43",
+          "when": "Einbringungsvertrag unterschrieben"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_firmenbuch": {
+      "title": "Firmenbuch-Anmeldung und Eintragung",
+      "instructions": "Die Anmeldung zum Firmenbuch macht in der Praxis der Notar elektronisch (beglaubigte Unterschriften aller Geschäftsführer:innen). Zuständig: Landesgericht am Sitz der Gesellschaft als Firmenbuchgericht (in Wien das Handelsgericht Wien, in Graz das Landesgericht für ZRS Graz). Beilagen (Neugründung): Notariatsakt Gesellschaftsvertrag/Errichtungserklärung, Einbringungsvertrag, Einbringungsbilanz zum Stichtag, Nachweis der Werthaltigkeit (bei § 6a Abs 2) bzw. Gründungsbericht und Prüfbericht (bei § 6a Abs 4), Bankbestätigung über Bareinzahlung (falls Bareinlage), Geschäftsführerbestellung und Musterzeichnung, Liste der Gesellschafter:innen. Bei Kapitalerhöhung: Beschluss, Übernahmserklärung, geänderter Gesellschaftsvertrag, Einbringungsvertrag/-bilanz, ggf. Prüfbericht. FRIST: Die Anmeldung muss binnen 9 Monaten nach dem Einbringungsstichtag beim Gericht EINLANGEN (§ 13 Abs 1 UmgrStG) – mit run_js nochmals Datum prüfen und der Person das konkrete Datum nennen. KOSTEN: Gerichtsgebühren nach Tarifpost 10 GGG (Eingabengebühr + Eintragungsgebühr für Neueintragung einer GmbH bzw. Kapitalerhöhung); die Beträge werden regelmäßig valorisiert – aktuellen Wert mit web_search auf ris.bka.gv.at (Gerichtsgebührengesetz TP 10) oder justiz.gv.at prüfen; Schätzung insgesamt einige hundert Euro (ca. 300 bis 700 €). Die Befreiung nach dem Neugründungs-Förderungsgesetz (NeuFöG) gilt grundsätzlich NICHT, weil keine Neugründung eines Betriebs vorliegt, sondern eine Umgründung (bei Betriebsübertragung allenfalls eingeschränkt – mit web_search auf usp.gv.at 'NeuFöG Betriebsübertragung' und beim Notar prüfen; Default: keine Befreiung). RECHTSWIRKUNG: Die GmbH/FlexCo entsteht erst mit der Eintragung (§ 2 GmbHG); vorher handelt sie als Vorgesellschaft, Geschäftsführer:innen haften für Handlungen im Namen der Gesellschaft vor Eintragung persönlich (§ 2 Abs 1 GmbHG). Steuerlich wirkt die Einbringung rückwirkend auf den Stichtag (Ertragsteuern), zivilrechtlich gehen Vermögen und Verträge erst mit Eintragung bzw. zum vereinbarten Zeitpunkt danach über, und zwar als Einzelrechtsnachfolge: Jeder Vertrag (Miete, Leasing, Kredit, Kund:innen) braucht grundsätzlich die Zustimmung des Vertragspartners; Sonderregeln (§ 38 UGB bei Unternehmensübergang, § 3 AVRAG für Dienstverhältnisse, § 12a MRG für Geschäftsraummiete) → Abschnitt 3. Umsatzsteuer: Die Einbringung ist nicht umsatzsteuerbar, die GmbH tritt umsatzsteuerlich in die Rechtsstellung des Einzelunternehmens ein (§ 22 Abs 3 UmgrStG); die Rückwirkung gilt aber NICHT für die Umsatzsteuer – bis zum tatsächlichen Übergang stellt das Einzelunternehmen weiter Rechnungen und UVAs unter der eigenen UID (mit Steuerberater:in den Übergangstag festlegen). WARTEZEIT (für Zeitplan): Eintragung typischerweise 1 bis 3 Wochen ab vollständiger Anmeldung (Schätzung, keine offizielle Bearbeitungsfrist; bei Sachgründung mit Rückfragen/Verbesserungsauftrag des Gerichts eher 3 bis 6 Wochen). Auslöser für den nächsten Schritt: Eintragungsbeschluss mit Firmenbuchnummer (FN). Parallel möglich: Verf15 kann schon vor Eintragung eingereicht werden, Gewerbeanmeldung vorbereiten. Bei Verzögerung über 4 Wochen: Notar bitten, beim Firmenbuchgericht nachzufragen; Verbesserungsauftrag sofort erledigen.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_meldung_43",
+          "when": "Anmeldung ist eingebracht (Eintragung kann noch ausstehen – Schritte laufen parallel)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_meldung_43": {
+      "title": "Anzeige der Umgründung beim Finanzamt (§ 43 UmgrStG)",
+      "instructions": "Erkläre: Wer Vermögen durch eine Umgründung überträgt oder übernimmt, muss die Umgründung innerhalb der 9-Monats-Frist (gleiche Frist wie § 13 UmgrStG, ab Ende des Einbringungsstichtags) dem für die Einkommen- bzw. Körperschaftsteuer zuständigen Finanzamt anzeigen – elektronisch über FinanzOnline mit dem dafür vorgesehenen amtlichen Formular (§ 43 Abs 1 UmgrStG, RIS). Betroffen sind also sowohl die einbringende Person (ihr Finanzamt) als auch die GmbH/FlexCo. Diese Anzeige ist ZUSÄTZLICH zur Firmenbuch-Anmeldung bzw. zur Meldung nach § 13; bei der Einbringung ohne Kapitalerhöhung erfüllt die elektronische Meldung zugleich § 13. Ausnahme: Hat die übertragende oder die übernehmende Seite bei Unterfertigung des Einbringungsvertrags noch keine inländische Steuernummer (typisch bei der neu gegründeten GmbH), darf die Anzeige auch in Papierform erfolgen. In der Praxis erledigt das die Steuerberater:in über ihren FinanzOnline-Zugang; Name und Nummer des aktuellen Formulars mit web_search auf bmf.gv.at ('Umgründung Anzeige FinanzOnline § 43 UmgrStG') prüfen. Beilagen üblich: Einbringungsvertrag, Einbringungsbilanz, ggf. Bewertung. Zusätzlich: Buchwerte und Anschaffungskosten der neuen Anteile sind aufzuzeichnen und evident zu halten (§ 43 Abs 2 UmgrStG) – wichtig für einen späteren Verkauf der Anteile; Unterlagen dauerhaft aufbewahren. WARTEZEIT: keine Bescheid-Wartezeit (reine Anzeige); Frist = 9 Monate nach Stichtag, für den Zeitplan festhalten.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_finanzamt_gmbh",
+          "when": "Neue Gesellschaft wurde gegründet (sie braucht Steuernummer/UID)"
+        },
+        {
+          "to": "s2_wiereg",
+          "when": "Einbringung in eine bestehende GmbH/FlexCo, die schon steuerlich erfasst ist"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_finanzamt_gmbh": {
+      "title": "Neue GmbH beim Finanzamt erfassen: Verf15, Steuernummer, UID",
+      "instructions": "Die neue Gesellschaft muss sich beim Finanzamt anmelden (Anzeigepflicht § 120/§ 121 BAO, binnen eines Monats ab Eintritt der Umstände). Formular: 'Fragebogen anlässlich der Eröffnung eines Gewerbebetriebes / Gründung einer Körperschaft' (Verf15) – über FinanzOnline (Steuerberater:in) oder elektronisch über das Unternehmensserviceportal bzw. als PDF an das Finanzamt Österreich; aktuelle Form und Bezeichnung mit web_search auf bmf.gv.at prüfen. Angaben: Firmenbuchnummer (sobald vorhanden; Einreichung schon ab Errichtung möglich), Geschäftsführung, Gesellschafter:innen, Bankverbindung, voraussichtlicher Umsatz und Gewinn (für KöSt-Vorauszahlungen), Antrag auf UID-Nummer, Hinweis auf die Einbringung nach Art. III UmgrStG mit Stichtag. Umsatzsteuerlich tritt die GmbH in die Stellung des Einzelunternehmens ein (§ 22 Abs 3 UmgrStG) – Kleinunternehmerstatus und Voranmeldungszeitraum mit Steuerberater:in klären. KÖRPERSCHAFTSTEUER: Mindest-KöSt 500 € pro Jahr (125 € pro Quartal) für GmbH und FlexCo (seit 2024; Wert 2027 auf bmf.gv.at prüfen), wird auf spätere KöSt angerechnet. Registrierkasse: Die GmbH braucht eine eigene Registrierung der Kasse in FinanzOnline, falls sie Barumsätze hat (Abschnitt 3). WARTEZEIT (für Zeitplan): Steuernummer und UID ca. 1 bis 4 Wochen nach Einreichung (Schätzung; UID kommt mit der Steuernummer). Bis die GmbH ihre UID hat, kann sie keine ordnungsgemäßen Rechnungen über 400 € brutto ausstellen (UID des Ausstellers ist Pflichtangabe, § 11 UStG; Wert prüfen) und keine innergemeinschaftlichen Leistungen abrechnen; bis zum Übergangstag fakturiert ohnehin das Einzelunternehmen. Bei Verzögerung über 4 Wochen: beim Finanzamt Österreich (Infocenter) nachfragen. Parallel laufen WiEReG, Konto und Gewerbe.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_wiereg",
+          "when": "Verf15 eingereicht (Steuernummer/UID können noch ausstehen)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_wiereg": {
+      "title": "Wirtschaftliche Eigentümer melden (WiEReG)",
+      "instructions": "Erkläre: Die GmbH/FlexCo muss ihre wirtschaftlichen Eigentümer:innen an das Register der wirtschaftlichen Eigentümer melden – erstmalig binnen 4 Wochen nach der Eintragung im Firmenbuch (§ 5 WiEReG), elektronisch über das Unternehmensserviceportal (usp.gv.at, Anwendung WiEReG) mit ID Austria, oder über Steuerberater:in/Notar/Rechtsanwält:in. BEFREIUNG (§ 6 WiEReG): Sind alle Gesellschafter:innen natürliche Personen (direkt, ohne Treuhand oder Stiftung dazwischen), werden die Daten automatisch aus dem Firmenbuch übernommen und es ist keine eigene Meldung nötig – das trifft bei der typischen Ein-Personen-GmbH der früheren Einzelunternehmerin/des Einzelunternehmers zu. Sonst (z. B. Beteiligung über eine Holding, Treuhand) Meldung nötig. Die jährliche Überprüfungspflicht und die genaue Reichweite der Befreiung mit web_search auf bmf.gv.at (WiEReG) prüfen. Bei Kapitalerhöhung mit neuen Gesellschafter:innen: Änderung binnen 4 Wochen ab Kenntnis melden, falls keine Befreiung. Strafen bei Verletzung der Meldepflicht (Finanzordnungswidrigkeit, bis 200.000 € bei Vorsatz) – erwähnen, aber nicht dramatisieren. WARTEZEIT: keine; Frist 4 Wochen ab Eintragung für den Zeitplan festhalten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_konto",
+          "when": "Meldung erledigt oder Befreiung nach § 6 WiEReG zutreffend"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_konto": {
+      "title": "Geschäftskonto der Gesellschaft",
+      "instructions": "Die GmbH/FlexCo braucht ein eigenes Konto auf ihre Firma – das Konto des Einzelunternehmens wird nicht automatisch übernommen (Einzelrechtsnachfolge; manche Banken können das bestehende Konto auf die GmbH 'umschreiben', das ist rechtlich eine Neueröffnung mit neuer KYC-Prüfung). Wurde für die Bareinlage schon ein Gründungskonto eröffnet, wird dieses nach Eintragung zum Geschäftskonto. Unterlagen für die Bank (typisch): Firmenbuchauszug, Gesellschaftsvertrag, amtlicher Lichtbildausweis der Geschäftsführung, Auszug aus dem WiEReG-Register, Steuernummer/UID sobald vorhanden. Erkläre: Ab dem Übergangstag Zahlungen über das GmbH-Konto abwickeln, Kund:innen die neue Bankverbindung mitteilen (Abschnitt 3), das alte Konto erst schließen, wenn alle offenen Posten des Einzelunternehmens erledigt sind (Abschnitt 4). Strikte Trennung GmbH/privat (Entnahmen sind nur als Gehalt, Ausschüttung oder Darlehen möglich – sonst verdeckte Ausschüttung). WARTEZEIT (für Zeitplan): Kontoeröffnung einige Tage bis 2 Wochen (Schätzung), parallel zur Steuernummer. Danach weiter mit der Umstellung des Betriebs (Gewerbe, Dienstnehmer, SVS, Verträge).",
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Konto eröffnet oder beantragt"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_start": {
+      "title": "Betrieb auf die GmbH umstellen – Überblick und Fakten",
+      "instructions": "Ab hier wird der laufende Betrieb (Gewerbe, Mitarbeiter:innen, Sozialversicherung der Person, Verträge, Kasse, Rechnungen) auf die GmbH bzw. FlexCo umgestellt. Wichtig für die Reihenfolge: Steuerlich wirkt die Einbringung rückwirkend auf den Einbringungsstichtag (Art. III UmgrStG), die GmbH existiert aber zivilrechtlich erst ab der Firmenbucheintragung. Arbeitsrechtlich, gewerberechtlich und vertraglich zählt der TATSÄCHLICHE Übergang (in der Regel der Tag der Firmenbucheintragung bzw. der im Einbringungsvertrag vereinbarte Übergabetag danach) – nichts davon kann rückwirkend gemacht werden. Bis zur Eintragung arbeitet die Person nach außen weiter als Einzelunternehmer:in (Geschäfte für die GmbH in Gründung nur nach Absprache mit Notar:in/Steuerberatung, § 2 GmbHG Handelndenhaftung). Frage die folgenden Fakten ab, soweit sie aus Abschnitt 0 nicht schon bekannt sind, und halte sie fest: (1) Ist das Gewerbe frei oder reglementiert (Befähigungsnachweis nötig)? Wer in der GmbH hat die Befähigung? (2) Hat das Einzelunternehmen Arbeitnehmer:innen (Anzahl, Betriebsrat ja/nein, betriebliche Pensionszusagen, Abfertigung alt)? (3) Beteiligung der Person an der GmbH in % und ob sie Geschäftsführer:in wird; gibt es Mitgesellschafter:innen mit Sperrminorität? (4) Betriebsräume: gemietet (Mietvertrag, Baujahr/Art des Hauses – für die MRG-Anwendbarkeit), Eigentum oder keine? (5) Kredite, Leasing, Versicherungen, Lizenzen/Franchise, Domains, wichtige Kunden-/Lieferantenverträge, Förderungen. (6) Ist das e.U. im Firmenbuch eingetragen? (7) Registrierkasse vorhanden? (8) Online-Auftritt (Website, Shop, Social Media). Standardannahmen, wenn die Person es nicht weiß: freies Gewerbe, keine Mitarbeiter:innen, 100 % Beteiligung als Alleingesellschafter-GF, gemietete Räume ohne Kenntnis der MRG-Anwendbarkeit. Prüfe, ob das Datum der Firmenbucheintragung schon feststeht (aus Abschnitt 2); falls nicht, rechne mit 'Tag X = Eintragung' und gib alle Fristen relativ dazu an. Wartezeiten dieses Schritts: keine.",
+      "next": [
+        {
+          "to": "s3_gewerbe",
+          "when": "Fakten erhoben (oder Standardannahmen festgelegt)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_gewerbe": {
+      "title": "Gewerbeberechtigung auf die GmbH übergehen lassen (§ 11 Abs 4–6 GewO)",
+      "instructions": "KORREKTUR zur gängigen Annahme 'das Gewerbe geht nicht über': Bei Umgründungen – ausdrücklich auch Einbringungen nach dem UmgrStG – geht die ursprüngliche Gewerbeberechtigung auf den Nachfolgeunternehmer, also die GmbH/FlexCo, über (§ 11 Abs 4 GewO, ris.bka.gv.at, Gesetzesnummer 10007517). Bedingungen (§ 11 Abs 5 und 6 GewO): (a) Das Recht der GmbH, das Gewerbe auszuüben, entsteht mit der Eintragung der Umgründung im Firmenbuch, sofern die GmbH die Voraussetzungen für das Gewerbe erfüllt. (b) Die GmbH muss den Übergang der Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat am Standort) binnen 6 MONATEN ab der Firmenbucheintragung unter Anschluss der Nachweise ANZEIGEN (Firmenbuchauszug, Einbringungsvertrag, ggf. Bestellung des gewerberechtlichen Geschäftsführers). (c) Weil die GmbH eine juristische Person ist, muss sie einen gewerberechtlichen Geschäftsführer bestellen (§ 9 Abs 2 GewO sinngemäß) – ebenfalls binnen dieser 6 Monate. Versäumt die GmbH Anzeige oder Bestellung, ERLISCHT die Berechtigung 6 Monate nach der Eintragung (§ 11 Abs 6 GewO); dann wäre eine Neuanmeldung nötig und bis dahin keine Ausübung erlaubt. Bei Gewerben nach § 95 GewO (z. B. Gastgewerbe mit besonderer Genehmigung des Geschäftsführers) reicht es, die Genehmigung binnen 6 Monaten zu beantragen. Vorgehen: Prüfe mit web_search auf usp.gv.at/oesterreich.gv.at bzw. der Website der zuständigen BH/des Magistrats, ob die Anzeige formlos (E-Mail/Brief), per Formular oder über GISA/USP eingereicht wird; viele Behörden akzeptieren eine formlose schriftliche Anzeige. Prüfe außerdem den GISA-Auszug (gisa.gv.at, Abfrage kostenlos) nach Bearbeitung: Inhaber muss dann die GmbH sein. Alternative: Die GmbH meldet das Gewerbe ganz neu an (GISA-Gewerbeanmeldung über usp.gv.at mit ID Austria; für die GmbH handelt der handelsrechtliche GF; Gewerbeanmeldung ist gebührenfrei, verifiziere aktuell) und die Person legt ihr eigenes Gewerbe zurück. Das ist nur sinnvoll, wenn z. B. Standort oder Wortlaut des Gewerbes geändert werden sollen; sonst ist der Übergang nach § 11 einfacher und ohne Unterbrechung. Halte die gewählte Variante für Abschnitt 4 fest: Bei Übergang nach § 11 muss die Person ihr Gewerbe NICHT zusätzlich zurücklegen (die Berechtigung ist ja übergegangen) – in Abschnitt 4 nur prüfen, dass GISA die GmbH als Inhaberin zeigt; bei Neuanmeldung muss das alte Gewerbe in Abschnitt 4 zurückgelegt werden. Hat die Person mehrere Gewerbe, gilt das für jedes einzelne (auch weitere Betriebsstätten). Kosten: Anzeige nach Behördenpraxis meist gebührenfrei, ggf. Bundesgebühren für Beilagen – mit web_search prüfen. Wartezeiten für den Zeitplan: Frist 6 Monate ab Firmenbucheintragung (§ 11 Abs 5 GewO, Ausübung durch die GmbH ab Eintragung erlaubt); Bearbeitung der Anzeige durch die Behörde: keine offizielle Dauer, SCHÄTZUNG 1–4 Wochen; empfehle, die Anzeige in der ersten Woche nach der Eintragung einzubringen. Läuft parallel zu allen anderen Schritten dieses Abschnitts.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_gewerbe_gf",
+          "when": "Das Gewerbe ist reglementiert (Befähigungsnachweis nötig) oder es ist unklar, wer gewerberechtlicher Geschäftsführer wird"
+        },
+        {
+          "to": "s3_mitarbeiter",
+          "when": "Freies Gewerbe und die Person (handelsrechtliche:r GF) wird gewerberechtliche:r Geschäftsführer:in; das Unternehmen hat Arbeitnehmer:innen"
+        },
+        {
+          "to": "s3_sv_person",
+          "when": "Freies Gewerbe, Person wird gewerberechtliche:r GF, keine Arbeitnehmer:innen"
+        },
+        {
+          "to": "s3_kein_gewerbe_hinweis",
+          "when": "Die Tätigkeit ist gar kein Gewerbe (z. B. Kammer- oder freier Beruf, Neue Selbständige)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_kein_gewerbe_hinweis": {
+      "title": "Kein Gewerbe – Berufsrecht der GmbH prüfen",
+      "instructions": "Übt die Person einen freien Beruf ohne Gewerbe aus (z. B. Vortragende, Künstler:innen, Journalist:innen) oder einen Kammerberuf (Ärzt:innen, Rechtsanwält:innen, Ziviltechniker:innen, Steuerberater:innen, Tierärzt:innen ...), gilt Folgendes: Bei Kammerberufen ist die Ausübung in Form einer GmbH nur zulässig, wenn das jeweilige Berufsrecht es erlaubt (z. B. Gruppenpraxis-GmbH nach ÄrzteG, Rechtsanwalts-GmbH nach RAO, Gesellschaften nach WTBG/ZTG) – meist mit Genehmigung/Eintragung durch die Kammer VOR der Tätigkeit und Beschränkungen bei Gesellschafter:innen. Recherchiere mit web_search die Regeln des konkreten Berufsrechts und der Kammer. Hinweis: Diese Fälle hätten schon in Abschnitt 0 auffallen müssen; ist eine GmbH berufsrechtlich unzulässig, ist die Einbringung in eine gewöhnliche GmbH nicht möglich – dann zum Abbruch. Bei freien Berufen ohne Kammer ist keine Gewerbeanmeldung nötig; beachte aber: Die GmbH wird dann ggf. nicht WKO-Mitglied, und die Person ist als Gesellschafter-GF ggf. NICHT nach § 2 Abs 1 Z 3 GSVG versichert (das setzt WKO-Mitgliedschaft der GmbH voraus), sondern nach ASVG oder als Neue Selbständige – im nächsten Schritt klären. Wartezeiten für den Zeitplan: Kammergenehmigung je nach Beruf, keine einheitliche Dauer, SCHÄTZUNG mehrere Wochen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_abbruch_berufsrecht",
+          "when": "Das Berufsrecht erlaubt die Ausübung in einer (gewöhnlichen) GmbH/FlexCo nicht"
+        },
+        {
+          "to": "s3_mitarbeiter",
+          "when": "Zulässig bzw. kein Kammerberuf, und es gibt Arbeitnehmer:innen"
+        },
+        {
+          "to": "s3_sv_person",
+          "when": "Zulässig bzw. kein Kammerberuf, keine Arbeitnehmer:innen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_abbruch_berufsrecht": {
+      "title": "Abbruch: Berufsrecht lässt die GmbH nicht zu",
+      "instructions": "Schreibe die Abschlussantwort auf Deutsch: Die Einbringung in eine gewöhnliche GmbH/FlexCo ist für diesen Beruf nicht zulässig (nenne die Rechtsgrundlage aus der Recherche). ACHTUNG: Ist die GmbH bereits im Firmenbuch eingetragen, muss die Person SOFORT mit Notar:in und Steuerberatung klären, wie es weitergeht (z. B. Umwandlung in eine berufsrechtlich zulässige Gesellschaftsform, Rückgängigmachung, Liquidation); die Fristen aus Abschnitt 1/2 (9-Monats-Frist § 13 UmgrStG) laufen weiter. Alternativen: Einzelunternehmen behalten; berufsrechtlich vorgesehene Gesellschaft (z. B. Gruppenpraxis, Rechtsanwalts-GmbH) mit Kammergenehmigung gründen; nur nicht berufsrechtlich vorbehaltene Tätigkeiten in die GmbH auslagern. Liste offene Punkte und Quellen auf. Behaupte nicht, dass etwas erledigt ist.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s3_gewerbe_gf": {
+      "title": "Gewerberechtliche:n Geschäftsführer:in bestellen (§ 39 GewO)",
+      "instructions": "Eine GmbH/FlexCo braucht für JEDES Gewerbe eine:n gewerberechtliche:n Geschäftsführer:in (§ 9 Abs 1 GewO), auch beim freien Gewerbe; diese Person haftet der Behörde für die Einhaltung der gewerberechtlichen Vorschriften. Voraussetzungen (§ 39 Abs 2 und 2a GewO, ris.bka.gv.at): persönliche Voraussetzungen wie für Inhaber:innen (keine Ausschlussgründe nach § 13 GewO), entsprechende Anordnungsbefugnis im Betrieb, nachweisliche Zustimmung zur Bestellung, Wohnsitz in Österreich bzw. EU/EWR (Ausnahmen in Abs 2a). Bei REGLEMENTIERTEN Gewerben zusätzlich: Befähigungsnachweis, und die Person muss ENTWEDER dem zur gesetzlichen Vertretung berufenen Organ angehören (= handelsrechtliche:r GF der GmbH) ODER Arbeitnehmer:in der GmbH sein, die mindestens zur Hälfte der wöchentlichen Normalarbeitszeit im Betrieb beschäftigt und voll sozialversicherungspflichtig ist. Fälle: (A) Die Person selbst hat die Befähigung und wird handelsrechtliche:r GF → sie wird auch gewerberechtliche:r GF (Standardfall). (B) Die Befähigung hat eine angestellte Person (z. B. Meister:in) → Anstellung mit mindestens 50 % der Normalarbeitszeit, ASVG-versichert (wird in s3_mitarbeiter mitbehandelt); hatte das Einzelunternehmen schon eine:n gewerberechtliche:n GF, ist diese:r nach dem Betriebsübergang Arbeitnehmer:in der GmbH, muss aber von der GmbH neu bestellt und angezeigt werden. (C) Niemand hat die Befähigung → keine Ausübung möglich; Lösung: befähigte Person anstellen oder individuelle Befähigung (§ 19 GewO) beantragen. Anzeige: Bestellung und Ausscheiden sind der Gewerbebehörde anzuzeigen (§ 39 Abs 4 GewO) – im Fall der Einbringung zusammen mit der Anzeige des Gewerbeübergangs binnen 6 Monaten ab Firmenbucheintragung (§ 11 Abs 5 GewO), Formular/Beilagen (Zustimmungserklärung, Befähigungsnachweis, bei Arbeitnehmer:innen Nachweis der Anmeldung bei der ÖGK) mit web_search auf usp.gv.at bzw. bei der BH/dem Magistrat prüfen. Bei Gewerben nach § 95 GewO braucht die Bestellung eine Genehmigung. Wartezeiten für den Zeitplan: Frist 6 Monate ab Eintragung; Prüfung durch die Behörde SCHÄTZUNG 1–4 Wochen (keine offizielle Angabe); individuelle Befähigung (§ 19 GewO) SCHÄTZUNG mehrere Wochen bis Monate. Fällt der/die gewerberechtliche GF später weg, muss binnen 6 Monaten ein:e neue:r bestellt werden (§ 9 Abs 2 GewO).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_abbruch_befaehigung",
+          "when": "Niemand mit Befähigung steht zur Verfügung und auch keine individuelle Befähigung ist absehbar"
+        },
+        {
+          "to": "s3_mitarbeiter",
+          "when": "Gewerberechtliche:r GF geklärt; es gibt Arbeitnehmer:innen"
+        },
+        {
+          "to": "s3_sv_person",
+          "when": "Gewerberechtliche:r GF geklärt; keine Arbeitnehmer:innen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_abbruch_befaehigung": {
+      "title": "Abbruch: kein:e gewerberechtliche:r Geschäftsführer:in",
+      "instructions": "Schreibe die Abschlussantwort auf Deutsch: Ohne eine Person mit Befähigungsnachweis, die handelsrechtliche:r GF oder mindestens zur Hälfte der Normalarbeitszeit angestellt ist (§ 39 Abs 2 GewO), darf die GmbH das reglementierte Gewerbe nicht ausüben, und die übergegangene Berechtigung erlischt 6 Monate nach der Firmenbucheintragung (§ 11 Abs 6 GewO). Erkläre, warum die Einzelperson das Gewerbe bisher ausüben durfte, die GmbH aber nicht (z. B. Befähigung fehlt jetzt, weil der frühere gewerberechtliche GF ausgeschieden ist). Alternativen: befähigte Person einstellen und bestellen; individuelle Befähigung (§ 19 GewO) beantragen; Befähigungsprüfung ablegen; Einbringung verschieben bzw. – falls noch nicht eingetragen – mit Notar:in stoppen. Wenn die GmbH bereits eingetragen ist: Steuerberatung/Notar:in sofort einbinden. Liste Fristen, offene Punkte und Quellen (usp.gv.at, ris.bka.gv.at). Behaupte nicht, dass etwas erledigt ist.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s3_mitarbeiter": {
+      "title": "Arbeitnehmer:innen: Betriebsübergang (AVRAG) und ÖGK",
+      "instructions": "Die Arbeitsverhältnisse gehen mit dem Betriebsübergang AUTOMATISCH mit allen Rechten und Pflichten auf die GmbH über (§ 3 Abs 1 AVRAG); keine Kündigung, keine neuen Verträge nötig, Dienstzeiten, Urlaubsansprüche und Abfertigungsanwartschaften (Abfertigung alt) laufen weiter und werden NICHT ausbezahlt. Arbeitsbedingungen bleiben (§ 3 Abs 3 AVRAG); Kollektivvertrag: Bleibt die GmbH im selben Fachverband, ändert sich nichts; sonst § 4 AVRAG prüfen. Widerspruchsrecht der Arbeitnehmer:innen nur, wenn die GmbH den kollektivvertraglichen Bestandschutz oder betriebliche Pensionszusagen nicht übernimmt (§ 3 Abs 4 AVRAG, binnen 1 Monat). Kündigung WEGEN des Übergangs ist unwirksam (Rechtsprechung, mit web_search prüfen). Haftung: Für Ansprüche aus der Zeit vor dem Übergang haften Einzelunternehmer:in und GmbH nach § 6 AVRAG (mit web_search auf ris.bka.gv.at verifizieren, insbesondere Abfertigung alt und Betriebspensionen); in der Einbringungsbilanz sollen die Rückstellungen dafür enthalten sein (Abschnitt 1). INFORMATION (§ 3a AVRAG): Gibt es KEINEN Betriebsrat, müssen Einzelunternehmer:in oder GmbH die betroffenen Arbeitnehmer:innen IM VORHINEIN schriftlich informieren über (1) Zeitpunkt bzw. geplanten Zeitpunkt des Übergangs, (2) Grund, (3) rechtliche, wirtschaftliche und soziale Folgen, (4) in Aussicht genommene Maßnahmen; Aushang an geeigneter, allgemein zugänglicher Stelle ist zulässig. Gibt es einen Betriebsrat, wird dieser nach dem ArbVG (§ 108 Abs 2a ArbVG) informiert und beraten – mit web_search prüfen. Biete an, ein Informationsschreiben zu entwerfen. ÖGK/ELDA: Die GmbH ist ein neuer Dienstgeber. Ablauf (mit web_search auf gesundheitskasse.at verifizieren, Stichworte 'Betriebsübergang', 'Dienstgeberwechsel', 'Beitragskontonummer'): (a) GmbH beantragt eine eigene Dienstgeber-Beitragskontonummer bei der ÖGK des Bundeslands (über ELDA/WEBEKU oder Formular; meist über die Lohnverrechnung/Steuerberatung). (b) Die Arbeitnehmer:innen werden beim alten Dienstgeber per Übergangsdatum abgemeldet und bei der GmbH ab demselben Tag angemeldet (Anmeldung spätestens bei Arbeitsantritt beim neuen Dienstgeber, § 33 ASVG; Abmeldung binnen 7 Tagen) – die ÖGK bietet für Betriebsübergänge teils ein vereinfachtes Verfahren; Abmeldegrund so wählen, dass KEINE Abfertigung/Urlaubsersatzleistung ausgelöst wird. (c) Lohnverrechnung: neue Lohnkonten bei der GmbH mit übernommenen Vordienstzeiten; Lohnzettel L16 für den alten Dienstgeber; Lohnabgaben (DB, DZ, Kommunalsteuer) ab Übergang auf die neue Steuernummer der GmbH (Kommunalsteuer bei der Gemeinde neu anmelden); Mitarbeitervorsorgekasse: GmbH muss einen Beitrittsvertrag mit einer BV-Kasse schließen (kann dieselbe Kasse sein); Bau: BUAK-Meldung. Achtung: Steuerlich ist die Einbringung rückwirkend, sozialversicherungs- und arbeitsrechtlich NICHT – Lohnverrechnung bis zum tatsächlichen Übergang beim Einzelunternehmen. Wartezeiten für den Zeitplan: Information vor dem Übergang (keine gesetzliche Mindestfrist; Empfehlung 2–4 Wochen vorher); Beitragskontonummer der GmbH: keine offizielle Dauer, SCHÄTZUNG wenige Tage bis 2 Wochen ab Antrag – rechtzeitig nach der Firmenbucheintragung beantragen; Anmeldung vor Arbeitsantritt; Abmeldung binnen 7 Tagen; Widerspruchsfrist 1 Monat (§ 3 Abs 4 AVRAG, nur in Sonderfällen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_sv_person",
+          "when": "Mitarbeiterthemen geklärt bzw. Aufgaben an Lohnverrechnung übergeben"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s3_sv_person": {
+      "title": "Sozialversicherung der Person: GSVG oder ASVG",
+      "instructions": "Mit der Einbringung endet die Pflichtversicherung als Einzelunternehmer:in (Ende in Abschnitt 4 melden); die Person ist danach als Gesellschafter-Geschäftsführer:in versichert. Zuordnung: (1) GSVG nach § 2 Abs 1 Z 3 GSVG: Gesellschafter-GF einer GmbH oder FlexCo sind in der Kranken- und Pensionsversicherung nach GSVG pflichtversichert, wenn die Gesellschaft Mitglied der Wirtschaftskammer ist (also ein Gewerbe hat) und die Person nicht schon aufgrund dieser GF-Tätigkeit nach ASVG pflichtversichert ist (ris.bka.gv.at, Gesetzesnummer 10008422). (2) ASVG: Ein:e Gesellschafter-GF ist ASVG-Dienstnehmer:in (§ 4 Abs 2 ASVG), wenn er/sie in persönlicher und wirtschaftlicher Abhängigkeit gegen Entgelt tätig ist – praktisch nur, wenn die Beteiligung so gering ist, dass die Person Beschlüsse der Gesellschafterversammlung nicht verhindern kann (Faustregel der Praxis: unter 25 % und keine Sperrminorität, bzw. unter 50 % ohne Sperrminorität und weisungsgebunden). Ab 50 % Beteiligung oder mit vertraglicher Sperrminorität besteht keine persönliche Abhängigkeit → GSVG. Für 25–50 % entscheidet die Gestaltung (Sperrminorität im Gesellschaftsvertrag, Weisungsgebundenheit); bei Unsicherheit mit web_search auf svs.at/gesundheitskasse.at/wko.at die aktuelle Verwaltungspraxis prüfen und eine Klärung durch SVS/ÖGK (Versicherungszuordnung) empfehlen. Typischer Fall nach Einbringung: Die Person hält 100 % bzw. die Mehrheit → bleibt GSVG-versichert bei der SVS, nun über die GmbH. Ist die GmbH nicht WKO-Mitglied (kein Gewerbe) und keine ASVG-Pflicht, Neue-Selbständigen-Regelung (§ 2 Abs 1 Z 4 GSVG) prüfen. Nicht geschäftsführende Gesellschafter:innen sind allein durch die Beteiligung nicht pflichtversichert. MELDUNG: Beginn und Ende der Pflichtversicherung sowie alle bedeutsamen Änderungen sind binnen EINEM MONAT der SVS zu melden (§ 18 GSVG) – also Wechsel des Versicherungsgrunds (Einzelunternehmen → Gesellschafter-GF der GmbH, FN angeben) über SVS-Online-Services (svs.at, mit ID Austria) oder formlos. Beitragsgrundlage danach: GF-Bezüge aus der GmbH (Geschäftsführervergütung samt Sachbezügen), NICHT Gewinnausschüttungen; vorläufige Beitragsgrundlage wird neu festgesetzt – bei sehr niedriger GF-Vergütung gilt die Mindestbeitragsgrundlage; aktuelle Mindest- und Höchstbeitragsgrundlage 2026/2027 mit web_search auf svs.at prüfen. Weise auf die Steuerseite hin (mit Steuerberatung abstimmen): GF-Bezug ist bei wesentlicher Beteiligung (über 25 %) Einkunft aus selbständiger Arbeit (§ 22 Z 2 EStG); Lohnnebenkosten (DB/DZ/Kommunalsteuer) fallen auch für wesentlich beteiligte GF an. Bei ASVG-Zuordnung muss die GmbH die Person VOR Arbeitsantritt bei der ÖGK anmelden (§ 33 ASVG) – dann braucht die GmbH ebenfalls eine Dienstgeber-Beitragskontonummer (siehe vorheriger Schritt). WKO: Mitglied wird die GmbH (Grundumlage je Fachgruppe, mit web_search auf wko.at prüfen); die Mitgliedschaft der Person endet mit dem Gewerbe. Wartezeiten für den Zeitplan: Meldung an die SVS binnen 1 Monat ab Eintragung/Übergang (§ 18 GSVG); neue vorläufige Beitragsvorschreibung SCHÄTZUNG mit dem nächsten Quartal; Klärung einer strittigen Zuordnung SCHÄTZUNG mehrere Wochen.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_vertraege",
+          "when": "Versicherungszuordnung geklärt und Meldung eingeplant"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_vertraege": {
+      "title": "Verträge übertragen: Miete, Kredite, Leasing, Versicherungen, Kunden",
+      "instructions": "Die Einbringung ist eine Einzelrechtsnachfolge: Jeder Vertrag geht nur über, wenn das Gesetz es anordnet oder der Vertragspartner zustimmt. Gehe die Liste aus s3_start durch und erstelle eine Tabelle (Vertrag – Rechtsgrundlage – nötige Handlung – Frist – Status). (1) UNTERNEHMENSBEZOGENE VERTRÄGE (§ 38 UGB, gilt für alle Unternehmer:innen, nicht nur eingetragene e.U.): Wer ein Unternehmen unter Lebenden erwirbt und fortführt, übernimmt – sofern nichts anderes vereinbart ist – die unternehmensbezogenen, nicht höchstpersönlichen Rechtsverhältnisse mit allen Rechten und Pflichten; Sicherheiten bleiben bestehen (§ 38 Abs 1 UGB). Der Vertragspartner kann binnen 3 MONATEN ab Mitteilung WIDERSPRECHEN; die Mitteilung muss auf dieses Widerspruchsrecht hinweisen (§ 38 Abs 2 UGB) – bei Widerspruch bleibt der Vertrag beim Einzelunternehmen. Ohne nachweisliche Mitteilung kann der Dritte wählen, an wen er leistet (§ 38 Abs 3 UGB). Ein Ausschluss bestimmter Verträge oder Schulden wirkt gegenüber Dritten nur, wenn er im Firmenbuch eingetragen, verkehrsüblich bekannt gemacht oder dem Dritten mitgeteilt wurde (§ 38 Abs 4 UGB). Die Person haftet für übergegangene Verbindlichkeiten weiter als Bürg:in nach § 39 UGB (Nachhaftung, Dauer und Umfang mit web_search auf ris.bka.gv.at prüfen, nach h. M. 5 Jahre). Praxis: Allen Kund:innen und Lieferant:innen eine schriftliche Mitteilung (E-Mail mit Nachweis) mit Übergangsdatum, neuer Firma, FN, UID, Bankverbindung und Hinweis auf das Widerspruchsrecht nach § 38 Abs 2 UGB schicken. (2) MIETE der Betriebsräume (§ 12a MRG, ris.bka.gv.at, Gesetzesnummer 10002531): Ist die Person Hauptmieter:in von Geschäftsräumen und führt die GmbH das Unternehmen dort fort, tritt die GmbH kraft Gesetzes in den Mietvertrag ein (§ 12a Abs 1 MRG); Einzelunternehmer:in und GmbH müssen das dem Vermieter UNVERZÜGLICH anzeigen. Der Vermieter kann binnen 6 MONATEN ab der Anzeige eine Anhebung des Hauptmietzinses bis zum angemessenen Mietzins nach § 16 Abs 1 MRG verlangen (unter Berücksichtigung der Branche; ob die Einbringung in die eigene GmbH als 'Veräußerung' zählt, ist von der Rechtsprechung im Grundsatz bejaht – mit web_search prüfen; Achtung auch Abs 3: spätere Mehrheitswechsel in der GmbH lösen ebenfalls ein Anhebungsrecht aus). Diese Regel gilt nur im Voll- oder Teilanwendungsbereich des MRG; bei Vollausnahme (z. B. viele Neubauten, Einfamilienhäuser) und bei Untermiete braucht es die Zustimmung des Vermieters bzw. greift § 38 UGB samt Widerspruchsrecht. Gehört die Liegenschaft der Person selbst und bleibt sie im Privatvermögen, neuen Mietvertrag zwischen Person und GmbH fremdüblich abschließen (Steuerberatung). (3) KREDITE: Schuldübernahme braucht die Zustimmung der Bank (§ 1405 ABGB); Banken verlangen meist neue Verträge und eine persönliche Haftung (Bürgschaft) der Gesellschafter:in. Früh mit der Bank sprechen; Förderkredite (aws, ÖHT) haben eigene Zustimmungs- und Meldepflichten. (4) LEASING: Vertragsübernahme nur mit Zustimmung der Leasinggesellschaft; Kosten für Übertragungsgebühr erfragen. (5) VERSICHERUNGEN: Sachversicherungen gehen bei Veräußerung der versicherten Sache auf den Erwerber über; Versicherer und Erwerber haben ein Kündigungsrecht, Veräußerung ist unverzüglich anzuzeigen (§§ 69–71 VersVG – mit web_search verifizieren); Betriebshaftpflicht, Rechtsschutz u. a. personenbezogene Verträge auf die GmbH umschreiben lassen; zusätzlich D&O für GF prüfen. (6) WEITERE: Lizenzen/Software/Franchise (oft Zustimmung nötig), Domains (Inhaberwechsel beim Registrar, bei .at über nic.at), Telefon/Internet, Energie, Förderverträge (Meldepflichten!), Marken (Umschreibung beim Patentamt), behördliche Genehmigungen (z. B. Betriebsanlagengenehmigung ist anlagenbezogen und bleibt; Wechsel des Inhabers der Behörde melden – prüfen). (7) BANKKONTO: Konten sind nicht übertragbar; die GmbH nutzt ihr eigenes Geschäftskonto (Abschnitt 2). Daueraufträge, Lastschriften (SEPA-Mandate neu einholen, falls die GmbH selbst Lastschriften einzieht, eigene Creditor-ID bei der OeNB beantragen), Zahlungsdienstleister/Kassensysteme umstellen. Altes Konto erst nach Ende aller Zahlungen schließen (Abschnitt 4). Wartezeiten für den Zeitplan: Anzeige an Vermieter unverzüglich, Anhebungsrecht des Vermieters 6 Monate ab Anzeige (§ 12a Abs 2 MRG); Widerspruchsfrist Dritter 3 Monate ab Mitteilung (§ 38 Abs 2 UGB); Bankzustimmung SCHÄTZUNG 2–6 Wochen; Leasing SCHÄTZUNG 2–4 Wochen; Domain-Inhaberwechsel SCHÄTZUNG wenige Tage.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_kasse_rechnungen",
+          "when": "Vertragsliste erstellt und Mitteilungen/Anfragen geplant oder versendet"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s3_kasse_rechnungen": {
+      "title": "Registrierkasse, Rechnungen, Impressum und Auftritt umstellen",
+      "instructions": "Ab dem Übergang tritt nach außen die GmbH auf. (1) REGISTRIERKASSE (§ 131b BAO, RKSV): Die Kasse und die Signaturerstellungseinheit sind in FinanzOnline der Steuernummer des Einzelunternehmens zugeordnet; die GmbH ist ein neuer Unternehmer mit eigener Steuernummer. Daher (mit web_search auf bmf.gv.at, Stichworte 'Registrierkasse Außerbetriebnahme', 'Unternehmerwechsel', prüfen): Kasse des Einzelunternehmens am Übergangstag mit SCHLUSSBELEG abschließen, Außerbetriebnahme der Kasse und der Signaturerstellungseinheit in FinanzOnline melden; für die GmbH ein neues Zertifikat bzw. eine neue Signaturerstellungseinheit (meist auf die UID/Steuernummer der GmbH ausgestellt; Kosten beim Anbieter erfragen, SCHÄTZUNG einige Dutzend Euro pro Jahr) beschaffen, neue Kasse mit STARTBELEG in Betrieb nehmen, in FinanzOnline der GmbH registrieren (Frist nach RKSV binnen einer Woche nach Inbetriebnahme – verifizieren) und den Startbeleg mit der BMF-Belegcheck-App prüfen. Vorher: FinanzOnline-Zugang der GmbH (aus Abschnitt 2) muss bestehen; bis die Steuernummer da ist, mit Steuerberatung/Kassenhersteller eine Übergangslösung klären. Datenerfassungsprotokoll der alten Kasse 7 Jahre aufbewahren. (2) RECHNUNGEN: Ab Übergang Rechnungen im Namen der GmbH mit allen Merkmalen des § 11 UStG (Name/Firma und Anschrift der GmbH, UID der GmbH, fortlaufende Nummer – neuer Nummernkreis empfohlen) und den Pflichtangaben auf Geschäftspapieren nach § 14 UGB (Firma mit Rechtsformzusatz 'GmbH' bzw. 'FlexCo', Sitz, Firmenbuchnummer, Firmenbuchgericht). Fehlt die UID noch: mit Steuerberatung abstimmen (Rechnungen ggf. später berichtigen; Kund:innen mit Vorsteuerabzug informieren). Kleinunternehmerregelung (§ 6 Abs 1 Z 27 UStG, Grenze seit 2025: 55.000 € – aktuell prüfen) knüpft an den Unternehmer an; ob die GmbH sie nutzen kann, mit Steuerberatung prüfen. (3) WEBSITE/E-MAIL/SOCIAL MEDIA: Impressum nach § 5 ECG (Firma, Sitz, FN, Firmenbuchgericht, UID, Kammer/Aufsichtsbehörde, Gewerbe) und Offenlegung nach § 25 MedienG auf die GmbH umstellen; AGB, Datenschutzerklärung (neue Verantwortliche nach DSGVO – Kund:innen informieren), Briefpapier, Stempel, Visitenkarten, Google-Unternehmensprofil, Plattform-Konten (Händlerkonten, Payment-Anbieter: meist neues Konto mit KYC). (4) EU/ZOLL: Neue UID an EU-Lieferant:innen und Kund:innen melden; bei Import/Export eigene EORI-Nummer für die GmbH beantragen (Zoll, über USP/FinanzOnline – prüfen). Wartezeiten für den Zeitplan: Registrierkasse: Registrierung in FinanzOnline binnen einer Woche nach Inbetriebnahme (verifizieren); neues Kassenzertifikat SCHÄTZUNG wenige Tage; EORI SCHÄTZUNG wenige Tage. Alles läuft parallel ab dem Übergangstag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_uebergabe",
+          "when": "Kasse, Rechnungen und Außenauftritt geklärt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_uebergabe": {
+      "title": "Zwischenstand Betriebsumstellung festhalten",
+      "instructions": "Fasse für die Person kurz zusammen, was in diesem Abschnitt erledigt, eingeleitet oder noch offen ist, und halte für den Zeitplan in Abschnitt 4 fest (alle relativ zum Tag der Firmenbucheintragung = Tag X): Gewerbe – Anzeige des Übergangs nach § 11 Abs 5 GewO samt gewerberechtlichem GF bis spätestens X + 6 Monate (sonst Erlöschen, § 11 Abs 6 GewO), Bearbeitung SCHÄTZUNG 1–4 Wochen; gewählte Variante (Übergang nach § 11 → altes Gewerbe NICHT zusätzlich zurücklegen, in Abschnitt 4 nur GISA-Eintrag prüfen; Neuanmeldung → altes Gewerbe in Abschnitt 4 zurücklegen). Mitarbeiter:innen – Information nach § 3a AVRAG vor dem Übergang, Beitragskontonummer GmbH (SCHÄTZUNG wenige Tage bis 2 Wochen), Ab-/Anmeldung ÖGK zum Übergangstag, BV-Kasse, Kommunalsteuer. Person – SVS-Meldung binnen 1 Monat (§ 18 GSVG), Ergebnis GSVG oder ASVG. Verträge – Vermieter unverzüglich informiert, dessen Anhebungsrecht bis 6 Monate nach Anzeige (§ 12a MRG); Mitteilungen nach § 38 UGB mit 3-monatiger Widerspruchsfrist; offene Zustimmungen von Bank/Leasing/Versicherung. Kasse/Rechnungen – Schlussbeleg alt, Startbeleg neu, Registrierung binnen einer Woche. Weise darauf hin, dass das alte Einzelunternehmen erst beendet werden darf, wenn Löhne, Kasse und Zahlungsflüsse vollständig auf die GmbH umgestellt sind. Wartezeiten dieses Schritts: keine.",
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Zwischenstand festgehalten; weiter mit dem Beenden des alten Einzelunternehmens"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_start": {
+      "title": "Altes Einzelunternehmen beenden: Überblick und Fakten",
+      "instructions": "Die GmbH bzw. FlexCo ist (oder wird demnächst) im Firmenbuch eingetragen, der Betrieb läuft auf die Gesellschaft um (Abschnitte 2 und 3). Jetzt wird die 'Hülle' des Einzelunternehmens geordnet beendet. Erkläre kurz: Die Einbringung nach Art. III UmgrStG überträgt den Betrieb, beendet aber NICHT automatisch die Gewerbeberechtigung der Person (außer sie ist nach § 11 Abs. 4–6 GewO auf die GmbH übergegangen, siehe Abschnitt 3), die Firmenbucheintragung (e.U.), UID, Registrierkasse, SVS-Versicherungsgrund und WKO-Mitgliedschaft der Person; das muss einzeln erledigt bzw. gemeldet werden.\nErhebe bzw. übernimm aus den vorigen Abschnitten (nicht doppelt fragen, was schon bekannt ist):\n1) Einbringungsstichtag und Datum der Firmenbucheintragung der GmbH (oder erwartetes Datum).\n2) Ist das Einzelunternehmen als e.U. im Firmenbuch eingetragen (FN des e.U.)? Führt die GmbH die bisherige Firma fort (z. B. 'Muster e.U.' → 'Muster GmbH')? Standardannahme, wenn unbekannt: e.U. nur, wenn die Person das bestätigt.\n3) Gewerbe: Welche Variante wurde in Abschnitt 3 (s3_uebergabe) gewählt – (A) Übergang der Gewerbeberechtigung nach § 11 Abs 4–6 GewO (ab Firmenbucheintragung, Anzeige binnen 6 Monaten) oder (B) eigene Gewerbeanmeldung der GmbH? Wie viele Gewerbeberechtigungen (GISA-Zahlen) hat die Person persönlich, und wurden alle eingebracht?\n4) Bleiben Tätigkeiten bei der Person persönlich (z. B. Vermietung, ein zweites Gewerbe, ein nicht eingebrachter Teilbetrieb, Vortragstätigkeit)? Davon hängt ab, ob UID, Steuernummer-Zweck, Gewerbe und SVS-Versicherung teilweise bleiben. Standardannahme: der gesamte Betrieb wurde eingebracht, nichts bleibt.\n5) Sozialversicherungsstatus nach Abschnitt 3: wesentlich beteiligter Gesellschafter-Geschäftsführer (GSVG, § 2 Abs 1 Z 3 GSVG) oder ASVG-Dienstnehmer der GmbH?\n6) Hatte das Einzelunternehmen eine Registrierkasse, eine eigene UID-Nummer, Grundstücke im Betriebsvermögen, Verlustvorträge?\nWartezeiten dieses Schritts: keine.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_gewerbe",
+          "when": "Fakten sind bekannt oder mit Standardannahmen ergänzt"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_gewerbe": {
+      "title": "Gewerbe: Übergang auf die GmbH prüfen bzw. altes Gewerbe zurücklegen",
+      "instructions": "Lies aus Abschnitt 3 (s3_uebergabe) ab, welche Variante gewählt wurde:\nVARIANTE A – Übergang nach § 11 Abs 4–6 GewO (Umgründung): Die Gewerbeberechtigung des Einzelunternehmers ist mit der Firmenbucheintragung der Einbringung auf die GmbH übergegangen; die GmbH darf sie ab dem Tag der Eintragung ausüben. Die GmbH muss den Rechtsübergang der Gewerbebehörde (BH bzw. Magistrat, über usp.gv.at/GISA) längstens binnen 6 Monaten nach der Eintragung mit Nachweisen anzeigen und einen gewerberechtlichen Geschäftsführer bestellt haben – sonst erlischt die Berechtigung (§ 11 Abs 5 und 6 GewO). In diesem Fall wird das alte Gewerbe NICHT gesondert zurückgelegt. Zu tun ist nur: prüfen, dass die Anzeige fristgerecht erfolgt ist, und im GISA (gisa.gv.at, Abfrage nach GISA-Zahl bzw. Firmenname) kontrollieren, dass die GmbH als Inhaberin aufscheint. Fehlt die Anzeige, sofort nachholen bzw. mit Abschnitt 3 klären; Fristende (Eintragungsdatum + 6 Monate) für den Zeitplan festhalten. Mit web_search auf ris.bka.gv.at/usp.gv.at bestätigen, falls Zweifel bestehen (z. B. bei mehreren Berechtigungen, von denen nur einige eingebracht wurden – nicht eingebrachte Berechtigungen bleiben bei der Person und sind ggf. separat zurückzulegen).\nVARIANTE B – Die GmbH hat das Gewerbe neu angemeldet: Dann muss der Einzelunternehmer sein altes Gewerbe zurücklegen. Rechtslage (§ 86 GewO): Zurücklegung durch Anzeige an die Gewerbebehörde; wirksam mit Einlangen, außer ein späterer Tag oder eine Bedingung wird genannt; danach unwiderruflich. Ablauf: usp.gv.at (ID Austria) → GISA-Verfahren 'Gewerbe zurücklegen', alternativ formlos schriftlich an BH/Magistrat mit GISA-Zahl und gewünschtem Endedatum. Kosten: Schätzung – in der Regel gebührenfrei (auf usp.gv.at prüfen). Zeitpunkt: mit konkretem Datum frühestens ab dem Tag, ab dem die GmbH selbst gewerbeberechtigt ist (freies Gewerbe: ab Gewerbeanmeldung der GmbH; reglementiert: mit gewerberechtlichem GF), damit keine Lücke entsteht. GISA-Eintragung der Endigung: wenige Tage (Schätzung).\nRuhendmeldung (§ 93 GewO, Anzeige an die WKO-Landeskammer binnen 3 Wochen) nur, wenn die Person in Variante B eine persönliche Berechtigung bewusst behalten will; die GSVG-Versicherung nach § 2 Abs 1 Z 1 endet, die WKO-Mitgliedschaft bleibt (Grundumlage je Fachorganisation auf wko.at prüfen). Standard: zurücklegen.\nFür den Zeitplan festhalten: Variante A: Anzeige § 11 GewO spätestens 6 Monate nach Eintragung (gesetzliche Frist), GISA-Kontrolle; Variante B: Zurücklegung ab GmbH-Gewerbe (Aktion), GISA-Eintragung wenige Tage (Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_firmenbuch_loeschung",
+          "when": "Das Einzelunternehmen ist als e.U. im Firmenbuch eingetragen"
+        },
+        {
+          "to": "s4_finanzamt",
+          "when": "Kein e.U. im Firmenbuch eingetragen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_firmenbuch_loeschung": {
+      "title": "e.U. im Firmenbuch löschen oder Firma durch die GmbH fortführen",
+      "instructions": "Ein eingetragenes Einzelunternehmen (e.U.) bleibt im Firmenbuch, bis seine Löschung angemeldet wird. Das Erlöschen der Firma ist vom Inhaber zur Eintragung anzumelden (§ 31 UGB); die Anmeldung braucht eine beglaubigte Unterschrift (§ 11 UGB) – über Notar oder Rechtsanwalt elektronisch, oder Beglaubigung bei Gericht/Notar und Einreichung beim Firmenbuchgericht (Landesgericht, in Wien Handelsgericht Wien).\nZwei Wege, mit der Person entscheiden (am besten mit dem Notar, der die GmbH-Eintragung macht):\n(a) Löschung des e.U.: Anmeldung 'Erlöschen der Firma wegen Einbringung des Unternehmens in die XY GmbH (FN …)'. Kann der Notar zeitgleich mit bzw. unmittelbar nach der Anmeldung der Einbringung einreichen, damit beide Eintragungen zusammenpassen.\n(b) Firmenfortführung durch die GmbH: Die GmbH darf die bisherige Firma mit Rechtsformzusatz 'GmbH' fortführen; der Unternehmensübergang wird beim e.U. eingetragen. Haftung nach § 38 UGB (Übernahme der unternehmensbezogenen Rechtsverhältnisse) und Nachhaftung des bisherigen Inhabers 5 Jahre nach § 39 UGB – abweichende Vereinbarungen wirken gegenüber Dritten nur, wenn sie im Firmenbuch eingetragen, bekanntgemacht oder dem Dritten mitgeteilt wurden (§ 38 Abs 4 UGB). Hinweis auf Abschnitt 3 (Verträge).\nKosten: Gerichtsgebühr nach GGG Tarifpost 10 (aktuellen Betrag für Löschung/Änderung beim e.U. auf justiz.gv.at bzw. ris.bka.gv.at prüfen – nicht schätzen, sondern als 'zu verifizieren' führen); Notar/Rechtsanwalt für Beglaubigung und elektronische Anmeldung: Schätzung ca. 100–400 € zzgl. USt, oft im Paket mit der GmbH-Eintragung.\nWartezeit: Eintragung der Löschung 1–3 Wochen nach Einlangen (Schätzung). Auslöser danach: Firmenbuchauszug prüfen, alte Firma aus Briefpapier, Website, Impressum, Rechnungsvorlagen entfernen.\nFolgen bei Untätigkeit: Ein e.U. ohne Unternehmen ist unrichtig eingetragen; das Firmenbuchgericht kann zur Anmeldung auffordern und Zwangsstrafen verhängen (§ 24 FBG) – daher nicht liegen lassen.\nFür den Zeitplan: Anmeldung der Löschung ab/mit GmbH-Eintragung (Aktion), Eintragung 1–3 Wochen (Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_finanzamt",
+          "when": "Löschung oder Firmenfortführung ist beauftragt oder entschieden"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_finanzamt": {
+      "title": "Finanzamt: Ende des Einzelunternehmens, letzte UVA, UID, Registrierkasse, ESt-Erklärung",
+      "instructions": "Die Person bleibt als natürliche Person beim Finanzamt Österreich mit ihrer persönlichen Steuernummer erfasst (ESt für das letzte Rumpf-Wirtschaftsjahr, später Geschäftsführerbezüge und Ausschüttungen). Die GmbH hat eine eigene Steuernummer und UID (Abschnitt 2).\n1) Anzeige an das Finanzamt: Beendigung bzw. Änderung der betrieblichen Tätigkeit binnen 1 Monat (§ 120 BAO) – über FinanzOnline (Eingaben → Verfahren bzw. formlose Mitteilung) oder durch den Steuerberater. Inhalt: Einbringung nach Art. III UmgrStG in die XY GmbH, FN, Einbringungsstichtag, Ende der Umsätze im eigenen Namen.\n2) Umsatzsteuer: Die Einbringung selbst gilt nach § 22 Abs 1 UmgrStG nicht als steuerbarer Umsatz; die GmbH tritt umsatzsteuerlich in die Rechtsstellung des Einbringenden ein. ACHTUNG: Die steuerliche Rückwirkung auf den Einbringungsstichtag gilt NICHT für die Umsatzsteuer – Umsätze bis zum tatsächlichen Übergang (in der Praxis bis zum Vertragsabschluss bzw. zur Eintragung, mit Steuerberater festlegen) bleiben beim Einzelunternehmer. Letzte UVA für den letzten Voranmeldungszeitraum mit eigenen Umsätzen, fällig am 15. des zweitfolgenden Monats; danach Jahres-USt-Erklärung (U1) für das letzte Jahr. Mit web_search auf bmf.gv.at (UmgrStR) bestätigen.\n3) UID des Einzelunternehmers: Wird nicht mehr gebraucht, wenn keine unternehmerische Tätigkeit bleibt; Finanzamt im Rahmen der Anzeige um Löschung/Deaktivierung ersuchen. Ab Übergang nur noch die UID der GmbH auf Rechnungen. Bleibt eine Tätigkeit (z. B. Vermietung), UID behalten.\n4) Registrierkasse: Kasse des Einzelunternehmers in FinanzOnline als außer Betrieb genommen melden (laut RKSV binnen 1 Woche – auf bmf.gv.at verifizieren); Schlussbeleg erstellen, Datenerfassungsprotokoll sichern (Aufbewahrung 7 Jahre). Die GmbH registriert ihre Kasse neu unter ihrer Steuernummer (Abschnitt 3).\n5) Einkommensteuer: Letzte ESt-Erklärung (E1 mit E1a) für das Jahr, in das der Einbringungsstichtag fällt (Gewinn bis zum Stichtag, ggf. Übergangsgewinn aus Wechsel von E/A-Rechnung auf Bilanzierung). Frist: 30. April (Papier) bzw. 30. Juni (FinanzOnline) des Folgejahres; mit Steuerberater-Quote länger. ESt-Vorauszahlungen: nach der Einbringung Herabsetzung beantragen (§ 45 Abs 4 EStG, bis 30. September für das laufende Jahr), da der Betriebsgewinn künftig bei der GmbH anfällt. Rechenbeispiel mit run_js nur auf Wunsch.\n6) Unterlagen nach § 43 UmgrStG (Einbringungsvertrag, Einbringungsbilanz) werden im Rahmen von Abschnitt 1/2 vorgelegt – hier nur prüfen, dass das geschehen ist.\nFür den Zeitplan: Anzeige binnen 1 Monat (§ 120 BAO), letzte UVA am 15. des zweitfolgenden Monats, Registrierkasse binnen 1 Woche, ESt/USt-Erklärung bis 30.4./30.6. des Folgejahres, Herabsetzungsantrag bis 30.9.; Bescheide: Wartezeit Wochen bis Monate (Schätzung).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_svs",
+          "when": "Finanzamtsschritte sind erledigt oder dem Steuerberater übergeben"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_svs": {
+      "title": "SVS: Versicherungsgrund ändern, Beiträge des Einzelunternehmens abschließen",
+      "instructions": "Die GSVG-Pflichtversicherung als Gewerbetreibender (§ 2 Abs 1 Z 1 GSVG) endet mit dem Letzten des Kalendermonats, in dem die Gewerbeberechtigung der Person erlischt bzw. (Variante A, § 11 GewO) auf die GmbH übergeht (§ 7 GSVG; Zeitpunkt bei Variante A mit der SVS klären). Was danach gilt, hängt vom Status aus Abschnitt 3 ab:\n(a) Wesentlich beteiligter Gesellschafter-Geschäftsführer einer GmbH, die WKO-Mitglied ist (§ 2 Abs 1 Z 3 GSVG; Beteiligung über 25 % bzw. Sperrminorität, Details auf svs.at prüfen): Die GSVG-Versicherung läuft durchgehend weiter, nur der Versicherungsgrund ändert sich. Meldung an die SVS binnen 1 Monat (§ 18 GSVG) – über 'Meine SVS' oder formlos – mit FN der GmbH und Beginn der GF-Funktion; Beitragsgrundlage sind dann die GF-Bezüge (Einkünfte nach § 22 Z 2 EStG). Diese Versicherung endet später mit dem Monat, in dem die Gewerbeberechtigung der GmbH erlischt, die Löschung als GF beantragt wird oder die Person als Gesellschafter ausscheidet (§ 7 GSVG).\n(b) ASVG-Dienstnehmer der GmbH: GSVG endet; die GmbH meldet die Person vor Arbeitsantritt bei der ÖGK an (Abschnitt 3). Ende der GSVG-Versicherung an die SVS melden.\nBeiträge: Die vorläufigen SVS-Beiträge des Einzelunternehmens beruhen auf alten Einkommensteuerbescheiden; die endgültige Beitragsgrundlage ergibt sich aus dem ESt-Bescheid des letzten Jahres (Nachbemessung, Nachzahlung oder Gutschrift oft erst 1–3 Jahre später – Rücklage empfehlen). Fällt das Einkommen künftig geringer aus (GF-Bezug statt Gewinn), Herabsetzung der vorläufigen Beitragsgrundlage beantragen (§ 25a GSVG, auf svs.at prüfen). Ruhendmeldung (§ 93 GewO) beendet die Versicherung nach Z 1 ebenfalls.\nFür den Zeitplan: SVS-Meldung binnen 1 Monat (§ 18 GSVG), Ende Z-1-Versicherung Monatsletzter nach Erlöschen des Gewerbes, Nachbemessung nach ESt-Bescheid (Schätzung 1–3 Jahre).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_wko",
+          "when": "SVS-Meldung ist erledigt oder geplant"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_wko": {
+      "title": "WKO: Mitgliedschaft des Einzelunternehmers endet",
+      "instructions": "Die WKO-Mitgliedschaft der Person beruht auf ihrer Gewerbeberechtigung (§ 2 WKG) und endet mit deren Zurücklegung bzw. Endigung oder mit dem Übergang auf die GmbH nach § 11 GewO; die Information kommt über GISA (Schätzung, mit wko.at prüfen). Die GmbH wird mit ihrer eigenen bzw. übergegangenen Gewerbeberechtigung selbst Mitglied (eigene Grundumlage, ggf. Kammerumlage 1 und 2 – Beträge und Schwellen 2027 auf wko.at prüfen). Der Gesellschafter-Geschäftsführer ist nicht persönlich Mitglied.\nGrundumlage der Person: Ob für das Jahr des Endes noch die volle Jahres-Grundumlage anfällt oder aliquotiert wird, hängt von der Umlagenordnung der Fachorganisation ab – auf wko.at bzw. bei der Landeskammer nachfragen; nicht pauschal versprechen. Bei Ruhendmeldung bleibt die Mitgliedschaft bestehen.\nBei mehreren Berechtigungen nur die eingebrachten zurücklegen; Mitgliedschaft besteht für verbleibende Berechtigungen weiter.\nFür den Zeitplan: Ende der Mitgliedschaft mit Zurücklegung (automatisch, kein Formular), letzte Grundumlagen-Vorschreibung prüfen (Schätzung: mit nächster Jahresvorschreibung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_nachwirkungen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_nachwirkungen": {
+      "title": "Nachwirkungen der Einbringung: Fristen, Aufbewahrung, Unterlagen",
+      "instructions": "Erkläre die steuerlichen Folgepunkte nach Art. III UmgrStG (vor der Antwort auf ris.bka.gv.at bzw. findok.bmf.gv.at – UmgrStR – prüfen und bei Unsicherheit ausdrücklich an den Steuerberater verweisen):\n1) Anschaffungskosten der GmbH-Anteile = Buchwert des eingebrachten Vermögens (§ 20 UmgrStG, bei Buchwertfortführung). Wichtig für einen späteren Anteilsverkauf (Besteuerung mit 27,5 %): Einbringungsvertrag, Einbringungsbilanz und Bewertung DAUERHAFT aufbewahren.\n2) Behalte- bzw. Sperrfristen: Für die erhaltenen Anteile gibt es nach Art. III UmgrStG keine allgemeine gesetzliche Behaltefrist (Stand der Recherche, nicht abschließend verifiziert); eine zeitnahe Veräußerung oder Umstrukturierung kann aber als Missbrauch (§ 44 UmgrStG, § 22 BAO) gewertet werden – vor jeder Anteilsveräußerung, Kapitalherabsetzung oder Ausschüttung aus Einlagen in den ersten Jahren Steuerberater fragen. Rückwirkende Entnahmen/Einlagen (§ 16 Abs 5 UmgrStG) und ihre Verbuchung (Verrechnungskonto) im Blick behalten.\n3) Grundstücke: GrESt bei Einbringung nach § 22 Abs 5 UmgrStG mit 0,5 % vom Grundstückswert (Abschnitt 1); Vorsteuerberichtigungszeitraum bei Gebäuden 20 Jahre (§ 12 Abs 10 UStG) läuft bei der GmbH weiter.\n4) Verlustvorträge des Einzelunternehmens gehen nach § 21 iVm § 4 UmgrStG nur objektbezogen über, wenn der verlustverursachende Betrieb im Einbringungszeitpunkt noch in vergleichbarem Umfang vorhanden ist.\n5) Aufbewahrung: Bücher, Aufzeichnungen, Belege des Einzelunternehmens 7 Jahre ab Ende des Kalenderjahres (§ 132 BAO, § 212 UGB); Unterlagen zu Grundstücken 22 Jahre (§ 18 Abs 10 UStG); Registrierkassen-Daten 7 Jahre. Aufbewahrungspflicht trifft die Person persönlich, auch wenn die GmbH die Unterlagen verwahrt – Zugriff schriftlich regeln.\n6) Haftung: Nachhaftung für Altschulden (§ 39 UGB, 5 Jahre) bzw. § 1409 ABGB, Steuerhaftung des Erwerbers nach § 14 BAO bleibt Thema – auf Abschnitt 3 verweisen.\nFür den Zeitplan: Aufbewahrung bis 31.12. des 7. Folgejahres (Datum berechnen), Einbringungsunterlagen dauerhaft.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Schritten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Freigabe-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Einbringungsstichtag (bei rückwirkendem Stichtag zusätzlich den Entscheidungstag angeben, damit sichtbar ist, wie viel der 9-Monatsfrist schon verbraucht ist). Sind Daten bekannt, rechne mit run_js echte Kalenderdaten aus (Fristen, die auf Wochenende oder Feiertag fallen, enden am nächsten Werktag); sonst relative Angaben ('Tag 0', 'bis Monat 9', 'Woche 2–4').\nMindestens diese Einträge (soweit zutreffend): ID Austria (Vorbereitung, falls noch nicht aktiv); Termin Steuerberater/Notar 1–3 Wochen (Schätzung); Einbringungsbilanz und Bewertung 2–8 Wochen (Schätzung); Unterzeichnung Gesellschaftsvertrag/Kapitalerhöhung und Einbringungsvertrag beim Notar; Firmenbuchanmeldung spätestens 9 Monate nach dem Einbringungsstichtag (§ 13 UmgrStG; z. B. Stichtag 31.12.2026 → Einlangen bei Gericht bis 30.09.2027) bzw. Meldung beim Finanzamt nach § 43 UmgrStG, soweit keine Firmenbuchanmeldung nötig; Firmenbucheintragung GmbH 1–4 Wochen (Schätzung); Steuernummer/UID GmbH 2–4 Wochen (Schätzung); WiEReG-Meldung binnen 4 Wochen ab Eintragung; Gewerbe der GmbH: bei Übergang nach § 11 GewO darf die GmbH ab Eintragung ausüben, Anzeige des Rechtsübergangs mit Nachweisen und gewerberechtlichem GF spätestens 6 Monate nach Eintragung (sonst Erlöschen) + GISA-Kontrolle; sonst eigene Gewerbeanmeldung; ÖGK-Beitragskontonummer wenige Tage, Anmeldung der Mitarbeiter/des GF vor Arbeitsantritt; SVS-Änderungsmeldung binnen 1 Monat (§ 18 GSVG); Zurücklegung Gewerbe Einzelunternehmer nur bei eigener Neuanmeldung der GmbH (ab GmbH-Gewerbe); Löschung e.U. 1–3 Wochen (Schätzung); Finanzamt-Anzeige binnen 1 Monat (§ 120 BAO); Registrierkasse außer Betrieb binnen 1 Woche; letzte UVA am 15. des zweitfolgenden Monats; ESt-/USt-Erklärung des letzten Jahres bis 30.4./30.6. des Folgejahres; Herabsetzung ESt-Vorauszahlungen bis 30.9.; SVS-Nachbemessung (Schätzung 1–3 Jahre); Aufbewahrung 7 Jahre.\nOrdne jeden Eintrag einer Kategorie zu: (a) Vorbereitung; (b) Aktion der Person mit Datum; (c) Wartezeit mit Spanne und Quelle bzw. 'Schätzung'; (d) gesetzliche Frist; (e) Freigabe ('GmbH darf ab … im eigenen Namen tätig sein und fakturieren', 'Rechnungen mit UID der GmbH ab …', 'altes Gewerbe darf ab … enden').\nKritischer Pfad: Bilanz/Bewertung → Notartermin → Firmenbuchanmeldung innerhalb der 9-Monatsfrist → Eintragung (GmbH darf bei § 11 GewO ab hier das Gewerbe ausüben) → Anzeige § 11 GewO binnen 6 Monaten bzw. bei Neuanmeldung: Gewerbe der GmbH → Zurücklegung des alten Gewerbes. Wird die 9-Monatsfrist verfehlt, ist die Einbringung zum gewählten Stichtag nicht nach Art. III UmgrStG möglich (neuen Stichtag wählen – Steuerberater). Parallel laufen nach der Eintragung: Steuernummer/UID GmbH, WiEReG, ÖGK, SVS-Meldung, Finanzamt-Anzeige, Löschung e.U., Registrierkasse, Vertragsumstellungen. Nicht kritisch: SVS-Nachbemessung, ESt-Bescheide, WKO-Grundumlage.\nMarkiere jeden Eintrag mit Status: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'wiederkehrend' oder 'nur falls zutreffend'. Lege für jede Wartezeit fest, was sie auslöst (z. B. 'FN erhalten → Gewerbe der GmbH, Löschung e.U., Rechnungen umstellen'; 'UID GmbH erhalten → B2B-Rechnungen') und ab wann nachgefragt werden soll (Faustregel: wenn die obere Spanne überschritten ist).",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (0–4) zusammengeführt. Behaupte NICHT 'Die Einbringung ist vollständig abgeschlossen', solange Eintragungen, Bescheide oder Nummern ausständig sind (typisch: Firmenbucheintragung, Steuernummer/UID der GmbH, GISA-Eintragungen, Löschung e.U., SVS-Bestätigung, ESt-Bescheid und SVS-Nachbemessung des letzten Jahres). Formuliere z. B.: 'Der Betrieb wird mit Stichtag [Datum] in die [Firma] GmbH eingebracht. Erledigt ist …; noch offen sind …'.\nAufbau: 1) Kurzfazit: Rechtsform (GmbH/FlexCo), Variante (Neugründung oder bestehende Gesellschaft), Einbringungsstichtag und Ende der 9-Monatsfrist, Firmenbuchstatus, Gewerbeweg (§ 11 GewO oder Neuanmeldung), SV-Status der Person (GSVG als GF oder ASVG), Mitarbeiter ja/nein, e.U. ja/nein; ab wann die GmbH fakturiert. 2) ZEITPLAN als Tabelle (aus dem vorigen Schritt), Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. 'Schätzung', Status. Danach zwei, drei Sätze zu Parallelität, kritischem Pfad (9-Monatsfrist!) und Vorgehen bei Verzögerung. 3) Personalisierte Checkliste je Stelle (Steuerberater, Notar, Firmenbuchgericht, FinanzOnline, usp.gv.at/GISA, ÖGK/ELDA, SVS, WKO, Bank, Vertragspartner) mit Unterlagen, Kosten (falls bekannt) und Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen. 4) Altes Einzelunternehmen: Status Gewerbe (Übergang § 11 GewO inkl. Anzeige-Frist und GISA-Kontrolle bzw. Zurücklegung), Löschung e.U., Finanzamt-Anzeige, UID, Registrierkasse, letzte UVA und Erklärungen, SVS, WKO. 5) Noch offen: alle erwarteten Eintragungen und Bescheide mit erwartetem Eingang und nächstem Schritt. 6) Laufende Termine danach (GmbH: UVA, KöSt-Vorauszahlungen inkl. Mindest-KöSt, Jahresabschluss und Offenlegung binnen 9 Monaten nach Bilanzstichtag, Lohnabgaben; Person: ESt-Erklärung, SVS). 7) Nachwirkungen: Anschaffungskosten der Anteile (§ 20 UmgrStG), Missbrauchsvorbehalt, Verlustvorträge, Aufbewahrung 7 Jahre bzw. 22 Jahre für Grundstücke, Einbringungsunterlagen dauerhaft. 8) Getroffene Annahmen. 9) Offene Punkte und Unsicherheiten (nicht verifizierte Beträge wie Gerichtsgebühren und Grundumlage, geschätzte Wartezeiten, 2027-Werte), mit Empfehlung, was Steuerberater bzw. Notar bestätigen müssen. 10) Quellen-Links (offizielle Seiten: usp.gv.at, oesterreich.gv.at, bmf.gv.at, findok.bmf.gv.at, ris.bka.gv.at, justiz.gv.at, svs.at, wko.at, gesundheitskasse.at). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt und eine Einbringung immer mit Steuerberater und Notar umgesetzt werden sollte.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

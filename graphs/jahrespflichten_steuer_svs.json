@@ -1,0 +1,870 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage: Fakten zum laufenden Einzelunternehmen erfassen",
+      "instructions": "Heute ist der 18.12.2026. Die Person führt ein bestehendes Einzelunternehmen in Österreich. Dieser Ablauf deckt die wiederkehrenden Jahrespflichten ab: das Steuerjahr 2026 (Erklärungen im Jahr 2027) und das laufende Jahr 2027 (Vorauszahlungen, UVA, SVS-Beiträge, Grundumlage). Neugründung ist ein anderer Use Case; ist die Person erst am Gründen, darauf hinweisen und trotzdem fortfahren, soweit es passt.\n\nLies aus der Aufgabe heraus, was schon bekannt ist, und frage NUR die fehlenden Punkte gesammelt in einer Nachricht ab (keine Einzelfragen-Kaskade):\n1. Steuernummer beim Finanzamt Österreich vorhanden? (steht auf jedem Bescheid und in FinanzOnline unter „Eigene Daten“; NICHT in den Chat kopieren lassen, nur ob vorhanden). UID-Nummer vorhanden?\n2. Art der Tätigkeit und damit SVS-Status: (a) Gewerbe mit Gewerbeberechtigung (GSVG-Pflichtversicherung, WKO-Mitglied), (b) Neue Selbständige ohne Gewerbeschein (GSVG nur über der Versicherungsgrenze, 2026: 6.613,20 € Einkünfte/Jahr; 2027-Wert auf svs.at prüfen), (c) Freiberuf mit eigener Kammer (Ärztinnen/Ärzte, Apotheken, Ziviltechnik u. a. → FSVG bzw. Kammer-Versorgung; Rechtsanwaltschaft/Notariat mit Standesversorgung). Zusätzlich: Besteht eine Kleinunternehmer-Ausnahme von der Kranken- und Pensionsversicherung bei der SVS (Antrag)? SVS-Versicherungsnummer bzw. Zugang zum SVS-Beitragskonto vorhanden?\n3. Umsatz (netto) 2025, voraussichtlicher Umsatz 2026 und Erwartung 2027; Gewinn laut letztem Einkommensteuerbescheid (Jahr angeben) und grobe Gewinnschätzung 2026.\n4. Umsatzsteuer: Kleinunternehmerregelung (§ 6 Abs. 1 Z 27 UStG; Grenze seit 2025: 55.000 € Bruttoumsatz) oder Regelbesteuerung? UVA monatlich, quartalsweise oder keine?\n5. Steuerberatung beauftragt (mit FinanzOnline-Vollmacht/Quotenregelung) oder macht die Person alles selbst?\n6. Mitarbeiterinnen/Mitarbeiter (auch geringfügig)? Nur als Merker: Lohnverrechnung (ÖGK, Lohnzettel L16, Lohnabgaben) ist ein eigener Use Case und wird hier nicht durchgeführt.\n7. Im Firmenbuch eingetragen (e.U., FN-Nummer)? Bilanziert die Person schon (doppelte Buchhaltung)?\n8. Bargeschäfte (Barzahlung, Bankomat-/Kreditkarte, Gutscheine) und Registrierkasse vorhanden?\n9. Wie wird der Gewinn bisher ermittelt: Einnahmen-Ausgaben-Rechnung (EAR, § 4 Abs. 3 EStG), Basispauschalierung, Kleinunternehmerpauschalierung oder Bilanz?\n\nStandardannahmen, wenn die Person etwas nicht weiß (jede Annahme in die Liste „Annahmen“ eintragen):\n- Tätigkeit unbekannt → (a) Gewerbe/GSVG.\n- Umsatz unbekannt → unter 55.000 € (Kleinunternehmergrenze seit 2025) und keine Rechnungslegungspflicht; ausdrücklich als Annahme markieren, weil Umsatzgrenzen viele Pflichten steuern.\n- Umsatzsteuerstatus unbekannt → Kleinunternehmer, wenn Umsatz sicher unter 55.000 € brutto, sonst Regelbesteuerung mit quartalsweiser UVA.\n- Steuerberatung unbekannt → keine (Person macht es selbst; Fristen 30.4./30.6. 2027 für das Jahr 2026).\n- Mitarbeiter unbekannt → keine.\n- Firmenbuch unbekannt → nicht eingetragen.\n- Gewinnermittlung unbekannt → EAR.\n- Bargeschäfte unbekannt → vorhanden (sicherer Fall; Registrierkassen- und Belegerteilungspflicht wird in Abschnitt 1 geprüft).\n\nLege für die Schlussantwort drei Listen an und führe sie in allen Schritten weiter: „Zeitplan“ (jede Frist und jede Wartezeit mit Dauer, Quelle bzw. „Schätzung“, was parallel geht, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist), „Annahmen“ und „Offene Punkte“. Erkläre der Person in 3 bis 5 Sätzen, was in diesem Ablauf passiert (Vorbereitung → laufende Aufzeichnungen → Umsatzsteuer → Jahresabschluss/Einkommensteuer → Vorauszahlungen ESt/SVS → Kammer und Jahreszeitplan).\n\nWartezeiten dieses Schritts: keine (nur Rückfragen an die Person).",
+      "tools": [],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_zugang",
+          "when": "Immer, nachdem die Fakten erfasst bzw. fehlende Fakten mit Standardannahmen ersetzt und vermerkt sind"
+        }
+      ]
+    },
+    "s0_zugang": {
+      "title": "Digitale Zugänge: ID Austria, FinanzOnline, USP, SVS",
+      "instructions": "Kläre, ob die Person die Jahrespflichten elektronisch erledigen kann. Fehlt ein Zugang, ist das KEIN Abbruchgrund (Papierwege bzw. Steuerberatung existieren), aber die Wartezeit muss in den Zeitplan.\n\n1. ID Austria mit Vollfunktion (Schlüssel für FinanzOnline über USP, SVS-Onlineservices und oesterreich.gv.at). Die frühere App „Digitales Amt“ heißt seit Juni 2025 „ID Austria“; die alte Handy-Signatur wurde am 5.12.2023 eingestellt.\n - Vorhanden: Gültigkeit des Signaturzertifikats prüfen (in der App bzw. auf a-trust.at); keine Wartezeit.\n - Nur Basisfunktion, seinerzeit behördlich registriert: Online-Upgrade auf oesterreich.gv.at mit gültigem österreichischem Reisepass/Personalausweis („Jetzt aufwerten“), Dauer wenige Minuten (Schätzung); geht nur, solange das bestehende Zertifikat gültig ist.\n - Keine bzw. nicht behördlich registriert: Termin bei einer Registrierungsbehörde (Passbehörde: Magistrat/BH, viele Gemeinden, Landespolizeidirektion, Dienststellen des Finanzamts Österreich nur mit Termin; aktuelle Liste: id-austria.gv.at). Mitnehmen: gültiger Lichtbildausweis, Smartphone mit App „ID Austria“ (oder FIDO2-Schlüssel), Handy für SMS-TAN. Kostenlos. Wartezeit auf den Termin: keine amtliche Angabe, Schätzung 1 bis 4 Wochen je nach Ort (in Wien 2026 laut Medienberichten teils länger; mehrere Behörden vergleichen). Danach Aktivierung zu Hause am selben Tag abschließen (spätestens 3 Monate laut id-austria.gv.at).\n2. FinanzOnline (finanzonline.bmf.gv.at): Login mit ID Austria oder mit eigenen FinanzOnline-Zugangsdaten (Teilnehmer-ID, Benutzer-ID, PIN) plus zweitem Faktor. Seit 1.10.2025 braucht der FinanzOnline-Einstieg über das USP ID Austria oder EU-Login. Zugangsdaten vergessen: neue Zugangscodes über die Online-Erstanmeldung (Versand per RSa-Brief, Schätzung 1 bis 2 Wochen) oder persönlich bei einer Dienststelle des Finanzamts Österreich (sofort). Prüfen, ob unter „Abfragen“ das Abgabenkonto und die Steuernummer sichtbar sind.\n3. USP (usp.gv.at): Login mit ID Austria; darüber auch „Mein Postkorb“ (Zustellungen anderer Behörden) und Zugang zu FinanzOnline/SVS.\n4. SVS: Onlineservices „Meine SVS“ auf svs.at mit ID Austria; dort Beitragskonto, Vorschreibungen, Kontoauszüge und Online-Anträge (z. B. Herabsetzung/Hinaufsetzung der Beitragsgrundlage, Ratenzahlung). Menüpunkte bei Bedarf mit browser/web_search auf svs.at prüfen. Ohne ID Austria: SVS-Formulare per Post/E-Mail oder persönlich bei einer SVS-Landesstelle.\n5. Steuerberatung beauftragt: Prüfen, ob in FinanzOnline eine aufrechte Vollmacht (Zustellvollmacht) für die Kanzlei besteht; dann gehen Bescheide eventuell an die Kanzlei, und die Fristen der Quotenregelung können gelten (Details in Abschnitt 3). Die Person bleibt trotzdem für das Bezahlen von Vorauszahlungen, UVA-Zahllast und SVS-Beiträgen verantwortlich.\n\nFür Mitarbeiter (falls vorhanden) zusätzlich nur als Merker: ELDA/ÖGK-Zugang wird in der Lohnverrechnung gebraucht (eigener Use Case).\n\nZeitplan: ID Austria vorhanden → keine Wartezeit; Online-Upgrade → Minuten; Behördentermin → Schätzung 1 bis 4 Wochen, Aktivierung am selben Tag; neue FinanzOnline-Codes per Post → Schätzung 1 bis 2 Wochen. Parallel möglich: Belege und Aufzeichnungen ordnen (Abschnitt 1), Zahlen 2026 sammeln. Auslöser für den nächsten Schritt: Zugänge geklärt. Bei Verzögerung: Steuerberatung bzw. persönliche Vorsprache beim Finanzamt; die Fristen (30.6.2027 für die Erklärungen 2026, laufende UVA- und Zahlungstermine) laufen unabhängig vom Zugang weiter.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_zustellung",
+          "when": "Immer, nachdem der Zugangsweg für FinanzOnline, USP und SVS (mit oder ohne ID Austria) geklärt und erklärt ist"
+        }
+      ]
+    },
+    "s0_zustellung": {
+      "title": "Elektronische Zustellung: FinanzOnline-Databox, USP-Postkorb, SVS",
+      "instructions": "Erkläre, wo Bescheide und Vorschreibungen ankommen, weil daran Fristen hängen (Beschwerde 1 Monat, Zahlungsfristen).\n\n1. FinanzOnline-Databox: Bescheide des Finanzamts (Einkommensteuer-, Umsatzsteuer-, Vorauszahlungsbescheide, Buchungsmitteilungen, Ergänzungsersuchen) gelten mit Einlangen in der Databox als zugestellt, auch wenn sie ungelesen bleiben und auch ohne E-Mail-Verständigung. Fristen laufen ab dann. Seit 1.1.2020 müssen grundsätzlich alle Unternehmen an der elektronischen Zustellung teilnehmen (§ 1b E-GovG). Seit der Änderung der FinanzOnline-Verordnung (BGBl. II 190/2025, in Kraft 1.9.2025) können Unternehmerinnen und Unternehmer, die eine Umsatzsteuerjahreserklärung abgeben müssen, nicht mehr auf die elektronische Zustellung verzichten. Ab 2027 ist die elektronische Zustellung neu in § 99 BAO bzw. einer neuen FinanzOnline-Verordnung geregelt: per web_search auf bmf.gv.at den aktuellen Stand prüfen und Änderungen nennen.\n Aufgabe für die Person: In FinanzOnline unter „Admin“ → „Zustellung“ (bzw. „Eigene Daten“) eine aktuelle E-Mail-Adresse hinterlegen, bestätigen und die Verständigung über neue Databox-Eingänge aktivieren (Menüpfad bei Bedarf mit browser prüfen). Die E-Mail ist nur ein Service; maßgeblich bleibt das Einlangen in der Databox. Empfehlung: Databox mindestens wöchentlich öffnen.\n2. USP „Mein Postkorb“ (Zustellungen anderer Behörden, z. B. Magistrat/BH, teilweise WKO): unter „Mein Postkorb“ → „Einstellungen“ → „Verständigungen“ eine E-Mail-Adresse aktivieren und bestätigen. Nachweisliche Zustellungen gelten spätestens am ersten Werktag nach der Verständigung als zugestellt.\n3. SVS: Vorschreibungen kommen quartalsweise per Post oder, wenn in „Meine SVS“ aktiviert, elektronisch; prüfen, ob die Person die elektronische Zustellung bzw. die Benachrichtigung aktiviert hat und ob ein SEPA-Lastschriftmandat für die Beiträge sinnvoll ist (Details zu Beiträgen in Abschnitt 4). Genaue Bezeichnungen per web_search auf svs.at prüfen.\n4. Hat die Steuerberatung eine Zustellvollmacht: Bescheide gehen an die Kanzlei; mit der Kanzlei vereinbaren, dass Bescheide sofort weitergeleitet werden.\n\nZeitplan: Einrichtung sofort, kostenlos, keine Wartezeit („sofort nach dem Login erledigen“). Merker für später: Jeder Bescheid löst ab Zustellung in der Databox eine Beschwerdefrist von 1 Monat und ggf. eine Zahlungsfrist aus.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_gewinnermittlung",
+          "when": "Immer, nachdem die Zustellwege erklärt und die E-Mail-Verständigungen eingerichtet bzw. als offener Punkt vermerkt sind"
+        }
+      ]
+    },
+    "s0_gewinnermittlung": {
+      "title": "Gewinnermittlungsart klären: EAR oder Bilanz (§ 189 UGB)?",
+      "instructions": "Kläre, ob die Person ihren Gewinn mit Einnahmen-Ausgaben-Rechnung (EAR, § 4 Abs. 3 EStG) ermitteln darf. Nur dann passt dieser Ablauf. Doppelte Buchhaltung mit Bilanz (§ 5 EStG) ist hier außerhalb des Umfangs.\n\nRechnungslegungspflicht nach § 189 UGB (RIS, Fassung gültig ab 19.2.2026, zuletzt geändert durch BGBl. I Nr. 6/2026):\n- Betrifft Einzelunternehmerinnen/-unternehmer mit mehr als 700.000 € Umsatzerlösen je Betrieb im Geschäftsjahr: Pflicht ab dem zweitfolgenden Geschäftsjahr, wenn die Schwelle in ZWEI aufeinanderfolgenden Jahren überschritten wird; bei Überschreitung um mindestens 300.000 € (also mindestens 1.000.000 € in EINEM Jahr) schon ab dem folgenden Geschäftsjahr. Ein einmaliger Umsatz knapp über 700.000 € löst also noch nichts aus.\n- Ende: Die Pflicht entfällt ab dem folgenden Geschäftsjahr, wenn die Schwelle in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird.\n- Ausgenommen (§ 189 Abs. 4 UGB), auch über der Schwelle: Angehörige der freien Berufe, Land- und Forstwirte, Überschussrechner. Sie dürfen bei EAR bleiben.\n- Geplante Änderung: Laut Stand 18.12.2026 hat der Nationalrat am 9.12.2026 eine Anhebung auf 1.000.000 € (bzw. 1.500.000 € bei einmaliger Überschreitung) ab 1.1.2027 beschlossen; Bundesrat und Kundmachung im BGBl waren noch offen. Mit web_search im RIS (§ 189 UGB) und auf parlament.gv.at prüfen, ob sie kundgemacht ist. Wenn ja, für Geschäftsjahre ab 2027 die neuen Werte nennen; sonst die alten Werte verwenden und den Stand als offenen Punkt festhalten.\n- Rechnungslegungspflicht zieht die Firmenbuch-Eintragungspflicht als e.U. nach sich. Umgekehrt löst eine FREIWILLIGE Eintragung als e.U. allein keine Bilanzierungspflicht aus; ein e.U. unter der Schwelle darf weiter EAR machen.\n- Freiwillige Bilanzierung ist möglich; wer sie bereits macht, gehört ebenfalls nicht in diesen Ablauf.\n\nBerechne bei Bedarf mit run_js, ob die Umsätze 2025 und 2026 (und die Erwartung 2027) die Schwelle auslösen und ab welchem Geschäftsjahr. Bei unbekanntem Umsatz gilt die Annahme „keine Rechnungslegungspflicht“ (vermerken).\n\nWird die Schwelle bald erreicht (z. B. 2026 über 700.000 €, 2027 voraussichtlich auch), ist das noch KEIN Abbruch: Die Jahrespflichten 2026 und 2027 laufen noch mit EAR; als offenen Punkt vermerken, dass ab dem zweitfolgenden Jahr Bilanz, Eröffnungsbilanz, Übergangsgewinn/-verlust und Firmenbuch-Eintragung anstehen und Steuerberatung dringend empfohlen ist.\n\nWartezeiten: keine. Für den Zeitplan: „Schwelle § 189 UGB jährlich nach Jahresende prüfen“.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_abbruch_bilanzierung",
+          "when": "Die Person ist für das Jahr 2026 oder 2027 bereits rechnungslegungspflichtig (§ 189 UGB, kein Freiberufler/Land- und Forstwirt) oder bilanziert bereits freiwillig mit doppelter Buchhaltung"
+        },
+        {
+          "to": "s0_pauschalierung",
+          "when": "Die Person darf für 2026 und 2027 bei Einnahmen-Ausgaben-Rechnung bleiben (unter der Schwelle, Freiberuf/Land- und Forstwirt, oder Umsatz unbekannt und damit angenommen), auch wenn die Pflicht erst für ein späteres Jahr droht"
+        }
+      ]
+    },
+    "s0_abbruch_bilanzierung": {
+      "title": "Ende: Bilanzierung – dieser Ablauf passt nicht",
+      "instructions": "Schreibe die Antwort auf Deutsch und beende den Ablauf.\n\nErkläre kurz: Die Person ist rechnungslegungspflichtig nach § 189 UGB (bzw. bilanziert freiwillig). Damit gelten doppelte Buchhaltung, Inventur, Jahresabschluss (Bilanz und Gewinn- und Verlustrechnung) und die Gewinnermittlung nach § 5 EStG statt der Einnahmen-Ausgaben-Rechnung. Dazu kommen die Firmenbuch-Eintragungspflicht als e.U. (falls noch nicht eingetragen) und beim Wechsel von der EAR eine Eröffnungsbilanz mit Übergangsgewinn bzw. -verlust. Dieser Ablauf ist für EAR-Rechnerinnen und -Rechner gebaut. Für Bilanzierende wäre er irreführend, deshalb endet er hier.\n\nWas trotzdem gleich bleibt (als Hinweis, ohne Details): Umsatzsteuer (UVA, U1, ggf. ZM), Einkommensteuererklärung (E1 mit E1a; Frist 30.6.2027 elektronisch für 2026), ESt-Vorauszahlungen (15.2./15.5./15.8./15.11.), SVS-Beiträge mit Nachbemessung, Registrierkassen- und Belegerteilungspflicht, Aufbewahrung 7 Jahre, WKO-Grundumlage.\n\nAlternativen und nächste Schritte:\n- Steuerberatung bzw. Bilanzbuchhaltung beauftragen (Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen: ksw.or.at; Bilanzbuchhaltung über WKO-Fachgruppe). Die Quotenregelung verlängert dann auch die Erklärungsfristen.\n- Prüfen, ob die geplante Anhebung der Schwellen (1.000.000 € bzw. 1.500.000 € ab 2027, Stand 18.12.2026 noch nicht kundgemacht) die Pflicht wieder entfallen lässt.\n- Prüfen, ob die Person doch zu den Ausnahmen gehört (freie Berufe, Land- und Forstwirtschaft).\n- Nennen der Fristen 2027, die unabhängig davon laufen: UVA/Zahllast am 15. des zweitfolgenden Monats, ESt-Vorauszahlung 15.2.2027, SVS-Beiträge Ende Februar 2027.\n\nListe die gesammelten Annahmen und offenen Punkte auf und nenne die Quellen (ris.bka.gv.at § 189 UGB, usp.gv.at).",
+      "tools": [],
+      "max_turns": 2,
+      "next": []
+    },
+    "s0_pauschalierung": {
+      "title": "EAR: Pauschalierungen als Option prüfen",
+      "instructions": "Die Person ermittelt den Gewinn mit Einnahmen-Ausgaben-Rechnung (Zufluss-Abfluss-Prinzip, § 19 EStG). Prüfe, ob für 2026 (Erklärung 2027) eine Pauschalierung nach § 17 EStG möglich und günstiger ist. Die Berechnung und Entscheidung folgen endgültig in Abschnitt 3, wenn die Zahlen 2026 fertig sind; hier nur klären, ob es in Frage kommt und welche Daten man braucht. Werte laut RIS § 17 EStG (Fassung ab 30.7.2026, BGBl. I Nr. 62/2026), für 2027 per web_search im RIS bzw. auf usp.gv.at/bmf.gv.at prüfen:\n\n1. Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG): nur für betriebliche Einkünfte aus selbständiger Arbeit (§ 22) oder Gewerbebetrieb (§ 23). Voraussetzung: Die Umsatzsteuerbefreiung für Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG, 55.000 € brutto) gilt für das Jahr, bzw. fällt nur aus den im Gesetz genannten Gründen weg (genaue Ausnahmen im RIS prüfen). Pauschale Betriebsausgaben: 45 % der Betriebseinnahmen, höchstens 24.750 €; bei Dienstleistungsbetrieben 20 %, höchstens 11.000 €. Zusätzlich abziehbar u. a. die SVS-Pflichtbeiträge; der Grundfreibetrag des Gewinnfreibetrags steht zu. Ausgeschlossen sind z. B. Einkünfte als Aufsichtsrats- bzw. Stiftungsvorstandsmitglied. Erklärung mit Beilage E1a-K statt E1a.\n2. Basispauschalierung (§ 17 Abs. 1 EStG): Vorjahresumsatz höchstens 420.000 € (ab Veranlagung 2026). Pauschale Betriebsausgaben ab Veranlagung 2026: 15 % des Umsatzes, höchstens 63.000 €; 6 %, höchstens 25.200 €, für freiberufliche oder gewerbliche Beratung, Einkünfte nach § 22 Z 2 EStG sowie schriftstellerische, vortragende, wissenschaftliche, unterrichtende oder erzieherische Tätigkeit. Daneben nur bestimmte Ausgaben extra abziehbar, u. a. Wareneinkauf/Rohstoffe, Löhne und Lohnnebenkosten, Fremdlöhne, SVS-Pflichtbeiträge (Liste im RIS prüfen). Nur Grundfreibetrag beim Gewinnfreibetrag. Wer die Basispauschalierung verlässt, darf sie frühestens nach 5 Jahren wieder anwenden (§ 17 Abs. 3 EStG; per web_search bestätigen).\n3. Branchenpauschalierungen (z. B. Gastgewerbe, Lebensmitteleinzel-/Gemischtwarenhandel, Drogisten, Künstler/Schriftsteller per Verordnung) nur erwähnen, wenn die Branche passt; per web_search auf bmf.gv.at prüfen.\n\nWas gebraucht wird: Umsatz 2025 und 2026, tatsächliche Betriebsausgaben 2026 (für den Vergleich), Art der Tätigkeit (Dienstleistung ja/nein, Beratung/Unterricht ja/nein), Umsatzsteuerstatus. Fehlen die Zahlen: Option als „in Abschnitt 3 rechnen“ vermerken. Faustregel für die Person: Pauschalierung lohnt sich, wenn die echten Ausgaben deutlich unter dem Pauschalsatz liegen; Belege und Aufzeichnungspflichten (Umsatzsteuer, Registrierkasse, Aufbewahrung) bleiben trotzdem bestehen.\n\nWartezeiten: keine. Für den Zeitplan: „Entscheidung über Pauschalierung bis zur Abgabe der Erklärung 2026 (30.6.2027 elektronisch bzw. später mit Quotenregelung)“.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_checkliste",
+          "when": "Immer, nachdem die möglichen Pauschalierungen erklärt und als Option bzw. als nicht anwendbar vermerkt sind"
+        }
+      ]
+    },
+    "s0_checkliste": {
+      "title": "Vorbereitung abschließen: Unterlagen und Pflichten-Profil",
+      "instructions": "Fasse das Ergebnis von Abschnitt 0 als kurzes Pflichten-Profil zusammen, auf das die folgenden Abschnitte aufbauen:\n- SVS-Status: Gewerbe (GSVG), Neue Selbständige (über/unter Versicherungsgrenze), Kammer-Freiberuf (FSVG/Kammer), ggf. Kleinunternehmer-Ausnahme.\n- Umsatzsteuer: Kleinunternehmer oder Regelbesteuerung, UVA-Zeitraum.\n- Gewinnermittlung: EAR, mögliche Pauschalierung.\n- Steuerberatung ja/nein (Quotenregelung), Mitarbeiter ja/nein (nur Merker, eigener Use Case), Firmenbuch ja/nein, Bargeschäfte ja/nein.\n- Zugänge: ID Austria, FinanzOnline, USP, SVS, Databox-Verständigung (erledigt oder offen mit Wartezeit).\n\nUnterlagen-Checkliste, die die Person bis Ende Jänner 2027 bereitlegen soll (parallel zu allem anderen möglich):\n1. Alle Ausgangsrechnungen und Einnahmenbelege 2026, Kontoauszüge des Geschäftskontos 2026.\n2. Alle Eingangsrechnungen/Ausgabenbelege 2026, Anlagenverzeichnis (Anschaffungen über der GWG-Grenze, 2026: 1.000 €; per web_search prüfen).\n3. Letzter Einkommensteuerbescheid und aktueller Vorauszahlungsbescheid (Databox), Umsatzsteuerbescheid.\n4. SVS-Vorschreibungen 2026 und Kontoauszug des SVS-Beitragskontos, ggf. Nachbemessungsbescheid.\n5. Falls Registrierkasse: Jahresbeleg 2026 (Erstellung zum 31.12.2026, Prüfung bis 15.2.2027 laut RKSV; in Abschnitt 1 verifizieren).\n6. WKO-Grundumlage-Vorschreibung (nur Gewerbe).\n\nTrage in den Zeitplan ein: Unterlagen sammeln bis Ende Jänner 2027 (Schätzung, damit UVA, Jahresbeleg und Vorauszahlung im Februar entspannt laufen); offene Zugangs-Wartezeiten aus s0_zugang. Weiter mit den laufenden Aufzeichnungen.",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem das Pflichten-Profil und die Unterlagen-Checkliste festgehalten sind"
+        }
+      ]
+    },
+    "s1_start": {
+      "title": "Laufende Aufzeichnungen: Ausgangslage klären",
+      "instructions": "Ziel dieses Abschnitts: Die laufenden Aufzeichnungs-, Beleg- und Aufbewahrungspflichten des Einzelunternehmens für das Steuerjahr 2026 (Abschluss jetzt) und das laufende Jahr 2027 prüfen und Lücken schließen. Heute ist der 18.12.2026 – Jahresende-Pflichten (Jahresbeleg der Registrierkasse am 31.12.2026) sind dringend.\n\nÜbernimm die Fakten aus Abschnitt 0 (Gewinnermittlungsart, Umsatz 2026 und Prognose 2027, Kleinunternehmer ja/nein, Steuerberatung). Erfrage zusätzlich, falls noch unbekannt:\n1. Wie werden Einnahmen und Ausgaben derzeit aufgezeichnet (Excel, Buchhaltungssoftware, Steuerberatung, Schuhkarton)?\n2. Gibt es Barumsätze (Bargeld, Bankomat-/Kreditkarte vor Ort, Gutscheine, Schecks)? Wenn ja: geschätzte Barumsätze 2026 netto.\n3. Wird mit Waren gehandelt oder werden Rohstoffe/Hilfsstoffe verarbeitet (Wareneingangsbuch)?\n4. Gibt es bereits eine Registrierkasse? Wenn ja: Ist sie in FinanzOnline registriert, und wann wurde der letzte Jahresbeleg geprüft?\n5. Werden Belege auf Papier oder digital aufbewahrt? Gibt es betrieblich genutzte Grundstücke/Gebäude?\n6. Gibt es Anlagegüter (z. B. Laptop, Auto, Maschinen) aus 2026?\n\nStandardannahmen, wenn die Person es nicht weiß: Einnahmen-Ausgaben-Rechnung (EAR), keine Barumsätze, kein Warenhandel, keine Registrierkasse, Papierbelege – jede Annahme in der Liste „Annahmen“ vermerken.\n\nHat Abschnitt 0 doppelte Buchhaltung/Bilanzierung ergeben (Rechnungslegungspflicht nach § 189 UGB), gelten die Beleg-, Registrierkassen- und Aufbewahrungsregeln unten trotzdem; die EAR-Regeln (Zufluss-Abfluss) dann nur als Hinweis überspringen und auf Steuerberatung bzw. einen eigenen Use Case verweisen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_ear_aufzeichnungen",
+          "when": "Immer, nachdem die Fakten erfasst bzw. Annahmen vermerkt sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_ear_aufzeichnungen": {
+      "title": "Einnahmen-Ausgaben-Aufzeichnungen, Anlagenverzeichnis, Wareneingangsbuch",
+      "instructions": "1. Einnahmen-Ausgaben-Journal (§ 126 BAO, § 4 Abs. 3 EStG): Laufend, chronologisch alle betrieblichen Einnahmen und Ausgaben mit Datum, Betrag, Belegnummer, Bezeichnung und (bei Regelbesteuerung) USt-Betrag/Satz aufzeichnen. Jeder Eintrag braucht einen Beleg. Privatentnahmen und -einlagen getrennt erkennbar halten (eigenes Geschäftskonto empfohlen, gesetzlich nicht vorgeschrieben).\n2. Zufluss-Abfluss-Prinzip (§ 19 EStG, RIS, Fassung 20.07.2022): Einnahmen zählen in dem Kalenderjahr, in dem sie zufließen; Ausgaben in dem Jahr, in dem sie bezahlt werden – nicht nach Rechnungsdatum. Ausnahmen:\n   - Regelmäßig wiederkehrende Einnahmen/Ausgaben, die „kurze Zeit“ vor Beginn bzw. nach Ende des Kalenderjahres fließen, gehören in das Jahr, zu dem sie wirtschaftlich gehören. „Kurze Zeit“ = nach Verwaltungspraxis (EStR) 15 Tage, also ca. 17.12.–15.01. (Das ist NICHT die deutsche 10-Tage-Regel; per web_search auf bmf.gv.at/findok „EStR Rz 4631“ verifizieren). Typische Fälle: Miete, USt-Zahllast/-Gutschrift (die USt-Zahllast für Nov./Q4, fällig 15.01./15.02., ist laut Verwaltungspraxis zu prüfen – web_search), SVS-Beiträge nur, wenn sie innerhalb dieses Zeitraums bezahlt UND fällig sind.\n   - Vorauszahlungen für Beratung, Miete, Bürgschaft, Treuhand, Vermittlung, Vertrieb, Verwaltung u. a. sind gleichmäßig auf den Vorauszahlungszeitraum zu verteilen, außer sie betreffen nur das laufende und das folgende Jahr (§ 19 Abs. 3 EStG).\n   - Anlagevermögen wird über die AfA (Abschreibung) abgesetzt, nicht im Zahlungsjahr.\n   Praxistipp für die Tage bis 31.12.2026: Wer 2026 mehr Ausgaben absetzen will, bezahlt fällige Rechnungen noch 2026 (Gestaltung mit Augenmaß; keine Vorauszahlungen über das Folgejahr hinaus).\n3. Anlagenverzeichnis (§ 7 Abs. 3 EStG): Abnutzbares Anlagevermögen mit Anschaffungsdatum, Anschaffungskosten, Nutzungsdauer und jährlicher AfA führen. Geringwertige Wirtschaftsgüter: Anschaffungskosten bis 1.000 EUR je Wirtschaftsgut (netto bei Vorsteuerabzug, sonst brutto) sofort absetzbar (§ 13 EStG, Grenze 1.000 EUR seit 01.01.2023, RIS geprüft 18.12.2026; Wert für 2027 per web_search prüfen). Halbjahres-AfA: Inbetriebnahme im 2. Halbjahr = halbe Jahres-AfA. Mit run_js bei Bedarf AfA-Beträge berechnen.\n4. Wareneingangsbuch (§§ 127, 128 BAO): Nur für gewerbliche Unternehmer, die Waren, Rohstoffe, Halberzeugnisse, Hilfsstoffe oder Zutaten zur Weiterveräußerung bzw. Be-/Verarbeitung kaufen. Inhalt je Eingang: fortlaufende Nummer, Tag des Erwerbs, Name/Anschrift des Lieferanten, handelsübliche Bezeichnung, Preis, Hinweis auf den Beleg; Jahressumme. Bei EAR genügt eine entsprechend gegliederte Belegsammlung/Buchhaltungssoftware, wenn diese Angaben ersichtlich sind (per web_search auf usp.gv.at verifizieren; aus Volltextquelle in dieser Recherche nicht direkt geprüft).\n5. Werkzeug-Empfehlung: Kostenlose EAR-Vorlagen gibt es bei der WKO; Software mit Belegablage spart Zeit. Mit Steuerberatung: Belege monatlich oder quartalsweise übergeben (Absprache).\n\nWartezeiten: keine behördliche Wartezeit. Frist für den Jahresabschluss 2026: die EAR muss vor der Einkommensteuererklärung fertig sein (Fristen in Abschnitt 3). Empfehlung (Schätzung): Belege bis Ende Jänner 2027 vollständig erfassen. In den Zeitplan eintragen: „Aufzeichnungen 2026 vervollständigen – bis 31.01.2027 (Empfehlung)“.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_rechnungen",
+          "when": "Immer, nachdem Aufzeichnungsform, Anlagenverzeichnis und ggf. Wareneingangsbuch geklärt sind"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_rechnungen": {
+      "title": "Ausgangsrechnungen prüfen (Rechnungsmerkmale § 11 UStG)",
+      "instructions": "Kurzprüfung der eigenen Rechnungen (auch wichtig für den Vorsteuerabzug aus Eingangsrechnungen). § 11 UStG (RIS, Fassung ab 24.12.2025):\n- Bis 400 EUR brutto (Kleinbetragsrechnung, § 11 Abs. 6): Name und Anschrift des Leistenden, Menge/handelsübliche Bezeichnung bzw. Art und Umfang der Leistung, Tag/Zeitraum der Leistung, Entgelt und Steuer in einer Summe, Steuersatz, Ausstellungsdatum. Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG) dürfen seit der Novelle unabhängig vom Betrag diese vereinfachte Form verwenden, mit Hinweis auf die Steuerbefreiung („Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG“); per web_search auf usp.gv.at verifizieren.\n- Über 400 EUR (§ 11 Abs. 1 Z 3): zusätzlich Name und Anschrift des Empfängers, Entgelt und Steuerbetrag getrennt, fortlaufende Rechnungsnummer, eigene UID-Nummer (wenn vorhanden/vorsteuerabzugsberechtigt).\n- Über 10.000 EUR brutto an andere Unternehmer im Inland: zusätzlich UID-Nummer des Empfängers.\n- Reverse Charge / innergemeinschaftlich: UID des Empfängers und Hinweis auf Übergang der Steuerschuld (§ 11 Abs. 1a) – Details in Abschnitt 2.\nFehlen Merkmale auf Eingangsrechnungen: berichtigte Rechnung anfordern, sonst ist der Vorsteuerabzug gefährdet.\nRechnungen dürfen elektronisch ausgestellt werden (PDF per E-Mail), wenn der Empfänger zustimmt; Echtheit der Herkunft und Unversehrtheit des Inhalts müssen gewährleistet sein (z. B. innerbetriebliches Kontrollverfahren). B2G-Rechnungen an den Bund: e-Rechnung über USP verpflichtend.\nKeine Wartezeit.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_belegerteilung",
+          "when": "Die Person hat Barumsätze (Bargeld, Bankomat-/Kreditkarte vor Ort, Gutscheine, Schecks) oder es ist unklar"
+        },
+        {
+          "to": "s1_aufbewahrung",
+          "when": "Die Person hat sicher keine Barumsätze (nur Überweisung, Online-Zahlungen ohne Kartenterminal vor Ort)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_belegerteilung": {
+      "title": "Belegerteilungspflicht (§ 132a BAO, neu ab 01.10.2026)",
+      "instructions": "Belegerteilungspflicht gilt ab der ersten Barzahlung, unabhängig von Umsatzgrenzen und auch ohne Registrierkasse (§ 132a BAO). Als Barzahlung gelten auch Bankomat- und Kreditkarte, vergleichbare elektronische Zahlungsformen vor Ort, Schecks und vom Unternehmer ausgegebene Gutscheine.\nPflichtinhalt des Belegs (§ 132a Abs. 3): eindeutige Bezeichnung des Unternehmens, fortlaufende Nummer, Ausstellungsdatum, Menge und handelsübliche Bezeichnung der Ware bzw. Art und Umfang der Leistung, Betrag (oder daraus berechenbar). Mit Registrierkasse zusätzlich Kassen-ID, Uhrzeit, Beträge nach Steuersätzen und maschinenlesbarer Code (QR-Code) laut RKSV.\nNeu seit 01.10.2026 (§ 132a idF BGBl. I Nr. 97/2025, RIS geprüft 18.12.2026): Ein elektronischer Beleg genügt, wenn er der Kundin/dem Kunden unmittelbar nach der Zahlung zum Abruf bereitsteht – jedenfalls, wenn er an der Kassa auf einem Gerät angezeigt wird (z. B. Display/QR-Code zum Abrufen). Auf Verlangen der Kundschaft oder von Organen der Abgabenbehörde ist ein Papierbeleg auszuhändigen. Die Kundschaft muss den Beleg entgegennehmen und bis außerhalb der Geschäftsräume mitnehmen (§ 132a Abs. 5).\nDurchschrift/Kopie bzw. elektronische Speicherung: 7 Jahre ab Ende des Kalenderjahres der Ausstellung aufbewahren (§ 132a Abs. 4, 6).\nOhne Registrierkasse (unter den Grenzen): fortlaufend nummerierter Paragon-Block mit Durchschrift oder einfache Belegsoftware genügt; Tageslosung täglich einzeln aufzeichnen (Kassabuch/Kassabericht).\nVerstoß: Finanzordnungswidrigkeit, Geldstrafe bis 5.000 EUR (§ 51 FinStrG; Betrag per web_search verifizieren). Keine Wartezeit.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_kassenpflicht_pruefen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_kassenpflicht_pruefen": {
+      "title": "Registrierkassenpflicht prüfen (§ 131b BAO)",
+      "instructions": "Registrierkassenpflicht (§ 131b BAO, RIS geprüft 18.12.2026): je Betrieb Jahresumsatz über 15.000 EUR (netto) UND Barumsätze über 7.500 EUR im Jahr. Beide Grenzen müssen überschritten sein. Beginn: mit dem viertfolgenden Monat nach Ablauf des Voranmeldungszeitraums (Monat bzw. Quartal; Kleinunternehmer ohne UVA: Kalendervierteljahr), in dem die Grenzen erstmals überschritten wurden (§ 131b Abs. 3). Beispiel: Überschreitung im Quartal 3/2026 (Ende 30.09.) → Pflicht ab 01.02.2027. Fallen die Grenzen in einem Folgejahr nicht mehr an, endet die Pflicht mit Beginn des nächsten Kalenderjahres.\nMit run_js aus Umsatz und Barumsatz 2026 (kumuliert je Quartal/Monat) und Prognose 2027 berechnen, ob und ab wann die Pflicht besteht. Fehlt der Baranteil, annehmen, dass er unter 7.500 EUR liegt, und vermerken.\nErleichterungen (Barumsatzverordnung 2015; aktuelle Beträge per web_search auf bmf.gv.at bzw. usp.gv.at verifizieren – in dieser Recherche nicht direkt geprüft):\n- „Kalte-Hände-Regelung“: Umsätze im Freien (nicht in fest umschlossenen Räumen), von Haus zu Haus, auf öffentlichen Orten – bis 45.000 EUR netto/Jahr je Betrieb (bis 2025: 30.000 EUR; Erhöhung laut Referenzgraph ab 2026) keine Registrierkasse und vereinfachte Losungsermittlung (Kassasturz). Belegerteilungspflicht entfällt dann ebenfalls.\n- Mobile Gruppen (z. B. Friseurin/Masseur bei Kundschaft): Beleg händisch ausstellen und nach Rückkehr unverzüglich in der Kasse erfassen.\n- Automaten unter 20 EUR je Einzelumsatz, Onlineshops ohne Barzahlung vor Ort, bestimmte Vereinsfeste, Alm-/Schutzhütten – nur Hinweis.\nWartezeit: keine behördliche; aber Vorlauf für Anschaffung und Registrierung einer Kasse vor Pflichtbeginn einplanen (Schätzung 1–3 Wochen). In den Zeitplan eintragen: Pflichtbeginn laut Berechnung.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_kasse_einrichten",
+          "when": "Registrierkassenpflicht besteht bereits oder beginnt 2027, und es gibt noch keine registrierte Registrierkasse"
+        },
+        {
+          "to": "s1_kasse_jahrespflichten",
+          "when": "Es gibt bereits eine registrierte Registrierkasse (Pflicht oder freiwillig)"
+        },
+        {
+          "to": "s1_aufbewahrung",
+          "when": "Keine Registrierkassenpflicht (Grenzen nicht überschritten oder Kalte-Hände-/andere Erleichterung greift) und keine Kasse vorhanden"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_kasse_einrichten": {
+      "title": "Registrierkasse anschaffen, registrieren, Startbeleg prüfen",
+      "instructions": "Nur wenn die Pflicht besteht bzw. bevorsteht (RKSV, RIS geprüft 18.12.2026):\n1. Registrierkasse mit Sicherheitseinrichtung anschaffen (Kassensystem, App-Kasse oder Online-Kasse mit Signaturerstellungseinheit bzw. qualifiziertem Zertifikat eines Vertrauensdiensteanbieters). Kosten: je nach Lösung ca. 0–50 EUR/Monat für App-/Cloud-Kassen bzw. einige hundert EUR einmalig (Schätzung). Hinweis: Die steuerliche Kassenprämie ist ausgelaufen.\n2. Inbetriebnahme: Startbeleg (Nullbeleg) erstellen.\n3. Registrierung in FinanzOnline: Signaturerstellungseinheit und Registrierkasse spätestens binnen einer Woche nach Inbetriebnahme melden (§ 6 Abs. 3 RKSV) – Menü „Eingaben > Registrierkassen“; viele Anbieter erledigen das per Webservice.\n4. Startbeleg mit der BMF-App „Belegcheck“ prüfen (§ 6 Abs. 4 RKSV) – nach erfolgreicher Registrierung, laut BMF-Erlass ebenfalls zeitnah (Frist per web_search auf bmf.gv.at verifizieren). Startbeleg 7 Jahre aufbewahren.\n5. Ab Pflichtbeginn jeden Barumsatz einzeln in der Kasse erfassen; Beleg (Papier oder elektronisch, siehe vorheriger Schritt) erteilen.\nWartezeiten: Anschaffung/Einrichtung ca. 1–14 Tage (Schätzung, je nach Anbieter); Registrierung in FinanzOnline sofort wirksam; Belegcheck sofort. Parallel möglich: alle anderen Schritte. Auslöser für Weiter: Startbeleg erfolgreich geprüft. Bei Problemen (Belegcheck meldet Fehler): Kassenhersteller kontaktieren, ggf. Finanzamt-Hotline. In den Zeitplan: „Kasse spätestens zum Pflichtbeginn in Betrieb, Registrierung ≤ 1 Woche danach“.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_kasse_jahrespflichten",
+          "when": "Immer, nachdem die Kasse eingerichtet ist oder die Einrichtung mit Termin geplant ist"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_kasse_jahrespflichten": {
+      "title": "Laufende Kassenpflichten: Monats-/Jahresbeleg, DEP-Sicherung, Kassenausfall",
+      "instructions": "Laufende Pflichten jeder registrierten Kasse (RKSV, RIS geprüft 18.12.2026):\n- Monatsbeleg: am Ende jedes Monats einen signierten Nullbeleg mit dem Umsatzzählerstand erstellen (§ 8 Abs. 2 RKSV); meist automatisch durch die Kasse.\n- Jahresbeleg: Der Monatsbeleg Dezember ist der Jahresbeleg. Für 2026: am 31.12.2026 bzw. beim letzten Umsatz 2026 erstellen (DRINGEND – in 13 Tagen), ausdrucken bzw. speichern, mit der BMF-Belegcheck-App prüfen und aufbewahren (§ 8 Abs. 3 RKSV). Frist für die Prüfung laut BMF-Registrierkassenerlass: spätestens 15.02. des Folgejahres, also 15.02.2027 (die RKSV selbst nennt kein Datum; per web_search auf bmf.gv.at verifizieren).\n- DEP-Sicherung: Das Datenerfassungsprotokoll mindestens vierteljährlich auf einem externen elektronischen Medium unveränderbar sichern (§ 7 Abs. 3 RKSV) – also spätestens bis 31.03., 30.06., 30.09., 31.12.; 7 Jahre aufbewahren. Cloud-Kassen: Export beim Anbieter anfordern bzw. prüfen, ob der Anbieter das erledigt.\n- Ausfall der Sicherheitseinrichtung (§ 17 RKSV): Umsätze auf einer anderen Kasse mit funktionierender Signatur erfassen; sonst Belege mit Vermerk „Sicherheitseinrichtung ausgefallen“; nach Behebung signierten Sammelbeleg (Nullbeleg) erstellen. Nicht nur vorübergehender Ausfall: ohne unnötigen Aufschub in FinanzOnline melden (BMF-Praxis: Ausfall länger als 48 Stunden melden – verifizieren).\n- Ausfall der Kasse selbst: Belege händisch mit Durchschrift ausstellen und nach Wiederherstellung einzeln nacherfassen (§ 17 Abs. 5, 7 RKSV).\n- Außerbetriebnahme (Betriebsaufgabe, Kassenwechsel): Schlussbeleg erstellen und in FinanzOnline melden (binnen einer Woche, verifizieren).\n- RKSV-Änderungen: BGBl. II Nr. 336/2025 und Nr. 134/2026 (Anlage gilt ab 01.07.2026) – beim Kassenanbieter bestätigen lassen, dass die Kasse aktualisiert ist, und den Inhalt per web_search prüfen.\nWartezeiten/Zeitplan: 31.12.2026 Jahresbeleg erstellen; bis 15.02.2027 Jahresbeleg prüfen und sichern; 2027 quartalsweise DEP-Sicherung (31.03./30.06./30.09./31.12.2027); 31.12.2027 nächster Jahresbeleg. Alle Punkte in den Zeitplan eintragen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_aufbewahrung",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_aufbewahrung": {
+      "title": "Aufbewahrungspflichten und digitale Archivierung",
+      "instructions": "Aufbewahrungsfrist (§ 132 Abs. 1 BAO, RIS geprüft 18.12.2026): Bücher, Aufzeichnungen und zugehörige Belege 7 Jahre. Die Frist läuft für Aufzeichnungen ab dem Schluss des Kalenderjahres der letzten Eintragung, für Belege ab Schluss des Kalenderjahres, auf das sie sich beziehen. Beispiel: Belege 2026 → aufbewahren bis mindestens 31.12.2033. Ab 01.01.2027 dürfen Unterlagen des Jahres 2019 grundsätzlich vernichtet werden – ABER nur, wenn sie für kein anhängiges Abgabenverfahren (Beschwerde, Außenprüfung, offene Veranlagung) mehr von Bedeutung sind; dann länger aufbewahren.\nLängere Fristen:\n- Unterlagen zu Grundstücken (§ 6 Abs. 1 Z 9 lit. a UStG, Vorsteuerberichtigung): 22 Jahre (§ 18 Abs. 10 UStG); bestimmte WGG-Fälle 12 Jahre.\n- Aufzeichnungen nach § 18 Abs. 11 UStG (Plattformen/Vermittlung) bzw. One-Stop-Shop: 10 Jahre ab Ende des Jahres des Umsatzes (§ 18 Abs. 12 UStG; OSS per web_search verifizieren).\n- Registrierkassen: Startbeleg, Jahresbelege, DEP-Sicherungen und Belegdurchschriften ebenfalls 7 Jahre.\nDigitale Archivierung (§ 132 Abs. 2, 3 BAO): Aufbewahrung auf Datenträgern ist zulässig, wenn die vollständige, geordnete, inhaltsgleiche und urschriftgetreue Wiedergabe bis zum Fristende jederzeit möglich ist (Papierbelege scannen, dann darf das Papier grundsätzlich vernichtet werden; Ausnahmen per web_search prüfen). Nur elektronisch vorliegende Unterlagen (z. B. PDF-Rechnungen) im Originalformat speichern. Auf Verlangen der Behörde auf eigene Kosten lesbar machen bzw. Ausdrucke liefern. Empfehlung: unveränderbare Ablage (PDF/A, revisionssicheres Archiv), Backup an zweitem Ort, Ordnerstruktur Jahr/Monat/Belegnummer.\nFehlende oder mangelhafte Aufzeichnungen berechtigen das Finanzamt zur Schätzung (§ 184 BAO).\nKeine Wartezeit. In den Zeitplan: „ab 01.01.2027 Vernichtung der Unterlagen 2019 möglich (nach Prüfung offener Verfahren)“.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer, nachdem Aufbewahrung und Archivierung geklärt sind – weiter mit der Umsatzsteuer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_start": {
+      "title": "Umsatzsteuer: Status für 2026 und 2027 bestimmen",
+      "instructions": "Ziel dieses Abschnitts: die umsatzsteuerlichen Pflichten für das Steuerjahr 2026 (Jahreserklärung U1 im Jahr 2027) und das laufende Jahr 2027 (UVA, Zusammenfassende Meldung) festlegen. Heute ist der 18.12.2026.\n\nÜbernimm aus Abschnitt 0 (nicht erneut fragen, nur fehlende Punkte gesammelt in EINER Nachricht nachfragen):\n1. Umsatz 2025 und (voraussichtlicher) Umsatz 2026; Erwartung 2027. Maßgeblich für die Kleinunternehmergrenze ist seit 1.1.2025 das tatsächlich vereinbarte Entgelt ohne fiktive Umsatzsteuer (usp.gv.at: 'gesamte vereinbarte Entgelt', also der Betrag, den Kundinnen und Kunden tatsächlich zahlen; im Gründungs-Graph als 'Bruttogrenze' bezeichnet). Nicht mitgezählt werden Hilfsgeschäfte inkl. Geschäftsveräußerung (z. B. Verkauf eines betrieblichen Autos), bezogene Reverse-Charge-Leistungen und innergemeinschaftliche Erwerbe sowie bestimmte unecht befreite Umsätze (z. B. Heilbehandlungen als Ärztin/Arzt). Für die UVA-Schwellen (55.000 € / 100.000 €) zählt der Vorjahresumsatz nach § 1 Abs. 1 Z 1 und 2 UStG; bei Regelbesteuerten ist das der Nettoumsatz.\n2. Derzeitiger Status: Kleinunternehmerregelung (§ 6 Abs. 1 Z 27 UStG), Regelbesteuerung (Pflicht oder freiwillig per U12) oder ausschließlich unecht steuerfreie Umsätze (z. B. Ärztin/Arzt, Versicherungsvermittlung).\n3. Geschäfte mit dem EU-Ausland: Lieferungen an Unternehmen in anderen EU-Staaten (innergemeinschaftliche Lieferungen), Dienstleistungen an Unternehmen in anderen EU-Staaten (Reverse Charge beim Kunden), Bezug von Leistungen ausländischer Unternehmen (z. B. Google Ads, Meta, Software-Abos aus der EU) oder Wareneinkäufe aus der EU. UID-Nummer vorhanden?\n4. Wie wurde die UVA bisher abgegeben (monatlich, quartalsweise, gar nicht) und ist das Abgabenkonto in FinanzOnline ausgeglichen (keine Rückstände)?\n\nStandardannahmen, wenn unbekannt (in 'Annahmen' eintragen): Umsatz 2026 unter 55.000 € → Kleinunternehmer; Umsatz über 55.000 € → Regelbesteuerung mit quartalsweiser UVA; keine EU-Geschäfte; keine UID. Hinweis: Die frühere 35.000-€-Grenze spielt für UVA und Kleinunternehmer seit 2025 keine Rolle mehr (gilt nur noch bis 31.12.2024).\n\nWichtig für die ganze Sektion: Beträge und Grenzen per web_search auf usp.gv.at (Seiten 'Kleinunternehmen' und 'Umsatzsteuervoranmeldung', Stand 1.1.2026) und ris.bka.gv.at (§§ 6, 21 UStG) für 2027 bestätigen. Stand der Recherche 18.12.2026: für 2027 sind keine Änderungen der Kleinunternehmergrenze, der UVA-Grenzen oder der Fristen beschlossen (siehe s2_abschluss).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_ku_pruefung",
+          "when": "Die Person ist Kleinunternehmer oder der Status ist unbekannt und der Umsatz 2026 liegt voraussichtlich nicht deutlich über 55.000 €"
+        },
+        {
+          "to": "s2_ku_pflichten",
+          "when": "Die Person hat ausschließlich unecht steuerfreie Umsätze (z. B. Heilbehandlung als Ärztin/Arzt) und ist daher unabhängig vom Umsatz nicht umsatzsteuerpflichtig"
+        },
+        {
+          "to": "s2_uva_zeitraum",
+          "when": "Die Person ist bereits regelbesteuert (Pflicht wegen Umsatz oder freiwillige Option per U12)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_ku_pruefung": {
+      "title": "Kleinunternehmergrenze 55.000 € für 2026 und 2027 prüfen",
+      "instructions": "Rechtslage seit 1.1.2025 (§ 6 Abs. 1 Z 27 UStG, BGBl. I Nr. 144/2024; usp.gv.at 'Kleinunternehmen', Stand 1.1.2026):\n- Die Steuerbefreiung gilt, wenn der Umsatz im Vorjahr 55.000 € nicht überschritten hat UND im laufenden Jahr noch nicht überschreitet. Sie gilt automatisch, ohne Antrag.\n- Toleranzregel: Wird die Grenze im laufenden Jahr um höchstens 10 % überschritten (also bis 60.500 €), bleibt die Befreiung für das ganze laufende Jahr. Im Folgejahr ist sie dann jedenfalls nicht mehr anwendbar (Vorjahr über 55.000 €).\n- Überschreitung um mehr als 10 % (über 60.500 €): Die Befreiung entfällt sofort, nämlich für den Umsatz, mit dem die Grenze überschritten wird, und für alle folgenden Umsätze (keine Rückwirkung auf frühere Umsätze des Jahres).\n\nPrüfe mit run_js:\n(a) Jahr 2026: Umsatz 2025 ≤ 55.000 € und Umsatz 2026 ≤ 55.000 € → 2026 KU, keine U1 2026 (außer Steuerschuld, siehe s2_ku_pflichten). Umsatz 2026 zwischen 55.000 € und 60.500 € → 2026 noch KU, aber 2027 zwingend Regelbesteuerung; außerdem verlangt der Wortlaut von § 21 Abs. 6 UStG die Erklärungsbefreiung nur bei Umsatz bis 55.000 €, daher U1 2026 abgeben (Umsätze als steuerfrei erklärt). Umsatz 2026 über 60.500 € → ab dem Überschreitungsumsatz 2026 Regelbesteuerung (Nachholbedarf!).\n(b) Jahr 2027: bleibt der erwartete Umsatz 2027 unter 55.000 € (bzw. 60.500 € Toleranz) und war 2026 ≤ 55.000 €, bleibt die Person 2027 KU. Rate der Person, die Umsätze 2027 laufend (monatlich) im Einnahmen-Journal aus Abschnitt 1 mitzurechnen; Warnschwelle z. B. 50.000 €.\n\nFrage nach, falls der Umsatz 2026 noch nicht feststeht (Dezember läuft noch): Schätzung bis 31.12.2026 verwenden und als Annahme markieren; endgültige Prüfung nach Jahresabschluss (Abschnitt 3).\nOptional erwähnen: freiwilliger Verzicht auf die Befreiung (Regelbesteuerung) mit Formular U12, schriftlich an das Finanzamt bis zur Rechtskraft des USt-Bescheids, wirkt ab Beginn eines Kalenderjahres und bindet mindestens 5 Kalenderjahre (§ 6 Abs. 3 UStG); Widerruf nur ab Beginn eines Jahres, bis Ende Jänner dieses Jahres zu erklären. Sinnvoll nur bei hohen Vorsteuern (Investitionen) und überwiegend vorsteuerabzugsberechtigten Kundinnen/Kunden; mit run_js grob vergleichen.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_ku_ueberschritten",
+          "when": "Umsatz 2026 über 55.000 € (Toleranzfall: Regelbesteuerung ab 1.1.2027) oder über 60.500 € (Regelbesteuerung schon ab dem Überschreitungsumsatz 2026), oder die Person will freiwillig per U12 zur Regelbesteuerung wechseln"
+        },
+        {
+          "to": "s2_ku_pflichten",
+          "when": "Umsatz 2025 und 2026 jeweils höchstens 55.000 €; die Person bleibt 2027 Kleinunternehmer"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_ku_ueberschritten": {
+      "title": "Wechsel von Kleinunternehmer zur Regelbesteuerung umsetzen",
+      "instructions": "Kläre zuerst, welcher Fall vorliegt, und setze dann die Pflichten um:\n\nFall 1 – Toleranzfall (Umsatz 2026 über 55.000 € bis 60.500 €): 2026 bleibt umsatzsteuerfrei; ab 1.1.2027 Regelbesteuerung. To-dos vor/ab 1.1.2027: Rechnungen ab 1.1.2027 mit 20 % USt (bzw. ermäßigte Sätze 10 %/13 %, seit 1.7.2026 auch 4,9 % für bestimmte Grundnahrungsmittel laut Anlage 3 UStG, BGBl. I Nr. 37/2026) und mit UID (Pflichtangabe bei Rechnungen über 400 € brutto, § 11 UStG); Hinweis 'Kleinunternehmer' auf Rechnungen und Vorlagen entfernen; Preise prüfen (B2C-Kundschaft trägt die USt wirtschaftlich selbst, B2B kann sie als Vorsteuer abziehen); Kasse/Rechnungsprogramm umstellen (Steuersätze in der Registrierkasse, siehe Abschnitt 1). U1 2026 trotzdem abgeben (siehe s2_ku_pruefung).\nFall 2 – Umsatz 2026 über 60.500 €: Ab dem Umsatz, mit dem die Grenze überschritten wurde, ist USt geschuldet. Bereits ohne USt ausgestellte Rechnungen ab diesem Umsatz berichtigen (B2B: neue Rechnung mit USt; B2C: meist nicht nachverrechenbar, dann ist die USt aus dem Bruttobetrag herauszurechnen, mit run_js: Brutto/1,2*0,2). Die betroffenen Voranmeldungszeiträume 2026 mit UVA nachholen bzw. die Steuer spätestens mit der U1 2026 erklären; Säumnis- und Verspätungszuschläge möglich (s2_uva_laufend), Antrag auf Nichtfestsetzung bei fehlendem groben Verschulden (§ 217 Abs. 7 BAO) prüfen. Bei Unsicherheit Steuerberatung empfehlen.\nFall 3 – freiwillige Option: Formular U12 über FinanzOnline/schriftlich einbringen; Bindung 5 Jahre.\n\nIn allen Fällen:\n- UID-Nummer: Wird sie nicht automatisch vergeben, mit Formular U15 über FinanzOnline beantragen. Wartezeit: keine amtliche Frist; Erfahrungswert 2–4 Wochen (Schätzung, wie im Gründungs-Graph). Parallel möglich: Rechnungsvorlagen umstellen; B2B-Rechnungen über 400 € ggf. erst nach UID-Erhalt ausstellen. Bei mehr als 6 Wochen ohne UID beim Finanzamt nachfragen.\n- Vorsteuer: ab dem Wechsel Vorsteuerabzug aus ordnungsgemäßen Eingangsrechnungen; für Anlagegüter aus der KU-Zeit ist eine anteilige Vorsteuerberichtigung zugunsten der Person nach § 12 Abs. 10 UStG möglich (auf usp.gv.at/bmf.gv.at prüfen, nicht verifiziert).\n- Die Kleinunternehmerpauschalierung bei der Einkommensteuer (Abschnitt 3) hängt an eigenen Umsatzgrenzen; Abschnitt 3 informieren.\nFür den Zeitplan: Umstellungstermin (1.1.2027 oder Überschreitungsdatum 2026), U15-Antrag und erwarteter UID-Eingang (Schätzung 2–4 Wochen), erste UVA-Fälligkeit (s2_uva_zeitraum).",
+      "tools": [
+        "web_search",
+        "run_js",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_uva_zeitraum",
+          "when": "Immer, sobald der Wechsel erklärt und die To-dos festgehalten sind"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_ku_pflichten": {
+      "title": "Kleinunternehmer (und unecht Befreite): verbleibende USt-Pflichten",
+      "instructions": "Grundsatz (usp.gv.at 'Kleinunternehmen', Stand 1.1.2026; § 21 Abs. 6 UStG): Kleinunternehmer mit Umsatz im Jahr bis 55.000 €, die keine Steuer schulden, müssen weder UVA noch Umsatzsteuerjahreserklärung (U1) abgeben; eine Veranlagung ist nicht nötig. Kein Vorsteuerabzug. Rechnungen mit Hinweis auf die Befreiung (Abschnitt 1).\n\nPrüfe die Ausnahmen, in denen trotzdem Pflichten entstehen:\n1. Steuerschuld trotz KU: (a) Reverse Charge bei Bezug von Dienstleistungen ausländischer Unternehmen mit Leistungsort Österreich (z. B. Online-Werbung, Software aus der EU): 20 % USt selbst schulden, KEIN Vorsteuerabzug; (b) innergemeinschaftlicher Erwerb (Erwerbsschwelle 11.000 € überschritten oder UID gegenüber dem Lieferanten verwendet); (c) zu Unrecht ausgewiesene USt auf eigenen Rechnungen (wird geschuldet, § 11 Abs. 12 UStG, bis zur Berichtigung). Folge: Die Steuer ist für den jeweiligen Kalendervierteljahr-Zeitraum bis zum 15. des zweitfolgenden Monats auf das Abgabenkonto zu zahlen (Voranmeldungszeitraum Kalendervierteljahr). Eine UVA muss NICHT eingereicht werden, wenn der Vorjahresumsatz höchstens 55.000 € betrug UND die Vorauszahlung rechtzeitig und vollständig entrichtet wird (usp.gv.at 'Umsatzsteuervoranmeldung', Stand 1.1.2026; früher galt hier 35.000 €). Wird zu spät oder zu wenig gezahlt, ist die UVA abzugeben. Zusätzlich ist dann die U1 für das Jahr Pflicht (keine Befreiung nach § 21 Abs. 6, weil Steuer zu entrichten ist).\n2. Aufforderung durch das Finanzamt: Fordert das Finanzamt eine U1 oder UVA an, ist sie abzugeben (Databox prüfen).\n3. EU-Geschäfte: Hat die KU-Person eine UID (U15) und erbringt Dienstleistungen an Unternehmen in anderen EU-Staaten, für die der Kunde die Steuer schuldet, ist eine Zusammenfassende Meldung abzugeben (s2_zm; usp.gv.at führt Kleinunternehmer in der Meldetabelle mit Meldezeitraum Kalendervierteljahr).\n4. Grenzüberschreitende EU-Kleinunternehmerregelung (Verkäufe B2C in andere EU-Staaten steuerfrei, Gesamtumsatz EU ≤ 100.000 €): quartalsweise Meldung an das Finanzamt nötig; nur erwähnen, Details auf usp.gv.at prüfen. Ab 1.1.2027 (AbgÄG 2026, vom Nationalrat am 9.12.2026 beschlossen, BGBl.-Kundmachung prüfen) sind Kleinunternehmer von der Vereinfachung für Dreiecksgeschäfte (§ 25b UStG) ausgeschlossen – nur relevant für Warenhandel in der EU.\n\nUnecht steuerfreie Tätigkeiten (z. B. Ärztin/Arzt): keine UVA, solange weder Vorauszahlung noch Überschuss entsteht; Reverse-Charge-Pflichten (Punkt 1) gelten genauso.\n\nHalte fest, welche Ausnahme zutrifft. Für den Zeitplan: Zahlungstermine 2027 für Reverse-Charge-Steuer (Kalendervierteljahr: 15.02.2027 für Q4/2026, 15.05.2027 – fällt auf Samstag, siehe s2_uva_laufend –, 15.08.2027, 15.11.2027), ggf. U1-Frist.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_zm",
+          "when": "Die Person hat eine UID und erbringt Dienstleistungen an Unternehmen in anderen EU-Staaten oder liefert Waren an Unternehmen in anderen EU-Staaten"
+        },
+        {
+          "to": "s2_u1",
+          "when": "Keine ZM-Pflicht, aber eine U1 für 2026 ist nötig (Steuerschuld wie Reverse Charge oder Erwerbsteuer, Umsatz 2026 über 55.000 € im Toleranzfall, oder Aufforderung durch das Finanzamt)"
+        },
+        {
+          "to": "s3_start",
+          "when": "Weder ZM noch U1 nötig: KU ohne Steuerschuld und ohne Aufforderung, bzw. ausschließlich unecht befreite Umsätze ohne Reverse Charge"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_uva_zeitraum": {
+      "title": "UVA 2027: Voranmeldungszeitraum, Befreiung und Grundlagen",
+      "instructions": "Rechtslage (§ 21 Abs. 1 und 2 UStG, Fassung ab 1.1.2027 unverändert; usp.gv.at 'Umsatzsteuervoranmeldung', Stand 1.1.2026):\n- Maßgeblich ist der Umsatz des Vorjahres, für 2027 also der Umsatz 2026 (netto, § 1 Abs. 1 Z 1 und 2 UStG).\n- Über 100.000 €: monatliche UVA (Pflicht).\n- Über 55.000 € bis 100.000 €: Kalendervierteljahr (quartalsweise). Freiwillig monatlich möglich, wenn die UVA für Jänner fristgerecht abgegeben wird; bindet für das Kalenderjahr.\n- Bis 55.000 € (z. B. Regelbesteuerung per U12 oder Wechsel im Jahr): Kalendervierteljahr; die UVA muss nicht eingereicht werden, wenn die Vorauszahlung rechtzeitig und vollständig bezahlt wird. Trotzdem einreichen bei Überschuss (Gutschrift) oder wenn das Finanzamt es anordnet. Die Zahllast muss trotzdem berechnet und bezahlt werden. (Die frühere 35.000-€-Grenze ist seit 2025 überholt.)\n- Wechsel im Jahr: Wurde 2026 die Grenze von 60.500 € überschritten, ist der Vorjahresumsatz 2026 > 55.000 € → 2027 UVA-Pflicht quartalsweise (bzw. monatlich über 100.000 €).\n\nSteuerschuld und Vorsteuer (kurz erklären):\n- Sollbesteuerung: USt entsteht mit Ablauf des Monats der Leistung (Rechnungslegung spätestens im Folgemonat verschiebt um einen Monat). Istbesteuerung: USt erst bei Zahlungseingang; gilt laut § 17 UStG u. a. für freiberufliche Tätigkeiten und für nicht buchführungspflichtige Unternehmer bis zu einer Vorjahresumsatzgrenze (110.000 €, nicht verifiziert, auf usp.gv.at/ris.bka.gv.at prüfen). Frage, welche Methode bisher angewandt wird (steht im letzten USt-Bescheid bzw. ergibt sich aus den bisherigen UVAs).\n- Vorsteuerabzug (usp.gv.at 'Vorsteuerabzug', Stand 1.1.2026): ordnungsgemäße Rechnung (Kleinbetragsrechnung bis 400 € brutto mit verkürzten Angaben), Leistung für das Unternehmen (mindestens 10 % betriebliche Nutzung). Istversteuerer mit Vorjahresumsatz bis 2 Mio. € dürfen die Vorsteuer erst nach Bezahlung der Eingangsrechnung abziehen. Kein Vorsteuerabzug für PKW/Kombi (Ausnahme Fahrzeuge mit CO2-Ausstoß 0, z. B. E-Autos, mit Grenzen) und Repräsentationsaufwand.\n- Steuersätze: 20 % Normalsatz, 10 %, 13 % und seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel (Anlage 3 UStG, BGBl. I Nr. 37/2026, z. B. Milch, Butter, Eier, Brot, Mehl, Reis, bestimmtes Obst und Gemüse). Wer mit Lebensmitteln handelt: Kasse und Preise prüfen.\n\nLege mit der Person fest: Voranmeldungszeitraum 2027 (monatlich/quartalsweise/Befreiung von der Einreichung), Soll- oder Istbesteuerung, wer die UVA macht (selbst oder Steuerberatung). Bei Unsicherheit: Standard quartalsweise.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_uva_laufend",
+          "when": "Immer, nachdem Voranmeldungszeitraum und Besteuerungsart feststehen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_uva_laufend": {
+      "title": "UVA abgeben und Zahllast zahlen (laufend 2027), Zuschläge vermeiden",
+      "instructions": "Ablauf je Voranmeldungszeitraum:\n1. Umsätze (nach Steuersätzen) und abziehbare Vorsteuern aus den Aufzeichnungen (Abschnitt 1) zusammenstellen; Zahllast oder Überschuss mit run_js berechnen (USt minus Vorsteuer, plus Reverse-Charge-Steuer, die gleichzeitig als Vorsteuer abziehbar ist).\n2. UVA (Formular U30) in FinanzOnline einreichen: 'Eingaben' → 'Erklärungen' → 'U30 Umsatzsteuervoranmeldung'. Elektronisch Pflicht (§ 21 Abs. 1 UStG), Papier nur bei Unzumutbarkeit. Mit Steuerberatung: übernimmt diese.\n3. Zahlung auf das Abgabenkonto (FinanzOnline 'Zahlungen' → eps-Überweisung, oder Überweisung mit Verrechnungsweisung 'U' + Zeitraum, z. B. U 01/2027).\nFrist für Einreichung UND Zahlung: 15. des zweitfolgenden Monats (§ 21 Abs. 1 UStG). Termine 2027 (vom Kalender berechnet; Verschiebung auf den nächsten Werktag nach § 108 Abs. 3 BAO, wenn der 15. auf Samstag, Sonntag oder Feiertag fällt – im BMF-Steuerkalender auf bmf.gv.at bestätigen):\n- Quartalsweise: Q4/2026 → Mo 15.02.2027; Q1/2027 → 15.05.2027 (Samstag; 17.05. ist Pfingstmontag → Di 18.05.2027); Q2/2027 → 15.08.2027 (Sonntag und Feiertag → Mo 16.08.2027); Q3/2027 → Mo 15.11.2027; Q4/2027 → Di 15.02.2028.\n- Monatlich: 12/2026 → 15.02.2027; 01 → 15.03.; 02 → 15.04.; 03 → 18.05. (s. o.); 04 → 15.06.; 05 → 15.07.; 06 → 16.08.; 07 → 15.09.; 08 → 15.10.; 09 → 15.11.; 10 → 15.12.2027; 11 → 15.01.2028 (Samstag → Mo 17.01.2028).\nEmpfehlung: nicht auf Verschiebungen verlassen, immer bis zum 15. zahlen. Überweisungen gelten als rechtzeitig, wenn sie innerhalb von 3 Tagen nach Fälligkeit gutgeschrieben werden (§ 211 Abs. 2 BAO, nicht verifiziert).\n\nFolgen bei Verspätung:\n- Säumniszuschlag (§ 217 BAO, RIS-Fassung seit 15.08.2018): 2 % des nicht rechtzeitig bezahlten Betrags; weitere 1 %, wenn 3 Monate nach Vollstreckbarkeit noch nicht bezahlt, und nochmals 1 % nach weiteren 3 Monaten. Kein Zuschlag unter 50 €. Keine Pflicht bei Säumnis von höchstens 5 Tagen, wenn in den 6 Monaten davor alle Abgaben pünktlich bezahlt wurden (§ 217 Abs. 5; Wochenenden, Feiertage und 24.12. zählen nicht). Antrag auf Herabsetzung/Nichtfestsetzung, wenn kein grobes Verschulden vorliegt (§ 217 Abs. 7).\n- Verspätungszuschlag (§ 135 BAO): bis 10 % der selbst berechneten Zahllast, wenn die UVA verspätet eingereicht wird und die Verspätung nicht entschuldbar ist; unter 50 € nicht festgesetzt.\n- Kann die Zahllast nicht bezahlt werden: UVA trotzdem rechtzeitig einreichen (vermeidet Verspätungszuschlag und Finanzstrafrisiko) und vor Fälligkeit Zahlungserleichterung (Stundung/Raten, § 212 BAO) über FinanzOnline beantragen; Stundungszinsen fallen an (aktuellen Satz auf bmf.gv.at prüfen). Wiederholt nicht abgegebene/bezahlte UVAs können eine Finanzordnungswidrigkeit bzw. Abgabenhinterziehung sein (§§ 33, 49 FinStrG) – Steuerberatung empfehlen.\n- Fehler in einer abgegebenen UVA: berichtigte UVA für denselben Zeitraum einreichen (ersetzt die alte) oder in der nächsten UVA bzw. spätestens in der U1 korrigieren.\n\nWartezeiten: keine (Selbstberechnung; Überschüsse werden nach Verbuchung meist binnen Tagen am Abgabenkonto gutgeschrieben, Rückzahlung auf Antrag – Schätzung, keine amtliche Frist). Für den Zeitplan: alle UVA-Termine 2027 eintragen; Zahlungen idealerweise per Dauererinnerung.",
+      "tools": [
+        "web_search",
+        "run_js",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_zm",
+          "when": "Die Person liefert Waren an Unternehmen in anderen EU-Staaten oder erbringt Dienstleistungen an Unternehmen in anderen EU-Staaten (Reverse Charge beim Kunden)"
+        },
+        {
+          "to": "s2_u1",
+          "when": "Keine EU-B2B-Umsätze; weiter mit der Umsatzsteuerjahreserklärung"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_zm": {
+      "title": "Zusammenfassende Meldung (ZM, Formular U13)",
+      "instructions": "Wer muss melden (usp.gv.at 'Zusammenfassende Meldung (ZM)', Stand 1.1.2026; Art. 21 Abs. 3 UStG Binnenmarkt): Unternehmen mit innergemeinschaftlichen Lieferungen, innergemeinschaftlichen Verbringungen oder Dienstleistungen an Unternehmen in anderen EU-Staaten, für die der Leistungsempfänger die Steuer schuldet (Reverse Charge, Rechnungshinweis 'Übergang der Steuerschuld' samt UID beider Seiten). Gab es in einem Zeitraum keine solchen Umsätze, ist keine ZM abzugeben.\n\nMeldezeitraum (usp.gv.at): Kalendervierteljahr bei Umsatz bis 100.000 € (auch Kleinunternehmer), Kalendermonat bei Umsatz über 100.000 € (wie bei der UVA). Frist: bis zum Ablauf des Kalendermonats, der auf den Meldezeitraum folgt. Termine bei quartalsweiser Meldung (Verschiebung nach § 108 Abs. 3 BAO auf den nächsten Werktag, auf bmf.gv.at prüfen): Q4/2026 → 31.01.2027 (Sonntag → Mo 01.02.2027); Q1/2027 → Fr 30.04.2027; Q2/2027 → 31.07.2027 (Samstag → Mo 02.08.2027); Q3/2027 → 31.10.2027 (Sonntag, 01.11. Feiertag → Di 02.11.2027); Q4/2027 → Mo 31.01.2028. Monatlich: Ende des Folgemonats.\nEinreichung: elektronisch über FinanzOnline ('Eingaben' → 'Erklärungen' → 'U13 Zusammenfassende Meldung'); gemeldet werden je Kunden-UID die Summe der Bemessungsgrundlagen, getrennt nach Lieferungen, Dreiecksgeschäften und sonstigen Leistungen. Fehler: berichtigte ZM bis Ende des Monats nach Entdeckung einreichen (auf usp.gv.at prüfen).\nVerspätungszuschlag bei verspäteter ZM: bis zu 1 % der Summe der zu meldenden Bemessungsgrundlagen, höchstens 2.200 € (Art. 21 Abs. 10 UStG; nicht verifiziert, auf ris.bka.gv.at prüfen). Nicht-Abgabe kann eine Finanzordnungswidrigkeit sein.\nUID-Prüfung: Vor steuerfreien Lieferungen bzw. Reverse-Charge-Rechnungen die UID der Kundin bzw. des Kunden in FinanzOnline (UID-Abfrage Stufe 2, mit Name und Adresse) prüfen und den Ausdruck aufbewahren; ohne gültige UID keine steuerfreie innergemeinschaftliche Lieferung.\nHinweis Kleinunternehmer: Innergemeinschaftliche Lieferungen eines KU sind nicht als steuerfreie i.g. Lieferung zu behandeln (die KU-Befreiung geht vor); ZM-pflichtig sind beim KU vor allem B2B-Dienstleistungen ins EU-Ausland mit UID – im Zweifel auf usp.gv.at prüfen.\nFür den Zeitplan: ZM-Termine 2027.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_u1",
+          "when": "Immer, nachdem die ZM-Pflichten festgehalten sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_u1": {
+      "title": "Umsatzsteuerjahreserklärung 2026 (U1) einreichen und Bescheid abwarten",
+      "instructions": "Pflicht: Wer im Jahr 2026 regelbesteuert war, mehr als 55.000 € Umsatz hatte (auch im Toleranzfall) oder als Kleinunternehmer Steuer schuldete (Reverse Charge, Erwerbsteuer, unrichtiger Steuerausweis) oder vom Finanzamt aufgefordert wurde, muss die U1 für 2026 abgeben (§ 21 Abs. 4 und 6 UStG; usp.gv.at).\n\nFrist (usp.gv.at, Stand 1.1.2026): elektronisch über FinanzOnline bis 30.06.2027 (Mittwoch); auf Papier (Formular U1, nur bei Unzumutbarkeit der elektronischen Einreichung, z. B. kein Internetzugang) bis 30.04.2027. Mit Steuerberatung gilt die Quotenregelung (längere Fristen, siehe Abschnitt 3 – nur dort behandeln). Fristverlängerung auf begründeten Antrag vor Fristablauf (§ 134 Abs. 2 BAO) in FinanzOnline möglich. Am besten zusammen mit der Einkommensteuererklärung (Abschnitt 3) erstellen, da dieselben Zahlen verwendet werden.\n\nErstellen: Summe aller UVAs 2026 mit den Jahreszahlen aus der EAR abstimmen (run_js); Differenzen (vergessene Rechnungen, nicht abziehbare Vorsteuern, Privatanteile/Eigenverbrauch, z. B. private Nutzung betrieblicher Gegenstände) erklären. Bei mehr als einem Betrieb ist nur EINE U1 abzugeben (Unternehmenseinheit). Ergibt sich eine Nachforderung, hat sie KEINE neue Fälligkeit (§ 21 Abs. 5 UStG): Sie gilt als zu den ursprünglichen UVA-Terminen fällig, ein Säumniszuschlag (2 %, ab 50 €) ist daher möglich; bei Fehlern ohne grobes Verschulden Antrag nach § 217 Abs. 7 BAO. Deshalb Fehler lieber vorher mit einer berichtigten UVA korrigieren. Verspätete U1: Verspätungszuschlag bis 10 % (§ 135 BAO).\n\nWarten auf den USt-Bescheid 2026: kommt in die FinanzOnline-Databox; keine amtliche Bearbeitungsfrist, Erfahrungswert wenige Tage bis einige Wochen nach Einreichung, bei Nachfragen (Ergänzungsersuchen) Monate (Schätzung). Parallel möglich: alles Weitere (Abschnitte 3–5). Auslöser für Weiteres: Bescheid in der Databox. Prüfen: Abweichung zur Erklärung? Beschwerde innerhalb 1 Monat ab Zustellung (§ 245 BAO), Verlängerung auf Antrag. Eine Gutschrift bleibt am Abgabenkonto (Rückzahlung beantragen) oder wird mit anderen Abgaben verrechnet. Dauert der Bescheid länger als ca. 3 Monate: in FinanzOnline den Bearbeitungsstand prüfen bzw. beim Finanzamt nachfragen.\nFür den Zeitplan: U1-2026-Frist 30.06.2027 (Papier 30.04.2027), erwarteter Bescheid (Schätzung), ggf. Beschwerdefrist.",
+      "tools": [
+        "web_search",
+        "run_js",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_abschluss",
+          "when": "Immer, nachdem die U1 geplant bzw. eingereicht ist"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_abschluss": {
+      "title": "USt-Abschnitt abschließen: Fristen und Neuerungen 2027",
+      "instructions": "Fasse für die Person zusammen und trage in den 'Zeitplan' ein: USt-Status 2026 und 2027, UVA-Zeitraum und alle UVA-/Zahlungstermine 2027, ZM-Termine, U1-2026-Frist, ggf. U15/UID-Wartezeit und U12-Bindung.\n\nNeuerungen (Recherchestand 18.12.2026; vor der Schlussantwort per web_search auf usp.gv.at 'Gesetzliche Neuerungen' und ris.bka.gv.at bestätigen):\n- Kleinunternehmergrenze 55.000 €, Toleranz 10 %, UVA-Grenzen 55.000 €/100.000 € und Fristen: für 2027 unverändert (§ 6 Abs. 1 Z 27 und § 21 UStG in der Fassung ab 1.1.2027).\n- 4,9 % USt für bestimmte Grundnahrungsmittel seit 1.7.2026 (BGBl. I Nr. 37/2026; Registrierkassensicherheitsverordnung angepasst, BGBl. II Nr. 134/2026).\n- Abgabenänderungsgesetz 2026: vom Nationalrat am 9.12.2026 beschlossen, Kundmachung im BGBl. noch prüfen. USt-Punkte ab 1.1.2027 betreffen v. a. Dreiecksgeschäfte (Kleinunternehmer ausgeschlossen), Touristenexport-Grenze (75 € → 100 €) und die EU-Kleinunternehmerregelung; laut Gesetzestext keine Änderung der Kleinunternehmergrenze, UVA oder ZM. In der BAO wird die Umsatzgrenze für die Buchführungspflicht (§ 125 BAO) ab 2027 von 700.000 € auf 1 Mio. € angehoben (relevant für Abschnitt 0).\n- E-Rechnungspflicht/digitale Meldepflichten (EU-Paket ViDA): für 2027 in Österreich keine verbindliche B2B-E-Rechnungspflicht gefunden (nicht abschließend verifiziert).\n\nOffene Punkte für die Schlussantwort: Umsatz 2026 endgültig (erst nach Jahresende), Eingang des USt-Bescheids 2026, ggf. UID-Erteilung.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer, weiter mit Abschnitt 3 (EAR und Einkommensteuererklärung)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_start": {
+      "title": "Jahresabschluss vorbereiten: Erklärungspflicht für die Einkommensteuer 2026 prüfen",
+      "instructions": "In diesem Abschnitt geht es um den Jahresabschluss des Steuerjahres 2026 (Erklärung im Jahr 2027): Einnahmen-Ausgaben-Rechnung (EAR), Gewinnfreibetrag, eventuell Pauschalierung, Einkommensteuererklärung E1 mit Beilage, Bescheid, Nachzahlung oder Gutschrift. Bilanzierende Betriebe (doppelte Buchhaltung) sind nicht Teil dieses Use Cases. Für sie gilt nur der Hinweis, dass E1 + E1a ebenso abzugeben sind, die Gewinnermittlung aber über die Bilanz läuft (Steuerberatung empfohlen).\n\nKläre mit der Person (aus Abschnitt 0 übernehmen, sonst nachfragen):\n1. Hat die Person 2026 neben dem Betrieb lohnsteuerpflichtige Einkünfte (Dienstverhältnis, Pension)? Standardannahme: nein.\n2. Wie hoch war der Gewinn 2026 ungefähr? Wie hoch war der Umsatz 2025 (für die Basispauschalierung zählt der Vorjahresumsatz) und 2026?\n3. War sie 2026 umsatzsteuerlicher Kleinunternehmer (Abschnitt 2)?\n4. Gibt es eine Steuerberatung, die die Erklärung einreicht? Standardannahme: nein.\n5. Hat das Finanzamt zur Abgabe aufgefordert (Brief oder Databox)?\n\nErklärungspflicht nach § 42 Abs. 1 EStG (RIS, Fassung ab 01.01.2026): Eine Einkommensteuererklärung ist abzugeben, wenn das Finanzamt dazu auffordert, ODER wenn das Einkommen ohne lohnsteuerpflichtige Einkünfte im Jahr 2026 mehr als 13.539 € beträgt (für 2027: 13.846 €, laut BGBl. II Nr. 260/2026; für Fälle nach § 41 Abs. 1 Z 1, 2, 4, 5, 9 oder 12 gelten 14.769 € für 2026 bzw. 15.104 € für 2027). Hat die Person lohnsteuerpflichtige Einkünfte und daneben betriebliche Einkünfte über 730 €, liegt ein Pflichtveranlagungsfall nach § 41 Abs. 1 Z 1 EStG vor (730 € nicht im RIS nachgeprüft: per Websuche auf bmf.gv.at verifizieren). Prüfe diese Beträge vor der Antwort kurz per Websuche (ris.bka.gv.at, bmf.gv.at).\n\nWichtig: Auch ohne Pflicht lohnt sich eine Erklärung, wenn eine Gutschrift zu erwarten ist (z. B. zu hohe ESt-Vorauszahlungen, Verlust, Negativsteuer). Außerdem braucht die SVS den Einkommensteuerbescheid für die endgültige Beitragsgrundlage (Abschnitt 4). Ohne Bescheid bleibt die vorläufige SVS-Beitragsgrundlage bestehen bzw. es kommt zur Höchstbeitragsgrundlage-Vorschreibung, wenn die SVS keine Daten erhält (Details in Abschnitt 4). Empfiehl daher grundsätzlich die Abgabe.\n\nNotiere für den Zeitplan: Stichtag ist der 31.12.2026 (Ende des Wirtschaftsjahres = Kalenderjahr). Belege für 2026 sollten im Jänner 2027 vollständig sein.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_ear",
+          "when": "Es besteht eine Erklärungspflicht oder die Person will freiwillig eine Erklärung abgeben (Standardfall)"
+        },
+        {
+          "to": "s3_keine_erklaerung",
+          "when": "Keine Erklärungspflicht (keine Aufforderung, Einkommen 2026 nicht über 13.539 €, kein Pflichtveranlagungsfall) und die Person will ausdrücklich keine Erklärung abgeben"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_keine_erklaerung": {
+      "title": "Keine Einkommensteuererklärung 2026: Folgen festhalten",
+      "instructions": "Halte fest, dass für 2026 keine Erklärungspflicht besteht (§ 42 Abs. 1 Z 3 EStG, Grenze 13.539 € für 2026). Erkläre die Folgen:\n- Es gibt keinen Einkommensteuerbescheid 2026. Wurden ESt-Vorauszahlungen 2026 bezahlt, kommen sie nur mit einer Erklärung zurück. Prüfe im FinanzOnline-Abgabenkonto, ob Vorauszahlungen gebucht sind. Falls ja, empfiehl doch eine Erklärung (zurück zu den Vorbereitungen der EAR).\n- Die SVS erhält ohne Bescheid keine endgültige Beitragsgrundlage. Abschnitt 4 behandelt, wie die SVS dann vorgeht (Nachweis des Einkommens auf anderem Weg, z. B. Erklärung gegenüber der SVS). Weise darauf hin, dass dies dort geprüft wird.\n- Eine Erklärung kann innerhalb von 5 Jahren freiwillig nachgereicht werden, solange keine Verjährung eingetreten ist (Antragsveranlagung bzw. Erklärung im Rahmen der Bemessungsverjährung; Frist per Websuche auf bmf.gv.at verifizieren).\n- Die Aufzeichnungen (EAR, Belege) sind trotzdem 7 Jahre aufzubewahren (§ 132 BAO), denn das Finanzamt kann jederzeit zur Abgabe auffordern (§ 42 Abs. 1 Z 1 EStG).\n\nZeitplan-Eintrag: keine Wartezeit in diesem Abschnitt. Weiter zu Abschnitt 4.",
+      "tools": [
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_ear",
+          "when": "Es stellt sich heraus, dass doch ESt-Vorauszahlungen bezahlt wurden oder eine Gutschrift wahrscheinlich ist, und die Person gibt doch eine Erklärung ab"
+        },
+        {
+          "to": "s4_start",
+          "when": "Die Person gibt für 2026 bewusst keine Erklärung ab"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_ear": {
+      "title": "Einnahmen-Ausgaben-Rechnung (EAR) 2026 erstellen",
+      "instructions": "Erstelle mit der Person die EAR nach § 4 Abs. 3 EStG für 01.01.–31.12.2026 aus dem Einnahmen-Ausgaben-Journal aus Abschnitt 1. Die EAR wird NICHT an das Finanzamt geschickt. Ins Formular E1a kommen nur die Summen je Kennzahl; die EAR selbst wird mit den Belegen 7 Jahre aufbewahrt (§ 132 BAO).\n\nGrundsätze:\n- Zufluss-Abfluss-Prinzip (§ 19 EStG): Es zählt das Datum der Zahlung, nicht das der Rechnung. Ausnahme: regelmäßig wiederkehrende Einnahmen/Ausgaben (z. B. Miete, SVS-Vorschreibung, Versicherung), die innerhalb von 15 Tagen vor oder nach dem Jahreswechsel bezahlt werden, gehören zum Jahr, zu dem sie wirtschaftlich gehören.\n- Umsatzsteuer: Kleinunternehmer rechnen ohne USt (Vorsteuer ist dann Teil der Ausgaben). Regelbesteuerte Unternehmer wählen Netto-Methode (USt bleibt außen vor) oder Brutto-Methode (vereinnahmte USt ist Einnahme, bezahlte USt und Vorsteuer sind Ausgaben).\n\nEinnahmen: alle 2026 zugeflossenen Betriebseinnahmen, auch Barerlöse laut Registrierkasse, Erlöse aus dem Verkauf von Anlagegütern, private Nutzung von Betriebsvermögen (Eigenverbrauch).\n\nBetriebsausgaben (Auswahl, jeweils mit Beleg):\n- Wareneinkauf/Material, Fremdleistungen, Personalkosten (falls Mitarbeiter).\n- SVS-Beiträge: Die 2026 tatsächlich bezahlten Pflichtbeiträge (Pensions-, Kranken-, Unfallversicherung, Selbständigenvorsorge) sind Betriebsausgaben, auch Nachzahlungen für Vorjahre im Jahr der Zahlung. Hol die Summe aus SVS-Onlineservices (Kontoauszug 2026).\n- AfA (Abschreibung) für Anlagegüter über 1.000 € Anschaffungskosten netto bzw. brutto beim Kleinunternehmer: verteilt auf die Nutzungsdauer; Anschaffung in der zweiten Jahreshälfte = Halbjahres-AfA. Wahlweise degressive AfA bis 30 % (prüfen). PKW: Nutzungsdauer 8 Jahre, Angemessenheitsgrenze (Luxustangente) 40.000 €; kein Vorsteuerabzug bei normalen PKW. Diese Detailwerte per Websuche auf usp.gv.at verifizieren.\n- Geringwertige Wirtschaftsgüter (GWG): Anschaffungskosten bis 1.000 € pro Stück sofort absetzbar (§ 13 EStG, gilt seit 01.01.2023, 2026 unverändert laut RIS).\n- Miete, Energie, Telefon/Internet (betrieblicher Anteil), Versicherungen, Werbung, Fortbildung, Steuerberatung, Kontoführung, Fahrtkosten (Kilometergeld, laut Stand 2025 0,50 €/km; verifizieren), Reisekosten/Diäten.\n- Arbeitsplatzpauschale, wenn kein eigenes Arbeitszimmer abgesetzt wird (zuletzt 1.200 € bzw. 300 € je nach anderen Einkünften; Werte für 2026 auf usp.gv.at verifizieren).\n- WKO-Grundumlage und Kammerumlagen.\nNicht absetzbar: Einkommensteuer selbst, private Ausgaben, Strafen; Bewirtung nur zu 50 % und nur mit Werbezweck.\n\nFühre ein Anlagenverzeichnis (für AfA und für den investitionsbedingten Gewinnfreibetrag, § 10 Abs. 7 EStG). Rechne die Summen mit run_js und ordne sie den Kennzahlen des Formulars E1a 2026 zu (aktuelle Kennzahlen per Websuche auf bmf.gv.at unter „Formulare E1a“ prüfen).\n\nErgebnis: vorläufiger Gewinn 2026 vor Gewinnfreibetrag. Fehlen Belege, schätze nicht selbst, sondern liste die fehlenden Belege als offenen Punkt.\n\nZeitplan-Eintrag: EAR-Erstellung im Jänner bis März 2027 (Schätzung: 1 bis 5 Arbeitstage je nach Belegmenge); parallel kann die U1 (Abschnitt 2) vorbereitet werden, weil sie dieselben Zahlen braucht.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_pauschalierung",
+          "when": "Die EAR-Summen sind ermittelt (vorläufiger Gewinn liegt vor)"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s3_pauschalierung": {
+      "title": "Tatsächliche Ausgaben, Basispauschalierung oder Kleinunternehmerpauschalierung vergleichen",
+      "instructions": "Vergleiche mit run_js den Gewinn 2026 nach drei Methoden. Wähle die günstigste, die zulässig ist. Werte laut § 17 EStG (RIS, Fassung ab 30.07.2026, BGBl. I Nr. 62/2026); vor der Antwort per Websuche auf usp.gv.at kurz gegenprüfen:\n\nA) Tatsächliche Betriebsausgaben (EAR aus dem vorigen Schritt).\n\nB) Basispauschalierung (§ 17 Abs. 1 bis 3 EStG):\n- Voraussetzungen: EAR-Gewinnermittlung, keine Buchführungspflicht, Umsatz des VORJAHRES (2025) nicht über 420.000 € (Grenze ab Veranlagung 2026; 2025 galt eine niedrigere Grenze).\n- Pauschale Betriebsausgaben: 15 % der Umsätze, höchstens 63.000 €. Für freiberufliche oder gewerbliche Beratung sowie bestimmte schriftstellerische, vortragende, wissenschaftliche, unterrichtende oder erzieherische Tätigkeiten 6 %, höchstens 25.200 €.\n- Zusätzlich absetzbar: Wareneinkauf, Löhne samt Lohnnebenkosten, Fremdlöhne (soweit direkt in die Leistung eingehend), SVS-Pflichtbeiträge (§ 4 Abs. 4 Z 1), Reise- und Fahrtkosten nur soweit ihnen ein gleich hoher Kostenersatz gegenübersteht.\n- Bindung: Wer danach wieder zu tatsächlichen Ausgaben wechselt, darf die Basispauschalierung frühestens nach 5 Wirtschaftsjahren wieder anwenden (§ 17 Abs. 3).\n- Es gibt auch eine Vorsteuerpauschalierung (§ 14 UStG); sie ist nur bei Regelbesteuerung relevant und eine eigene Entscheidung (verifizieren).\n\nC) Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG):\n- Voraussetzungen: Einkünfte aus selbständiger Arbeit (§ 22) oder Gewerbebetrieb (§ 23); die umsatzsteuerliche Kleinunternehmerbefreiung (§ 6 Abs. 1 Z 27 UStG, Grenze 55.000 € Jahresumsatz, mit 10 % Toleranz bis Jahresende) muss auf alle Umsätze anwendbar sein. Zählt auch, wenn die Befreiung nur wegen eines Verzichts (Option zur Regelbesteuerung) nicht angewendet wird. Ausgeschlossen: wesentlich beteiligte Gesellschafter-Geschäftsführer (§ 22 Z 2), Aufsichtsrats- und Stiftungsvorstandsmitglieder.\n- Pauschale Betriebsausgaben: 45 % der Betriebseinnahmen (netto), höchstens 24.750 €. Bei Dienstleistungsbetrieben 20 %, höchstens 11.000 €. Ob ein Dienstleistungsbetrieb vorliegt, regelt eine Verordnung (BGBl. II Nr. 417/2020, verifizieren).\n- Zusätzlich absetzbar: SVS-Pflichtbeiträge und Reise-/Fahrtkosten mit gleich hohem Kostenersatz. Alle anderen Ausgaben sind abgegolten.\n- Keine Pflicht zu Wareneingangsbuch und Anlagenkartei. Freiwilliger Wechsel zurück: Sperre von 3 Wirtschaftsjahren.\n- Formular: Beilage E1a-K statt E1a (vor der Abgabe auf bmf.gv.at verifizieren, dass das Formular E1a-K für 2026 so heißt).\n\nBei beiden Pauschalierungen steht der Grundfreibetrag zu, aber kein investitionsbedingter Gewinnfreibetrag (vom BMF bzw. USP bestätigen lassen). Berücksichtige das beim Vergleich im nächsten Schritt.\n\nErgebnis: gewählte Methode, Gewinn vor Gewinnfreibetrag und Formular (E1a oder E1a-K). Fragen der Person zu Grenzfällen (Dienstleistungsbetrieb ja/nein): bei Unklarheit den niedrigeren Satz annehmen und vermerken.\n\nZeitplan-Eintrag: keine Wartezeit, wenige Stunden.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_gewinnfreibetrag",
+          "when": "Die Gewinnermittlungsmethode ist gewählt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_gewinnfreibetrag": {
+      "title": "Gewinnfreibetrag berechnen (Grundfreibetrag und investitionsbedingter Gewinnfreibetrag)",
+      "instructions": "Berechne mit run_js den Gewinnfreibetrag nach § 10 EStG (RIS, Fassung 30.07.2026 bis 31.12.2026; für 2027 gibt es eine eigene Fassung ab 01.01.2027, die vor Planungen für 2027 auf ris.bka.gv.at gelesen werden muss).\n\nBemessungsgrundlage = Gewinn ohne Veräußerungsgewinne (§ 24) und ohne Einkünfte mit Sondersteuersatz.\n\n1. Grundfreibetrag: 15 % der ersten 33.000 € Gewinn, also höchstens 4.950 €. Er steht automatisch zu, ohne Investition, auch bei Basis- und Kleinunternehmerpauschalierung.\n2. Investitionsbedingter Gewinnfreibetrag: nur für den Gewinnteil über 33.000 € und nur bei EAR mit tatsächlichen Ausgaben oder Bilanz, nicht bei Pauschalierung. Staffelung: 13 % für die nächsten 145.000 € (bis 178.000 € Gewinn), 7 % für die nächsten 175.000 € (bis 353.000 €), 4,5 % für die nächsten 230.000 € (bis 583.000 €). Insgesamt (mit Grundfreibetrag) höchstens 46.400 € pro Jahr. Er ist begrenzt mit den Anschaffungs- oder Herstellungskosten begünstigter Wirtschaftsgüter, die 2026 angeschafft wurden.\n   - Begünstigt: neue, abnutzbare körperliche Anlagegüter mit mindestens 4 Jahren Nutzungsdauer, die einem inländischen Betrieb dienen. Wertpapiere sind laut RIS erst für Wirtschaftsjahre ab 2030 wieder begünstigt.\n   - Nicht begünstigt: PKW und Kombis (Ausnahme Fahrschule, mindestens 80 % gewerbliche Personenbeförderung), Luftfahrzeuge, GWG, gebrauchte Wirtschaftsgüter, Käufe von beherrschten Unternehmen, Güter mit Forschungsprämie.\n   - Behaltefrist: 4 Jahre. Scheidet das Gut früher aus oder wird es ins Ausland verbracht, wird der Freibetrag in diesem Jahr nachversteuert.\n   - Die Güter sind im Anlagenverzeichnis zu kennzeichnen (§ 10 Abs. 7).\n   - Eine Investition muss im Jahr 2026 erfolgt sein; heute (18.12.2026) ist eine Anschaffung bis 31.12.2026 noch möglich. Erwähne das nur als Hinweis und rate nicht zu Käufen aus reinen Steuergründen.\n\nAbziehen vom Gewinn und Kennzahl im E1a bzw. E1a-K eintragen (Kennzahlen 2026 auf bmf.gv.at prüfen). Beispiel: Gewinn 50.000 €, Investition 1.500 €: Grundfreibetrag 4.950 € + investitionsbedingt min(13 % × 17.000 € = 2.210 €; 1.500 €) = 6.450 €.\n\nZeitplan-Eintrag: keine Wartezeit.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_steuer_schaetzen",
+          "when": "Der Gewinnfreibetrag und der steuerpflichtige Gewinn 2026 sind berechnet"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_steuer_schaetzen": {
+      "title": "Einkommensteuer 2026 schätzen und Anspruchszinsen vermeiden",
+      "instructions": "Schätze mit run_js die Einkommensteuer 2026, damit die Person weiß, ob Nachzahlung oder Gutschrift kommt.\n\nTarif 2026 (§ 33 Abs. 1 EStG, RIS, BGBl. I Nr. 62/2026), auf das Einkommen (Gewinn nach Gewinnfreibetrag plus andere Einkünfte, minus Sonderausgaben):\n- bis 13.539 €: 0 %\n- über 13.539 bis 21.992 €: 20 %\n- über 21.992 bis 36.458 €: 30 %\n- über 36.458 bis 70.365 €: 40 %\n- über 70.365 bis 104.859 €: 48 %\n- über 104.859 € bis 1 Mio. €: 50 %\n- über 1 Mio. €: 55 % (befristet bis 2029)\nZum Vergleich 2027 (BGBl. II Nr. 260/2026): Grenzen 13.846 / 22.491 / 37.285 / 71.960 / 107.236 €.\nAbsetzbeträge (z. B. Familienbonus Plus, Alleinverdiener-/Alleinerzieherabsetzbetrag) und lohnsteuerpflichtige Einkünfte (mit Lohnzettel) berücksichtigen, falls vorhanden. Bei Lohneinkünften ist das Ergebnis nur grob; sag das dazu.\n\nZiehe die bereits bezahlten ESt-Vorauszahlungen 2026 (FinanzOnline: Abgabenkonto) ab. Ergebnis: voraussichtliche Nachzahlung oder Gutschrift.\n\nAnspruchszinsen (§ 205 BAO, RIS): Für eine Nachzahlung laufen ab 01.10.2027 Zinsen bis zur Bescheiderlassung, 2 % über dem Basiszinssatz pro Jahr, höchstens 48 Monate. Beträge unter 50 € werden nicht festgesetzt. Gutschriften werden ebenfalls verzinst (Gutschriftszinsen), aber nur für tatsächlich bezahlte Beträge. Den aktuellen Basiszinssatz per Websuche auf oenb.at abfragen (nicht recherchiert).\nVermeiden: Ist eine Nachzahlung zu erwarten und wird der Bescheid voraussichtlich erst nach dem 30.09.2027 kommen (z. B. Abgabe über Steuerberatung mit Quotenregelung), kann die Person dem Finanzamt eine Anzahlung nach § 205 Abs. 3 BAO bekannt geben und bezahlen (vor dem 01.10.2027). Die Anzahlung wird erst mit dem Bescheid verrechnet. In FinanzOnline unter Zahlungen/Anzahlung bekannt geben oder bei der Überweisung als Verwendungszweck „E1-12/2026“ angeben (genauen Ablauf auf bmf.gv.at verifizieren).\n\nZeitplan-Eintrag: Stichtag 30.09.2027 (letzter Tag ohne Anspruchszinsen) bzw. Anzahlung bis dahin.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_einreichen",
+          "when": "Die Steuerschätzung liegt vor"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_einreichen": {
+      "title": "E1 mit Beilage E1a bzw. E1a-K fristgerecht einreichen",
+      "instructions": "Fristen (§ 134 Abs. 1 BAO, RIS, Fassung ab 20.07.2024): Die Einkommensteuererklärung 2026 ist bis 30.04.2027 einzureichen, bei elektronischer Übermittlung über FinanzOnline bis 30.06.2027. Für Unternehmer ist die elektronische Abgabe Pflicht, wenn sie zumutbar ist (E-Erklärungspflicht; verifizieren), praktisch also 30.06.2027.\n\nVariante 1: Die Person reicht selbst ein.\n1. Mit ID Austria in FinanzOnline einloggen (finanzonline.bmf.gv.at).\n2. Eingaben > Erklärungen > Einkommensteuererklärung (E1) für 2026 auswählen.\n3. E1 ausfüllen: Personendaten, Sonderausgaben, Absetzbeträge, andere Einkünfte; im Punkt „Einkünfte aus Gewerbebetrieb“ bzw. „selbständiger Arbeit“ die Beilage anlegen: E1a (EAR mit tatsächlichen Ausgaben oder Basispauschalierung; das Kreuz für die Basispauschalierung setzen) oder E1a-K (Kleinunternehmerpauschalierung).\n4. Kennzahlen aus den vorigen Schritten übernehmen, Gewinnfreibetrag eintragen, Berechnung prüfen (FinanzOnline zeigt eine vorläufige Steuerberechnung).\n5. Absenden und Übermittlungsbestätigung speichern. Wenn eine U1 nötig ist (Abschnitt 2), gleich mit abgeben.\nFormulare und Ausfüllhilfe E1a / E1a-K 2026 auf bmf.gv.at (Formulare) öffnen und Kennzahlen prüfen.\n\nVariante 2: Steuerberatung reicht ein (Quotenregelung). Bei Vertretung durch eine Steuerberatung mit FinanzOnline-Vollmacht verlängert sich die Frist im Rahmen der Quotenregelung. Die Erklärungen 2026 müssen dann in der Regel spätestens bis 31.03.2028 eingereicht sein, mit Zwischenquoten für die Kanzlei (nicht recherchiert: aktuelle Quotenregelung und Daten für das Jahr 2026 auf bmf.gv.at/findok.bmf.gv.at oder ksw.or.at verifizieren). Das Finanzamt kann die Erklärung trotzdem früher anfordern (vorzeitige Abberufung). Hinweis: Bei späterer Abgabe laufen ab 01.10.2027 Anspruchszinsen auf Nachzahlungen (Anzahlung siehe vorigen Schritt).\n\nFristverlängerung ohne Steuerberatung (§ 134 Abs. 2 BAO): vor Fristablauf in FinanzOnline (Eingaben > Anträge > Fristverlängerung) mit Begründung beantragen (z. B. Krankheit, fehlende Unterlagen). Bei Abweisung gibt es eine Nachfrist von mindestens einer Woche.\n\nVerspätungszuschlag (§ 135 BAO): Bei nicht entschuldbarer Verspätung bis zu 10 % der festgesetzten Steuer; Beträge unter 50 € werden nicht festgesetzt. Zusätzlich kann das Finanzamt eine Zwangsstrafe androhen oder die Besteuerungsgrundlagen schätzen (§ 184 BAO).\n\nFrage die Person, welche Variante sie nimmt; Standardannahme: Variante 1.\n\nZeitplan-Eintrag: Frist 30.06.2027 (selbst) bzw. laut Quotenregelung, voraussichtlich 31.03.2028 (Steuerberatung, verifizieren). Parallel: U1 2026 (gleiche Frist, Abschnitt 2), SVS-Vorschreibungen (Abschnitt 4).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_warten_bescheid",
+          "when": "Die Erklärung ist übermittelt (selbst oder durch die Steuerberatung)"
+        },
+        {
+          "to": "s3_einreichen",
+          "when": "Eine Fristverlängerung wurde beantragt oder die Unterlagen fehlen noch; nach Klärung erneut einreichen"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s3_warten_bescheid": {
+      "title": "Auf den Einkommensteuerbescheid warten und ihn prüfen",
+      "instructions": "Nach der Abgabe bearbeitet das Finanzamt die Erklärung. Dauer: Es gibt keine gesetzliche Frist. Erfahrungswerte (Schätzung, keine amtliche Zahl): einfache Fälle wenige Tage bis 4 Wochen, bei Nachfragen (Ergänzungsersuchen) oder Prüfung mehrere Monate. Die Person kann diese Wartezeit nicht beschleunigen.\nZustellung: Der Bescheid kommt in die FinanzOnline-Databox. Mit e-Zustellung über das Anschriftenkennzeichen gilt er als zugestellt, sobald er dort bereitgestellt ist; sonst gelten die Regeln des Zustellgesetzes (genaue Zustellregel auf bmf.gv.at verifizieren). Databox-E-Mail-Verständigung muss aktiv sein (Abschnitt 0).\nParallel möglich: laufende Buchhaltung 2027, UVA/U1, SVS-Zahlungen. Kommt ein Ergänzungsersuchen, innerhalb der dort gesetzten Frist mit Belegen antworten (Fristverlängerung möglich).\nBei Verzögerung: nach etwa 3 Monaten ohne Bescheid über FinanzOnline (Eingaben > Sonstige Anbringen) oder telefonisch beim Finanzamt Österreich nachfragen. Nach 6 Monaten ist eine Säumnisbeschwerde beim Bundesfinanzgericht möglich (§ 284 BAO; verifizieren).\n\nBescheid prüfen, sobald er da ist:\n1. Stimmen die übernommenen Kennzahlen (Gewinn, Gewinnfreibetrag, Sonderausgaben, Absetzbeträge) mit der Erklärung überein?\n2. Gibt es Abweichungen mit Begründung („Bescheidbegründung“)?\n3. Ergebnis: Nachzahlung oder Gutschrift (Abgabenkonto ansehen; Nachzahlungen aus der Veranlagung abzüglich Vorauszahlungen).\n4. Der Bescheid enthält meist auch einen neuen Vorauszahlungsbescheid für 2027 und folgende (Abschnitt 4).\n5. Das Finanzamt meldet die Einkünfte automatisch an die SVS (Abschnitt 4).\nBerechne die Beschwerdefrist: 1 Monat ab Zustellung (§ 245 Abs. 1 BAO).\n\nZeitplan-Eintrag: Warten auf Bescheid, Schätzung wenige Tage bis mehrere Monate ab Abgabe; Auslöser für die nächsten Schritte ist die Databox-Nachricht.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_beschwerde",
+          "when": "Der Bescheid weicht zum Nachteil der Person von der Erklärung ab oder enthält einen Fehler"
+        },
+        {
+          "to": "s3_nachzahlung",
+          "when": "Der Bescheid ist richtig und ergibt eine Nachzahlung"
+        },
+        {
+          "to": "s3_gutschrift",
+          "when": "Der Bescheid ist richtig und ergibt eine Gutschrift oder null"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_beschwerde": {
+      "title": "Beschwerde gegen den Einkommensteuerbescheid einbringen",
+      "instructions": "Frist: 1 Monat ab Zustellung des Bescheids (§ 245 Abs. 1 BAO). Kündigt der Bescheid eine Begründung erst an, beginnt die Frist mit deren Bekanntgabe. Ein Antrag auf Begründung (§ 245 Abs. 2) und ein begründeter Antrag auf Fristverlängerung (§ 245 Abs. 3, auch mehrmals) hemmen den Fristlauf. Hinweis: Die gelesene RIS-Fassung von § 245 gilt bis 31.12.2026; prüfe auf ris.bka.gv.at, ob es ab 2027 Änderungen gibt.\n\nEinbringen: FinanzOnline > Eingaben > Rechtsmittel > Beschwerde. Inhalt: Bescheid bezeichnen, welche Punkte angefochten werden, welche Änderungen beantragt werden, Begründung, Belege.\nAblauf: Das Finanzamt erlässt in der Regel eine Beschwerdevorentscheidung. Ist die Person damit nicht einverstanden, kann sie binnen 1 Monat einen Vorlageantrag an das Bundesfinanzgericht stellen (§ 264 BAO; verifizieren). Kleine Fehler kann das Finanzamt auch auf Antrag berichtigen (§ 293b BAO); innerhalb eines Jahres ab Bescheid ist eine Aufhebung nach § 299 BAO möglich (beides verifizieren).\n\nZahlung: Die Beschwerde hemmt die Zahlung NICHT. Für den strittigen Teil der Nachzahlung kann eine Aussetzung der Einhebung (§ 212a BAO) beantragt werden; dafür fallen Aussetzungszinsen an, wenn die Beschwerde verloren wird (verifizieren). Den unstrittigen Teil fristgerecht zahlen.\n\nZeitplan-Eintrag: Beschwerdefrist 1 Monat ab Zustellung; Dauer bis zur Beschwerdevorentscheidung (Schätzung: Wochen bis mehrere Monate); parallel läuft die Zahlungsfrist der Nachzahlung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_nachzahlung",
+          "when": "Die Beschwerde ist eingebracht (oder erledigt) und es bleibt eine Nachzahlung"
+        },
+        {
+          "to": "s3_gutschrift",
+          "when": "Die Beschwerde ist eingebracht (oder erledigt) und es ergibt sich eine Gutschrift oder null"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_nachzahlung": {
+      "title": "Nachzahlung fristgerecht bezahlen",
+      "instructions": "Fälligkeit: Wird die Einkommensteuer erst nach ihrem regulären Fälligkeitstag festgesetzt (Normalfall), hat die Person eine Nachfrist von 1 Monat ab Bekanntgabe des Bescheids (§ 210 Abs. 4 BAO). Das genaue Datum steht auf der Buchungsmitteilung bzw. im Abgabenkonto in FinanzOnline.\nZahlung: per Überweisung an das Abgabenkonto (IBAN laut FinanzOnline) mit Steuernummer und Verwendungszweck, oder per eps-Überweisung direkt aus FinanzOnline. SEPA-Lastschrift ist möglich, wenn eingerichtet.\nSäumniszuschlag (§ 217 BAO): Bei verspäteter Zahlung 2 % des Betrags; weitere je 1 % nach jeweils 3 Monaten. Unter 50 € wird keiner festgesetzt. Kein erster Säumniszuschlag, wenn höchstens 5 Tage zu spät und in den 6 Monaten davor alles pünktlich bezahlt wurde.\nKann die Person nicht zahlen: vor Fälligkeit in FinanzOnline Zahlungserleichterung (Stundung oder Raten, § 212 BAO) beantragen; dafür fallen Stundungszinsen an (aktuellen Satz auf bmf.gv.at verifizieren).\nAnspruchszinsen: Wurde der Bescheid nach dem 30.09.2027 erlassen, setzt das Finanzamt eventuell Anspruchszinsen fest (§ 205 BAO, ab 50 €), mit eigener Fälligkeit (Bescheid prüfen). Eine geleistete Anzahlung wird verrechnet.\nHinweis: Die Nachzahlung kann einen erhöhten ESt-Vorauszahlungsbescheid und eine SVS-Nachbemessung auslösen (beides Abschnitt 4).\n\nZeitplan-Eintrag: Zahlungsfrist 1 Monat ab Bescheid; parallel: Prüfung des neuen Vorauszahlungsbescheids, SVS-Nachbemessung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Die Nachzahlung ist bezahlt oder eine Zahlungserleichterung ist beantragt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_gutschrift": {
+      "title": "Gutschrift auf dem Abgabenkonto behandeln",
+      "instructions": "Eine Gutschrift aus dem Bescheid wird auf dem Abgabenkonto in FinanzOnline gebucht. Sie wird zuerst mit offenen Abgaben (z. B. USt, ESt-Vorauszahlungen) verrechnet. Den restlichen Betrag zahlt das Finanzamt nicht immer automatisch aus. Ist eine Bankverbindung hinterlegt, erfolgt die Rückzahlung oft automatisch; sonst in FinanzOnline (Eingaben > Anträge > Rückzahlung) einen Rückzahlungsantrag nach § 239 BAO stellen. Die Person kann das Guthaben auch für die nächste Vorauszahlung stehen lassen (empfehlenswert, wenn bald Zahlungen fällig sind).\nDauer bis zur Überweisung: Schätzung 1 bis 3 Wochen nach Antrag bzw. Bescheid (keine amtliche Zahl).\nGutschriftszinsen (§ 205 BAO): Kommt der Bescheid nach dem 30.09.2027, werden tatsächlich bezahlte zu hohe Vorauszahlungen verzinst (ab 50 €).\nBeträgt das Ergebnis null, gibt es nichts zu tun.\n\nZeitplan-Eintrag: Rückzahlung 1 bis 3 Wochen (Schätzung); parallel: neuer Vorauszahlungsbescheid und SVS-Nachbemessung (Abschnitt 4).",
+      "tools": [
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Die Gutschrift ist zurückgefordert, bleibt am Abgabenkonto stehen oder das Ergebnis ist null"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_start": {
+      "title": "Vorauszahlungen ESt und SVS: Ausgangslage erfassen",
+      "instructions": "Ziel dieses Abschnitts: die laufenden Vorauszahlungen an Finanzamt (Einkommensteuer) und SVS für das laufende Jahr 2027 planen, für das Steuerjahr 2026 Nachzahlungen und Zinsen vermeiden und die SVS-Nachbemessung vorbereiten. Heute ist der 18.12.2026: Anträge auf Anpassung der vorläufigen SVS-Beitragsgrundlage 2026 sind nur noch bis 31.12.2026 möglich (§ 25a Abs. 5 GSVG, 'bis zum Ablauf des jeweiligen Beitragsjahres') – das zuerst prüfen. Erfrage (soweit nicht schon aus Abschnitt 0 bekannt): (1) den letzten Einkommensteuerbescheid (Jahr, festgesetzte Einkommensteuer) und den aktuellen Vorauszahlungsbescheid aus der FinanzOnline-Databox (Vorauszahlung 2027, Jahresbetrag); (2) erwarteter Gewinn 2026 und 2027 (Schätzung reicht); (3) SVS: Versichertengruppe (Gewerbetreibende/r nach § 2 Abs. 1 Z 1 GSVG oder Neue Selbständige nach § 2 Abs. 1 Z 4 GSVG), Jahr des Versicherungsbeginns (Jahre 1–3 laufen anders), ob die Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG, nur Unfallversicherung) aufrecht ist, aktuelle Quartalsvorschreibung bzw. Jahresvorschau (kommt laut SVS mit der Februar-Vorschreibung) und Stand des Beitragskontos in svsGO (https://svs.at/app, Login mit ID Austria); (4) bereits erhaltene SVS-Nachbelastungen oder Gutschriften; (5) ob eine Steuerberatung das Abgabenkonto betreut; (6) ob es aktuell Zahlungsschwierigkeiten gibt. Weiß die Person etwas nicht: Annahme 'Gewinn wie im letzten Bescheid', 'Gewerbetreibende/r ab dem 4. Versicherungsjahr', 'keine Ausnahme' und das für die Schlussantwort vermerken. Wartezeiten in diesem Schritt: keine.",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_svs_ku_ausnahme",
+          "when": "Die Kleinunternehmer-Ausnahme von KV/PV ist für 2026/2027 aufrecht bzw. beantragt"
+        },
+        {
+          "to": "s4_est_vorauszahlungen",
+          "when": "Sonst (Vollversicherung bei der SVS oder unbekannt)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_est_vorauszahlungen": {
+      "title": "Einkommensteuer-Vorauszahlungen 2027 prüfen",
+      "instructions": "Erkläre und prüfe die ESt-Vorauszahlungen nach § 45 EStG (RIS, Fassung BGBl. I 118/2015, https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=45): Grundlage ist die Einkommensteuer des zuletzt veranlagten Jahres; sie wird um 4 % erhöht, wenn die Vorauszahlung erstmals für das Folgejahr des Veranlagungsjahres gilt, und für jedes weitere Jahr um weitere 5 % (Beispiel: letzter Bescheid 2025 -> Vorauszahlung 2026 = ESt 2025 + 4 %, Vorauszahlung 2027 = + 9 %; kommt 2027 der Bescheid 2026, setzt das Finanzamt die Vorauszahlung 2027 neu fest = ESt 2026 + 4 %). Vorauszahlungen mit Jahresbetrag bis 300 EUR werden mit Null festgesetzt. Fällig in vier gleichen Teilen am 15.2., 15.5., 15.8. und 15.11. (§ 45 Abs. 2 EStG); 2027: 15.2. (Mo), 15.5. ist ein Samstag und 15.8. ein Sonntag -> Frist endet am nächsten Werktag; 17.5.2027 ist Pfingstmontag, daher 18.5. bzw. 16.8.2027 (§ 108 Abs. 3 BAO; vor Fristende per web_search auf bmf.gv.at kontrollieren), 15.11. (Mo). Ändert ein Bescheid die Vorauszahlung, gleicht das Finanzamt die Differenz mit der nächsten Rate aus ('Ausgleichsviertel'); ergeht ein Erhöhungsbescheid erst nach dem 15.10., ist die Differenz binnen eines Monats ab Bekanntgabe zu zahlen (§ 45 Abs. 3 EStG). Zahlung auf das Abgabenkonto mit Verrechnungsweisung 'E 01-03/2027' usw. (Format per web_search auf bmf.gv.at bestätigen) oder per Lastschrift/eps in FinanzOnline. Bei verspäteter Zahlung droht ein Säumniszuschlag von 2 % (§ 217 BAO; Ausnahmen: Betrag unter 50 EUR, Zahlung binnen 5 Tagen bei sonst pünktlicher Zahlung in den letzten 6 Monaten – per web_search auf bmf.gv.at bestätigen). Berechne mit run_js die voraussichtliche ESt 2026 und 2027 aus dem erwarteten Gewinn (Tarifstufen 2026/2027 per web_search auf bmf.gv.at holen; Gewinnfreibetrag und SV-Beiträge aus Abschnitt 3 übernehmen) und vergleiche mit (a) den 2026 bereits geleisteten Vorauszahlungen und (b) der festgesetzten Vorauszahlung 2027. Wartezeiten für den Zeitplan: vier Fälligkeiten 2027 (wiederkehrend); keine Behördenwartezeit.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_est_herabsetzung",
+          "when": "Die erwartete ESt 2027 liegt deutlich (Faustregel: mehr als ca. 20 % oder mehrere hundert Euro, Schätzung) unter der festgesetzten Vorauszahlung 2027"
+        },
+        {
+          "to": "s4_est_anzahlung",
+          "when": "Die erwartete ESt 2026 oder 2027 liegt deutlich über den Vorauszahlungen (Nachzahlung und Anspruchszinsen drohen)"
+        },
+        {
+          "to": "s4_svs_vorschreibung",
+          "when": "Vorauszahlungen passen ungefähr oder es gibt keine (Jahresbetrag bis 300 EUR bzw. erstes Jahr)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_est_herabsetzung": {
+      "title": "Antrag auf Herabsetzung der ESt-Vorauszahlungen",
+      "instructions": "Der Antrag auf Herabsetzung der Vorauszahlungen 2027 ist formlos über FinanzOnline möglich (Menüpfad per browser/web_search auf bmf.gv.at bzw. in FinanzOnline prüfen, z. B. 'Eingaben > Anträge > Herabsetzung der Vorauszahlungen'; alternativ formloses Schreiben an das Finanzamt Österreich). Er muss eine nachvollziehbare Prognoserechnung enthalten (voraussichtlicher Gewinn 2027 mit Begründung: Umsatzrückgang, Investitionen, Auftragslage) – Gründe glaubhaft machen; mit run_js die Prognose als kurze Tabelle aufbereiten. Frist: Das Finanzamt darf nach dem 30. September keine Änderungsbescheide mehr erlassen, außer über Anträge, die bis 30.9. gestellt wurden (§ 45 Abs. 3 EStG). Für 2027 also spätestens bis 30.9.2027 einbringen (Donnerstag); für 2026 ist eine Herabsetzung nicht mehr möglich. Bereits fällige oder binnen eines Monats fällige Raten bleiben unberührt; die Differenz wird mit der nächsten Rate ausgeglichen. Warnung: Wird zu stark herabgesetzt, kommt mit dem Bescheid 2027 (2028) eine Nachzahlung, und ab 1.10.2028 fallen Anspruchszinsen an (§ 205 BAO). Wartezeit für den Zeitplan: Erledigung durch Bescheid in die Databox; offizielle Bearbeitungsdauer nicht veröffentlicht (Schätzung: 2–6 Wochen). Bis zum neuen Bescheid die alte Rate weiter zahlen; kommt nach 6 Wochen nichts, in FinanzOnline (Abgabenkonto/Databox) nachsehen oder beim Finanzamt nachfragen. Parallel möglich: alle SVS-Schritte.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_svs_vorschreibung",
+          "when": "Antrag gestellt oder geplant (Datum vermerkt)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_est_anzahlung": {
+      "title": "Nachzahlung vorbeugen: Anzahlung, Anspruchszinsen, Erhöhung",
+      "instructions": "Erkläre die Anspruchszinsen (§ 205 BAO): Ergibt der Einkommensteuerbescheid eine Nachzahlung, werden für den Zeitraum ab 1. Oktober des Folgejahres bis zur Bekanntgabe des Bescheids Zinsen von 2 Prozentpunkten über dem Basiszinssatz verrechnet; Zinsen unter 50 EUR werden nicht festgesetzt (Freigrenze). Für das Steuerjahr 2026 laufen sie ab 1.10.2027, für 2027 ab 1.10.2028. Aktuellen Basiszinssatz und Zinssatz per web_search auf bmf.gv.at bzw. oenb.at prüfen. Umgekehrt gibt es bei Gutschriften Gutschriftszinsen. Vermeiden: (1) Freiwillige Anzahlung für 2026 auf das Abgabenkonto mit Verrechnungsweisung für die Einkommensteuer 2026 (Format z. B. 'E 1-12/2026' – auf bmf.gv.at prüfen); eine Anzahlung wird bei der Berechnung der Anspruchszinsen berücksichtigt, solange sie nicht umgebucht oder zurückgezahlt wird. Sinnvoll vor dem 1.10.2027 in Höhe der geschätzten Nachzahlung (mit run_js aus Prognose minus geleistete Vorauszahlungen 2026). (2) Für 2027 kann die Person beim Finanzamt eine Erhöhung der Vorauszahlungen beantragen oder ebenfalls Anzahlungen leisten (Frist für Änderungsbescheide 30.9.2027 wie bei der Herabsetzung). Eine Anzahlung ist keine Betriebsausgabe (Einkommensteuer ist nicht abzugsfähig). Wartezeiten für den Zeitplan: Stichtag 1.10.2027 (Zinsbeginn ESt 2026), Zahlung der Anzahlung empfohlen vor diesem Datum; keine Behördenwartezeit.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_svs_vorschreibung",
+          "when": "Immer (Anzahlung/Erhöhung entschieden)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_svs_vorschreibung": {
+      "title": "SVS: Quartalsvorschreibung und vorläufige Beitragsgrundlage",
+      "instructions": "Gilt die Kleinunternehmer-Ausnahme (bereits im Schritt Kleinunternehmer-Ausnahme behandelt), diesen Schritt überspringen und direkt zur Nachbemessung weitergehen. Erkläre die SVS-Vorschreibung für Gewerbetreibende und Neue Selbständige (svs.at 'Fälligkeit der Beiträge', https://www.svs.at/cdscontent/?contentid=10007.816647&portal=svsportal): Die SVS schreibt quartalsweise vor, mit der Februar-Vorschreibung kommt eine Jahresvorschau; fällig jeweils am Ende des zweiten Quartalsmonats: 28./29.2., 31.5., 31.8., 30.11. (§ 35 Abs. 2 GSVG). 2027: 28.2. ist ein Sonntag (ob die Zahlung am 1.3. reicht, ist bedeutungslos, weil Verzugszinsen erst nach 15 Tagen anfallen), 31.5., 31.8., 30.11.2027. Zahlung per Überweisung, Einziehungsauftrag oder monatlichem Einzug (online beantragbar; der erste Monatsbetrag wird vor der Quartalsfälligkeit abgebucht). Vorläufige Beitragsgrundlage: (A) In den ersten drei Kalenderjahren der Selbständigkeit wird automatisch von der Mindestbeitragsgrundlage vorgeschrieben (2026: 551,10 EUR/Monat; svs.at contentid=10007.816638). Gewerbetreibende (§ 2 Abs. 1 Z 1–3 GSVG, nicht Neue Selbständige): in den ersten zwei Kalenderjahren ist die Mindestbeitragsgrundlage in der Krankenversicherung zugleich endgültig, wenn in den letzten 120 Kalendermonaten keine solche Pflichtversicherung bestand (§ 25a Abs. 4 GSVG). (B) Ab dem 4. Jahr: Beitragsgrundlage des drittvorangegangenen Jahres (Einkünfte laut ESt-Bescheid plus in diesem Jahr vorgeschriebene KV-/PV-Beiträge) durch Versicherungsmonate, multipliziert mit dem Aktualisierungsfaktor (Produkt der Aufwertungszahlen des Beitragsjahres und der zwei Vorjahre, § 25a Abs. 1 GSVG). 2026 basiert auf 2023, Faktor laut SVS 1,181 (contentid=10007.816634; das Rechenbeispiel auf derselben Seite passt nicht zum Faktor – die Person soll ihre Vorschreibung, nicht das Beispiel heranziehen); 2027 basiert auf 2024, Faktor 2027 per web_search auf svs.at prüfen. Beitragssätze (2026, 2027 per web_search prüfen): Pensionsversicherung 18,5 %, Krankenversicherung 6,8 %, Selbständigenvorsorge 1,53 %, Unfallversicherung fix 12,96 EUR/Monat 2026 (laut svs.at contentid=10007.816638; manche Quellen nennen 12,95 EUR). Mindestbeitragsgrundlage 2026: 551,10 EUR/Monat (6.613,20 EUR/Jahr) -> Mindestbeitrag ca. 160,81 EUR/Monat (KV 37,47 + PV 101,95 + SV-Vorsorge 8,43 + UV 12,96); Höchstbeitragsgrundlage 2026: 8.085 EUR/Monat bzw. 97.020 EUR/Jahr; 2027 vorläufig 8.645 EUR/Monat (abgeleitet aus ASVG 7.410 x 7/6 – als vorläufig kennzeichnen und per web_search auf svs.at/sozialversicherung.at bestätigen), Mindestbeitragsgrundlage 2027 voraussichtlich unverändert 551,10 EUR (prüfen). Berechne mit run_js: (a) vorläufige Jahresbeiträge 2027 laut Vorschreibung; (b) voraussichtliche endgültige Beiträge 2026 und 2027 aus dem erwarteten Gewinn (Beitragsgrundlage = Gewinn + vorgeschriebene KV/PV-Beiträge des Jahres, begrenzt durch Mindest-/Höchstbeitragsgrundlage; KV in Neugründungsjahren 1–2 bei Gewerbe fix); (c) die Differenz = erwartete Nachbelastung oder Gutschrift. Wartezeiten für den Zeitplan: Vorschreibungen jeweils im Quartal (Versandtermin nicht veröffentlicht), Fälligkeiten 2027 wie oben (wiederkehrend).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_svs_anpassung",
+          "when": "Die erwartete endgültige Beitragsgrundlage 2026 oder 2027 weicht deutlich von der vorläufigen ab (Nachbelastung oder Gutschrift über ca. 1.000 EUR, Schätzung) oder die Person will die Nachzahlung vermeiden"
+        },
+        {
+          "to": "s4_svs_nachbemessung",
+          "when": "Vorläufige und erwartete endgültige Beitragsgrundlage liegen nahe beisammen, oder Kleinunternehmer-Ausnahme (nur UV)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_svs_anpassung": {
+      "title": "SVS: Herabsetzung oder Hinaufsetzung der vorläufigen Beitragsgrundlage",
+      "instructions": "Antrag 'Anpassung (Herabsetzung, Hinaufsetzung) der vorläufigen Beitragsgrundlage' als E-Formular auf sozialversicherung.gv.at (Link auf https://www.svs.at/cdscontent/?contentid=10007.816648&portal=svsportal bzw. contentid=10007.816650; mit ID Austria signieren oder über svsGO/Post einbringen). Angabe: voraussichtliche endgültige Beitragsgrundlage des laufenden Jahres (Einkünfte + vorgeschriebene SV-Beiträge); die Abweichung vom drittvorangegangenen Jahr muss glaubhaft gemacht werden (Prognose, Umsatzrückgang, Auftragslage; § 25a Abs. 5 GSVG). Frist: bis zum Ende des jeweiligen Beitragsjahres; neuer Antrag bei geänderter Schätzung zulässig. Achtung heute 18.12.2026: für 2026 muss der Antrag bis 31.12.2026 einlangen, sonst nur noch für 2027 möglich. Herabsetzung: höchstens bis zur Mindestbeitragsgrundlage (Ausnahme Mehrfachversicherung); ist der Antrag zu optimistisch, kommt nach dem ESt-Bescheid eine entsprechend hohe Nachbelastung; vorläufige (auch herabgesetzte) Beitragsgrundlagen gelten im Pensionsfall als endgültig -> weniger Pensionsanspruch, falls die Pension vor der Nachbemessung anfällt; Krankengeld/Zusatzversicherung können sich ändern. Hinaufsetzung: bis zur Höchstbeitragsgrundlage; vermeidet eine hohe Nachbelastung Jahre später und verschiebt den Betriebsausgabenabzug ins Zahlungsjahr (siehe Schritt Betriebsausgabe); bei zu hoher Schätzung entsteht später eine Gutschrift. Selbständigenvorsorge-Beiträge lassen sich nur ändern, solange sie noch nicht an die Vorsorgekasse überwiesen sind. Keine Gebühr. Wartezeit für den Zeitplan: neue Vorschreibung durch die SVS, Bearbeitungsdauer nicht veröffentlicht (Schätzung: 2–6 Wochen); die geänderten Beiträge erscheinen in der nächsten Quartalsvorschreibung bzw. im Beitragskonto in svsGO. Bis dahin die bisherige Vorschreibung zahlen; kommt nach 6 Wochen nichts, SVS (050 808 808) kontaktieren.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_svs_nachbemessung",
+          "when": "Antrag gestellt, geplant oder bewusst verworfen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_svs_ku_ausnahme": {
+      "title": "SVS bei Kleinunternehmer-Ausnahme: nur Unfallversicherung",
+      "instructions": "Bei aufrechter Ausnahme (§ 4 Abs. 1 Z 7 GSVG) schreibt die SVS nur die Unfallversicherung vor: 12,96 EUR/Monat 2026 (svs.at contentid=10007.816638; Referenzgraph Gründung nennt 12,95 EUR – Wert 2027 per web_search auf svs.at prüfen), quartalsweise fällig 28./29.2., 31.5., 31.8., 30.11. Keine vorläufige Beitragsgrundlage, keine Herabsetzung nötig. Prüfe mit run_js, ob 2026 und 2027 die Grenzen eingehalten werden: Jahresumsatz aus allen unternehmerischen Tätigkeiten höchstens 55.000 EUR und steuerliche Einkünfte höchstens 6.613,20 EUR (2026; svs.at contentid=10007.816718; 2027 prüfen). Die SVS prüft nachträglich anhand der Steuerbescheide; wird eine Grenze überschritten, fällt die Ausnahme rückwirkend für das ganze Jahr weg und KV/PV werden nachverrechnet. Neue Selbständige haben keine Ausnahme, sondern sind unter der Versicherungsgrenze 6.613,20 EUR (2026) gar nicht pflichtversichert; Überschreiten binnen 8 Wochen nach Ausstellung des ESt-Bescheids melden, sonst 9,3 % Beitragszuschlag (siehe Gründungsgraph). ESt-Vorauszahlungen gelten unabhängig davon. Wartezeiten für den Zeitplan: UV-Fälligkeiten 2027 (wiederkehrend); Risiko-Termin = Einlangen des ESt-Bescheids 2026 bei der SVS (Datum offen).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_est_vorauszahlungen",
+          "when": "Immer (danach ESt-Vorauszahlungen prüfen)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_svs_nachbemessung": {
+      "title": "SVS-Nachbemessung nach dem Einkommensteuerbescheid",
+      "instructions": "Erkläre den Ablauf: Sobald der Einkommensteuerbescheid eines Beitragsjahres bei der SVS einlangt (elektronische Übermittlung durch die Finanzverwaltung, die Person muss nichts schicken), stellt die SVS die endgültige Beitragsgrundlage fest (Einkünfte + für das Jahr vorgeschriebene KV-/PV-Beiträge, durch Pflichtversicherungsmonate, begrenzt durch Mindest-/Höchstbeitragsgrundlage) und vergleicht mit den vorläufigen Vorschreibungen (svs.at contentid=10007.816610). Unfallversicherung und Selbständigenvorsorge werden nicht nachbemessen. Ergebnis: Nachbelastung oder Gutschrift. Nachbelastung: in vier gleichen Teilbeträgen jeweils am Letzten des zweiten Quartalsmonats (§ 35 Abs. 3 GSVG); laut SVS wird der erste Teilbetrag 'im ersten Quartal des Folgejahres nach der Nachbemessung' vorgeschrieben (Voraussetzung: weiterhin SVS-pflichtversichert, sonst sofort fällig – per web_search prüfen). Beispiel (Schätzung): ESt-Bescheid 2026 im Sommer 2027 -> Nachbemessung 2027 -> Teilbeträge 2028 am 28.2.(29.2.), 31.5., 31.8., 30.11. In den ersten drei Jahren der Selbständigkeit kann auf Antrag die Nachbelastung auf zwölf Quartale (drei Kalenderjahre) verteilt werden (§ 35 Abs. 3 GSVG; svs.at contentid=10007.816635). Gutschrift: wird mit dem Beitragskonto verrechnet; ob und wie ausgezahlt wird (ggf. Rückzahlungsantrag in svsGO) per web_search auf svs.at prüfen – nicht bestätigt. Rechne mit run_js die erwartete Nachbelastung (aus Schritt Vorschreibung) auf die vier Teilbeträge um und empfiehl eine Rücklage (z. B. monatlicher Betrag auf ein eigenes Konto). Wartezeiten für den Zeitplan: (1) ESt-Bescheid 2026 -> Datenübermittlung an SVS: Dauer nicht veröffentlicht (Schätzung: einige Wochen); (2) Nachbemessung -> erster Teilbetrag im ersten Quartal des Folgejahres (Quelle svs.at). Auslöser: Nachbemessungsschreiben/Beitragskonto in svsGO; bei Fehlern (z. B. falsche Einkünfte) bei der SVS Bescheid verlangen und Einwände vorbringen. Parallel: ESt-Vorauszahlungen laufen unabhängig weiter.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_zahlungsprobleme",
+          "when": "Die Person kann Vorauszahlungen oder die erwartete Nachbelastung voraussichtlich nicht fristgerecht zahlen"
+        },
+        {
+          "to": "s4_betriebsausgabe",
+          "when": "Zahlungen sind gedeckt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_zahlungsprobleme": {
+      "title": "Zahlungsschwierigkeiten: Ratenzahlung, Stundung, Zinsen",
+      "instructions": "SVS: Beiträge können nicht erlassen werden; Lösung ist eine Zahlungsvereinbarung (Ratenzahlung) oder Stundung (svs.at 'Zahlungsverzug', https://www.svs.at/cdscontent/?contentid=10007.816712&portal=svsportal) – rechtzeitig VOR der Fälligkeit bei der SVS (svsGO-Nachricht oder 050 808 808) anfragen; Stundung für Nachbelastungen bis ein Jahr nach Fälligkeit (§ 35 Abs. 3 GSVG), in den ersten drei Jahren Verteilung auf zwölf Quartale. Verzugszinsen: wenn nicht binnen 15 Tagen nach Fälligkeit gezahlt, ab dem 16. Tag; Satz Basiszinssatz + 4 Prozentpunkte (§ 35 Abs. 5 GSVG); 2027 voraussichtlich 6,03 % (Schätzung aus Gründungsgraph, Basiszinssatz 2,03 % – per web_search auf svs.at/oenb.at prüfen). Nach 18 Tagen Mahnung, danach gebührenpflichtige Mahn- und Exekutionsschritte. Zusätzlich auf eine Herabsetzung der vorläufigen Beitragsgrundlage verweisen, wenn das Einkommen gesunken ist (Schritt Anpassung). Härtefälle: Unterstützungsleistungen der SVS (Unterstützungsfonds) per web_search auf svs.at prüfen. Finanzamt: Ansuchen um Zahlungserleichterung (Stundung oder Raten) nach § 212 BAO über FinanzOnline, vor Fälligkeit stellen, Begründung (erhebliche Härte, Einbringlichkeit nicht gefährdet) und Ratenvorschlag; bei rechtzeitigem Ansuchen kein Säumniszuschlag, aber Stundungszinsen (Satz per web_search auf bmf.gv.at prüfen; Freigrenze 50 EUR). Wartezeiten für den Zeitplan: Entscheidung über Raten/Stundung bei SVS und Finanzamt – Dauer nicht veröffentlicht (Schätzung: 1–4 Wochen); bis zur Entscheidung zahlen, was möglich ist.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_betriebsausgabe",
+          "when": "Immer (Lösung besprochen)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_betriebsausgabe": {
+      "title": "SVS-Beiträge als Betriebsausgabe und Übergabe",
+      "instructions": "Erkläre: Pflichtbeiträge zur SVS (KV, PV, UV, Selbständigenvorsorge) sind Betriebsausgaben (§ 4 Abs. 4 Z 1 EStG). Bei Einnahmen-Ausgaben-Rechnung gilt das Abflussprinzip (§ 19 EStG): abzugsfähig im Jahr der Zahlung, also auch eine Nachbelastung für frühere Jahre im Jahr, in dem sie bezahlt wird; bei Basispauschalierung zusätzlich zur Pauschale absetzbar. Eine Hinaufsetzung der vorläufigen Beitragsgrundlage führt zu höheren vorgeschriebenen Beiträgen im laufenden Jahr und damit zu früherem Abzug; ob darüber hinaus freiwillige, nicht vorgeschriebene Vorauszahlungen sofort absetzbar sind, ist nicht bestätigt (per web_search auf bmf.gv.at/EStR prüfen; im Zweifel nur vorgeschriebene Beiträge ansetzen). Für die Gewinnschätzung in Abschnitt 3 die 2026 tatsächlich gezahlten SVS-Beträge (Beitragskonto svsGO) verwenden. ESt-Vorauszahlungen und Anzahlungen sind keine Betriebsausgaben. Fasse für den Zeitplan zusammen (je mit Quelle bzw. 'Schätzung'): ESt-Fälligkeiten 2027 (15.2., 18.5., 16.8., 15.11.), Frist Herabsetzung/Erhöhung ESt 30.9.2027, Zinsbeginn Anspruchszinsen ESt 2026 am 1.10.2027, SVS-Fälligkeiten 2027 (28.2., 31.5., 31.8., 30.11.), Frist SVS-Anpassung 2026 am 31.12.2026 und 2027 am 31.12.2027, offene Wartezeiten (Bescheid über Herabsetzung, SVS-Anpassung, Nachbemessung nach ESt-Bescheid 2026, erster Teilbetrag im Folgequartal-Jahr), getroffene Annahmen und empfohlene Rücklagen. Wartezeiten in diesem Schritt: keine neuen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_start",
+          "when": "Immer (Vorauszahlungen geplant, weiter zur WKO-Grundumlage)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_start": {
+      "title": "Kammerzugehörigkeit klären",
+      "instructions": "Abschnitt 5 behandelt die jährlichen Kammerbeiträge und bereitet den Jahreszeitplan vor. Kläre aus Schritt 0, welche Kammer zuständig ist, und frage nach, wenn es unklar ist: (a) Gewerbetreibende (Gewerbeberechtigung laut GISA, auch freies Gewerbe) sind automatisch Pflichtmitglied der Wirtschaftskammer (WKO) in der Landeskammer ihres Standorts und in der Fachgruppe bzw. Fachvertretung ihres Gewerbes (§ 2 WKG). Sie zahlen Grundumlage und ggf. Kammerumlagen. (b) Freie Berufe mit eigener Kammer (z. B. Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Rechtsanwälte, Notare, Steuerberater und Wirtschaftsprüfer (KSW), Ziviltechniker, Apotheker, Tierärzte, Patentanwälte) sind nicht WKO-Mitglied, sondern zahlen Beiträge an ihre Berufskammer. (c) Neue Selbständige ohne Gewerbeschein und ohne Berufskammer (z. B. Vortragende, Kunstschaffende, Journalistinnen, Psychotherapeuten mit eigenen Regeln prüfen) zahlen keine Kammerumlage; die SVS-Pflicht (Abschnitt 4) bleibt. Die Arbeiterkammer ist für Selbständige nicht zuständig. Mischfälle: Wer neben einer freiberuflichen Tätigkeit ein Gewerbe hat, ist für das Gewerbe WKO-Mitglied. Wenn die Person nicht weiß, ob sie ein Gewerbe hat: Im GISA (gisa.gv.at, Abfrage nach Name) nachsehen lassen. Standardannahme, wenn unbekannt: Gewerbe vorhanden (häufigster Fall), Ergebnis in den Annahmen vermerken. Wartezeiten in diesem Schritt: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_grundumlage",
+          "when": "Die Person hat mindestens eine Gewerbeberechtigung (WKO-Mitglied), auch wenn sie ruht"
+        },
+        {
+          "to": "s5_andere_kammer",
+          "when": "Die Person ist Freiberufler mit eigener Berufskammer und hat kein Gewerbe"
+        },
+        {
+          "to": "s5_weitere_checks",
+          "when": "Die Person ist Neue Selbständige ohne Gewerbe und ohne Berufskammer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_grundumlage": {
+      "title": "WKO-Grundumlage 2027",
+      "instructions": "Die Grundumlage ist der jährliche Mitgliedsbeitrag an die Fachorganisation (Fachgruppe auf Landesebene bzw. Fachvertretung), Rechtsgrundlage § 123 WKG und die Grundumlagenbeschlüsse der jeweiligen Fachorganisation. 1) Vorschreibung: Die Landeskammer schreibt die Grundumlage einmal im Jahr im Namen der Fachorganisation vor (Brief bzw. elektronisch, mit Zahlungsanweisung). Zeitpunkt je Landeskammer unterschiedlich, meist im ersten Halbjahr (Schätzung, nicht verifiziert); Zahlungsfrist laut Vorschreibung, typischerweise einige Wochen (Schätzung). Ist bis Ende Juni 2027 keine Vorschreibung gekommen, bei der Landeskammer (Mitgliederservice bzw. Umlagenabteilung) nachfragen. 2) Höhe: hängt von Fachgruppe und Bundesland ab; es gibt Fixbeträge und teils umsatz-, lohnsummen- oder mitarbeiterabhängige Staffeln; die Spanne reicht von 0 € bis zu mehreren hundert Euro pro Jahr (Schätzung). Ermittle die konkrete Höhe mit web_search bzw. browser auf wko.at (Seite der Landeskammer bzw. der Fachgruppe, Stichwort 'Grundumlage' plus Fachgruppe und Bundesland) und nenne Quelle und Stand. Prüfe Beträge, Sätze und Schwellen für 2027 per web_search auf wko.at (Landeskammer), usp.gv.at, bmf.gv.at oder ris.bka.gv.at, bevor du sie der Person als fix nennst. 3) Gründung: Laut Gründungs-Graph ist die Grundumlage im Kalenderjahr nach der Gründung befreit; im Gründungsjahr wird sie anteilig vorgeschrieben und entfällt bei höchstens 31 Tagen Mitgliedschaft (auf wko.at verifizieren). Wer 2026 gegründet hat, zahlt für 2027 daher typischerweise keine Grundumlage; wer 2025 gegründet hat, zahlt 2027 voll. 4) Mehrere Berechtigungen: Grundumlage fällt grundsätzlich je Fachgruppe an, der die Person angehört; zwei Gewerbe in derselben Fachgruppe lösen meist nur eine Grundumlage aus, Gewerbe in verschiedenen Fachgruppen je eine (Ermäßigungen bei Mehrfachmitgliedschaft sind in den Beschlüssen geregelt; nicht verifiziert, bei der Landeskammer prüfen). Weitere Standorte (weitere Betriebsstätten in anderen Bundesländern) können zusätzliche Grundumlagen auslösen. 5) Steuer: Grundumlage ist als Pflichtbeitrag Betriebsausgabe im Jahr der Zahlung (Zufluss-Abfluss-Prinzip, in der EAR 2027 erfassen). 6) Nicht zahlen: Mahnung, danach Eintreibung im Verwaltungsweg (Umlagen sind öffentlich-rechtliche Abgaben). Falls die Vorschreibung falsch ist (falsche Fachgruppe, ruhendes oder zurückgelegtes Gewerbe), binnen der in der Vorschreibung genannten Frist schriftlich bei der Landeskammer einwenden. Zum Fortschritt der Zahlung: Zahlungsweise SEPA-Lastschrift oder Überweisung mit Referenz laut Vorschreibung. Wartezeiten für den Zeitplan: Vorschreibung 2027 (Schätzung: erstes Halbjahr), Zahlungsfrist laut Vorschreibung, Einspruchsfrist laut Vorschreibung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_ruhend",
+          "when": "Mindestens ein Gewerbe wird nicht mehr ausgeübt, ruht bereits oder soll ruhen bzw. zurückgelegt werden"
+        },
+        {
+          "to": "s5_kammerumlagen",
+          "when": "Alle Gewerbe werden aktiv ausgeübt bzw. die Grundumlage ist geklärt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s5_ruhend": {
+      "title": "Ruhendmeldung oder Zurücklegung prüfen",
+      "instructions": "Wird ein Gewerbe nicht ausgeübt, kann die Person das Ruhen bei der WKO melden (über das USP mit ID Austria oder formlos bei der Landeskammer; kostenlos, zeitlich nicht begrenzt). Die Wiederaufnahme ist binnen 3 Wochen zu melden. Folgen: Die GSVG-Pflichtversicherung endet in der Regel mit Ende des Monats, in dem das Ruhen gemeldet wird; die SVS erhält die Meldung von der WKO (Ablauf auf svs.at prüfen; Achtung: bestehen andere Einkünfte über der Versicherungsgrenze, kann Pflichtversicherung als Neue Selbständige weiter bestehen). Die Mitgliedschaft in der WKO bleibt bestehen. Grundumlage: je nach Fachorganisation entfällt sie für ruhende Berechtigungen oder ist ermäßigt, oft nur wenn das Gewerbe am Stichtag bzw. das ganze Jahr ruht (nicht verifiziert, bei der Landeskammer bzw. im Grundumlagenbeschluss der Fachgruppe prüfen). Eine Zurücklegung (Gewerbeabmeldung bei der Gewerbebehörde bzw. über das USP) beendet die Mitgliedschaft und damit die Grundumlage dauerhaft; die Neuanmeldung kostet später wieder Aufwand. Für den gesamten Ablauf gibt es einen eigenen Use Case 'Gewerbe ruhend melden'; hier nur Entscheidung und Termin festhalten. Steuerlich ist Ruhen noch keine Betriebsaufgabe; Steuererklärungen bleiben nötig, solange Einkünfte anfallen oder das Finanzamt sie verlangt; ESt- und SVS-Vorauszahlungen ggf. herabsetzen (Abschnitt 4). Wartezeiten für den Zeitplan: Bestätigung der Ruhendmeldung durch die WKO (Schätzung: wenige Tage bis 2 Wochen), Ende der SVS-Pflichtversicherung mit Monatsende, Meldung der Wiederaufnahme binnen 3 Wochen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_kammerumlagen",
+          "when": "Entscheidung getroffen oder Person verweist auf den eigenen Use Case"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_kammerumlagen": {
+      "title": "Kammerumlage 1 und 2 prüfen",
+      "instructions": "Nur für WKO-Mitglieder. 1) Kammerumlage 1 (KU1, § 122 Abs. 1 WKG): Bemessung grundsätzlich von den Vorsteuern (abziehbare Umsatzsteuer aus Eingangsrechnungen, Einfuhr und Reverse Charge) mit einem Promillesatz; keine KU1, wenn die Umsätze im Kalenderjahr 150.000 € nicht übersteigen (Grenze gilt laut Gründungs-Graph für Nettoumsatz; auf wko.at bzw. im WKG verifizieren). Kleinunternehmer und die meisten Einzelunternehmen liegen darunter. Aktueller Promillesatz und eventuelle Senkungen bzw. degressive Staffeln für 2026 und 2027 mit web_search auf wko.at oder im WKG (ris.bka.gv.at) prüfen; nicht aus dem Gedächtnis nennen. Abfuhr: selbst berechnen und vierteljährlich bis zum 15. des zweitfolgenden Monats nach Quartalsende an das Finanzamt (Abgabenkonto, Verrechnungsweisung KU1) zahlen, ohne eigene Erklärung; Termine 2027 daher wie die quartalsweisen UVA-Termine (15.02., 15.05., 15.08., 15.11., verschoben nach § 108 Abs. 3 BAO). Wird die Grenze erst im Laufe des Jahres überschritten, für das ganze Jahr nachrechnen (Ablauf bei Steuerberatung bzw. wko.at klären). 2) Kammerumlage 2 (KU2, Zuschlag zum Dienstgeberbeitrag, DZ, § 122 Abs. 7 WKG): nur mit Dienstnehmern, Prozentsatz der DB-Beitragsgrundlage, je Bundesland unterschiedlich (Größenordnung 0,3 bis 0,4 %, für 2027 auf wko.at verifizieren); zusammen mit DB und Lohnsteuer monatlich bis 15. des Folgemonats über FinanzOnline bzw. Lohnverrechnung. In der NeuFö-Befreiung (Gründung) ist der DZ mit befreit (siehe Gründungs-Graph). Ohne Mitarbeiter: KU2 entfällt. Prüfe Beträge, Sätze und Schwellen für 2027 per web_search auf wko.at (Landeskammer), usp.gv.at, bmf.gv.at oder ris.bka.gv.at, bevor du sie der Person als fix nennst. Wartezeiten für den Zeitplan: keine Behördenwartezeit, nur Termine (KU1 quartalsweise, KU2 monatlich, je falls zutreffend).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_weitere_checks",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_andere_kammer": {
+      "title": "Beiträge an Berufskammer (Freiberufler)",
+      "instructions": "Freiberufler mit eigener Kammer zahlen keine WKO-Umlagen, sondern Kammerumlage bzw. Kammerbeitrag und oft Beiträge an einen Wohlfahrtsfonds oder eine Versorgungseinrichtung der Kammer (z. B. Ärztekammer, Rechtsanwaltskammer, KSW, Ziviltechnikerkammer). Höhe, Fälligkeit und Bemessung (oft einkommensabhängig, mit Einkommensnachweis bzw. Einkommensteuerbescheid) regelt die jeweilige Beitrags- bzw. Umlagenordnung. Frage die Person nach ihrer Kammer und recherchiere mit web_search auf der Kammerwebsite: Termin der Vorschreibung 2027, ob ein Einkommensnachweis vorgelegt werden muss (Frist!), Zahlungstermine. Einige Kammerberufe sind statt bei der SVS in eigenen Versorgungseinrichtungen versichert oder haben Opting-out (z. B. Ärzte, Rechtsanwälte); das ist in Abschnitt 4 bereits berücksichtigt, hier nur Querverweis. Beiträge sind Betriebsausgaben bzw. Pflichtbeiträge im Zahlungsjahr. Kann nichts verifiziert werden, als offenen Punkt mit Kontakt der Kammer festhalten. Wartezeiten für den Zeitplan: Vorschreibung der Berufskammer (Termin laut Kammer, sonst Schätzung), ggf. Frist für Einkommensnachweis.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_weitere_checks",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_weitere_checks": {
+      "title": "Weitere jährliche Prüfpunkte",
+      "instructions": "Kurze Abschlussprüfung, nur Querverweise, keine Wiederholung der Abschnitte 1 bis 4: 1) Registrierkasse (Abschnitt 1): Jahresbeleg 2026 bis 31.12.2026 erstellt, bis 15.02.2027 mit der BMF-Belegcheck-App geprüft und gesichert? Jahresbeleg 2027 bis 31.12.2027 vormerken. 2) Schwellen für 2027 prüfen (Abschnitte 0 und 2): Kleinunternehmergrenze 55.000 € (mit 10 % Toleranz), Registrierkasse (15.000 € Jahresumsatz und 7.500 € Barumsätze), Rechnungslegungspflicht § 189 UGB, KU1-Grenze 150.000 €, UVA-Zeitraum (100.000 € Vorjahresumsatz). 3) Tourismusbeiträge: In einigen Bundesländern zahlen Unternehmen Tourismus- bzw. Interessentenbeiträge mit jährlicher Erklärung (z. B. Tirol, Salzburg, Kärnten, Steiermark, Oberösterreich, Vorarlberg; Wien und Niederösterreich anders geregelt). Frag nach dem Bundesland und prüfe mit web_search auf der Landesseite, ob, an wen und bis wann eine Erklärung 2027 fällig ist (nicht verifiziert, nur Hinweis). 4) Mit Mitarbeitern: Kommunalsteuer-Jahreserklärung bis 31.03. an die Gemeinde (Kommunalsteuergesetz § 11; verifizieren) und Lohnzettel bzw. Jahreslohnzettel L16 bis Ende Februar elektronisch; Details im Use Case 'Erster Mitarbeiter'. 5) Aufbewahrung: Belege 2019 dürfen nach 7 Jahren ab Ende 2019 ab 01.01.2027 vernichtet werden, sofern kein offenes Verfahren und keine längere Frist (Grundstücke) besteht (Abschnitt 1). 6) GISA- und Kontaktdaten aktuell (Adresse, E-Mail für Databox/e-Zustellung). Frage die Person bei jedem Punkt, ob er zutrifft; Unbekanntes als 'nur falls zutreffend' kennzeichnen. Wartezeiten: keine neuen, nur Termine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_zeitplan": {
+      "title": "Jahreszeitplan 2027 zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0 bis 5 festgehaltenen Fristen, Zahlungstermine und Wartezeiten zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = heute (Beginn der Jahresplanung; Stand des Graphen: 18.12.2026, Steuerjahr 2026, laufendes Jahr 2027). Rechne mit run_js echte Kalenderdaten und 'Tag X' aus. Verschieberegel § 108 Abs. 3 BAO (im RIS geprüft): Fällt das Ende einer Frist auf Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, gilt der nächste Tag, der keiner davon ist. Feiertage 2027 in Österreich: 01.01., 06.01., 29.03. (Ostermontag; Karfreitag 26.03. zählt für § 108 BAO), 01.05., 06.05. (Christi Himmelfahrt), 17.05. (Pfingstmontag), 27.05. (Fronleichnam), 15.08., 26.10., 01.11., 08.12., 25.12., 26.12.; dazu 24.12. Damit ergeben sich u. a. (vorberechnet ab Tag 0 = 18.12.2026, mit run_js nachprüfen): Jahresbeleg 2026 31.12.2026 (Tag 13); Prüfung Jahresbeleg und Q4/2026-UVA und 1. ESt-Vorauszahlung 15.02.2027 (Tag 59); SVS-Beiträge Q1: 28.02.2027 ist ein Sonntag (Tag 72) – ob die SVS auf 01.03. verschiebt, ist nicht verifiziert, daher zum 26.02. zahlen empfehlen; UVA Q1 und 2. ESt-VZ: 15.05.2027 ist Samstag, 17.05. Pfingstmontag, daher 18.05.2027 (Tag 151); SVS Q2 31.05.2027 (Tag 164); E1/E1a/U1 2026 in Papierform 30.04.2027 (Tag 133), elektronisch 30.06.2027 (Tag 194); UVA Q2 und 3. ESt-VZ 15.08.2027 (Sonntag und Feiertag) daher 16.08.2027 (Tag 241); SVS Q3 31.08.2027 (Tag 256); Antrag auf Herabsetzung der ESt-Vorauszahlungen 2027 bis 30.09.2027 (Tag 286); Anspruchszinsen auf ESt-Nachforderungen 2026 ab 01.10.2027 (Tag 287); UVA Q3 und 4. ESt-VZ 15.11.2027 (Tag 332); SVS Q4 30.11.2027 (Tag 347); Jahresbeleg 2027 31.12.2027 (Tag 378); mit Steuerberatung (Quotenregelung) Erklärungen 2026 spätestens laut Abschnitt 3 (i. d. R. 31.03.2028, Tag 469; verifizieren). Bei monatlicher UVA jeden 15. des zweitfolgenden Monats ergänzen (15.01., 15.02., 15.03., 15.04., 18.05., 15.06., 15.07., 16.08., 15.09., 15.10., 15.11., 15.12.2027). Zahlungstoleranz: Eine bis zu 3 Tage verspätete Gutschrift bleibt nach § 211 Abs. 2 BAO ohne Folgen (im RIS geprüft); darauf nicht planen. Ordne jeden Eintrag einer Kategorie zu: (a) laufende Aktion der Person (Aufzeichnungen, Belege, EAR erstellen); (b) gesetzliche Frist mit Rechtsgrundlage; (c) Zahlungstermin (ESt-VZ, UVA-Zahllast, SVS, KU1, Grundumlage, Lohnabgaben); (d) Wartezeit auf Behörde mit Spanne und Quelle bzw. 'Schätzung' (ESt- und USt-Bescheid 2026 in der Databox nach Einreichung; Beschwerdefrist 1 Monat ab Bescheid; Nachzahlung 1 Monat nach Bescheid fällig (§ 210 BAO); Übermittlung an die SVS und SVS-Nachbemessung 2026 (Wochen bis Monate nach Bescheid); neue SVS-Vorschreibung 2027 bzw. Anpassung der vorläufigen Beitragsgrundlage; WKO-Grundumlagen-Vorschreibung, Schätzung erstes Halbjahr); (e) 'nur falls zutreffend' (ZM, KU1, KU2, Lohnabgaben, Tourismusbeitrag, Berufskammer). Kennzeichne, was parallel läuft: Laufende Aufzeichnungen, UVA, Vorauszahlungen und SVS-Quartalsbeiträge laufen unabhängig vom Jahresabschluss weiter; die Grundumlage ist von allem unabhängig. Kritischer Pfad: Belege und Aufzeichnungen 2026 vollständig, dann EAR 2026, dann E1/E1a (und U1) bis 30.06.2027 bzw. Quotenfrist, dann Bescheid, dann Nachzahlung bzw. Gutschrift, dann Datenübermittlung an die SVS und SVS-Nachbemessung, die erst endgültig festlegt, was 2026 an SVS geschuldet ist; der Steuerbescheid ist zudem Grundlage für Anpassung der ESt- und SVS-Vorauszahlungen 2027. Empfehlung: Erklärung früh im Jahr einreichen, wenn eine Gutschrift erwartet wird; bei erwarteter Nachzahlung spätestens vor 01.10.2027, um Anspruchszinsen zu vermeiden, oder freiwillige Anzahlung leisten. Markiere jeden Eintrag mit Status: 'erledigt', 'jetzt zu tun', 'wiederkehrend', 'wartet auf Behörde (noch offen)' oder 'nur falls zutreffend'. Lege je Wartezeit fest, was sie auslöst und ab wann nachgefragt wird (z. B. 'Bescheid in Databox → Prüfen, Beschwerdefrist 1 Monat notieren, Zahlung vormerken'; 'SVS-Nachbemessung → Nachzahlung zahlen oder Ratenansuchen, Rücklage auflösen'; 'keine Grundumlagen-Vorschreibung bis Ende Juni → Landeskammer anrufen').",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s5_fertig": {
+      "title": "Abschluss: Jahresplan und Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten 0 bis 5 zusammengeführt. Behaupte NICHT, dass alle Jahrespflichten erledigt sind: Der Einkommensteuer- und Umsatzsteuerbescheid 2026, die SVS-Nachbemessung 2026 und die WKO- bzw. Kammervorschreibungen 2027 stehen noch aus, und die laufenden Pflichten 2027 beginnen erst. Formuliere z. B.: 'Die Jahrespflichten 2026/2027 sind geplant. Als Nächstes zu tun: … Noch offen: …'. Aufbau: 1) Kurzfazit: Tätigkeit (Gewerbe, Neue Selbständige oder Kammerberuf), Gewinnermittlung (EAR oder Pauschalierung), Kleinunternehmer oder Regelbesteuerung mit UVA-Zeitraum, Steuerberatung ja/nein (Quotenregelung), Mitarbeiter ja/nein, Registrierkasse ja/nein, Kammer und Grundumlage, wichtigste nächste Frist. 2) ZEITPLAN als Tabelle (aus dem vorigen Schritt), chronologisch ab Tag 0 mit echten Daten. Spalten: Datum (nach § 108 Abs. 3 BAO verschoben) und Tag X, Aufgabe oder Ereignis, Stelle/Portal (FinanzOnline, SVS-Onlineservices bzw. meineSV, USP, WKO-Landeskammer, Berufskammer), Art (Aktion / Frist / Zahlung / Wartezeit / nur falls zutreffend), Rechtsgrundlage bzw. Quelle oder 'Schätzung', Status. Danach in zwei, drei Sätzen: was parallel läuft, der kritische Pfad (Aufzeichnungen → EAR → E1/E1a/U1 → Bescheid → Zahlung und SVS-Nachbemessung) und was zu tun ist, wenn eine Wartezeit die obere Spanne überschreitet. 3) Personalisierte Checkliste je Abschnitt (Aufzeichnungen und Registrierkasse, Umsatzsteuer, EAR und Einkommensteuer, Vorauszahlungen und SVS, Kammer): Aufgabe, Portal, benötigte Unterlagen, Kosten bzw. Betrag (falls ermittelt, mit Quelle), konkretes Datum; Erledigtes und Übersprungenes mit Grund kennzeichnen (z. B. 'keine Grundumlage 2027, da Gründung 2026'; 'keine KU1, da Umsatz unter 150.000 €'; 'keine UVA, da Kleinunternehmer'). 4) Noch offen: alle ausstehenden Bescheide, Vorschreibungen und Nachbemessungen mit erwartetem Eingang (Spanne bzw. Schätzung) und nächstem Schritt. 5) Geldplanung: Zahlungstermine 2027 mit Beträgen, soweit bekannt; Empfehlung einer Rücklage für ESt-Nachzahlung und SVS-Nachbemessung (Höhe aus Abschnitt 3 und 4). 6) Liste aller getroffenen Annahmen (jede fehlende Angabe und was angenommen wurde). 7) Unsicherheiten: nicht verifizierte Beträge und Sätze (z. B. Grundumlage, KU1-Promillesatz, KU2-Satz, Werte 2027), geschätzte Wartezeiten, Verschiebung von SVS-Terminen am Wochenende; dazu Empfehlung, wann Steuerberatung, SVS-Beratung oder WKO hinzugezogen werden sollte. 8) Quellen-Links (offizielle Seiten: bmf.gv.at, usp.gv.at, svs.at, wko.at, ris.bka.gv.at, inkl. § 108 BAO und § 211 BAO). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

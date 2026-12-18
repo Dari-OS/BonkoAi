@@ -1,0 +1,738 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage klären: Ist die Person wirklich Einzelunternehmer/in mit Gewerbe?",
+      "instructions": "Lies aus der Aufgabe die bekannten Fakten heraus und halte sie fest: Name der Person, Rechtsform des Betriebs, bestehende Gewerbeberechtigung(en) (Wortlaut, frei oder reglementiert), derzeitiger Standort (Adresse, Gemeinde, Bezirk, Bundesland), ob es schon weitere Betriebsstätten gibt, ob schon eine gewerberechtliche Geschäftsführerin bzw. ein gewerberechtlicher Geschäftsführer bestellt ist, ob Mitarbeitende beschäftigt sind, ob eine Firmenbucheintragung (e.U.) besteht, ob eine ID Austria mit Vollfunktion vorhanden ist und was sich ändern soll.\n\nDieser Ablauf gilt nur für eine natürliche Person, die selbst Inhaberin bzw. Inhaber einer Gewerbeberechtigung nach der Gewerbeordnung (GewO) ist (Einzelunternehmen, mit oder ohne Firmenbucheintragung als e.U.). Prüfe das zuerst:\n1. Gesellschaft statt Einzelunternehmen (GmbH, FlexCo, OG, KG, GmbH & Co KG, Verein): Gewerbeinhaberin ist dann die Gesellschaft, nicht die Person. Änderungen meldet die Gesellschaft durch ihre vertretungsbefugten Organe; eine juristische Person braucht für jedes Gewerbe immer eine gewerberechtliche Geschäftsführung (§ 9 Abs. 1 GewO), Sitz- und Anschriftsänderungen gehen zusätzlich ans Firmenbuch. Das ist ein anderer Ablauf: Abbruch mit Erklärung.\n2. Freier Beruf mit eigener Kammer (z. B. Ärztin/Arzt, Rechtsanwältin/Rechtsanwalt, Ziviltechniker/in, Steuerberatung, Psychotherapie) oder Neue Selbständige (z. B. Vortragende, Kunstschaffende, Autorinnen/Autoren): Die GewO gilt nicht; es gibt keinen Gewerbeschein, keine Standortverlegungsanzeige und keine Betriebsanlagengenehmigung nach GewO. Adress- und Tätigkeitsänderungen gehen an die jeweilige Kammer bzw. Berufsliste, an die SVS und ans Finanzamt. Abbruch mit Erklärung. Ausnahme: Will eine solche Person ZUSÄTZLICH eine gewerbliche Tätigkeit beginnen, ist das eine erstmalige Gewerbeanmeldung; verweise dafür auf den Ablauf „Gründung Einzelunternehmen“ (Gewerbeteil), nicht auf diesen.\n3. Land- und Forstwirtschaft (inkl. Nebengewerbe der Land- und Forstwirtschaft, § 2 GewO) ist von der GewO ausgenommen: Abbruch mit Erklärung, außer es geht um eine echte zusätzliche Gewerbeberechtigung.\n4. Hat die Person noch gar keine Gewerbeberechtigung, ist es eine Gründung: Abbruch mit Verweis auf den Gründungsablauf.\n\nIst die Rechtsform unbekannt, nimm ein Einzelunternehmen ohne Firmenbucheintragung an und vermerke die Annahme (der GISA-Auszug im nächsten Schritt bestätigt das: Bei Einzelunternehmen steht dort eine natürliche Person als Gewerbeinhaber).\n\nLege zwei Listen für die Schlussantwort an: „Zeitplan“ (in jedem Schritt mit Wartezeit eintragen: was gewartet wird, erwartete Dauer mit Quelle oder als Schätzung markiert, was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist) und „Annahmen“. Lege außerdem eine Liste „Änderungen“ an, in die der Schritt s0_aenderungen die gewählten Änderungen einträgt; alle späteren Abschnitte lesen diese Liste.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_abbruch_kein_einzelunternehmen",
+          "when": "Die Person ist nachweislich nicht selbst Gewerbeinhaberin/Gewerbeinhaber als Einzelunternehmen: der Betrieb ist eine Gesellschaft (GmbH, FlexCo, OG, KG, Verein), oder die Person ist ausschließlich Freiberufler/in mit Kammer, Neue Selbständige oder Land- und Forstwirt/in, oder sie hat noch gar keine Gewerbeberechtigung"
+        },
+        {
+          "to": "s0_gisa",
+          "when": "Die Person ist (oder wird mangels gegenteiliger Angaben angenommen als) Einzelunternehmer/in mit mindestens einer Gewerbeberechtigung nach der GewO"
+        }
+      ]
+    },
+    "s0_abbruch_kein_einzelunternehmen": {
+      "title": "Abbruch: Dieser Ablauf passt nicht (kein Einzelunternehmen mit Gewerbe)",
+      "instructions": "Erkläre der Person auf Deutsch, warum dieser Ablauf nicht passt, und nenne den passenden Weg. Prüfe die Angaben per web_search auf usp.gv.at, oesterreich.gv.at bzw. wko.at.\n\n- Gesellschaft (GmbH, FlexCo, OG, KG): Gewerbeinhaberin ist die Gesellschaft. Weiteres Gewerbe, Standortverlegung und weitere Betriebsstätte zeigt die Gesellschaft bei der Gewerbebehörde an (online über das Unternehmensserviceportal usp.gv.at bzw. GISA). Eine juristische Person braucht für jedes Gewerbe eine gewerberechtliche Geschäftsführung (§ 9 Abs. 1, § 39 GewO); bei OG und KG gelten eigene Regeln, wer die Befähigung nachweisen muss (Details per web_search auf wko.at prüfen). Sitz und Geschäftsanschrift sind zusätzlich beim Firmenbuchgericht zu ändern (Anmeldung durch die Geschäftsführung bzw. vertretungsbefugte Gesellschafter). Betriebsanlagenrecht gilt gleich. Empfehlung: WKO-Bezirksstelle bzw. Steuerberatung.\n- Freier Beruf mit Kammer: Änderung von Berufssitz oder Ordination an die eigene Kammer (z. B. Ärztekammer, Rechtsanwaltskammer, Kammer der Ziviltechniker:innen, Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen) melden; dazu SVS (Adressänderung) und Finanzamt (Adressänderung in FinanzOnline; das passende Formular für Papiermeldungen per web_search auf bmf.gv.at prüfen). Für Ordinationen gelten eigene Landes- bzw. Berufsvorschriften, nicht die GewO-Betriebsanlage.\n- Neue Selbständige: kein Gewerbeschein; Adress- oder Tätigkeitsänderung an SVS und Finanzamt melden. Wird die Tätigkeit gewerblich (z. B. Handel), braucht es eine erstmalige Gewerbeanmeldung: Verweis auf den Ablauf „Gründung Einzelunternehmen“.\n- Land- und Forstwirtschaft: Meldungen an SVS (Bauern) und Landwirtschaftskammer; für echte gewerbliche Zusatztätigkeiten Gewerbeanmeldung (Gründungsablauf).\n- Noch keine Gewerbeberechtigung: Das ist eine Gründung; Verweis auf den Ablauf „Gründung Einzelunternehmen“.\n\nFormuliere kurz: Warum nicht passend, was stattdessen gilt, erste konkrete Schritte, Quellen (offizielle Links). Keine Rechtsberatung; bei Gesellschaften WKO oder Steuerberatung empfehlen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": []
+    },
+    "s0_gisa": {
+      "title": "Aktuellen GISA-Auszug besorgen und Status der Gewerbeberechtigungen prüfen",
+      "instructions": "Besorge die aktuellen Daten aller Gewerbeberechtigungen der Person aus dem Gewerbeinformationssystem Austria (GISA). Das ist die Grundlage für alle weiteren Abschnitte.\n\nWege (aktuelle Bedienung per web_search auf gisa.gv.at und usp.gv.at prüfen):\n- Öffentliche GISA-Abfrage auf gisa.gv.at (Suche nach Name, GISA-Zahl oder Standort): kostenlos, sofort. Zeigt u. a. GISA-Zahl, Gewerbewortlaut, Standort, weitere Betriebsstätten, gewerberechtliche Geschäftsführung und Status. Mit dem browser-Tool kannst du die Abfrage gemeinsam mit der Person machen, wenn sie Name und Standort nennt.\n- Den eigenen GISA-Auszug hat die Person meist schon (per E-Mail bzw. Download nach der Anmeldung). Einen aktuellen Auszug gibt es auch über das USP (Bereich Gewerbe) bzw. bei der Gewerbebehörde (Bezirkshauptmannschaft, Magistrat). Ob dafür Gebühren anfallen, per web_search prüfen (nicht verifiziert; die öffentliche Abfrage ist jedenfalls kostenlos).\n\nHalte pro Gewerbeberechtigung fest: GISA-Zahl, exakter Wortlaut, frei oder reglementiert (bzw. Teilgewerbe), Standort mit Adresse, zuständige Gewerbebehörde, weitere Betriebsstätten, bestellte gewerberechtliche Geschäftsführung bzw. Filialgeschäftsführung (Name, seit wann), Datum der Entstehung und Status (aktiv, ruhend, beendet). Der genaue Wortlaut ist wichtig, weil in Abschnitt 1 geprüft wird, ob eine neue Tätigkeit schon vom Umfang des bestehenden Gewerbes (§ 29 GewO) oder von den Nebenrechten (§ 32 GewO) gedeckt ist.\n\nStatus-Prüfung:\n- Aktiv: weiter.\n- Ruhend gemeldet (bei der WKO; im GISA meist nicht ersichtlich, frage die Person, ob sie eine Ruhendmeldung gemacht hat): weiter zu s0_ruhend.\n- Beendet (zurückgelegt nach § 86 GewO, entzogen nach §§ 87, 88 GewO per Bescheid, oder sonst nach § 85 GewO erloschen) – und zwar die Berechtigung, um die es geht, und es bleibt keine andere aktive: Abbruch. Ist nur EINE von mehreren Berechtigungen beendet, weiter mit den aktiven und vermerke es.\nHinweis: Eine Gewerbeberechtigung erlischt in Österreich nicht schon dadurch, dass sie längere Zeit nicht ausgeübt wird; sie bleibt bis zur Zurücklegung oder Entziehung bestehen (bei längerer Nicht-Ausübung kann sie aber z. B. bei Wegfall von Voraussetzungen entzogen werden). Das per web_search auf wko.at bestätigen.\n\nFindet die Person ihre GISA-Daten nicht und lassen sie sich nicht abfragen, nimm an: ein aktives freies Gewerbe am bekannten Wohn- bzw. Betriebsort, keine Geschäftsführung, keine weiteren Betriebsstätten; vermerke das als Annahme und als offenen Punkt.\n\nWartezeit: keine (Online-Abfrage sofort). Trage das in den Zeitplan ein.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_ruhend",
+          "when": "Die Gewerbeberechtigung, die geändert oder erweitert werden soll, ist bei der WKO ruhend gemeldet"
+        },
+        {
+          "to": "s0_abbruch_gewerbe_beendet",
+          "when": "Die betroffene Gewerbeberechtigung ist beendet (zurückgelegt, entzogen oder sonst erloschen) und es gibt keine andere aktive Gewerbeberechtigung der Person"
+        },
+        {
+          "to": "s0_aenderungen",
+          "when": "Mindestens eine Gewerbeberechtigung ist aktiv (oder es wird mangels Daten eine aktive angenommen)"
+        }
+      ]
+    },
+    "s0_ruhend": {
+      "title": "Ruhendes Gewerbe: Wiederaufnahme anzeigen",
+      "instructions": "Die Person hat die Ausübung des Gewerbes ruhend gemeldet. Bevor sie erweitert oder den Standort verlegt, muss sie die Wiederaufnahme anzeigen. Prüfe alle Angaben per web_search auf wko.at und svs.at.\n\n1. Rechtsgrundlage: Vorübergehende Einstellung und Wiederaufnahme sind binnen 3 Wochen der zuständigen Landeskammer (WKO) anzuzeigen (§ 93 Abs. 1 GewO; Wortlaut im RIS prüfen). Die Anzeige ist eine Meldung, keine Genehmigung: Die Gewerbeberechtigung blieb während des Ruhens aufrecht, die Tätigkeit darf sofort wieder ausgeübt werden.\n2. Weg: Formular bzw. Online-Meldung „Wiederaufnahme der Gewerbeausübung“ bei der WKO (wko.at, Service der Landeskammer bzw. Bezirksstelle; mit ID Austria meist online). Die Meldung ist kostenlos (per web_search bestätigen).\n3. Folgen: Mit der Wiederaufnahme beginnt die GSVG-Pflichtversicherung bei der SVS wieder (prüfe auf svs.at, ob die WKO die Meldung automatisch weiterleitet oder die Person selbst melden muss; im Zweifel selbst binnen 1 Monat melden, § 18 GSVG). Die WKO-Grundumlage kann wieder voll vorgeschrieben werden (Höhe je Fachgruppe; Abschnitt 4).\n4. Ist das Gewerbe ruhend und soll es das bleiben, während nur ein NEUES Gewerbe dazukommt, ist keine Wiederaufnahme nötig; vermerke das und gehe weiter.\n\nWartezeit: keine behördliche Wartezeit, Meldung sofort; Frist 3 Wochen ab Wiederaufnahme. Bestätigung der WKO kommt per Post oder E-Mail (Dauer unbekannt, Schätzung wenige Tage bis 2 Wochen; nicht auf dem kritischen Pfad). Parallel: alle weiteren Schritte dieses Abschnitts. Trage Datum der Wiederaufnahme und die 3-Wochen-Frist in den Zeitplan ein.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_aenderungen",
+          "when": "Immer, nachdem die Wiederaufnahme angezeigt oder bewusst (weil nur ein neues Gewerbe dazukommt) nicht angezeigt wurde"
+        }
+      ]
+    },
+    "s0_abbruch_gewerbe_beendet": {
+      "title": "Abbruch: Die Gewerbeberechtigung besteht nicht mehr",
+      "instructions": "Erkläre der Person, dass eine beendete Gewerbeberechtigung nicht erweitert, verlegt oder um Betriebsstätten ergänzt werden kann. Prüfe die Angaben per web_search auf wko.at, usp.gv.at und im RIS (§§ 85 bis 88 GewO).\n\n- Zurückgelegt (§ 86 GewO) oder sonst erloschen: Wer wieder tätig sein will, meldet das Gewerbe NEU an (erstmalige Gewerbeanmeldung). Das ist der Ablauf „Gründung Einzelunternehmen“; Hinweise: Die Befreiung nach NeuFöG steht nur zu, wenn die Person in den letzten 5 Jahren nicht vergleichbar beherrschend tätig war, also meist nicht.\n- Entzogen (§§ 87, 88 GewO, per Bescheid, z. B. wegen Ausschlussgründen, schwerwiegender Verstöße oder Insolvenz): Eine Neuanmeldung ist erst möglich, wenn der Entziehungsgrund weggefallen ist oder eine Nachsicht nach § 26 GewO erteilt wurde. Empfehle, den Entziehungsbescheid zu prüfen, bei der Gewerbebehörde bzw. WKO-Bezirksstelle nachzufragen und ggf. rechtliche Beratung einzuholen.\n- Ist die Entziehung noch nicht rechtskräftig (Beschwerde beim Landesverwaltungsgericht läuft), kann die Person derzeit nicht sicher planen: Rechtsberatung empfehlen.\n\nFormuliere: kurzes Fazit, was jetzt gilt, Alternativen (Neuanmeldung über den Gründungsablauf, Nachsicht § 26 GewO), offizielle Quellen. Keine Rechtsberatung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s0_aenderungen": {
+      "title": "Gewünschte Änderungen erfassen (Mehrfachauswahl) und Flags setzen",
+      "instructions": "Frage die Person, was sich ändern soll. Mehrere Antworten sind möglich. Trage jede gewählte Änderung mit kurzer Beschreibung in die Liste „Änderungen“ ein; die späteren Abschnitte überspringen alles, was dort nicht steht.\n\nA) WEITERE_TAETIGKEIT: neue Tätigkeit bzw. weiteres Gewerbe (welche Tätigkeit genau, ab wann, geschätzter Umsatzanteil am Gesamtumsatz). Hinweis an die Person: Oft ist KEIN neues Gewerbe nötig, weil die Tätigkeit vom Umfang des bestehenden Gewerbes (§ 29 GewO) oder von den Nebenrechten (§ 32 GewO, z. B. ergänzende Leistungen in begrenztem Umfang) gedeckt ist. Das wird in Abschnitt 1 geprüft, BEVOR etwas angemeldet wird.\nB) GF: gewerberechtliche Geschäftsführung bestellen, wechseln oder ausscheiden lassen (z. B. weil ein reglementiertes Gewerbe ohne eigene Befähigung dazukommt oder die bisherige Geschäftsführung ausscheidet). Frage: Scheidet eine bestehende Geschäftsführung aus, wann?\nC) STANDORTVERLEGUNG: Der Standort (Hauptstandort laut GISA) zieht um. Frage: neue Adresse, Gemeinde, Bezirk, Bundesland, geplanter Umzugstermin. Markiere, ob die zuständige Gewerbebehörde wechselt (anderer Bezirk bzw. anderes Magistrat) und ob das Bundesland wechselt (andere WKO-Landeskammer).\nD) WEITERE_BETRIEBSSTAETTE: eine zusätzliche Betriebsstätte bzw. Filiale (Adresse, Bezirk, Bundesland, ab wann, wer dort vor Ort leitet). Auch das Schließen einer bestehenden weiteren Betriebsstätte hier erfassen.\nE) BETRIEBSANLAGE: neue Räume mit Maschinen, Kundenverkehr, Lärm, Geruch, Lager, Gastronomie, Werkstatt usw., oder eine bestehende genehmigte Betriebsanlage wird geändert (Umbau, neue Maschinen, längere Öffnungszeiten). Wird C oder D gewählt, setze E vorläufig auf „zu prüfen“; die genaue Prüfung erfolgt in Abschnitt 3.\nF) Nur die Wohn- bzw. Meldeadresse der Person ändert sich, nicht der Standort: Das ist KEINE Standortverlegung im Sinne der GewO. Trage nur Folgemeldungen ein (Meldezettel, SVS, Finanzamt, ggf. GISA-Personendaten über die Behörde) für Abschnitt 4.\n\nFür jede gewählte Änderung: geplanter Termin (Tag X). Fehlen Angaben, gilt als Annahme: keine Mitarbeitenden, kein Bundeslandwechsel, Termin in ca. 4 Wochen. Vermerke Annahmen.\n\nWichtige Grundregel, die du der Person schon jetzt sagst: Neue Tätigkeiten, einen neuen Standort oder eine neue Betriebsstätte erst ab der jeweiligen Anmeldung bzw. Anzeige nutzen; eine genehmigungspflichtige Betriebsanlage erst ab Genehmigung betreiben (Details in den Abschnitten 1 bis 3). Bis dahin: noch nichts Neues ausüben und keinen Mietvertrag unterschreiben, bevor s0_raeumlichkeiten erledigt ist.",
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s0_zugang",
+          "when": "Mindestens eine Änderung aus A bis E ist gewählt (unabhängig davon, ob zusätzlich F zutrifft)"
+        },
+        {
+          "to": "s0_zusammenfassung",
+          "when": "Es ändert sich nur die Wohn- bzw. Meldeadresse (nur F) oder die Person will vorerst nichts ändern, sondern nur wissen, was gilt"
+        }
+      ]
+    },
+    "s0_zugang": {
+      "title": "Zugang klären: ID Austria, USP und Firmenbuchstatus",
+      "instructions": "Kläre, wie die Person die Meldungen erledigen kann, und ob ein Firmenbucheintrag betroffen ist. Prüfe aktuelle Details per web_search auf id-austria.gv.at, usp.gv.at und justiz.gv.at.\n\n1. ID Austria mit Vollfunktion: Sie ist der Schlüssel für das Unternehmensserviceportal (usp.gv.at; dort Gewerbe-Services für Anmeldung weiterer Gewerbe, Standortverlegung, weitere Betriebsstätte und Geschäftsführerbestellung, verifizieren), FinanzOnline (seit 1.10.2025 USP-Einstieg nur mit ID Austria oder EU-Login), SVS und JustizOnline. Die App heißt seit Juni 2025 „ID Austria“ (vorher „Digitales Amt“). Ist unbekannt, ob sie vorhanden ist, nimm an: vorhanden (Bestandsunternehmen haben meist eine), aber frage nach, ob das Signaturzertifikat noch gültig ist.\n- Fehlt sie: Registrierung bei einer Registrierungsbehörde (Bezirkshauptmannschaft, Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste auf id-austria.gv.at). Danach Aktivierung zu Hause mit Freischaltcode, spätestens innerhalb von 3 Monaten. Wartezeit auf einen Termin: keine offizielle Angabe; Schätzung 1 bis 4 Wochen je nach Ort (wie im Gründungsablauf). Nur Basisfunktion oder alte Handy-Signatur: Online-Upgrade auf oesterreich.gv.at prüfen (wenige Minuten).\n- Kein Abbruchgrund: Alle Anzeigen nach GewO gehen auch persönlich oder schriftlich bei der Bezirkshauptmannschaft bzw. dem Magistrat (bei Standortverlegung in einen anderen Bezirk bei der Behörde des neuen Standorts) bzw. über die WKO-Bezirksstelle. Das Warten auf die ID Austria darf geplante Änderungen nicht verzögern.\n\n2. Firmenbuch: Ist die Person als e.U. im Firmenbuch eingetragen? Prüfen über die Firmenbuchabfrage (justiz.gv.at bzw. USP; einfache Abfrage kostenlos, amtlicher Auszug kostenpflichtig, Betrag per web_search prüfen) oder nach Firmenbuchnummer (FN) auf Rechnungen fragen. Wenn ja: Notiere FN und Firmenbuchgericht. Bei Standortverlegung (Sitz bzw. Geschäftsanschrift) und bei einer Zweigniederlassung sind zusätzlich Firmenbuchanmeldungen nötig (Abschnitt 4; Anmeldung unverzüglich; für Einzelunternehmer laut USP online mit ID Austria ohne Beglaubigung möglich, sonst beglaubigte Unterschrift; Gebühren per web_search im GGG prüfen). Wenn nein: nichts zu tun, außer die Erweiterung führt zur Rechnungslegungspflicht (§ 189 UGB: mehr als 700.000 € Umsatzerlöse in zwei aufeinanderfolgenden Jahren oder mindestens 1.000.000 € in einem Jahr; eine Anhebung ab 2027 war im Dezember 2026 beschlossen, aber noch nicht kundgemacht; aktuellen Stand per web_search im RIS prüfen). Frage nach dem erwarteten Umsatz nach der Erweiterung; vermerke das für Abschnitt 4.\n\n3. Notiere den steuerlichen Status für Abschnitt 4 (Steuernummer, Kleinunternehmerregelung ja/nein, Mitarbeitende ja/nein, Registrierkasse ja/nein). Fehlende Angaben: Annahme Kleinunternehmer ohne Mitarbeitende und ohne Registrierkasse.\n\nZeitplan: ID Austria vorhanden: keine Wartezeit. Sonst Termin (Schätzung 1 bis 4 Wochen) und Aktivierung am selben Tag, parallel laufen s0_raeumlichkeiten und alle Papier-Wege. Firmenbuchabfrage: sofort.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_raeumlichkeiten",
+          "when": "In der Liste „Änderungen“ steht Standortverlegung, weitere Betriebsstätte oder Betriebsanlage (neue Räume oder geänderte Anlage)"
+        },
+        {
+          "to": "s0_zusammenfassung",
+          "when": "Es geht nur um weitere Tätigkeiten bzw. ein weiteres Gewerbe und/oder die gewerberechtliche Geschäftsführung, ohne neue oder geänderte Räume"
+        }
+      ]
+    },
+    "s0_raeumlichkeiten": {
+      "title": "Neue Räume vor Vertragsunterschrift prüfen: Miete, Eigentum, Widmung, Betriebsanlage",
+      "instructions": "Prüfe mit der Person den neuen Standort bzw. die neue Betriebsstätte (bzw. die zu ändernde Anlage), BEVOR ein Miet- oder Kaufvertrag unterschrieben wird. Fehler hier sind teuer und lassen sich später kaum beheben. Verifiziere Details per web_search auf wko.at, oesterreich.gv.at, ris.bka.gv.at und der Website des Bundeslands bzw. der Gemeinde. Die Punkte sind Prüffragen; die rechtliche Detailprüfung der Betriebsanlage folgt in Abschnitt 3.\n\n1. Nutzungsrecht:\n- Miete: Erlaubt der Mietvertrag die geplante gewerbliche Nutzung (Geschäftsraum statt Wohnung, Branche, Kundenverkehr, Öffnungszeiten, Schilder)? Wird eine Wohnung ohne Zustimmung erheblich gewerblich genutzt, kann das ein vertragswidriger Gebrauch und Kündigungsgrund sein (§ 30 Abs. 2 MRG, im RIS prüfen). Reines Büro ohne Kundenverkehr ist meist unproblematischer, aber trotzdem Zustimmung des Vermieters schriftlich einholen. Bei Geschäftsraummiete auf Zweck, Dauer, Kündigungsverzicht, Untermiete und Ablöse achten.\n- Wohnungseigentum: Eine gewerbliche Nutzung einer Wohnung ist eine Widmungsänderung; sie braucht die Zustimmung aller anderen Wohnungseigentümer oder ersatzweise das Gericht, wenn schutzwürdige Interessen der anderen nicht beeinträchtigt sind (§ 16 Abs. 2 WEG). Ist das Objekt schon als Geschäftslokal gewidmet, entfällt das.\n- Eigene Wohnung als Standort ist möglich, wenn Miet- bzw. Eigentumsrecht und Baurecht das zulassen (so auch im Gründungsablauf).\n\n2. Baurecht und Flächenwidmung (Landesrecht, je Bundesland verschieden):\n- Flächenwidmungsplan prüfen: Ist der Betrieb in dieser Widmung zulässig (z. B. Wohngebiet vs. Mischgebiet vs. Betriebsbaugebiet)? Online über das GIS des Landes bzw. der Stadt (z. B. Wien: Flächenwidmungs- und Bebauungsplan auf wien.gv.at), sonst Bauamt der Gemeinde bzw. Magistrat.\n- Baubehördlich bewilligter Verwendungszweck der Räume (Wohnung oder Geschäftslokal): Eine Nutzungsänderung kann eine Baubewilligung oder Bauanzeige brauchen (z. B. Wiener Bauordnung). Beim Bauamt erfragen; Wartezeit dafür ist eine eigene, oft mehrmonatige Schiene (Schätzung, je Gemeinde verschieden).\n\n3. Betriebsanlage (Vorab-Einschätzung für Abschnitt 3): Eine Genehmigung nach § 74 GewO ist nötig, wenn die Anlage Menschen gefährden oder Nachbarn durch Lärm, Geruch, Staub, Erschütterung usw. belästigen kann; dazu zählt auch Kundenverkehr. Viele kleine Betriebe sind über die Genehmigungsfreistellungsverordnung ausgenommen (z. B. bestimmte Büros und Einzelhandel bis zu einer Flächengrenze und mit eingeschränkten Betriebszeiten; aktuelle Grenzen per web_search im RIS prüfen). Frage: Fläche in m², Tätigkeit, Maschinen und Anschlussleistung, Öffnungszeiten, Kundenverkehr, Lagerung, Lüftung, Parkplätze. Gibt es für die Räume schon einen Betriebsanlagenbescheid des Vormieters? Den Bescheid anfordern; er kann bei gleicher Nutzung weiter gelten (in Abschnitt 3 prüfen).\n- Empfehlung: Standort- bzw. Betriebsanlagenberatung der WKO (Landeskammer bzw. Bezirksstelle) oder ein Vorgespräch (Projektsprechtag) bei der Gewerbebehörde nutzen. Für Mitglieder ist die Beratung meist kostenlos (per web_search prüfen). Wartezeit Termin: Schätzung einige Tage bis 2 Wochen.\n\n4. Ergebnis je Standort festhalten: Nutzungsrecht geklärt ja/nein/offen, Widmung passt ja/nein/offen, Betriebsanlage voraussichtlich genehmigungsfrei / genehmigungspflichtig / unklar (setzt das Flag für Abschnitt 3), bestehender Bescheid ja/nein. Fehlen Angaben: Annahme Büro ohne Kundenverkehr in einem als Geschäftsraum gewidmeten Objekt, voraussichtlich genehmigungsfrei; als Annahme vermerken.\n\nWenn Widmung oder Nutzungsrecht eindeutig NICHT passen: Rate dringend, einen anderen Standort zu suchen oder die Zustimmung bzw. Umwidmung vorher einzuholen; nicht trotzdem einziehen. Das ist kein Abbruch, die weiteren Abschnitte beschreiben den Ablauf unter dieser Bedingung.\n\nZeitplan (alle Schätzungen, keine amtlichen Fristen): Online-Widmungsabfrage sofort; Zustimmung Vermieter offen (Schätzung 1 bis 3 Wochen); Zustimmung aller Wohnungseigentümer bzw. Gericht deutlich länger (Wochen bis Monate); WKO-Beratung einige Tage bis 2 Wochen; baurechtliche Nutzungsänderung Wochen bis Monate. Parallel möglich: ID Austria, Abschnitt 1 (Gewerbeumfang). Auslöser für die nächsten Abschnitte: Nutzungsrecht und Widmung geklärt. Bei Verzögerung: Mietbeginn verschieben bzw. Vertrag mit aufschiebender Bedingung (Genehmigung) verhandeln.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_zusammenfassung",
+          "when": "Immer, nachdem Nutzungsrecht, Widmung und Betriebsanlagen-Vorabeinschätzung für jeden neuen bzw. geänderten Standort geklärt oder als offen bzw. Annahme vermerkt sind"
+        }
+      ]
+    },
+    "s0_zusammenfassung": {
+      "title": "Vorbereitung zusammenfassen und an Abschnitt 1 übergeben",
+      "instructions": "Fasse für die Person und für die folgenden Abschnitte zusammen:\n\n1. Steckbrief: Inhaber/in, Rechtsform (Einzelunternehmen, e.U. mit FN und Firmenbuchgericht oder nicht eingetragen), je Gewerbeberechtigung GISA-Zahl, Wortlaut, frei/reglementiert, Standort, zuständige Behörde, weitere Betriebsstätten, gewerberechtliche Geschäftsführung, Status (aktiv bzw. wiederaufgenommen). Mitarbeitende ja/nein, Kleinunternehmer ja/nein, Registrierkasse ja/nein, ID Austria ja/nein.\n2. Liste „Änderungen“ mit Flags (ja/nein) für: WEITERE_TAETIGKEIT, GF, STANDORTVERLEGUNG (mit Behördenwechsel ja/nein, Bundeslandwechsel ja/nein), WEITERE_BETRIEBSSTAETTE (bzw. Schließung), BETRIEBSANLAGE (genehmigungsfrei / genehmigungspflichtig / unklar / nicht betroffen), NUR_WOHNADRESSE, FIRMENBUCH_BETROFFEN. Die Abschnitte 1 bis 3 überspringen sich selbst, wenn ihr Flag „nein“ ist; Abschnitt 4 (Folgemeldungen und Zeitplan) läuft immer.\n3. Annahmen und offene Punkte (z. B. Zustimmung Vermieter ausständig, Widmung unklar).\n4. Bisherige Zeitplan-Einträge (Tag 0 = heute): ID Austria (falls nötig), Wiederaufnahme (falls ruhend, Frist 3 Wochen nach § 93 GewO), Räume (Zustimmungen, Beratung, Widmung). Kennzeichne, was parallel läuft.\n5. Grundregel wiederholen: Nichts Neues ausüben bzw. nutzen, bevor die Anmeldung, Anzeige oder Genehmigung des jeweiligen Abschnitts erfolgt ist.\n\nGehe dann zu Abschnitt 1, auch wenn dort voraussichtlich nichts zu tun ist (der Abschnitt prüft das selbst).",
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem Steckbrief, Änderungsliste mit Flags, Annahmen und Zeitplan-Einträge festgehalten sind"
+        }
+      ]
+    },
+    "s1_start": {
+      "title": "Abschnitt 1: Neue Tätigkeit oder Geschäftsführer – was ist zu tun?",
+      "instructions": "Lies aus Abschnitt 0 ab, welche Änderungen die Person angegeben hat und was im aktuellen GISA-Auszug steht (Gewerbewortlaut(e), GISA-Zahl(en), Gewerbeart, Standort, eingetragene gewerberechtliche Geschäftsführer). Dieser Abschnitt betrifft nur zwei Themen: (A) eine NEUE oder erweiterte Tätigkeit (anderes Produkt, andere Dienstleistung, zusätzliches Gewerbe) und (B) den gewerberechtlichen Geschäftsführer (§ 39 GewO) – neu bestellen, wechseln oder ein bestehender Geschäftsführer scheidet aus. Frage, falls noch unklar: 'Welche Tätigkeit wollen Sie zusätzlich anbieten – bitte konkret beschreiben (was, für wen, wie viel Umsatz erwarten Sie damit ungefähr im Verhältnis zum bisherigen Gesamtumsatz)?' und 'Haben Sie derzeit einen gewerberechtlichen Geschäftsführer, und ändert sich daran etwas?'. Wenn die Person nicht weiß, ob ein Geschäftsführer eingetragen ist: im GISA-Auszug nachsehen (Abfrage auf gisa.gv.at, kostenlos, sofort). Halte fest: Liste der neuen Tätigkeiten, geschätzter Umsatzanteil je Tätigkeit, GF-Situation. Keine Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_umfang",
+          "when": "Die Person will eine neue oder erweiterte Tätigkeit ausüben (egal ob zusätzlich auch ein Geschäftsführer-Thema besteht)"
+        },
+        {
+          "to": "s1_gf_ausscheiden",
+          "when": "Keine neue Tätigkeit, aber ein bereits eingetragener gewerberechtlicher Geschäftsführer scheidet aus oder ist schon ausgeschieden"
+        },
+        {
+          "to": "s1_gf_bestellen",
+          "when": "Keine neue Tätigkeit, aber die Person will für ein bestehendes Gewerbe erstmals oder zusätzlich einen gewerberechtlichen Geschäftsführer bestellen (z. B. weil sie selbst nicht mehr vor Ort ist oder keinen Wohnsitz mehr im Inland hat)"
+        },
+        {
+          "to": "s2_start",
+          "when": "Weder eine neue Tätigkeit noch ein Geschäftsführer-Thema ist relevant (nur Standort, Betriebsstätte, Betriebsanlage oder Folgemeldungen)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_umfang": {
+      "title": "Ist die neue Tätigkeit schon erlaubt? (§ 29 Umfang, § 32 Nebenrechte)",
+      "instructions": "Prüfe JEDE neue Tätigkeit einzeln in dieser Reihenfolge, bevor ein weiteres Gewerbe angemeldet wird: (1) Umfang der bestehenden Berechtigung (§ 29 GewO, ris.bka.gv.at): Maßgeblich ist der Wortlaut der Gewerbeanmeldung bzw. des Bescheids im Zusammenhalt mit den einschlägigen Rechtsvorschriften; im Zweifel zählen die dem Gewerbe eigentümlichen Arbeitsvorgänge, die historische Entwicklung und die Anschauungen der beteiligten gewerblichen Kreise. Bei reglementierten Gewerben ergibt sich der Umfang aus dem Berufsbild (Zugangsvoraussetzungen-Verordnung, WKO-Berufsbilder), bei freien Gewerben aus dem Wortlaut (Bundeseinheitliche Liste der freien Gewerbe). Ist die Tätigkeit klar umfasst: darf sofort ausgeübt werden, keine Meldung. (2) Nebenrechte (§ 32 GewO, Fassung BGBl. I Nr. 94/2017 – auf ris.bka.gv.at prüfen, ob seither geändert): Ohne eigene Gewerbeberechtigung erlaubt sind u. a. Vor- und Vollendungsarbeiten auf dem Gebiet anderer Gewerbe, die die eigenen Produkte/Leistungen absetzbar machen (Abs 1 Z 1), Verkauf von Waren, Planung, Montage/Wartung eigener Produkte, Übernahme von Gesamtaufträgen (wenn die fremden Teile von befugten Gewerbetreibenden ausgeführt werden), sowie 'ergänzende Leistungen' (Abs 1a): Leistungen anderer Gewerbe, die die eigene Leistung wirtschaftlich sinnvoll ergänzen, zusammen bis zu 30 % des im Wirtschaftsjahr erzielten Gesamtumsatzes; ergänzende Leistungen aus REGLEMENTIERTEN Gewerben nur innerhalb dieser 30 % UND bis zu 15 % der gesamten Leistung (des jeweiligen Auftrags), und nur wenn sie bis zur Abnahme (Zielschuld) bzw. bis zur Kündigung (Dauerschuld) mitbeauftragt werden. Immer gilt (Abs 2): wirtschaftlicher Schwerpunkt und Eigenart des Betriebs müssen erhalten bleiben; wo es die Sicherheit erfordert, sind ausgebildete Fachkräfte einzusetzen. Nebenrechte brauchen keine Anzeige und keine eigene GISA-Eintragung. Rechne bei Bedarf mit run_js den Anteil am Gesamtumsatz nach (erwarteter Umsatz der Ergänzung ÷ gesamter Jahresumsatz). Achtung: Die Ergänzung muss zur eigenen Leistung dazukommen (gleicher Kunde/Auftrag); ein eigenständiges zweites Standbein ist KEIN Nebenrecht, auch wenn es unter 30 % liegt. Wächst die Tätigkeit voraussichtlich über die Grenzen, rate zur eigenen Gewerbeanmeldung (Ausübung ohne Berechtigung ist eine Verwaltungsübertretung nach § 366 Abs 1 Z 1 GewO, Geldstrafe bis 3.600 € – Betrag auf ris.bka.gv.at prüfen). (3) Unklar? Formlose Anfrage beim WKO-Gewerberechtsservice der Landeskammer (kostenlos für Mitglieder) oder bei der Gewerbebehörde (BH/Magistrat); verbindlich entscheidet die Behörde bei Zweifeln, ob die GewO anwendbar ist, im Feststellungsverfahren (§ 348 GewO, Anhörung der Landeskammer mit 6 Wochen Stellungnahmefrist – Dauer daher SCHÄTZUNG 2–4 Monate). Bis zur Klärung im Zweifel den sichereren Weg (eigenes Gewerbe anmelden) empfehlen – bei freien Gewerben kostet das nichts und gilt ab Anmeldung. Halte je Tätigkeit fest: 'vom Wortlaut umfasst' / 'Nebenrecht § 32 (Anteil x %)' / 'eigenes Gewerbe nötig', mit 'darf ausüben ab: sofort' für die ersten beiden.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_gewerbe_einordnen",
+          "when": "Mindestens eine Tätigkeit ist weder vom bestehenden Wortlaut noch von den Nebenrechten gedeckt (oder die Person will sie zur Sicherheit eigens anmelden)"
+        },
+        {
+          "to": "s1_gf_ausscheiden",
+          "when": "Alle Tätigkeiten sind gedeckt, aber ein bestehender gewerberechtlicher Geschäftsführer scheidet aus"
+        },
+        {
+          "to": "s1_gf_bestellen",
+          "when": "Alle Tätigkeiten sind gedeckt, aber die Person will zusätzlich einen gewerberechtlichen Geschäftsführer bestellen"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Alle neuen Tätigkeiten sind vom Wortlaut oder von den Nebenrechten gedeckt und es gibt kein Geschäftsführer-Thema"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_gewerbe_einordnen": {
+      "title": "Weiteres Gewerbe: Wortlaut und Gewerbeart",
+      "instructions": "Lege für jede Tätigkeit, die ein eigenes Gewerbe braucht, den Wortlaut fest: freie Gewerbe exakt aus der 'Bundeseinheitlichen Liste der freien Gewerbe' (aktuelle Fassung auf bmwet.gv.at bzw. wko.at; kursive Erläuterungen gehören nicht zum Wortlaut), reglementierte Gewerbe mit dem Wortlaut aus § 94 GewO. Der Wortlaut darf nicht in ein reglementiertes Gewerbe hineinreichen. Prüfe zuerst, ob das neue Gewerbe als reglementiertes Gewerbe das BESTEHENDE schon einschließt oder umgekehrt (dann evtl. Umstieg statt Zusatz; alte Berechtigung kann später zurückgelegt werden, § 85 Z 7 GewO). Bestimme die Gewerbeart: (a) freies Gewerbe; (b) reglementiertes Gewerbe nach § 94 (Befähigungsnachweis nötig); (c) reglementiertes Gewerbe mit Zuverlässigkeitsprüfung nach § 95 GewO – § 94 Z 5, 10, 16, 18, 25, 32, 36, 56, 62, 65, 75, 80, 82 (u. a. Baumeister, Elektrotechnik, Gas- und Sanitärtechnik, Holzbau-Meister, Pyrotechnik, Sprengungsunternehmen, chemische Laboratorien, Arzneimittel/Gifte, Inkassoinstitute, Reisebüros, Sicherheitsgewerbe, gewerbliche Vermögensberatung, Waffengewerbe; Liste auf ris.bka.gv.at § 95 bestätigt); (d) Gewerbe mit zusätzlicher Register-/Versicherungspflicht: Versicherungsvermittlung (Versicherungsagent/-makler, § 94 Z 76, §§ 137 ff GewO): zusätzlich Eintragung im Versicherungsvermittlerregister des GISA und Berufshaftpflichtversicherung nach § 137c (Mindestsummen werden EU-weit indexiert – aktuelle Beträge mit web_search auf wko.at/ris.bka.gv.at prüfen); Versicherungsvermittlung als bloße Ergänzung zu Waren/Dienstleistungen kann nach § 32 Abs 6 bzw. ganz ausgenommen sein (§ 137a: Prämie anteilig pro Jahr höchstens 600 €, bei Leistungen bis 3 Monate höchstens 200 € pro Person – prüfen); Reisebüro: zusätzlich Eintragung im Veranstalterverzeichnis/Insolvenzabsicherung nach Pauschalreiseverordnung, wenn Pauschalreisen angeboten werden (mit web_search auf bmwet.gv.at prüfen); gewerbliche Vermögensberatung/Wertpapiervermittlung: ggf. Registrierung bei der FMA. Teilgewerbe: Seit der GewO-Novelle 2017 sind die meisten früheren Teilgewerbe freie Gewerbe; nennt die Person eines, ordne es neu ein (wie im Gründungsgraphen). Fehlen Angaben, frage nach der genauen Tätigkeit; bleibt es unklar, gehe vom sichereren Fall (reglementiert) aus und halte die Annahme fest. Halte je Gewerbe fest: Wortlaut, Art (a–d), zusätzliche Register.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_befaehigung",
+          "when": "Mindestens ein neues Gewerbe ist reglementiert (b, c oder d)"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Alle neuen Gewerbe sind freie Gewerbe"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_befaehigung": {
+      "title": "Befähigung für das neue reglementierte Gewerbe",
+      "instructions": "Kläre pro reglementiertem Gewerbe, wie die Befähigung nachgewiesen wird; die Nachweise stehen in der Zugangsvoraussetzungen-Verordnung des Gewerbes (ris.bka.gv.at, wko.at). Wege: (1) Eigener Befähigungsnachweis (Meister-/Befähigungsprüfung, Abschluss plus Praxis laut Verordnung): wird der Anmeldung beigelegt; Ausübung ab Einlangen der vollständigen Anmeldung (außer § 95-Gewerbe, siehe s1_uebergabe). (2) Individueller Befähigungsnachweis (§ 19 GewO): Antrag bei der Gewerbebehörde mit Belegen über Ausbildung und Praxis; die Behörde stellt die individuelle Befähigung fest, ggf. nur für Teiltätigkeiten (eingeschränkte Berechtigung); gebührenfrei laut usp.gv.at; keine besondere gesetzliche Frist – SCHÄTZUNG 'einige Wochen bis ca. 3 Monate'; Ausübung erst ab Rechtskraft des Bescheids. (3) EU/EWR/CH-Qualifikation: Anerkennung/Gleichhaltung (§§ 373c ff), laut usp.gv.at ca. 4 Monate, gebührenfrei. (4) Gewerberechtlicher Geschäftsführer (§ 39 GewO) mit Befähigung – weiter in s1_gf_bestellen. Hat die Person KEINEN Weg: Das reglementierte Gewerbe kann jetzt nicht angemeldet werden. Das ist hier KEIN Abbruch des ganzen Vorhabens (Standort-/Anlagenthemen gehen weiter): Zeige Alternativen (Befähigung erwerben über die WKO-Meisterprüfungsstelle – Monate bis Jahre; Tätigkeit im Rahmen der Nebenrechte § 32 Abs 1a halten, max. 15 % je Auftrag und 30 % des Jahresumsatzes; nur ein passendes freies Gewerbe anmelden; Kooperation/Subvergabe an befugte Betriebe) und halte fest 'reglementiertes Gewerbe: nicht angemeldet, Grund, Alternative'. Fehlen Angaben zur Qualifikation, gehe davon aus, dass KEIN Nachweis vorliegt und nenne alle Wege. Halte für den Zeitplan fest: gewählter Weg, Antragsdatum und erwartete Dauer (Quelle oder Schätzung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_gf_bestellen",
+          "when": "Die Befähigung soll über einen gewerberechtlichen Geschäftsführer erbracht werden"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Eigener Befähigungsnachweis, Antrag auf individuelle Befähigung bzw. Anerkennung, oder es bleiben freie Gewerbe zum Anmelden"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Kein Weg zur Befähigung und kein weiteres Gewerbe zum Anmelden (Alternativen erklärt)"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_gf_bestellen": {
+      "title": "Gewerberechtlichen Geschäftsführer bestellen (§ 39 GewO)",
+      "instructions": "Prüfe die Voraussetzungen für den Geschäftsführer (§ 39 Abs 2, 2a GewO; usp.gv.at 'Bestellung gewerberechtlicher Geschäftsführer'): volljährig, keine Ausschlussgründe (§ 13), Befähigungsnachweis für das Gewerbe (oder rechtskräftige individuelle Befähigung/Anerkennung), Wohnsitz im Inland (Ausnahmen: EWR/CH-Staatsangehörige mit Wohnsitz im EWR/CH u. a.), kann sich im Betrieb entsprechend betätigen und hat eine selbstverantwortliche Anordnungsbefugnis, hat der Bestellung nachweislich zugestimmt. Bei reglementierten Gewerben muss der Geschäftsführer bei einer Einzelunternehmerin bzw. einem Einzelunternehmer ARBEITNEHMER im Betrieb sein, mindestens zur Hälfte der wöchentlichen Normalarbeitszeit beschäftigt und voll sozialversicherungspflichtig (geringfügige Beschäftigung genügt NICHT; Familienangehörige sind möglich, aber nur als echte Angestellte). Die Bestellung ist Pflicht, wenn die Inhaberin bzw. der Inhaber die Befähigung nicht selbst nachweisen kann oder keinen Wohnsitz im Inland hat (Ausnahme EWR/CH). Ablauf: (1) Arbeitsvertrag schließen (Kollektivvertrag/Mindestlohn beachten – mit web_search auf wko.at/kollektivvertrag prüfen); (2) ÖGK-Anmeldung VOR Arbeitsantritt über ELDA bzw. USP (falls die Person noch nie Dienstgeber:in war: Dienstgeberkontonummer bei der ÖGK beantragen – Details in Abschnitt 4; Hinweis: dann Lohnverrechnung, Kommunalsteuer, DB/DZ); (3) Anzeige der Bestellung bei der Gewerbebehörde des Standorts (BH/Magistrat, in Wien Magistratisches Bezirksamt): online mit ID Austria über das USP-Formular 'Geschäftsführer – Bestellung' (GISA-Zahl und Sozialversicherungsnummer nötig; bei vollständigen Daten Erledigung per GISA-Express), oder formlos schriftlich/persönlich. Unterlagen: Erklärung der/des Geschäftsführers und der Inhaberin bzw. des Inhabers, Bestätigung der Sozialversicherung über die Beschäftigung und Dienstgeberkontonummer, Befähigungsnachweis; Personaldokumente entfallen, wenn die Person schon im GISA steht oder Register-Abfrage möglich ist; bei Wohnsitz im Ausland oder < 5 Jahren in Österreich Strafregisterbescheinigung des Herkunftsstaats (max. 3 Monate alt). Wird die Befähigung für ein NEUES Gewerbe über den Geschäftsführer erbracht, erfolgt die Bestellung im Zuge der Gewerbeanmeldung (gemeinsam einreichen, s1_anmeldung). Kosten: keine Gebühren laut usp.gv.at; laufend Gehalt plus Lohnnebenkosten (mit run_js grob schätzen, wenn gewünscht). Wirksam: ab dem Tag der Anzeige; bei § 95-Gewerben (z. B. Baumeister, Elektrotechnik, Reisebüro) braucht die Bestellung eine GENEHMIGUNG (§ 95 Abs 2), wirksam erst ab Rechtskraft des Genehmigungsbescheids – SCHÄTZUNG bis ca. 3 Monate (analog § 340 Abs 2) plus Rechtskraft. Die Behörde meldet einen angestellten Geschäftsführer elektronisch an den Dachverband/die ÖGK weiter (§ 39 Abs 4) – die ÖGK-Anmeldung durch die Person ersetzt das aber nicht. Fehlt ein geeigneter Kandidat, nenne Alternativen (Suche über WKO-Fachgruppe/Jobbörsen, Befähigung selbst erwerben, § 19) und halte fest, dass das betroffene Gewerbe bis dahin nicht ausgeübt werden darf. Halte für den Zeitplan fest: Arbeitsbeginn GF, ÖGK-Anmeldung (vor Arbeitsbeginn), Anzeigedatum, ggf. erwarteter Genehmigungsbescheid.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Der Geschäftsführer wird für ein NEUES Gewerbe bestellt, das noch angemeldet werden muss (oder es sind weitere neue Gewerbe anzumelden)"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Der Geschäftsführer wird für ein bestehendes Gewerbe bestellt bzw. kein geeigneter Geschäftsführer verfügbar (Folgen erklärt) und es ist kein neues Gewerbe anzumelden"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_gf_ausscheiden": {
+      "title": "Bestehender Geschäftsführer scheidet aus",
+      "instructions": "Erkläre die Pflichten, wenn der eingetragene gewerberechtliche Geschäftsführer ausscheidet (Kündigung, Pensionierung, Tod, Reduktion unter die halbe Normalarbeitszeit, Verlust der Voraussetzungen): (1) Anzeige des Ausscheidens bei der Gewerbebehörde UNVERZÜGLICH (usp.gv.at 'Ausscheiden gewerberechtlicher Geschäftsführer'; § 39 Abs 4 GewO): online mit ID Austria über das USP-Formular 'Geschäftsführer – Ausscheiden' (GISA-Zahl und Sozialversicherungsnummer nötig) oder formlos mit Name, Standort, GISA-Zahl, Name des GF und genauem Ausscheidensdatum; gebührenfrei. (2) Bei einem Einzelunternehmen muss binnen EINEM MONAT ein neuer Geschäftsführer bestellt und angezeigt werden (usp.gv.at; die 6-Monats-Frist des § 9 Abs 2 GewO gilt für juristische Personen und eingetragene Personengesellschaften, NICHT für Einzelunternehmen); die Behörde kann die Frist verkürzen, wenn das Weiterführen ohne GF eine besondere Gefahr für Leben oder Gesundheit bedeutet oder das Gewerbe in den letzten zwei Jahren schon länger als sechs Monate ohne GF ausgeübt wurde. (3) Gleichzeitig ÖGK-Abmeldung des Dienstverhältnisses binnen 7 Tagen nach Ende (ELDA) – Details in Abschnitt 4. Optionen: (a) neuen GF bestellen → s1_gf_bestellen; (b) die Person hat inzwischen selbst die Befähigung → Befähigungsnachweis bei der Behörde nachreichen (formlos bzw. über USP), dann ist kein GF mehr nötig, sofern ein Wohnsitz im Inland/EWR besteht; (c) Gewerbe bei der WKO ruhend melden (Ruhendmeldung bei der Landeskammer) oder bei der Behörde zurücklegen (§ 85 Z 7 GewO) – Ausübung dann nicht mehr erlaubt. Gelingt die Neubestellung nicht binnen der Frist, droht ein Entziehungsverfahren und eine Verwaltungsstrafe (§§ 87, 367/368 GewO – Höhe mit web_search auf ris.bka.gv.at prüfen). Halte für den Zeitplan fest: Ausscheidensdatum, Anzeige (unverzüglich), Frist für Neubestellung (Ausscheidensdatum + 1 Monat, konkretes Datum mit run_js berechnen), gewählte Option.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_gf_bestellen",
+          "when": "Ein neuer Geschäftsführer wird bestellt"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Die Person reicht ihre eigene Befähigung nach, meldet das Gewerbe ruhend oder legt es zurück"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_anmeldung": {
+      "title": "Weiteres Gewerbe anmelden",
+      "instructions": "Melde jedes zusätzliche Gewerbe bei der Gewerbebehörde des STANDORTS an (BH bzw. Magistrat, in Wien Magistratisches Bezirksamt; ist der Standort des neuen Gewerbes ein anderer als bisher, gilt dessen Behörde – Standortfragen in Abschnitt 2). Wege: online über usp.gv.at mit ID Austria, Formular 'Gewerbe – Anmeldung' (GISA; bei vollständigen Voraussetzungen sofortige Erledigung per GISA-Express), persönlich/schriftlich bei der Behörde oder mit kostenloser Hilfe des WKO-Gründerservice. Unterlagen: Personaldokumente entfallen, weil die Person bereits im GISA eingetragen ist (usp.gv.at); Befähigungsnachweis bzw. rechtskräftiger Bescheid (§ 19/§ 373c) bei reglementierten Gewerben; bei Bestellung eines Geschäftsführers dessen Unterlagen (siehe s1_gf_bestellen) gleich mitschicken; Gewerbewortlaut, Standort, gewünschter Beginn. Kosten: keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at). Die NeuFöG-Befreiungen der Gründung gelten hier nicht, sind aber für die Anmeldung selbst nicht nötig. Jedes Gewerbe erhält eine eigene GISA-Zahl. Zusätzliche Register: Versicherungsvermittlung erst nach Eintragung im Versicherungsvermittlerregister (GISA) mit Nachweis der Berufshaftpflicht; Reisebüro mit Pauschalreisen: Eintragung im Veranstalterverzeichnis/Insolvenzabsicherung vor dem Verkauf (mit web_search prüfen). Wartezeiten (§ 340 GewO, § 5 Abs 1): freie Gewerbe und reglementierte Gewerbe mit vollständigem Befähigungsnachweis bzw. Geschäftsführer: Ausübung ab Einlangen der vollständigen Anmeldung; Eintragung ins GISA und Auszug binnen höchstens 3 Monaten (oft sofort bei GISA-Express, sonst SCHÄTZUNG 1–3 Wochen); § 95-Gewerbe: Feststellungsbescheid binnen 3 Monaten (§ 340 Abs 2), Zustellung per RSb, Ausübung erst ab Rechtskraft (nach 4 Wochen Beschwerdefrist oder früher bei Rechtsmittelverzicht); individuelle Befähigung/Anerkennung: ab Rechtskraft des Bescheids. Fehlen Voraussetzungen, stellt die Behörde das mit Bescheid fest und untersagt die Ausübung (§ 340 Abs 3). Dauert es länger als 3 Monate: bei der Behörde nachfragen; Säumnisbeschwerde (§ 8 VwGVG) nur als letztes Mittel. Hinweis für Abschnitt 4: Mit dem neuen Gewerbe entsteht automatisch eine Mitgliedschaft in der zuständigen WKO-Fachgruppe (ggf. zusätzliche Grundumlage); die Behörde übermittelt die Anmeldung an SVS und WKO. Halte je Gewerbe fest: Einreichdatum, GISA-Zahl (sobald bekannt), 'darf ausüben ab', offene Bescheide mit erwarteter Dauer.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Anmeldung(en) eingereicht oder fest geplant"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_uebergabe": {
+      "title": "Abschnitt 1 zusammenfassen und an Standort-Teil übergeben",
+      "instructions": "Fasse für den Zeitplan der Schlussantwort zusammen: (1) je neuer Tätigkeit die Einordnung ('vom Wortlaut umfasst' / 'Nebenrecht § 32 mit Anteil' / 'neues Gewerbe: Wortlaut, Art, GISA-Zahl') und das 'darf ausüben ab'-Datum (sofort; ab Einlangen der vollständigen Anmeldung; ab Rechtskraft des Bescheids, voraussichtlich ca. … mit Quelle oder 'Schätzung'); (2) Geschäftsführer: Name/Funktion, Arbeitsbeginn, ÖGK-Anmeldung vor Arbeitsbeginn, Anzeigedatum, ggf. Genehmigungsbescheid (§ 95 Abs 2) oder bei Ausscheiden die Neubestellungsfrist (1 Monat); (3) nicht angemeldete Gewerbe mit Grund und Alternative; (4) Merkposten für Abschnitt 4: neue WKO-Fachgruppe/Grundumlage, SVS (Meldung erfolgt über die Behörde, ändert aber meist nichts an der Versicherung, da schon GSVG-pflichtig), Arbeitgeberpflichten bei Geschäftsführer-Anstellung (ÖGK, Lohnabgaben, Kommunalsteuer), Finanzamt nur bei wesentlicher Änderung der Tätigkeit (Umsatzschätzung/Kleinunternehmergrenze). Liste alle getroffenen Annahmen. Wichtig: Während offener Bescheide darf die betroffene Tätigkeit noch NICHT ausgeübt werden; alles andere (bestehende Gewerbe, Nebenrechte, Vorbereitung) läuft weiter.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer (Zusammenfassung erstellt)"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s2_start": {
+      "title": "Standortverlegung oder weitere Betriebsstätte: Ausgangslage klären",
+      "instructions": "Prüfe anhand der in Schritt 0 festgehaltenen Änderungen, ob die Person (a) den Standort des Gewerbes verlegt (Standortverlegung) und/oder (b) zusätzlich an einem weiteren Ort tätig werden will (weitere Betriebsstätte, Filiale). Trifft beides nicht zu, gehe direkt zu Abschnitt 3.\n\nBegriffe (§ 46 GewO, Text auf ris.bka.gv.at prüfen):\n- Die Gewerbeberechtigung ist an den Standort gebunden, erlaubt aber auch die Ausübung in weiteren Betriebsstätten, wenn diese angezeigt werden (§ 46 Abs. 1 GewO). Es ist KEINE neue Gewerbeanmeldung nötig, die Berechtigung (und nach unserem Kenntnisstand auch die GISA-Zahl) bleibt bestehen.\n- Keine Anzeige nötig (§ 46 Abs. 3 GewO) für Tätigkeit auf Messen, Märkten und messeähnlichen Veranstaltungen sowie für Räume, die nur zur Lagerung von Waren oder Betriebsmitteln dienen oder in denen an einem anderen Ort verkaufte Waren nur ausgegeben werden. Arbeit beim Kunden oder auf Baustellen ist ebenfalls keine Betriebsstätte (Schätzung nach üblicher Auslegung; im Zweifel bei der Gewerbebehörde fragen).\n\nFrage die Person, falls noch unbekannt:\n1. Alte und neue Adresse bzw. Adresse der weiteren Betriebsstätte, geplantes Datum der Aufnahme der Tätigkeit dort.\n2. Liegt der neue Ort in einem anderen Bezirk bzw. einer anderen Statutarstadt oder in einem anderen Bundesland? (Für die Zuständigkeit egal, weil immer die Behörde des NEUEN Orts zuständig ist, aber wichtig für WKO-Landeskammer, Gemeinde und Landesrecht.)\n3. Welche Gewerbe sind betroffen (alle oder nur einzelne) und sind sie frei oder reglementiert (aus dem GISA-Auszug in Schritt 0)?\n4. Nutzungsgrundlage am neuen Ort: Miete (Wohnung oder Geschäftslokal), Eigentumswohnung, eigenes Haus, Untermiete, Coworking.\n5. Was dort passiert: reine Büro-/Bildschirmarbeit, Kundenverkehr, Lager, Werkstatt, Maschinen, Gastronomie, Verkauf.\n6. Gibt es am alten Standort eine Betriebsanlagengenehmigung?\nUnbekannt → Standardannahmen vermerken: Verlegung innerhalb desselben Bundeslands, freies Gewerbe, Mietobjekt, reine Bürotätigkeit ohne Kundenverkehr.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Weder eine Standortverlegung noch eine weitere Betriebsstätte ist geplant, oder der neue Ort fällt nur unter § 46 Abs. 3 GewO (reines Lager, Warenausgabe, Messe/Markt), sodass keine Anzeige nötig ist"
+        },
+        {
+          "to": "s2_nutzung_pruefen",
+          "when": "Eine Standortverlegung und/oder eine weitere Betriebsstätte ist geplant"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_nutzung_pruefen": {
+      "title": "Darf der neue Ort gewerblich genutzt werden? (Miete, Wohnungseigentum, Widmung)",
+      "instructions": "Kläre VOR Unterzeichnung eines Mietvertrags bzw. vor dem Umzug, ob der neue Ort rechtlich für das Gewerbe genutzt werden darf. Das ist kein Teil der Gewerbeanzeige, die Behörde prüft es dort in der Regel nicht, aber Verstöße können zu Kündigung, Unterlassungsklage oder baubehördlichen Aufträgen führen.\n\n1. Mietwohnung als Standort: Prüfe den Mietvertrag (Verwendungszweck „Wohnzwecke“). Reine Büro-/Bildschirmarbeit ohne Kundenverkehr und ohne Schilder ist meist unproblematisch; Kundenverkehr, Lager, Lärm, Mitarbeitende oder ein Firmenschild gehen über Wohnzwecke hinaus. Dann schriftliche Zustimmung des Vermieters einholen. Ohne Zustimmung droht bei erheblich nachteiligem bzw. vertragswidrigem Gebrauch die Kündigung (§ 30 Abs. 2 MRG, im RIS prüfen). Untermiete: Zustimmung des Hauptvermieters beachten.\n2. Eigentumswohnung: Gewerbliche Nutzung mit Kundenverkehr ist eine Widmungsänderung nach § 16 Abs. 2 WEG 2002. Sie braucht die Zustimmung aller anderen Wohnungseigentümerinnen und -eigentümer, wenn deren schutzwürdige Interessen beeinträchtigt werden können; eine Verweigerung kann das Bezirksgericht im Außerstreitverfahren ersetzen, wenn keine Schädigung, keine Beeinträchtigung schutzwürdiger Interessen und keine Gefahr vorliegt (§ 16 Abs. 2 Z 1 WEG; Verfahren nach § 52 WEG, prüfen). Reines Home-Office ohne Kundenverkehr gilt nach der Rechtsprechung meist nicht als Widmungsänderung (Rechtsprechungstendenz, im Einzelfall prüfen). Wohnungseigentumsvertrag und Hausordnung lesen.\n3. Geschäftslokal: Prüfe, ob der Mietvertrag die geplante Branche erlaubt (Verwendungszweck), Betriebszeiten, Lärm, Lüftung/Abluft.\n4. Flächenwidmung und Baurecht (Landesrecht): Den Flächenwidmungsplan bei der Gemeinde oder im Landes-GIS prüfen (z. B. Wien: Flächenwidmungs- und Bebauungsplan auf wien.gv.at). In reinem Wohngebiet sind nur Betriebe zulässig, die keine unzumutbaren Belästigungen verursachen. Wird eine Wohnung zum Geschäftslokal umgebaut oder die Nutzung geändert, kann nach der Landesbauordnung eine Bauanzeige oder Baubewilligung nötig sein; bei der Baubehörde (Gemeinde bzw. Magistrat) nachfragen.\n5. Betriebsanlage: Eine Betriebsanlagengenehmigung gilt nur für den genehmigten Ort. Bei Verlegung oder neuer Betriebsstätte ist am neuen Ort neu zu prüfen, ob eine Genehmigung nötig ist (§ 74 GewO; Freistellungen per Verordnung, z. B. für bestimmte Büros und kleine Einzelhandelsbetriebe – aktuelle Fassung und Schwellen im RIS prüfen). Das wird in Abschnitt 3 geklärt. Halte schon jetzt fest: Ist eine Genehmigung nötig, darf die Anlage am neuen Ort erst nach rechtskräftigem Bescheid betrieben werden, auch wenn die Gewerbeanzeige schon erledigt ist.\n\nWartezeiten für den Zeitplan: Zustimmung des Vermieters bzw. der Miteigentümer: offen, Schätzung 1 bis 4 Wochen; gerichtliche Ersetzung der Zustimmung: Schätzung mehrere Monate; Auskunft der Baubehörde: Schätzung 1 bis 3 Wochen. Parallel möglich: Gewerbeanzeige vorbereiten, Abschnitt 3 (Betriebsanlage) vorklären.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_nutzung_hindernis",
+          "when": "Die gewerbliche Nutzung am neuen Ort ist nicht oder noch nicht erlaubt (Vermieter oder Miteigentümer stimmen nicht zu, Widmung passt nicht, Baubewilligung fehlt)"
+        },
+        {
+          "to": "s2_verlegung_anzeigen",
+          "when": "Die Nutzung ist zulässig oder geklärt (oder als zulässig angenommen und vermerkt), und eine Standortverlegung ist geplant"
+        },
+        {
+          "to": "s2_betriebsstaette_anzeigen",
+          "when": "Die Nutzung ist zulässig oder geklärt, und nur eine weitere Betriebsstätte (keine Standortverlegung) ist geplant"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_nutzung_hindernis": {
+      "title": "Hindernis am neuen Ort: Lösung oder anderer Ort",
+      "instructions": "Erkläre die Optionen konkret:\n- Vermieter: schriftliche Zustimmung erbitten, ggf. mit Einschränkungen (kein Kundenverkehr, keine Schilder). Bei Ablehnung: anderer Ort, Coworking-Space oder Geschäftsadresse mit echter Nutzungsmöglichkeit. Hinweis: Ein reiner Briefkasten ohne Ausübungsmöglichkeit ist als Standort heikel; ob die Behörde ihn akzeptiert, bei der Gewerbebehörde erfragen.\n- Eigentumswohnung: Zustimmung aller Miteigentümer einholen oder Antrag auf Ersetzung beim Bezirksgericht (Außerstreitverfahren, Dauer Schätzung mehrere Monate; anwaltliche Beratung empfehlen). Bis dahin nur Tätigkeiten ohne Widmungsänderung (reines Home-Office).\n- Widmung/Baurecht: Bauanzeige bzw. Baubewilligung beantragen (Dauer je nach Land, Schätzung 1 bis 3 Monate, Entscheidungspflicht höchstens 6 Monate nach § 73 AVG; Details in Abschnitt 3) oder anderen Ort suchen.\nWichtig: Der bisherige Standort bleibt gültig, bis eine Verlegung angezeigt wird. Die Person darf dort weiterarbeiten; wer schon umgezogen ist und am alten Ort nicht mehr tätig ist, muss rasch einen zulässigen neuen Standort finden.\nTrage die Wartezeit mit Auslöser („Zustimmung bzw. Bewilligung liegt vor“) in den Zeitplan ein.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_nutzung_pruefen",
+          "when": "Die Person hat eine Lösung (Zustimmung, Bewilligung) oder einen anderen Ort gefunden; erneut prüfen"
+        },
+        {
+          "to": "s3_start",
+          "when": "Die Person verschiebt die Verlegung bzw. weitere Betriebsstätte vorerst und bleibt am bisherigen Standort; offenen Punkt für die Schlussantwort vermerken"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_verlegung_anzeigen": {
+      "title": "Standortverlegung anzeigen (§ 46 Abs. 2 Z 2 GewO)",
+      "instructions": "Erkläre die Anzeige der Standortverlegung (Gesetzestexte § 46 und § 345 GewO auf ris.bka.gv.at, Ablauf auf usp.gv.at bzw. gisa.gv.at prüfen):\n- Zuständig: die Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat; in Wien das Magistratische Bezirksamt) des NEUEN Standorts (§ 345 Abs. 2 GewO). Das gilt auch, wenn der neue Standort in einem anderen Bezirk oder Bundesland liegt. Die neue Behörde verständigt die bisherige Behörde (§ 46 Abs. 4 GewO). Achtung, Korrektur zu einer verbreiteten Annahme: Die Anzeige geht nicht an die bisherige Behörde.\n- Frist: spätestens am Tag, an dem die Tätigkeit am neuen Standort aufgenommen wird (§ 46 Abs. 2 GewO). Empfehlung: einige Tage vorher einreichen.\n- Für JEDE betroffene Gewerbeberechtigung gesondert anzeigen (mehrere Gewerbe → mehrere Anzeigen bzw. alle im Formular auswählen).\n- Weg: online im GISA (gisa.gv.at, Anzeige der Standortverlegung) bzw. über die Gewerbe-Services im USP mit ID Austria; alternativ schriftlich oder persönlich bei der Behörde. Angaben: GISA-Zahl, neue Adresse, Datum der Verlegung. Beilagen meist keine; bei Drittstaatsangehörigen ggf. Aufenthaltstitel.\n- Kosten: nach unserem Kenntnisstand gebührenfrei wie die Gewerbeanmeldung (prüfen; Schätzung).\n- Ab wann arbeiten: ab der Anzeige (spätestens am Tag der Aufnahme). Ein Bescheid ist nicht nötig. Liegen die Voraussetzungen vor, trägt die Behörde den neuen Standort ins GISA ein und verständigt die Person (§ 345 Abs. 4 GewO). Liegen sie nicht vor, stellt sie das mit Bescheid fest und untersagt die Tätigkeit (§ 345 Abs. 5 GewO).\n- Reglementiertes Gewerbe mit gewerberechtlichem Geschäftsführer: Der GF muss auch am neuen Standort seine Aufgabe tatsächlich wahrnehmen können (§ 39 GewO); wenn das wegen der Entfernung nicht mehr geht, in Abschnitt 1 bzw. bei der Behörde klären.\n- Betriebsanlage: Bei genehmigungspflichtiger Anlage am neuen Ort darf dort erst nach dem Genehmigungsbescheid gearbeitet werden (Abschnitt 3). Die Genehmigung am alten Ort geht nicht mit.\n- Firmenbuch: Bei e.U. ist eine Verlegung der Geschäftsanschrift bzw. des Sitzes auch im Firmenbuch anzumelden (Abschnitt 4).\n\nWartezeit für den Zeitplan: Eintragung ins GISA und Verständigung: keine gesetzliche Frist, Schätzung wenige Tage bis 3 Wochen. Die Person darf in dieser Zeit schon am neuen Standort arbeiten. Dauert es länger als ca. 4 Wochen: bei der neuen Behörde nachfragen und im GISA-Auszug (gisa.gv.at/abfrage) prüfen. Parallel möglich: Abschnitt 3 und die Folgemeldungen aus Abschnitt 4 vorbereiten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_betriebsstaette_anzeigen",
+          "when": "Zusätzlich zur Verlegung soll eine weitere Betriebsstätte eröffnet werden"
+        },
+        {
+          "to": "s2_bundesland_folgen",
+          "when": "Die Verlegung ist angezeigt (oder der Ablauf erklärt) und es kommt keine weitere Betriebsstätte dazu"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_betriebsstaette_anzeigen": {
+      "title": "Weitere Betriebsstätte anzeigen (§ 46 Abs. 2 Z 1 GewO)",
+      "instructions": "Erkläre die Anzeige der weiteren Betriebsstätte (Gesetzestexte § 46, § 345 GewO auf ris.bka.gv.at prüfen):\n- Zuständig: die Gewerbebehörde (BH bzw. Magistrat, in Wien Magistratisches Bezirksamt), in deren Sprengel die weitere Betriebsstätte liegt (§ 345 Abs. 2 GewO). Sie verständigt die Behörde des Standorts (§ 46 Abs. 4 GewO).\n- Frist: spätestens am Tag der Aufnahme der Tätigkeit in der weiteren Betriebsstätte (§ 46 Abs. 2 GewO).\n- Weg: online im GISA bzw. über USP mit ID Austria, oder schriftlich bzw. persönlich bei der Behörde. Angaben: GISA-Zahl, Gewerbe, Adresse der Betriebsstätte, Datum, ggf. Filialgeschäftsführer.\n- Kosten: nach unserem Kenntnisstand gebührenfrei (prüfen; Schätzung).\n- Ab wann arbeiten: ab der Anzeige. Die Behörde trägt die Betriebsstätte ins GISA ein und verständigt die Person (§ 345 Abs. 4 GewO); bei fehlenden Voraussetzungen untersagt sie mit Bescheid (§ 345 Abs. 5 GewO).\n- Schließung einer weiteren Betriebsstätte oder deren Verlegung ist ebenfalls anzeigepflichtig (§ 46 Abs. 2 Z 1 und 3 GewO, spätestens am Tag der Einstellung bzw. Aufnahme am neuen Ort).\n- Keine Anzeige für reine Lager, reine Warenausgabe und Messen/Märkte (§ 46 Abs. 3 GewO).\n- Betriebsanlage: für die neue Betriebsstätte gesondert prüfen (Abschnitt 3).\n- WKO: Eine Betriebsstätte in einem anderen Bundesland begründet dort in der Regel eine weitere Mitgliedschaft in der Landeskammer bzw. Fachgruppe; ob und wie viel zusätzliche Grundumlage anfällt, hängt von der Fachgruppe ab (auf wko.at bzw. bei der Landeskammer prüfen; unbestätigt).\n\nWartezeit für den Zeitplan: GISA-Eintragung und Verständigung: Schätzung wenige Tage bis 3 Wochen; Arbeit ab Anzeige möglich. Parallel: Filialgeschäftsführer bestellen (falls gewünscht), Abschnitt 3.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_filialgf",
+          "when": "Die Person ist nicht selbst regelmäßig in der weiteren Betriebsstätte anwesend oder möchte jemanden dort verantwortlich machen (Filialgeschäftsführer erwägen)"
+        },
+        {
+          "to": "s2_bundesland_folgen",
+          "when": "Die Person leitet die weitere Betriebsstätte selbst bzw. braucht keinen Filialgeschäftsführer"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_filialgf": {
+      "title": "Filialgeschäftsführer bestellen (§ 47 GewO, freiwillig)",
+      "instructions": "Erkläre (Text § 47 GewO auf ris.bka.gv.at prüfen):\n- Die Bestellung ist FREIWILLIG („kann“, § 47 Abs. 1 GewO). Korrektur zu einer verbreiteten Annahme: Eine Pflicht, für eine Filiale eines reglementierten Gewerbes einen Filialgeschäftsführer zu bestellen, sieht § 47 GewO nicht vor. Der Vorteil: Er ist gegenüber der Behörde für die Einhaltung der gewerberechtlichen Vorschriften in dieser Betriebsstätte verantwortlich, und der Inhaber ist insoweit von der verwaltungsstrafrechtlichen Verantwortung entlastet (§ 47 Abs. 4 GewO, § 370 GewO).\n- Voraussetzungen (§ 47 Abs. 2 GewO): erfüllt die für das Gewerbe vorgeschriebenen persönlichen Voraussetzungen (bei reglementierten Gewerben nach unserem Verständnis inkl. Befähigungsnachweis, prüfen), Wohnsitz im Inland (EU/EWR-Regeln prüfen), kann sich in der Betriebsstätte entsprechend betätigen und hat eine selbstverantwortliche Anordnungsbefugnis; er muss der Bestellung und der Anordnungsbefugnis nachweislich zugestimmt haben (§ 39 Abs. 2a GewO sinngemäß). Ob er Arbeitnehmer mit einem Mindestausmaß sein muss, auf usp.gv.at/wko.at prüfen (unbestätigt).\n- Anzeige: Bestellung und Ausscheiden sind der Behörde der weiteren Betriebsstätte anzuzeigen (§ 47 Abs. 3, § 345 Abs. 2 GewO), online im GISA oder schriftlich; Beilagen: Zustimmungserklärung, Nachweise der Voraussetzungen.\n- Ist der Filialgeschäftsführer angestellt: Anmeldung bei der ÖGK vor Arbeitsantritt (Abschnitt 4).\n\nWartezeit für den Zeitplan: Prüfung und GISA-Eintragung: Schätzung 1 bis 4 Wochen; die Betriebsstätte darf in der Zeit schon geführt werden, der Inhaber bleibt bis zur Anzeige selbst verantwortlich.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_bundesland_folgen",
+          "when": "Bestellung erklärt bzw. angezeigt oder die Person verzichtet darauf"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_bundesland_folgen": {
+      "title": "Folgen eines Wechsels von Bezirk, Gemeinde oder Bundesland festhalten",
+      "instructions": "Halte für Abschnitt 4 (Folgemeldungen) fest, was sich durch den neuen Ort ändert; Details erledigt Abschnitt 4.\n- Gewerbebehörde: Ab der Verlegung ist die Behörde des neuen Standorts für alle weiteren Anzeigen zuständig.\n- WKO: Die Mitgliedschaft folgt der Gewerbeberechtigung und dem Standort (Datenaustausch über GISA). Bei Wechsel des Bundeslands wechselt die zuständige Landeskammer bzw. Fachgruppe; bei weiterer Betriebsstätte in einem anderen Bundesland kommt eine Mitgliedschaft dort dazu. Grundumlage der neuen Fachgruppe prüfen (wko.at, unbestätigt, ob doppelt zu zahlen).\n- Finanzamt: Seit 2021 gibt es bundesweit ein Finanzamt Österreich; die Steuernummer bleibt. Nur Betriebsadresse und Anschrift in FinanzOnline ändern (Abschnitt 4).\n- SVS: Adressänderung melden (Abschnitt 4).\n- Gemeinde: Mit Dienstnehmerinnen oder Dienstnehmern fällt die Kommunalsteuer bei der Gemeinde der Betriebsstätte an; neue Gemeinde → dort anmelden (Abschnitt 4). Je nach Bundesland gibt es Tourismusabgaben bzw. Tourismus- oder Interessentenbeiträge für Unternehmen; im neuen Bundesland prüfen (Landesrecht, web_search).\n- Registrierkasse: Standort bzw. Betriebsstätte in den Kassendaten und ggf. in FinanzOnline anpassen (Abschnitt 4).\n- e.U.: Geschäftsanschrift/Sitz im Firmenbuch ändern (Abschnitt 4).\n- Außenauftritt: Impressum, Rechnungen, Website, Google-Eintrag.\nTrage keine neuen Wartezeiten ein, nur die Liste für Abschnitt 4.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Die Folgen des Ortswechsels sind festgehalten; weiter mit der Betriebsanlage (Abschnitt 3)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_start": {
+      "title": "Betriebsanlage: Betrifft mich das?",
+      "instructions": "Dieser Abschnitt klärt, ob für den (neuen oder geänderten) Standort eine gewerberechtliche Betriebsanlagengenehmigung (§§ 74 ff GewO) nötig ist. Nimm die in Abschnitt 0 festgehaltenen Änderungen (Standortverlegung, weitere Betriebsstätte, Änderung einer bestehenden Anlage, Übernahme eines bestehenden Lokals, Gastgarten) und frage, was noch fehlt: (1) Gibt es einen NEUEN Ort, an dem regelmäßig (nicht bloß vorübergehend) gewerblich gearbeitet wird (Geschäftslokal, Werkstatt, Büro, Lager, Gastlokal, Studio)? Eine 'Betriebsanlage' ist jede örtlich gebundene Einrichtung, die der gewerblichen Tätigkeit nicht bloß vorübergehend dient (§ 74 Abs 1 GewO). Ein Standort, an dem nur die Post ankommt oder bloß Büroarbeit am Laptop in der Wohnung stattfindet, ohne Kundenverkehr, Maschinen oder Lager, ist praktisch nie genehmigungspflichtig. (2) Wird an einer BESTEHENDEN Betriebsanlage etwas geändert (neue Maschinen, Lüftung/Klimagerät außen, mehr Fläche, längere Öffnungszeiten, Musik, andere Betriebsart, Gastgarten)? (3) Wird ein bestehendes Lokal von einem Vorgänger übernommen (Ablöse, neuer Mietvertrag für ein schon betriebenes Geschäft)? (4) Sollen Mitarbeiter:innen an dem Ort arbeiten (wichtig für Arbeitnehmerschutz)? Halte fest: Adresse, Fläche in m² (Räume plus sonstige Betriebsflächen), Art des Betriebs, geplante Betriebszeiten inkl. Lieferverkehr, Maschinen/Geräte mit elektrischer Anschlussleistung (kW), Außengeräte (Lüftung, Klima, Wärmepumpe), Musik, gefährliche Stoffe, Kundenverkehr/Parkplätze, Miete oder Eigentum. Weiß die Person etwas nicht, nimm den Normalfall an (kein Außengerät, keine Musik, Betriebszeiten Mo–Fr 8–18 Uhr) und halte die Annahme fest. Wartezeit in diesem Schritt: keine.",
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Kein neuer Standort mit Betriebsanlage, keine Änderung einer Anlage, keine Übernahme eines Lokals (z. B. nur ein weiteres Gewerbe am gleichen Ort ohne neue Geräte/Betriebsweise, oder reiner Wohnsitz-Büro-Standort ohne Kundenverkehr)"
+        },
+        {
+          "to": "s3_widmung",
+          "when": "Es gibt einen neuen Standort, eine weitere Betriebsstätte, eine Änderung an einer Anlage oder eine Übernahme eines Lokals"
+        }
+      ]
+    },
+    "s3_widmung": {
+      "title": "Darf man dort überhaupt? Widmung, Baurecht, Mietvertrag",
+      "instructions": "Bevor Geld in Pläne fließt, prüfe die drei Dinge, die eine Betriebsanlage am Standort unabhängig von der Gewerbeordnung verhindern können. Die Gewerbebehörde prüft das NICHT für die Person mit: Sie weist im Genehmigungsbescheid nur darauf hin, wenn ihrer Ansicht nach Rechtsvorschriften das Errichten oder Betreiben am Standort verbieten (§ 359 Abs 1 letzter Satz GewO), der Bescheid ersetzt aber keine Bau- oder Widmungsentscheidung. (1) Flächenwidmung (Landesraumordnungsrecht): Die Gemeinde (in Wien: MA 21/Flächenwidmungsplan online, sonst Bauamt der Gemeinde bzw. GIS des Landes) sagt, ob im Wohngebiet, gemischten Baugebiet, Kerngebiet oder Betriebsgebiet gewidmet ist. In reinem Wohngebiet sind störende Betriebe (Werkstatt mit Lärm, Lager mit Lkw-Verkehr) in der Regel unzulässig; Büro, kleiner Handel, Friseur sind meist zulässig. Recherchiere mit web_search/browser den Flächenwidmungsplan des Bundeslands (z. B. 'Flächenwidmungsplan <Gemeinde>') und die zulässigen Nutzungen der Widmungskategorie im Raumordnungsgesetz des Landes. (2) Baurecht (Landesbauordnung): Umbau, neue Öffnungen, Lüftungsanlagen oder eine Nutzungsänderung (z. B. Wohnung wird Geschäftslokal) brauchen je nach Land eine Baubewilligung oder Bauanzeige, danach ggf. Fertigstellungsanzeige/Benützungsbewilligung. Das ist ein EIGENES Verfahren bei der Baubehörde (Bürgermeister/Magistrat), parallel zur Gewerbebehörde. Verfahrensdauer: kein bundesweit einheitlicher Wert; Entscheidungspflicht nach § 73 AVG höchstens 6 Monate, viele Länder kürzer – Schätzung für kleine Umbauten: 1–3 Monate; die Bauordnung des Landes mit web_search prüfen. (3) Miet-/Eigentumsrecht: Der Mietvertrag muss die gewerbliche Nutzung in dieser Art erlauben (Geschäftsraummiete, Verwendungszweck); in einer Eigentumswohnung braucht eine Widmungsänderung zur Geschäftsnutzung ggf. die Zustimmung aller Wohnungseigentümer (§ 16 WEG) – frage nach. Die GewO verlangt als Antragsbeilage keine Zustimmung des Vermieters, ein Umbau ohne Zustimmung verletzt aber den Mietvertrag. Empfiehl, vor Unterschrift eines Mietvertrags Widmung und Bauzustand zu klären und im Vertrag eine Rücktrittsklausel für den Fall einer verweigerten Genehmigung zu vereinbaren. Wartezeiten für den Zeitplan: Auskunft Flächenwidmung sofort bis wenige Tage (online bzw. Bauamt); Baubewilligung/Bauanzeige siehe oben (Schätzung), läuft PARALLEL zur Betriebsanlagengenehmigung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_abbruch_standort",
+          "when": "Die Widmung oder das Baurecht verbietet den geplanten Betrieb an diesem Standort eindeutig und es gibt keine realistische Umwidmung/Ausnahme, oder der Mietvertrag/die Wohnungseigentümer lassen die Nutzung nicht zu"
+        },
+        {
+          "to": "s3_pflicht",
+          "when": "Nutzung am Standort ist zulässig oder voraussichtlich zulässig (Restfragen gehen ins Bauverfahren)"
+        }
+      ]
+    },
+    "s3_pflicht": {
+      "title": "Genehmigungspflicht prüfen (§ 74 GewO, Freistellungsverordnung)",
+      "instructions": "Ordne die Anlage ein. Grundregel (§ 74 Abs 2 GewO): Genehmigungspflichtig ist eine Betriebsanlage schon dann, wenn sie wegen Maschinen, Betriebsweise oder Ausstattung GEEIGNET ist, Leben/Gesundheit (der Inhaberin, mittätiger Angehöriger, Nachbarn, Kund:innen) oder das Eigentum der Nachbarn zu gefährden, Nachbarn durch Geruch, Lärm, Rauch, Staub, Erschütterung zu belästigen, Kirchen/Schulen/Krankenanstalten zu beeinträchtigen, den Straßenverkehr wesentlich zu beeinträchtigen oder Gewässer nachteilig zu beeinflussen. Es genügt die Möglichkeit, auch durch Kund:innen (§ 74 Abs 3, z. B. Gäste, Parkplatzlärm). Ausnahmen, die KEINE Genehmigung brauchen: (A) 2. Genehmigungsfreistellungsverordnung (BGBl. II Nr. 80/2015 idF BGBl. II Nr. 172/2018, Stand RIS 18.12.2026): Einzelhandel bis 600 m² Betriebsfläche (auch Lebensmittel); Bürobetriebe; Lager in geschlossenen Gebäuden bis 600 m²; Kosmetik, Fußpflege, Frisör, Massage, Bandagisten; Änderungsschneidereien, Schneidereien mit haushaltsähnlichen Nähmaschinen, Schuhservice; Fotografen; Dentalstudios/zahntechnische Labors (ohne Schmelzofen oder mit Kaminanschluss); Beherbergung bis 30 Gästebetten (nur Frühstück/kleiner Imbiss, keine Bäder/Sauna nach BHygG, Gebäude nur Beherbergung/private Wohnzwecke/andere Gewerbe); Eissalons; Textilübernahmestellen; Rechenzentren ohne Feuerung; Anlagen bis 400 m² in einer genehmigten Gesamtanlage (Einkaufszentrum, § 356e). Bedingung: Betriebszeiten Mo–Fr 6–22 Uhr, Sa 6–19 Uhr, Lieferverkehr Mo–Fr 6–19, Sa 6–18 Uhr (nicht für Beherbergung/Eissalon/Textilübernahme; bei Gesamtanlagen gelten deren Zeiten). Die Freistellung gilt NICHT (§ 2 der VO), wenn mechanische Lüftungs-, Klima- oder Wärmeübertragungsteile AUSSERHALB der Gebäudehülle liegen, bei Musik über Hintergrundlautstärke, bei Lagerungen mit speziellen Aufbewahrungspflichten oder kennzeichnungspflichtigen Gefahrstoffen im Lager, bei IPPC/Seveso-Stoffen. Die Freistellung wirkt automatisch, eine Anzeige ist nicht vorgesehen; Bau-, Arbeitnehmerschutz- und Sperrzeitvorschriften gelten trotzdem. (B) Neu seit BGBl. I Nr. 100/2026: Für eine Anlage, deren Genehmigungspflicht AUSSCHLIESSLICH vom Lärm eines Außenaggregats (Lüftung, Klima, Wärmepumpe) herrührt, kann die Inhaberin bei der Behörde ein Prüfverfahren nach § 358a GewO beantragen (Unterlagen § 353 Z 1 lit a und b und Z 2 einfach, technische Unterlagen auf die Lärmemissionen beschränkt) – die Behörde stellt fest, dass die Anlage (ggf. mit Maßnahmen) ohne volle Genehmigung betrieben werden darf. Den genauen Wortlaut und die Entscheidungsfrist von § 358a mit browser auf ris.bka.gv.at (GewO 1994, § 358a) prüfen. (C) Reine E-Ladestationen-Anlagen (§ 76b) sowie PV-Anlagen, E-Ladestationen und Batteriespeicher als Änderung einer bestehenden Anlage (§ 80a) sind genehmigungsfrei, müssen aber von befugter Elektrotechnik/Baumeister geplant und errichtet werden (sonst Strafe § 366 Abs 1 Z 3b). (D) Gastgarten (§ 76a): ohne Genehmigung auf öffentlichem Grund/angrenzend 8–23 Uhr, sonst 9–22 Uhr, wenn nur Speisen/Getränke, höchstens 75 Verabreichungsplätze, lautes Sprechen/Singen/Musik untersagt und Hinweisschilder an allen Zugängen; VORHER der Behörde anzuzeigen mit Unterlagen § 353 Z 1 lit a–c (vierfach, elektronisch einfach); die Behörde untersagt binnen 3 Monaten, falls Voraussetzungen fehlen. In Wien braucht ein Schanigarten auf öffentlichem Grund zusätzlich eine Bewilligung nach dem Gebrauchsabgabegesetz (MA 46/Magistrat) – mit web_search prüfen. WICHTIG Gastgewerbe: Restaurants, Cafés, Bars, Imbisse sind (außer Eissalon) NICHT freigestellt und in aller Regel genehmigungspflichtig (Küchenabluft, Gäste, Musik). Unklarfälle: Feststellungsbescheid nach § 358 Abs 1 GewO beantragen (nicht, wenn die Pflicht offenkundig ist), oder einen Projektsprechtag bei der Bezirkshauptmannschaft/dem Magistrat bzw. die Betriebsanlagenberatung der WKO nutzen und das Ergebnis als Aktenvermerk festhalten lassen. Bei Zweifel und Werkstatt/Gastro/Außengerät gilt als Default: genehmigungspflichtig. Wartezeiten: Freistellung – sofort, keine Wartezeit; Gastgarten-Anzeige – Betrieb ab Anzeige mit vollständigen Unterlagen, Untersagungsrisiko bis 3 Monate (§ 76a Abs 4); Feststellungsbescheid § 358 – Entscheidungsfrist 4 Monate (§ 359a Abs 1 GewO), Schätzung in der Praxis 1–3 Monate.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_uebernahme",
+          "when": "Ein bestehendes, bereits betriebenes Lokal/eine Anlage wird von einem Vorgänger übernommen"
+        },
+        {
+          "to": "s3_aenderung",
+          "when": "Eine eigene, bereits genehmigte Betriebsanlage wird geändert"
+        },
+        {
+          "to": "s3_unterlagen",
+          "when": "Neue Anlage ist genehmigungspflichtig (oder im Zweifel/Default genehmigungspflichtig) bzw. ein Feststellungs- oder § 358a-Antrag soll vorbereitet werden"
+        },
+        {
+          "to": "s3_parallel",
+          "when": "Anlage ist genehmigungsfrei (Freistellungsverordnung, § 76a-Gastgarten mit Anzeige, § 76b/§ 80a) oder offensichtlich nicht geeignet, Nachbarn/Kunden zu beeinträchtigen"
+        }
+      ]
+    },
+    "s3_uebernahme": {
+      "title": "Übernommenes Lokal: Gilt der alte Bescheid?",
+      "instructions": "Die Betriebsanlagengenehmigung hängt an der Anlage, nicht an der Person: Ein Wechsel des Inhabers berührt ihre Wirksamkeit nicht (§ 80 Abs 5 GewO). Die Person darf die Anlage daher im GENEHMIGTEN Umfang sofort weiterbetreiben – aber nur so, wie sie genehmigt ist (Betriebsart, Fläche, Maschinen, Betriebszeiten, Auflagen). Zu prüfen: (1) Existiert überhaupt ein Bescheid? Vom Vorgänger bzw. Vermieter die Genehmigungsbescheide samt Betriebsbeschreibung, Plänen und Auflagen verlangen. Fehlen sie, kann die neue Inhaberin binnen 6 Wochen nach der Übernahme bei der Behörde eine Zusammenstellung der Genehmigungsbescheide beantragen (§ 79d Abs 1 GewO; Kopien auf eigene Kosten). (2) Erloschen? Die Genehmigung erlischt, wenn der Betrieb nicht binnen sieben Jahren nach Genehmigung aufgenommen oder mehr als sieben Jahre in allen wesentlichen Teilen unterbrochen wurde (§ 80 Abs 1 GewO idF BGBl. I Nr. 100/2026; früher fünf Jahre – im Zweifel bei der Behörde nachfragen). Ein seit Jahren leerstehendes Lokal also prüfen. (3) Deckt der Bescheid das NEUE Konzept? Beispiel: Genehmigt als Café, geplant ist ein Restaurant mit Küche und Abluft – das ist eine Änderung nach § 81. (4) Auflagen erfüllbar? Binnen 6 Wochen nach Übermittlung der Zusammenstellung bzw. nach der Übernahme kann beantragt werden, dass bestimmte Auflagen erst nach einer Frist von höchstens fünf Jahren eingehalten werden müssen, wenn sie sofort wirtschaftlich unzumutbar sind (§ 79d Abs 2 GewO), oder ein Verfahren zur Aufhebung/Abänderung von Auflagen (§ 79c) eingeleitet wird. Diese 6-Wochen-Frist im Zeitplan festhalten! Hinweis: Eine vom Vorgänger erteilte Gewerbeberechtigung geht NICHT über – die Person braucht ihre eigene Gewerbeberechtigung für den Standort (Abschnitte 1/2). Wartezeiten: Antrag Bescheid-Zusammenstellung – Frist 6 Wochen ab Übernahme; Bearbeitung ohne gesetzliche Frist außer § 359a (4 Monate), Schätzung 2–6 Wochen; Antrag nach § 79d Abs 2 – binnen 6 Wochen ab Zusammenstellung bzw. Übernahme.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_parallel",
+          "when": "Gültiger Bescheid vorhanden und das geplante Konzept ist davon gedeckt"
+        },
+        {
+          "to": "s3_aenderung",
+          "when": "Bescheid vorhanden, das neue Konzept weicht aber davon ab (Änderung)"
+        },
+        {
+          "to": "s3_unterlagen",
+          "when": "Kein Bescheid vorhanden, Genehmigung erloschen, oder die frühere Nutzung war nie genehmigt, obwohl genehmigungspflichtig"
+        }
+      ]
+    },
+    "s3_aenderung": {
+      "title": "Änderung einer genehmigten Anlage (§ 81 GewO)",
+      "instructions": "Eine Änderung braucht eine Änderungsgenehmigung, wenn sie zur Wahrung der Schutzinteressen des § 74 Abs 2 nötig ist (§ 81 Abs 1). KEINE Genehmigung (§ 81 Abs 2) u. a. bei: Z 5 Ersatz von Maschinen/Geräten durch gleichartige (gleicher Zweck, keine wesentlich anderen Auswirkungen); Z 7 Änderungen, die das Emissionsverhalten zu den Nachbarn nicht nachteilig beeinflussen und bei denen Gefährdungen vermieden bzw. Beeinträchtigungen nach § 74 Abs 2 Z 3–5 zumutbar bleiben; Z 9 Änderungen, die das Emissionsverhalten der Anlage überhaupt nicht nachteilig beeinflussen; Z 10 Fortschreibung des Abfallwirtschaftskonzepts; Z 11 vorübergehende Änderungen bis 6 Wochen anlässlich überregionaler Kultur-/Sportveranstaltungen (Fassung BGBl. I Nr. 33/2026); außerdem Änderungen zur Erfüllung behördlicher Auflagen (Z 2–4). Zusätzlich genehmigungsfrei: PV-Anlage, E-Ladestationen und Batteriespeicher für die Anlage (§ 80a, befugter Errichter nötig). ANZEIGEPFLICHT: Nur Änderungen nach § 81 Abs 2 Z 7 sind VORHER anzuzeigen (§ 81 Abs 3) – mit den Unterlagen nach § 353. Die Behörde nimmt die Anzeige binnen 2 Monaten mit Bescheid zur Kenntnis (oder untersagt bzw. stellt die Genehmigungspflicht fest); der geänderte Betrieb darf ERST nach diesem Kenntnisnahmebescheid beginnen (§ 345 Abs 6 GewO). Z 9-Änderungen brauchen keine Anzeige, aber die Beurteilung 'nicht nachteilig' trägt das Risiko die Inhaberin – im Zweifel als Z 7 anzeigen oder Projektsprechtag. Typische Fälle: längere Öffnungszeiten, Musik, zusätzliche Fläche, Küchenabluft, Klimagerät an der Fassade → meist genehmigungspflichtig oder mindestens Z 7-Anzeige; Austausch eines Kühlregals gegen gleichartiges → Z 5, frei. Betreiben/Ändern ohne die nötige Genehmigung ist eine Verwaltungsübertretung (§ 366 Abs 1 Z 3 GewO: Geldstrafe bis 3.600 €); die Behörde kann außerdem einstweilige Zwangsmaßnahmen bis zur Schließung verfügen (§ 360 GewO). Ist die Änderung genehmigungspflichtig, umfasst die Genehmigung auch die bestehende Anlage, soweit es wegen der Änderung nötig ist (§ 81 Abs 1 Satz 2). Kommt das vereinfachte Verfahren in Frage, gilt das für die Anlage inklusive Änderung (§ 359b Abs 1 Z 5). Wartezeiten: genehmigungsfreie Änderung – sofort; Z 7-Anzeige – bis zu 2 Monate bis zum Kenntnisnahmebescheid (§ 345 Abs 6), erst dann ändern/betreiben; Änderungsgenehmigung – wie Neugenehmigung (vereinfacht 2 Monate, sonst 4 Monate, nächster Schritt).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_unterlagen",
+          "when": "Änderung ist genehmigungspflichtig oder als Z 7-Änderung anzuzeigen (Unterlagen nötig)"
+        },
+        {
+          "to": "s3_parallel",
+          "when": "Änderung ist genehmigungs- und anzeigefrei (z. B. Z 5 gleichartiger Ersatz, Z 9, § 80a PV/Ladestation)"
+        }
+      ]
+    },
+    "s3_unterlagen": {
+      "title": "Antrag vorbereiten: Unterlagen, Kosten, Projektsprechtag",
+      "instructions": "Zuständig ist die Bezirksverwaltungsbehörde des Standorts: Bezirkshauptmannschaft, in Statutarstädten der Magistrat (in Wien das Magistratische Bezirksamt des Bezirks). Empfiehl als ersten Schritt einen Projektsprechtag/Vorbesprechung bei der Behörde (Termin meist binnen 1–4 Wochen, Schätzung) und die kostenlose Betriebsanlagenberatung der WKO des Bundeslands – dort wird geklärt, welche Gutachten/Unterlagen konkret nötig sind und ob das vereinfachte Verfahren passt. Unterlagen nach § 353 GewO: Z 1 – vierfach (elektronisch eingebracht genügt EINE Ausfertigung): a) Betriebsbeschreibung mit Verzeichnis der Maschinen und Betriebseinrichtungen (Rahmenangaben zu Leistung, Emissionen, Stoffen jeweils für die höchste beabsichtigte Auslastung), b) Pläne und Skizzen (Lageplan, Grundriss mit Raumwidmungen, Fluchtwege; maßstäblich), c) Abfallwirtschaftskonzept (Branche/Zweck, Darstellung des Betriebs, abfallrelevante Darstellung, organisatorische Vorkehrungen, Abschätzung der Entwicklung); Z 2 – einfach: technische Unterlagen zur Beurteilung der Emissionen (z. B. Lärmprognose, Lüftungsplan, Elektro-/Brandschutzbefunde); Z 3 – Unterlagen für mitanzuwendende andere Vorschriften. Bei Mitarbeiter:innen: Angaben zum Arbeitnehmerschutz (Arbeitsplätze, Sozialräume), weil das Arbeitsinspektorat beteiligt ist (§ 93 ASchG). Einbringung: elektronisch per E-Mail/Online-Formular der Behörde bzw. über das Unternehmensserviceportal (usp.gv.at, mit ID Austria) – mit web_search den aktuellen Online-Weg der zuständigen BH/des Magistrats suchen. Ein Planverfasser ist gesetzlich nicht vorgeschrieben; Pläne müssen aber fachlich brauchbar sein – bei Gastro/Werkstatt in der Praxis meist Baumeister/Architekt/Technisches Büro (Kosten Schätzung: einige hundert bis mehrere tausend Euro). Kosten (alle mit web_search auf bmf.gv.at/usp.gv.at bzw. Landesseiten aktuell prüfen): Bundesgebühren nach Gebührengesetz – Eingabengebühr 14,30 € pro Antrag, Beilagengebühr 3,90 € je Bogen, höchstens 21,80 € je Beilage (Werte seit 2011, für 2027 prüfen); Verwaltungsabgabe für den Bescheid (Bundesverwaltungsabgaben bzw. Landesrecht, meist niedriger zweistelliger Betrag – prüfen); Kommissionsgebühren für Augenschein/Verhandlung nach Landes-Kommissionsgebührenverordnung je angefangener halber Stunde und Amtsorgan (Betrag je Land prüfen); Kosten nichtamtlicher Sachverständiger trägt die Antragstellerin. Mit run_js eine grobe Kostensumme (Gebühren + Kommission + Planverfasser) rechnen und als Schätzung kennzeichnen. Wartezeiten: Projektsprechtag 1–4 Wochen (Schätzung); Planerstellung durch Planverfasser 2–6 Wochen (Schätzung); kann parallel zu Bauansuchen (s3_widmung) und Gewerbeanmeldung/Standortanzeige (Abschnitte 1/2) laufen.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_verfahren",
+          "when": "Unterlagen sind zusammengestellt bzw. die Person weiß, was einzureichen ist, und reicht (bald) ein"
+        }
+      ]
+    },
+    "s3_verfahren": {
+      "title": "Genehmigungsverfahren und Bescheid abwarten",
+      "instructions": "Erkläre, welches Verfahren läuft (bei Z 7-Anzeige: Kenntnisnahme binnen 2 Monaten, siehe s3_aenderung; bei § 358/§ 358a-Antrag: Feststellungsverfahren). VEREINFACHTES VERFAHREN (§ 359b GewO), wenn EINE Voraussetzung erfüllt ist: (Z 1) alle genehmigungsrelevanten Maschinen/Geräte sind typengenehmigt (§ 76) oder haushaltsübliche Geräte; ODER (Z 2) Räume und sonstige Betriebsflächen insgesamt höchstens 800 m² UND elektrische Anschlussleistung der Maschinen höchstens 300 kW; ODER (Z 3) Anlagenart steht in einer Verordnung nach § 359b Abs 5; bei Änderungen gilt das für die Anlage inkl. Änderung (Z 5). Ausgeschlossen: IPPC- und Seveso-Betriebe. Ablauf: Die Behörde macht das Projekt bekannt, Unterlagen liegen höchstens 3 Wochen zur Einsicht auf; Nachbarn können nur einwenden, dass das vereinfachte Verfahren nicht zulässig ist, sonst keine Parteistellung. Danach Bescheid mit Aufträgen, er gilt als Genehmigungsbescheid. Entscheidungsfrist: 2 Monate ab Einlangen des vollständigen Antrags (§ 359b Abs 4). ORDENTLICHES VERFAHREN: meist mit Augenschein/mündlicher Verhandlung vor Ort mit Amtssachverständigen, Arbeitsinspektorat und Nachbarn; Kundmachung an der Amtstafel der Gemeinde, auf der Website der Behörde, am Betriebsgrundstück und in den Nachbarhäusern (§ 356 Abs 1); Nachbarn, die nicht rechtzeitig Einwendungen erheben, verlieren die Parteistellung (§ 42 AVG). Entscheidungsfrist: 4 Monate ab Einlangen (§ 359a Abs 1 GewO – spezieller und kürzer als die 6 Monate des § 73 AVG). Fristen laufen erst ab VOLLSTÄNDIGEN Unterlagen; Verbesserungsaufträge (§ 13 Abs 3 AVG) verlängern de facto. Säumnis: Nach Ablauf der Frist kann Säumnisbeschwerde beim Landesverwaltungsgericht erhoben werden (Art 130 Abs 1 Z 3 B-VG, § 8 VwGVG) – vorher freundlich bei der Behörde nachfragen. Beschwerden gegen den Bescheid (Antragstellerin, Nachbarn mit Parteistellung) binnen 4 Wochen ans Landesverwaltungsgericht, das binnen 4 Monaten (vereinfacht: 2 Monaten) entscheiden soll (§§ 359a Abs 2, 359b Abs 4). BETRIEBSBEGINN: Errichten oder Betreiben VOR dem Genehmigungsbescheid ist verboten – Strafe bis 3.600 € (§ 366 Abs 1 Z 2 GewO) und Schließung möglich (§ 360). Ab Zustellung des Bescheids darf errichtet und betrieben werden, auch vor Rechtskraft, wenn alle Auflagen eingehalten werden (§ 78 Abs 1); dieses Recht endet mit der Entscheidung über eine Beschwerde, spätestens 3 Jahre nach Zustellung, und kann ausgeschlossen werden, wenn die Beschwerde konkrete Gesundheitsgefahr zeigt. Ordnet der Bescheid eine Fertigstellungsanzeige an (§ 359 Abs 1), diese nach Fertigstellung erstatten. Wird die Anlage nicht binnen 7 Jahren in Betrieb genommen, erlischt die Genehmigung (§ 80 Abs 1; Verlängerung auf Antrag, insgesamt höchstens 10 Jahre). Realistische Dauer (Schätzung, keine amtliche Statistik gefunden): vereinfachtes Verfahren 1–3 Monate, ordentliches 2–6 Monate ab Einreichung, je nach Behörde und Vollständigkeit. Gewerbeanmeldung, Standortanzeige und Folgemeldungen (Abschnitte 1, 2, 4) laufen PARALLEL; Lokal einrichten auf eigenes Risiko möglich, aber keine Kund:innen/Gäste vor dem Bescheid. Für den Zeitplan festhalten: Einreichdatum; späteste Bescheidfrist (Einreichdatum + 2 bzw. 4 Monate, mit run_js berechnen); geplanter Eröffnungstermin frühestens Bescheidzustellung.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_parallel",
+          "when": "Bescheid erteilt (ggf. mit Auflagen) oder Verfahren eingereicht und die Person plant den Rest parallel"
+        },
+        {
+          "to": "s3_abbruch_versagt",
+          "when": "Die Genehmigung wurde rechtskräftig versagt oder die Behörde hat klar gemacht, dass das Projekt am Standort nicht genehmigungsfähig ist"
+        }
+      ]
+    },
+    "s3_parallel": {
+      "title": "Parallel: Baubehörde, Arbeitnehmerschutz, Betreiberpflichten",
+      "instructions": "Schließe den Abschnitt mit den Pflichten ab, die neben der Gewerbebehörde laufen: (1) Bau: Falls in s3_widmung ein Bauverfahren nötig war – Stand der Baubewilligung/Bauanzeige; nach Fertigstellung je nach Land Fertigstellungsanzeige bzw. Benützungsbewilligung, erst danach nutzen. Eine genehmigungsfreie Betriebsanlage (Freistellungsverordnung) befreit NICHT vom Baurecht. (2) Arbeitnehmerschutz: Wurde eine gewerbliche Betriebsanlage genehmigt, ist das Arbeitsinspektorat im Verfahren beteiligt (§ 93 ASchG) und eine eigene Arbeitsstättenbewilligung (§ 92 ASchG) entfällt; bei genehmigungsfreien Anlagen mit Mitarbeiter:innen gelten trotzdem Arbeitsstättenverordnung (Raumhöhe, Belichtung, Sozialräume), Evaluierung und Sicherheits- und Gesundheitsschutzdokument – mit web_search auf arbeitsinspektion.gv.at prüfen. (3) Gastgewerbe: Sperrzeiten nach Landes-Sperrzeitenverordnung (§ 113 GewO), Gastgarten-Anzeige (§ 76a), in Wien Schanigartenbewilligung, Lebensmittelhygiene (Registrierung bei der Lebensmittelaufsicht des Landes) – Hinweise geben, Details bei Bedarf mit web_search. (4) Betreiberpflichten: Auflagen aus dem Bescheid einhalten und Bescheid samt Plänen im Betrieb aufbewahren; wiederkehrende Prüfungen (z. B. Elektroanlage, Feuerlöscher); Unterbrechung des Betriebs von voraussichtlich über einem Jahr binnen einem Monat anzeigen (§ 80 Abs 1); jede spätere Änderung wieder über § 81 prüfen. Wartezeiten für den Zeitplan zusammenfassen: Freistellung → Betrieb sofort (sobald Gewerbeberechtigung/Standortanzeige und Baurecht passen); Gastgarten-Anzeige → ab Anzeige, Untersagung bis 3 Monate möglich; Z 7-Änderungsanzeige → bis 2 Monate; vereinfachtes Verfahren → bis 2 Monate (gesetzlich); ordentliches Verfahren → bis 4 Monate (gesetzlich); Baubehörde parallel (Landesrecht, Schätzung 1–3 Monate, max. 6 Monate § 73 AVG); 6-Wochen-Frist § 79d bei Übernahme. Halte das Datum 'darf am Standort betreiben ab' fest und markiere fehlende Bescheide als offen.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer (Betriebsanlagenfragen geklärt bzw. offene Bescheide als Wartepunkt festgehalten)"
+        }
+      ]
+    },
+    "s3_abbruch_standort": {
+      "title": "Standort nicht nutzbar – Alternativen",
+      "instructions": "Erkläre klar, dass der geplante Betrieb an diesem Standort rechtlich nicht möglich ist, weil die Flächenwidmung oder das Baurecht ihn ausschließt bzw. Mietvertrag oder Wohnungseigentümer die Nutzung nicht erlauben – und dass das unabhängig von der Gewerbeberechtigung gilt. Ein Betrieb trotzdem wäre strafbar (Bau-/Raumordnungsrecht des Landes; bei genehmigungspflichtiger Anlage § 366 Abs 1 Z 2 GewO bis 3.600 €) und riskiert Schließung und Kündigung. Alternativen: (1) anderer Standort in passender Widmung (gemischtes Baugebiet, Kerngebiet, Betriebsgebiet) – Mietvertrag erst nach Widmungsprüfung unterschreiben; (2) Betriebskonzept so ändern, dass es zulässig/freigestellt wird (z. B. nur Büro/Verkauf statt Werkstatt, kürzere Zeiten, kein Außengerät, keine Musik); (3) Tätigkeit ohne feste Betriebsanlage (beim Kunden vor Ort, Online-Handel mit externem Lager/Fulfillment, Coworking-Büro); (4) bei der Gemeinde nach Umwidmung oder Ausnahmen fragen (dauert erfahrungsgemäß viele Monate bis Jahre, Ausgang offen); (5) bei Eigentumswohnung Zustimmung der Miteigentümer bzw. Ersetzung durch das Gericht (§ 16 WEG) – rechtliche Beratung. Weise darauf hin, dass Gewerbeberechtigung und Folgemeldungen (SVS, Finanzamt) für den bisherigen Standort unberührt weiterlaufen. Schreibe die Antwort auf Deutsch, mit Quellen (ris.bka.gv.at, Raumordnungsgesetz des Landes, wko.at Betriebsanlagenberatung).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s3_abbruch_versagt": {
+      "title": "Genehmigung versagt – was jetzt?",
+      "instructions": "Erkläre, dass ohne Genehmigung die Anlage nicht errichtet oder betrieben werden darf (§ 74 Abs 2, Strafe § 366 Abs 1 Z 2 GewO bis 3.600 €, Schließung nach § 360). Optionen: (1) Beschwerde an das Landesverwaltungsgericht binnen 4 Wochen ab Zustellung (§ 7 Abs 4 VwGVG), Entscheidung binnen 4 Monaten (§ 359a Abs 2 GewO) – nur sinnvoll, wenn die Versagung fachlich angreifbar ist, rechtliche Beratung (WKO-Rechtsservice, Anwalt) empfehlen; (2) Projekt umplanen (Lärmschutz, Abluft über Dach, kürzere Betriebszeiten, kleinere Fläche) und neu einreichen; (3) anderer Standort; (4) Tätigkeit ohne Betriebsanlage. Die Gewerbeberechtigung bleibt davon unberührt; der Standort im GISA muss aber zu einem tatsächlich nutzbaren Standort passen – ggf. Standort zurückverlegen bzw. Betriebsstätte zurücklegen (Abschnitt 2). Antwort auf Deutsch mit Fristen und Quellen.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s4_start": {
+      "title": "Folgemeldungen: Überblick und Fakten sammeln",
+      "instructions": "Ab hier geht es um die Meldungen und Anpassungen, die NACH (bzw. parallel zu) Gewerbeanmeldung, Standortanzeige, GF-Bestellung oder Betriebsanlagenverfahren aus den Abschnitten 1 bis 3 anfallen. Stelle aus den bisherigen Schritten zusammen, welche Änderungen tatsächlich passieren (weiteres Gewerbe, Standortverlegung im selben Bezirk / in anderen Bezirk / in anderes Bundesland, weitere Betriebsstätte, gewerberechtlicher Geschäftsführer, Betriebsanlage neu/geändert) und an welchem Datum sie wirksam werden ('Stichtag' = Tag der Anzeige bzw. Anmeldung bei der Gewerbebehörde oder Beginn am neuen Standort). Frage nur, was noch fehlt, und notiere die Annahme, falls die Person es nicht weiß: (1) Ist das Unternehmen im Firmenbuch eingetragen (e.U., FN-Nummer)? Annahme: nein. (2) Gibt es Dienstnehmer:innen (inkl. neu angestelltem gewerberechtlichem GF) – heute oder geplant – und hat der Betrieb schon eine ÖGK-Beitragskontonummer? Annahme: keine Mitarbeiter, außer ein angestellter GF wurde in Abschnitt 1 bestellt. (3) Kleinunternehmer (USt-befreit) oder Regelbesteuerung? Wird die Kleinunternehmer-Ausnahme bei der SVS genutzt? Annahme: USt-Kleinunternehmer ja, SVS-Ausnahme nein. (4) Erwarteter Jahresumsatz nach der Erweiterung (alle Tätigkeiten zusammen). (5) Registrierkasse vorhanden? Wie viele, an welchem Standort? (6) Ändert sich auch die Wohnadresse (Hauptwohnsitz)? (7) Website, Online-Shop, Social-Media-Profile, Google-Unternehmenseintrag vorhanden? Erkläre kurz den Grundsatz: Viele Daten fließen über GISA automatisch an WKO und SVS (§ 365c GewO, § 18 Abs. 4 GSVG), aber NICHT alles – Finanzamt, ÖGK (als Dienstgeber), Gemeinde (Kommunalsteuer), Firmenbuch und eigene Geschäftspapiere muss die Person selbst aktualisieren. Wartezeiten dieses Schritts: keine.",
+      "next": [
+        {
+          "to": "s4_wko",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_wko": {
+      "title": "WKO: weitere Fachgruppe, Landeskammer, Grundumlage, Ruhendmeldung",
+      "instructions": "Prüfe die Angaben aktuell per web_search auf wko.at (Grundumlage der jeweiligen Fachgruppe und Landeskammer für 2027, Mehrfachmitgliedschaft) und ris.bka.gv.at (WKG). Inhalt: (a) Mitgliedschaft entsteht automatisch mit jeder Gewerbeberechtigung (§ 2 WKG); ein weiteres Gewerbe macht die Person zusätzlich Mitglied der dafür zuständigen Fachgruppe (Mehrfachmitgliedschaft). Eine eigene Anmeldung bei der WKO ist nicht nötig, die Daten kommen über GISA. Empfehlung: im WKO-Mitgliederportal bzw. bei der Landeskammer prüfen, ob die neue Fachgruppe zugeordnet ist (Schätzung: 2–6 Wochen nach der Gewerbeanmeldung sichtbar). (b) Grundumlage wird grundsätzlich je Fachgruppe/Berechtigung vorgeschrieben; Höhe, Ermäßigungen bei Mehrfachmitgliedschaft und eventuelle Zuschläge für weitere Betriebsstätten legt jede Fachgruppe in ihrem Grundumlagenbeschluss fest – NICHT verifiziert, daher per web_search 'Grundumlage 2027 [Fachgruppe] [Bundesland]' auf wko.at nachsehen und Betrag samt Quelle notieren. Die Grundumlagen-Befreiung für Neugründer (NeuFöG-Gründungsjahr bzw. Folgejahr laut Gründungs-Graph) gilt typischerweise NICHT für eine bloße Erweiterung eines bestehenden Betriebs – als Annahme kennzeichnen und auf wko.at prüfen. Die Vorschreibung kommt jährlich per Post bzw. ins Mitgliederportal (Wartezeit: Wochen bis Monate, Schätzung; im Gründungs-Graph: Gründungsjahr anteilig). (c) Weitere Betriebsstätte in einem ANDEREN Bundesland: begründet nach dem Standortprinzip in der Regel eine zusätzliche Mitgliedschaft bei der dortigen Landeskammer bzw. Fachgruppe (eventuell eigene Grundumlage) – per web_search verifizieren. (d) Standortverlegung in ein anderes Bundesland: Die Zuständigkeit wechselt zur Landeskammer des neuen Bundeslands; das passiert über die GISA-Meldung automatisch, die Person muss nichts beantragen. Ansprechpartner (Gründerservice, Fachgruppe) ab dann in der neuen Landeskammer; Grundumlage des neuen Bundeslands kann anders sein. (e) Kammerumlage 1 erst ab 150.000 € Nettoumsatz pro Jahr (über die UVA bzw. Jahreserklärung); Kammerumlage 2 nur bei Mitarbeitern als Zuschlag zum DB (DZ, landesabhängig) – Werte 2027 prüfen. (f) Option Ruhendmeldung (§ 93 GewO): Wird eine Berechtigung (z. B. die alte) nicht mehr ausgeübt, kann sie bei der WKO-Landeskammer ruhend gemeldet werden (Frist laut GewO binnen 3 Wochen ab Ruhen; per web_search prüfen). Wirkung: Grundumlage entfällt bzw. ist ermäßigt je nach Fachgruppe; die SVS-Pflichtversicherung bleibt bestehen, solange eine andere Berechtigung aktiv ist. Alternative: Zurücklegung der Berechtigung bei der Gewerbebehörde (dauerhaft). Wartezeiten für den Zeitplan: WKO-Zuordnung neue Fachgruppe 2–6 Wochen (Schätzung, kein Handlungsbedarf, parallel zu allem); Grundumlagenvorschreibung im Folgejahr (Schätzung); Ruhendmeldung binnen 3 Wochen (nur falls zutreffend). Auslöser für Nachfrage: Ist die neue Fachgruppe nach 2 Monaten nicht im Mitgliederportal, bei der Landeskammer nachfragen.",
+      "next": [
+        {
+          "to": "s4_svs",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5
+    },
+    "s4_svs": {
+      "title": "SVS: Meldepflicht, Beiträge, Kleinunternehmer-Ausnahme",
+      "instructions": "Rechtsgrundlage (verifiziert auf ris.bka.gv.at, § 18 GSVG): Pflichtversicherte müssen alle für die Versicherung maßgeblichen Änderungen binnen 1 Monat melden (§ 18 Abs. 1 und 2 GSVG). Die Gewerbebehörde informiert die SVS unverzüglich über Erteilung und Entziehung von Berechtigungen sowie GISA-Daten (§ 18 Abs. 4 GSVG, § 365c GewO). Konsequenzen: (a) Weiteres Gewerbe: keine zweite Versicherung und keine eigene Anmeldung – die GSVG-Pflichtversicherung besteht weiter, Beiträge richten sich nach den gesamten Einkünften aus allen betrieblichen Tätigkeiten (Nachbemessung nach dem Einkommensteuerbescheid). Wer mehr Gewinn erwartet, kann bei der SVS eine Anpassung (Erhöhung) der vorläufigen Beitragsgrundlage beantragen, um hohe Nachzahlungen zu vermeiden; empfehle Rücklagen. (b) Standort-/Adressänderung: Der neue Gewerbestandort kommt über GISA, eine geänderte Wohn- bzw. Zustelladresse aber trotzdem selbst binnen 1 Monat melden (Online über svs.at → meineSV/SVS-Online-Services, Kontaktformular oder formlos per E-Mail/Brief mit SV-Nummer). Sicherheitshalber auch die Betriebsadresse mitmelden – das kostet nichts. (c) SVS-Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG, verifiziert auf ris.bka.gv.at): gilt nur, solange der Gesamtumsatz aus ALLEN unternehmerischen Tätigkeiten die USt-Kleinunternehmergrenze (§ 6 Abs. 1 Z 27 UStG, derzeit 55.000 €) und die Einkünfte das Zwölffache der Geringfügigkeitsgrenze (2026: 12 × 551,10 € = 6.613,20 €; 2027-Wert per web_search auf svs.at prüfen) nicht übersteigen. Bewirkt die Erweiterung (weiteres Gewerbe, neue Filiale), dass eine der Grenzen überschritten wird, fällt die Ausnahme rückwirkend weg (Feststellung im Nachhinein), mit Nachzahlung der KV- und PV-Beiträge für das ganze Jahr. Wegfall des Ausnahmegrundes binnen 1 Monat melden (§ 18 Abs. 1 GSVG). Rechne mit run_js die zu erwartende Nachzahlung grob aus, wenn die Person Zahlen nennt (Mindestbeitragsgrundlage 2026 551,10 €/Monat, KV 6,8 %, PV 18,5 %; Werte 2027 vorher prüfen). (d) Gewerberechtlicher GF: Ist er bzw. sie angestellt, ist das eine ÖGK-Sache (nächste Schritte), nicht SVS. Wartezeiten für den Zeitplan: Meldung eigener Adressänderungen bzw. Wegfall der Ausnahme binnen 1 Monat (gesetzliche Frist, § 18 GSVG); GISA-Datenübermittlung an SVS: automatisch, Schätzung 1–4 Wochen; geänderte Beitragsvorschreibung frühestens mit der nächsten Quartalsvorschreibung (Feb/Mai/Aug/Nov, Schätzung). Kein Punkt hier liegt auf dem kritischen Pfad zum Arbeiten am neuen Standort bzw. im neuen Gewerbe.",
+      "next": [
+        {
+          "to": "s4_finanzamt",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5
+    },
+    "s4_finanzamt": {
+      "title": "Finanzamt: Anschrift, Betriebsstätte, Kleinunternehmergrenze, Registrierkasse",
+      "instructions": "Prüfe aktuelle Werte per web_search auf bmf.gv.at und usp.gv.at. (a) Zuständigkeit: Seit 1.1.2021 gibt es für Unternehmer:innen das bundesweite 'Finanzamt Österreich' (FORG). Ein Umzug in ein anderes Bundesland führt daher NICHT zu einem Finanzamtswechsel; die Steuernummer bleibt (wenn die Person etwas anderes hört, per web_search auf bmf.gv.at prüfen). (b) Meldepflicht: Umstände, die die Abgabepflicht begründen, ändern oder beenden, sind binnen 1 Monat anzuzeigen (§ 120 Abs. 1 und § 121 BAO, verifiziert auf ris.bka.gv.at). Dazu zählen eine neue Betriebs- bzw. Geschäftsanschrift, eine weitere Betriebsstätte und eine neue Tätigkeit. Weg: FinanzOnline → Eingaben bzw. Grunddaten/Adressänderung (Menüpunkt in FinanzOnline nachsehen), sonst formlose Mitteilung über die FinanzOnline-Eingabe 'Sonstige Anbringen' mit Steuernummer. Das Formular Verf24 ist nur für Neugründungen bzw. Erstaufnahme gedacht; bei einer bereits erfassten Person nicht neu ausfüllen. Eine Änderung des Hauptwohnsitzes kommt über das ZMR automatisch, eine abweichende Betriebsadresse aber nicht. (c) Kleinunternehmergrenze (§ 6 Abs. 1 Z 27 UStG): seit 2025 55.000 € Umsatz pro Jahr. Wird sie im laufenden Jahr um höchstens 10 % überschritten (bis 60.500 €), bleibt die Befreiung für dieses Jahr; darüber endet sie sofort für den Umsatz, mit dem die Grenze überschritten wird (Details, ob brutto oder netto, und etwaige Änderungen ab 2027 per web_search auf bmf.gv.at verifizieren). Rechne mit run_js mit den genannten Zahlen (alle Gewerbe und Standorte zusammen!) nach. Bei absehbarem Überschreiten: UID beantragen (FinanzOnline, Verf19 bzw. Eingabe; Wartezeit laut Gründungs-Graph wenige Tage bis 2 Wochen, Schätzung), Rechnungen ab dann mit USt, UVA-Pflicht. Hinweis: Ein Überschreiten wirkt auch auf die SVS-Kleinunternehmer-Ausnahme (vorheriger Schritt). (d) Gewinnermittlung: Ändert sich die Art der Tätigkeit stark (z. B. Handel neben Dienstleistung), prüfen, ob eine Pauschalierung (Basispauschalierung, Kleinunternehmerpauschalierung) weiterhin passt; Grenzen 2027 per web_search auf bmf.gv.at prüfen. Höherer Gewinn erwartet: Herabsetzung bzw. Erhöhung der ESt-Vorauszahlungen in FinanzOnline beantragen, um Nachzahlungen zu vermeiden (bis 30.9. des laufenden Jahres möglich, prüfen). (e) Registrierkasse (Pflicht ab mehr als 15.000 € Jahresumsatz netto UND mehr als 7.500 € davon bar; gilt je Betrieb, alle Standorte zusammen): Wird eine Kasse an einen neuen Standort mitgenommen, bleibt sie registriert; die Betriebsstättenadresse auf den Belegen und im Kassenstammdaten-Header anpassen. Für eine neue Betriebsstätte mit eigener Kasse: neue Kasse mit Signatur- bzw. Siegelerstellungseinheit über FinanzOnline (Registrierkassen-Menü) registrieren, Startbeleg mit der BMF-Belegcheck-App prüfen; Außerbetriebnahme oder Ausfall (über 48 Stunden) einer Kasse in FinanzOnline melden. Die genauen Fristen (Registrierung unverzüglich bzw. binnen einer Woche, Ausfallmeldung binnen einer Woche) sind hier NICHT verifiziert und müssen per web_search auf bmf.gv.at bzw. usp.gv.at ('Registrierkasse Registrierung Frist') geprüft werden. Durch die Erweiterung kann die Registrierkassenpflicht erstmals entstehen: ab dem viertfolgenden Monat nach dem UVA-Zeitraum der Überschreitung. Wartezeiten für den Zeitplan: Anzeige an das Finanzamt binnen 1 Monat ab Stichtag (§ 121 BAO); Bestätigung bzw. Änderung in den Grunddaten sichtbar nach Schätzung 1–3 Wochen (Databox prüfen); UID bei Wechsel zur Regelbesteuerung wenige Tage bis 2 Wochen (Schätzung); Kasse vor dem ersten Barumsatz am neuen Standort registriert und Startbeleg geprüft. Kritischer Pfad: nur die Registrierkasse (falls Barumsätze am neuen Standort ab Tag 1) und bei Regelbesteuerung die UID für B2B-Rechnungen über 400 € brutto.",
+      "next": [
+        {
+          "to": "s4_dienstgeber",
+          "when": "Es gibt Dienstnehmer:innen (auch einen angestellten gewerberechtlichen GF oder Filialgeschäftsführer), heute oder geplant"
+        },
+        {
+          "to": "s4_firmenbuch",
+          "when": "Keine Dienstnehmer:innen, aber das Unternehmen ist im Firmenbuch eingetragen (e.U.)"
+        },
+        {
+          "to": "s4_geschaeftspapiere",
+          "when": "Keine Dienstnehmer:innen und keine Firmenbucheintragung"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6
+    },
+    "s4_dienstgeber": {
+      "title": "ÖGK, Kommunalsteuer und Gemeindeabgaben (nur mit Dienstnehmer:innen)",
+      "instructions": "Prüfe Werte und Fristen per web_search auf gesundheitskasse.at, usp.gv.at und bmf.gv.at. (a) Neuer Dienstnehmer, z. B. gewerberechtlicher GF (§ 39 Abs. 2 GewO: Arbeitnehmer:in mit mindestens der Hälfte der wöchentlichen Normalarbeitszeit, KV-Entlohnung): Falls der Betrieb noch nie Mitarbeiter hatte, ZUERST die Dienstgeber- bzw. Beitragskontonummer bei der ÖGK beantragen (über ELDA bzw. USP, Schätzung: wenige Tage bis 1 Woche). Dann Anmeldung VOR Arbeitsantritt über ELDA (§ 33 ASVG). Ohne Anmeldung drohen Strafen nach § 111 ASVG. Lohnverrechnung (mBGM bis 15. des Folgemonats, Lohnabgaben DB/DZ/KommSt bis 15. des Folgemonats) wie im Gründungs-Graph. Die GF-Bestellung bei der Gewerbebehörde (Abschnitt 1) und die ÖGK-Anmeldung hängen zusammen: Die Behörde verlangt den Nachweis der Anmeldung. (b) Standortverlegung oder neue Betriebsstätte mit Mitarbeitern: Änderung der Dienstgeber-Anschrift bzw. des Beschäftigungsorts der ÖGK melden (ELDA bzw. formlos; Frist nach ASVG binnen 7 Tagen, per web_search auf gesundheitskasse.at verifizieren). Ob sich die Beitragskontonummer bei einem Wechsel in ein anderes Bundesland ändert (ÖGK seit 2020 bundesweit, aber Landesstellen), ist NICHT verifiziert – bei der ÖGK nachfragen. (c) Kommunalsteuer (KommStG 1993): 3 % der Bruttolohnsumme, an die Gemeinde, in der die Betriebsstätte liegt, der der Dienstnehmer zugeordnet ist. Neue Betriebsstätte bzw. neuer Standort in einer anderen Gemeinde: bei der neuen Gemeinde (Stadtkasse/Gemeindeamt, Abgabenabteilung) anmelden – Frist nach BAO binnen 1 Monat (§ 121 BAO, Schätzung der Anwendung). Bei der alten Gemeinde ab dem Wechsel abmelden. Arbeiten Dienstnehmer:innen für mehrere Betriebsstätten in verschiedenen Gemeinden, wird die Bemessungsgrundlage nach § 10 KommStG zerlegt (Aufteilung nach Beschäftigungsanteilen). Zahlung bis 15. des Folgemonats, Jahreserklärung bis 31. März des Folgejahres elektronisch (FinanzOnline). Freibetrag: bei Lohnsumme bis 1.460 €/Monat 1.095 € frei – per web_search prüfen. (d) Wien: Dienstgeberabgabe ('U-Bahn-Steuer') je Dienstnehmer und angefangener Woche, Anmeldung beim Magistrat (MA 6) – Betrag 2027 per web_search auf wien.gv.at prüfen. (e) Tourismusbeiträge: In Tirol, Salzburg, Kärnten, Oberösterreich, Steiermark und Vorarlberg zahlen in Tourismusgemeinden grundsätzlich alle Unternehmer:innen Pflicht- bzw. Interessentenbeiträge nach Landesrecht, abhängig von Branche und Umsatz. Bei Verlegung oder neuer Betriebsstätte dort per web_search das Landesgesetz bzw. den Tourismusverband prüfen (Anmeldung meist binnen 1 Monat, nicht verifiziert). Ortstaxe nur bei Beherbergung. (f) Arbeitsinspektorat: Bei Arbeitnehmer:innen an einer neuen Arbeitsstätte gelten ASchG-Pflichten (Evaluierung, Sicherheitsvertrauensperson ab Größe); eine Meldung ist für einfache Arbeitsstätten in der Regel nicht nötig – per web_search auf arbeitsinspektion.gv.at prüfen. Wartezeiten für den Zeitplan: Beitragskontonummer wenige Tage bis 1 Woche (Schätzung, kritischer Pfad vor dem ersten Arbeitstag des GF); ÖGK-Anmeldung spätestens am Tag vor Arbeitsantritt bzw. vor Arbeitsbeginn (Frist); Änderungsmeldung ÖGK binnen 7 Tagen (zu verifizieren); Gemeinde-Anmeldung Kommunalsteuer binnen 1 Monat; laufend 15. des Folgemonats; 31.3. Jahreserklärung.",
+      "next": [
+        {
+          "to": "s4_firmenbuch",
+          "when": "Das Unternehmen ist im Firmenbuch eingetragen (e.U.)"
+        },
+        {
+          "to": "s4_geschaeftspapiere",
+          "when": "Keine Firmenbucheintragung"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6
+    },
+    "s4_firmenbuch": {
+      "title": "Firmenbuch (nur e.U.): Geschäftsanschrift, Sitz, Zweigniederlassung",
+      "instructions": "Nur für eingetragene Einzelunternehmen (e.U.). Prüfe Form, Gebühren und Zuständigkeit per web_search auf justiz.gv.at, usp.gv.at und oesterreich.gv.at (Stand 2027). (a) Was ist einzutragen? Geschäftsanschrift und Sitz sind Firmenbuchdaten; eine Standortverlegung bzw. neue Geschäftsanschrift ist daher unverzüglich zur Eintragung anzumelden. Ein weiteres Gewerbe ändert die Firmenbucheintragung grundsätzlich NICHT (der Geschäftszweig ist bei e.U. eine optionale Angabe; nur ändern, wenn er eingetragen ist und nicht mehr passt). Eine weitere Betriebsstätte ist keine Zweigniederlassung im Sinne des § 12 UGB. Nur wenn sie als eigenständig geführte Zweigniederlassung (eigene Leitung, eigene Geschäftsführung nach außen) organisiert wird, ist sie einzutragen – im Zweifel Notar:in bzw. Firmenbuchgericht fragen. (b) Form: Laut USP (Stand 1.8.2026, wie im Gründungs-Graph) können Einzelunternehmer Firmenbuchanmeldungen über USP bzw. JustizOnline mit ID Austria vollständig online und OHNE Beglaubigung einbringen; per web_search auf usp.gv.at bzw. justiz.gv.at bestätigen, dass das auch für Änderungen (Geschäftsanschrift, Sitz) gilt. Alternativ Papieranmeldung mit beglaubigter Unterschrift (§ 11 UGB) über Notar:in, Rechtsanwalt bzw. Rechtsanwältin oder Gericht. (c) Zuständiges Gericht: das Landesgericht bzw. Handelsgericht Wien des (bisherigen) Sitzes. Bei Sitzverlegung in einen anderen Gerichtssprengel wird die Verlegung beim bisherigen Gericht angemeldet, das an das neue Gericht abgibt (nicht verifiziert, prüfen). (d) Kosten: Eingabe- und Eintragungsgebühr nach GGG (Tarifpost 10) – aktuellen Betrag per web_search auf justiz.gv.at prüfen. Nur beim Papierweg zusätzlich Beglaubigungskosten bei Notar:in, Schätzung 30–150 €. (e) Firmenwortlaut: Enthält die Firma einen Ortsnamen oder die alte Branche und wird dadurch irreführend (§ 18 UGB), Änderung der Firma mitanmelden. (f) Nicht eingetragene Einzelunternehmer: Pflicht zur Eintragung erst bei Rechnungslegungspflicht (§ 189 UGB: über 700.000 € Umsatz in zwei aufeinanderfolgenden Jahren bzw. über 1 Mio. € in einem Jahr; Stand der Anhebung ab 2027 per web_search prüfen) – nur relevant, wenn die Erweiterung den Umsatz so stark steigert. Wartezeiten für den Zeitplan: Anmeldung unverzüglich nach dem Stichtag (Frist); online sofort bzw. (Papierweg) Termin bei Notar:in 1–7 Tage (Schätzung); Eintragung durch das Gericht ca. 1–3 Wochen (Schätzung), danach Firmenbuchauszug abrufen und Geschäftspapiere umstellen. Nicht auf dem kritischen Pfad für das Arbeiten am neuen Standort.",
+      "next": [
+        {
+          "to": "s4_geschaeftspapiere",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5
+    },
+    "s4_geschaeftspapiere": {
+      "title": "Geschäftspapiere, Impressum, Rechnungen und Sonstiges anpassen",
+      "instructions": "Prüfe die Pflichtangaben per web_search auf usp.gv.at bzw. wko.at ('Impressum Pflichtangaben', 'Rechnungsmerkmale'). (a) § 63 GewO (verifiziert auf ris.bka.gv.at): Nicht im Firmenbuch eingetragene Einzelunternehmer müssen auf Geschäftsbriefen, Bestellscheinen und Websites ihren Namen und den Standort der Gewerbeberechtigung angeben. Nach einer Standortverlegung sind also Briefpapier, Bestellscheine, E-Mail-Signatur und Website umzustellen; außen an der Betriebsstätte der Name. (b) § 14 UGB (verifiziert, gültig seit 1.1.2025): e.U. geben Firma, Rechtsform, Sitz, Firmenbuchnummer und Firmenbuchgericht an, dazu den eigenen Namen, wenn er von der Firma abweicht. Nach einer Sitzverlegung ändern sich Sitz und ggf. Firmenbuchgericht – ab Eintragung umstellen. (c) Impressum nach § 5 ECG (plus Offenlegung nach § 25 MedienG): Anschrift, zuständige Gewerbebehörde (ändert sich bei Verlegung in einen anderen Bezirk!), Kammer bzw. Fachgruppe (neue Fachgruppe bei weiterem Gewerbe, neue Landeskammer bei Bundeslandwechsel), Berufsbezeichnung und anwendbare Rechtsvorschriften (GewO, ggf. Standesregeln des neuen Gewerbes), ggf. UID. (d) Rechnungen (§ 11 UStG): ab Stichtag die neue Anschrift; bei Wechsel zur Regelbesteuerung UID und USt ausweisen; Kleinunternehmer-Hinweis entfernen. Registrierkassenbelege mit neuer Betriebsadresse. (e) Sonstiges (Empfehlung): Post-Nachsendeauftrag, Bank, Betriebshaftpflicht und andere Versicherungen (Risikoänderung bzw. neue Tätigkeit melden, sonst droht Unterversicherung), Mietvertrag bzw. Untervermietung, Google-Unternehmensprofil, Herold bzw. Branchenverzeichnisse, Kunden und Lieferanten, Verträge mit Adressangabe, Stempel und Schilder; bei neuem reglementiertem Gewerbe prüfen, ob eine Berufshaftpflicht vorgeschrieben ist. Wartezeiten für den Zeitplan: Umstellung am Stichtag (Standort, Gewerbebehörde, Fachgruppe); Firmenbuchdaten erst ab Eintragung (Schätzung 1–3 Wochen nach Anmeldung). Keine Behördenwartezeit, aber Aktion der Person.",
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle Wartezeiten, Fristen und Freigabe-Zeitpunkte aus den Abschnitten 0 bis 4 zu EINEM chronologischen Zeitplan zusammen. Sammle dazu ausdrücklich, was die einzelnen Schritte unter 'Wartezeiten für den Zeitplan' bzw. 'Wartezeit' notiert haben: Abschnitt 0 (GISA-Auszug, ggf. ID-Austria-Termin, Mietvertrag bzw. Widmung klären), Abschnitt 1 (Gewerbeanmeldung weiteres Gewerbe, Befähigungsprüfung bei reglementierten Gewerben, GF-Bestellung, Fristen bei Ausscheiden des GF), Abschnitt 2 (Anzeige Standortverlegung bzw. weitere Betriebsstätte, Filialgeschäftsführer, GISA-Update), Abschnitt 3 (Betriebsanlagengenehmigung bzw. Änderung, Bescheid, Bau- und Benützungsbewilligung) und Abschnitt 4 (WKO, SVS, Finanzamt, Registrierkasse, ÖGK, Kommunalsteuer, Firmenbuch, Geschäftspapiere). Bezugspunkt: Tag 0 = geplanter Stichtag der Änderung (Tag der Gewerbeanmeldung bzw. der Aufnahme der Tätigkeit am neuen Standort bzw. in der neuen Betriebsstätte). Ist ein Datum bekannt, echte Kalenderdaten ausrechnen (Fristende auf Wochenende oder Feiertag → nächster Werktag); sonst relative Angaben ('Tag −60', 'Tag 0', 'bis Tag 30'). Ordne jeden Eintrag zu: (a) Vorbereitung vor Tag 0 (z. B. Betriebsanlagengenehmigung, die VOR Betriebsaufnahme rechtskräftig sein muss; Befähigungsnachweis bzw. GF-Suche; Beitragskontonummer); (b) Aktion der Person mit Datum; (c) Wartezeit mit Spanne und Quelle bzw. 'Schätzung'; (d) gesetzliche Frist (z. B. Anzeige nach § 46 GewO spätestens bei Aufnahme am neuen Standort; Finanzamt binnen 1 Monat § 121 BAO; SVS binnen 1 Monat § 18 GSVG; ÖGK-Anmeldung vor Arbeitsantritt § 33 ASVG; Kommunalsteuer-Anmeldung neue Gemeinde; Firmenbuch unverzüglich; Ruhendmeldung binnen 3 Wochen); (e) Freigabe-Zeitpunkte: 'darf neues Gewerbe ausüben ab', 'darf am neuen Standort bzw. in der neuen Betriebsstätte arbeiten ab', 'darf Betriebsanlage betreiben ab', 'GF darf beginnen ab', 'neue Adresse auf Rechnungen ab'. Kennzeichne, was parallel läuft: Nach der Anzeige bzw. Anmeldung bei der Gewerbebehörde laufen WKO und SVS automatisch über GISA; Finanzamt-Meldung, ÖGK bzw. Gemeinde, Firmenbuch und die Anpassung der Geschäftspapiere sind voneinander unabhängig. Bestimme den kritischen Pfad zum rechtmäßigen Arbeiten: in der Regel (1) Betriebsanlagengenehmigung (falls genehmigungspflichtig: oft der längste Punkt, Monate), (2) bei reglementiertem Gewerbe Befähigung bzw. GF-Bestellung inkl. Beitragskontonummer und ÖGK-Anmeldung, (3) Gewerbeanmeldung bzw. Standortanzeige am bzw. vor Tag 0, (4) ggf. Registrierkasse vor dem ersten Barumsatz. NICHT kritisch: GISA-Auszug, WKO-Zuordnung bzw. Grundumlage, SVS-Vorschreibung, Firmenbucheintragung, Finanzamt-Bestätigung. Status je Eintrag: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'wiederkehrend' oder 'nur falls zutreffend'. Lege für jede Wartezeit fest, was sie auslöst (z. B. 'Bescheid rechtskräftig → Anlage in Betrieb nehmen'; 'Firmenbuch eingetragen → Briefpapier, Website umstellen'; 'Grundumlagenvorschreibung → zahlen bzw. Mehrfachmitgliedschaft prüfen') und ab wann nachgefragt werden soll (Faustregel: wenn die obere Spanne überschritten ist). Liste zuletzt alle offenen Punkte (ausstehende Bescheide, Auszüge, Nummern, unverifizierte Beträge).",
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "run_js"
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Schritten (0–4) zusammengeführt. Behaupte NICHT 'Änderung durchgeführt, alle Folgemeldungen erledigt', solange noch Bescheide (Betriebsanlage, Befähigung), GISA-Auszug, Firmenbucheintragung, WKO-Vorschreibung oder Bestätigungen ausstehen oder Beträge nicht verifiziert sind. Formuliere z. B.: 'Sie dürfen das neue Gewerbe ab [Datum] ausüben bzw. ab [Datum] am neuen Standort arbeiten. Noch offen sind: …'. Aufbau: 1) Kurzfazit: Welche Änderungen (weiteres Gewerbe frei bzw. reglementiert bzw. über Nebenrecht § 32 GewO ohne Anmeldung; Standortverlegung; weitere Betriebsstätte; Betriebsanlage genehmigungspflichtig ja/nein; gewerberechtlicher GF); Freigabe-Zeitpunkte. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt (chronologisch ab Tag 0 bzw. mit Datum). Spalten: Zeitpunkt bzw. Zeitraum, Aufgabe oder Ereignis, Stelle/Portal (usp.gv.at/GISA, Bezirkshauptmannschaft bzw. Magistrat, WKO, SVS, FinanzOnline, ELDA bzw. ÖGK, Gemeinde, Firmenbuchgericht), Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. 'Schätzung', Status. Danach zwei, drei Sätze: was parallel läuft, was kritisch ist, was bei Verzögerung zu tun ist. 3) Personalisierte Checkliste je Stelle (Gewerbebehörde, WKO, SVS, Finanzamt inkl. Registrierkasse, ÖGK bzw. Gemeinde, Firmenbuch, Geschäftspapiere bzw. Impressum, Versicherungen) mit Unterlagen, Kosten (falls bekannt) und Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen (z. B. 'keine Gewerbeanmeldung nötig, da Nebenrecht nach § 32 GewO'; 'kein Firmenbuch, da nicht eingetragen'). 4) Noch offen: alles, worauf gewartet wird, mit erwartetem Eingang und nächstem Schritt. 5) Auswirkungen auf Steuer und SV: Kleinunternehmergrenze (55.000 €, 10 %-Toleranz), SVS-Kleinunternehmer-Ausnahme, Beitragsnachbemessung, Grundumlage je Fachgruppe, Kommunalsteuer – mit den in Schritt 4 errechneten Zahlen. 6) Liste aller getroffenen Annahmen. 7) Unsicherheiten: unverifizierte Beträge und Fristen (z. B. Grundumlage 2027, Registrierkassen-Fristen, Firmenbuch-Form und Gebühr, Beitragskontonummer bei Bundeslandwechsel), geschätzte Wartezeiten; Empfehlung, wann WKO-Fachgruppe, Steuerberatung oder Notar:in hinzugezogen werden sollte. 8) Quellen-Links (offizielle Seiten). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}
