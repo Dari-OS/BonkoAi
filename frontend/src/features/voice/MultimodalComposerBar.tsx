@@ -79,7 +79,7 @@ export function MultimodalComposerBar({
         className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2 rounded-2xl border border-border-subtle bg-surface-card p-3 shadow-[var(--shadow-composer)] transition-colors duration-150 focus-within:border-accent-primary/50">
+      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2 rounded-2xl border border-border-subtle bg-surface-card p-2.5 sm:p-3 shadow-[var(--shadow-composer)] transition-colors duration-150 focus-within:border-accent-primary/50">
         {hardwareWarningText ? (
           <Alert variant="async" className="py-1.5 px-2.5 text-xs">
             <WarningCircle size={15} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -108,7 +108,10 @@ export function MultimodalComposerBar({
               turnState={turnState}
               connectionStatus={connectionStatus}
               micMuted={micMuted}
-              className="w-24 sm:w-32"
+              className={cn(
+                'w-24 sm:w-32',
+                connectionStatus === 'disconnected' && 'hidden sm:block',
+              )}
             />
           </div>
         </div>

@@ -91,7 +91,7 @@ export function LandingPage({
               size="md"
               data-testid="landing-open-workspace-nav"
               onClick={onOpenWorkspace}
-              className="min-h-[44px] px-3 text-sm font-medium text-text-primary hover:text-accent-primary"
+              className="hidden min-h-[44px] whitespace-nowrap px-3 text-sm font-medium text-text-primary hover:text-accent-primary sm:inline-flex"
             >
               {t('nav.overview')}
             </Button>

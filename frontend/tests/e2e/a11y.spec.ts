@@ -214,7 +214,7 @@ test.describe('WCAG 2.2 AA accessibility, keyboard, and reduced-motion suite', (
   });
 
   for (const combo of THEME_LOCALE_MATRIX) {
-    test(`landing and setup have zero critical or serious axe violations in ${combo.theme} mode with ${combo.locale} locale`, async ({
+    test(`landing and import sheet have zero critical or serious axe violations in ${combo.theme} mode with ${combo.locale} locale`, async ({
       page,
     }, testInfo) => {
       await page.goto('/');
@@ -234,11 +234,36 @@ test.describe('WCAG 2.2 AA accessibility, keyboard, and reduced-motion suite', (
         `landing / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
       );
 
-      await page.getByTestId('landing-start-setup-btn').click();
-      await expect(page.getByTestId('setup-wizard')).toBeVisible();
+      await page.getByTestId('landing-open-workspace-btn').click();
+      await expect(page.getByTestId('workspace-shell')).toBeVisible();
+
+      await page.getByTestId('empty-open-import-btn').click();
+      await expect(page.getByTestId('import-company-sheet')).toBeVisible();
       await assertZeroBlockingAxeViolations(
         page,
-        `setup / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
+        `import-sheet / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
+      );
+      await page.keyboard.press('Escape');
+      await expect(page.getByTestId('import-company-sheet')).toBeHidden();
+
+      if (testInfo.project.name === 'mobile') {
+        await page.getByTestId('mobile-tab-workflow').click();
+      } else if (testInfo.project.name === 'tablet') {
+        await page.getByTestId('tablet-tracker-trigger').click();
+      }
+
+      await page.getByTestId('rail-tab-audit').click();
+      await expect(page.getByTestId('financial-audit-card')).toBeVisible();
+      await assertZeroBlockingAxeViolations(
+        page,
+        `audit-tab / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
+      );
+
+      await page.getByTestId('rail-tab-documents').click();
+      await expect(page.getByTestId('company-documents-panel')).toBeVisible();
+      await assertZeroBlockingAxeViolations(
+        page,
+        `documents-tab / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
       );
     });
 

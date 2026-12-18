@@ -308,17 +308,19 @@ export function TopBar({
         <LegalCapabilityStrip
           nowMs={nowMs}
           className={cn(
-            isDesktop ? 'order-2' : 'order-3 w-full pt-0.5',
+            isDesktop
+              ? 'order-2'
+              : 'order-3 w-full flex-nowrap overflow-x-auto pb-0.5 pt-0.5',
           )}
         />
 
         <div
           className={cn(
-            'flex flex-wrap items-center gap-1.5',
-            isDesktop ? 'order-3' : 'order-2',
+            'flex flex-wrap items-center gap-1',
+            isDesktop ? 'order-3 gap-1.5' : 'order-2',
           )}
         >
-          <ConnectionStatusPill />
+          <ConnectionStatusPill className={isMobile && isSessionInactive ? 'hidden' : undefined} />
 
           {isSessionInactive ? (
             <Button
@@ -353,10 +355,15 @@ export function TopBar({
             size="sm"
             onClick={handleOpenCaseProfile}
             aria-label={tWorkspace('topBar.caseProfileButton')}
-            className="min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary"
+            className={cn(
+              'min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary',
+              isMobile && 'min-w-11 px-2',
+            )}
           >
             <IdentificationCard size={16} weight="regular" aria-hidden="true" />
-            <span>{tWorkspace('topBar.caseProfileButton')}</span>
+            <span className={isMobile ? 'sr-only' : undefined}>
+              {tWorkspace('topBar.caseProfileButton')}
+            </span>
           </Button>
 
           <Button
@@ -402,14 +409,17 @@ export function TopBar({
             size="sm"
             onClick={handleToggleTheme}
             aria-pressed={resolvedTheme === 'dark'}
-            className="min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary"
+            className={cn(
+              'min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary',
+              isMobile && 'min-w-11 px-2',
+            )}
           >
             {resolvedTheme === 'dark' ? (
               <Sun size={16} weight="regular" aria-hidden="true" />
             ) : (
               <Moon size={16} weight="regular" aria-hidden="true" />
             )}
-            <span>
+            <span className={isMobile ? 'sr-only' : undefined}>
               {resolvedTheme === 'dark'
                 ? tWorkspace('topBar.themeLightLabel')
                 : tWorkspace('topBar.themeDarkLabel')}

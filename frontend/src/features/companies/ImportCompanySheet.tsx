@@ -222,7 +222,7 @@ export function ImportCompanySheet({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="import-gisa-number" className="text-xs font-medium text-text-secondary">
                 {t('companies.fields.gisaNumber')}
@@ -252,7 +252,7 @@ export function ImportCompanySheet({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="import-uid-number" className="text-xs font-medium text-text-secondary">
                 {t('companies.fields.uidNumber')}
@@ -321,7 +321,7 @@ export function ImportCompanySheet({
             </Select>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="import-revenue" className="text-xs font-medium text-text-secondary">
                 {t('companies.fields.expectedRevenue')}

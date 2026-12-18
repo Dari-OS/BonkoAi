@@ -308,6 +308,31 @@ function writePersistedState(payload: PersistedCompaniesPayload): void {
   }
 }
 
+let isApplyingCompanyToWorkflow = false;
+
+function isBlankInitialWorkflow(
+  wf: ReturnType<typeof useWorkflowStore.getState>,
+): boolean {
+  return (
+    wf.version <= 1 &&
+    wf.facts.tradeCategory === 'unknown' &&
+    wf.facts.vatRegime === 'unknown' &&
+    wf.facts.expectedAnnualGrossRevenueEur === null &&
+    wf.facts.activityDescription === null &&
+    wf.userLockedFacts.length === 0
+  );
+}
+
+function hasPopulatedFacts(company: CompanyRecord): boolean {
+  return (
+    company.facts.tradeCategory !== 'unknown' ||
+    company.facts.vatRegime !== 'unknown' ||
+    company.facts.expectedAnnualGrossRevenueEur !== null ||
+    company.facts.activityDescription !== null ||
+    company.userLockedFacts.length > 0
+  );
+}
+
 function applyCompanyToWorkflowStore(company: CompanyRecord): void {
   const wf = useWorkflowStore.getState();
   const snapshot: WorkflowSnapshotPayload = {
@@ -322,7 +347,12 @@ function applyCompanyToWorkflowStore(company: CompanyRecord): void {
     }).legalStatus,
     activeStepId: company.activeStepId,
   };
-  wf.applySnapshot(snapshot);
+  isApplyingCompanyToWorkflow = true;
+  try {
+    wf.applySnapshot(snapshot);
+  } finally {
+    isApplyingCompanyToWorkflow = false;
+  }
 }
 
 export interface CompanyStoreState {
@@ -438,6 +468,9 @@ export const useCompanyStore = create<CompanyStoreState>()(
       },
 
       syncActiveFromWorkflow: () => {
+        if (isApplyingCompanyToWorkflow) {
+          return;
+        }
         const state = get();
         if (!state.activeCompanyId) {
           return;
@@ -447,6 +480,10 @@ export const useCompanyStore = create<CompanyStoreState>()(
           return;
         }
         const wf = useWorkflowStore.getState();
+        if (isBlankInitialWorkflow(wf) && hasPopulatedFacts(existing)) {
+          applyCompanyToWorkflowStore(existing);
+          return;
+        }
         const nowIso = wf.updatedAt || new Date().toISOString();
         const auditSummary = computeCompanyAuditSummary(
           wf.facts,

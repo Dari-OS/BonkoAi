@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { workflowFactsToCompanyPatch } from '@/adapters/bonko';
+import {
+  DEFAULT_EINZELUNTERNEHMEN_FACTS,
+  gruendungEinzelunternehmen,
+} from '@/domain/einzelunternehmen';
 import { useWorkflowStore } from '../workflowStore';
 import { COMPANIES_STORAGE_KEY, useCompanyStore } from '../companyStore';
 
@@ -41,6 +45,39 @@ describe('useCompanyStore', () => {
     const reloaded = useCompanyStore.getState();
     expect(reloaded.companies).toHaveLength(2);
     expect(reloaded.activeCompanyId).toBe(imported.company.companyId);
+  });
+
+  it('preserves imported company facts when a blank initial workflow snapshot arrives on connect', async () => {
+    useCompanyStore.getState().hydrate();
+    const imported = await useCompanyStore.getState().importCompany({
+      name: 'Atelier Donau e.U.',
+      gisaNumber: '34981204',
+      taxNumber: '09-123/4567',
+      tradeCategory: 'freies_gewerbe',
+      vatRegime: 'kleinunternehmer',
+      expectedAnnualGrossRevenueEur: 42000,
+    });
+
+    const resolvedBlank = gruendungEinzelunternehmen(DEFAULT_EINZELUNTERNEHMEN_FACTS);
+    useWorkflowStore.getState().applySnapshot({
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      facts: DEFAULT_EINZELUNTERNEHMEN_FACTS,
+      userLockedFacts: [],
+      steps: resolvedBlank.steps,
+      legalStatus: resolvedBlank.legalStatus,
+      activeStepId: resolvedBlank.activeStepId,
+    });
+
+    useCompanyStore.getState().syncActiveFromWorkflow();
+
+    const active = useCompanyStore
+      .getState()
+      .companies.find((c) => c.companyId === imported.company.companyId);
+    expect(active?.facts.tradeCategory).toBe('freies_gewerbe');
+    expect(active?.facts.expectedAnnualGrossRevenueEur).toBe(42000);
+    expect(useWorkflowStore.getState().facts.tradeCategory).toBe('freies_gewerbe');
+    expect(useWorkflowStore.getState().legalStatus.canWork).toBe('allowed');
   });
 
   it('switches between persisted companies, adds documents, and deletes companies safely', async () => {

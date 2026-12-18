@@ -124,11 +124,11 @@ async function injectFault(
   await closeMockDevTools(page);
 }
 
-test.describe('Minimalist SaaS landing and 5-step setup flow', () => {
+test.describe('Austrian Financial Folio landing, persistent companies, and workspace flow', () => {
   let errors: RuntimeErrorCollector;
 
   test.beforeEach(async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'tablet', 'Run onboarding flow on desktop and mobile');
+    test.skip(testInfo.project.name === 'tablet', 'Run workspace onboarding flow on desktop and mobile');
     errors = attachRuntimeErrorCollector(page);
   });
 
@@ -138,9 +138,9 @@ test.describe('Minimalist SaaS landing and 5-step setup flow', () => {
     }
   });
 
-  test('navigates from landing page through calm five-step setup into clean workspace and back home', async ({
+  test('opens direct AI workspace from landing, imports persistent company, checks audit and documents, and returns home', async ({
     page,
-  }) => {
+  }, testInfo) => {
     await page.goto('/');
     await expect(page.getByTestId('landing-page')).toBeVisible();
 
@@ -150,33 +150,42 @@ test.describe('Minimalist SaaS landing and 5-step setup flow', () => {
     }));
     expect(landingOverflow.scrollWidth).toBeLessThanOrEqual(landingOverflow.innerWidth);
 
-    await page.getByTestId('landing-start-setup-btn').click();
-    await expect(page.getByTestId('setup-wizard')).toBeVisible();
-    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 1 von 5');
-
-    await page.getByTestId('setup-option-freies_gewerbe').click();
-    await page.getByTestId('setup-activity-description').fill('Softwareentwicklung');
-    await page.getByTestId('setup-next-btn').click();
-
-    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 2 von 5');
-    await page.getByTestId('setup-id-full').click();
-    await page.getByTestId('setup-citizenship-at').click();
-    await page.getByTestId('setup-next-btn').click();
-
-    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 3 von 5');
-    await page.getByTestId('setup-first-time-yes').click();
-    await page.getByTestId('setup-next-btn').click();
-
-    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 4 von 5');
-    await page.getByTestId('setup-vat-kleinunternehmer').click();
-    await page.getByTestId('setup-next-btn').click();
-
-    await expect(page.getByTestId('setup-step-counter')).toHaveText('Schritt 5 von 5');
-    await expect(page.getByTestId('setup-step-summary')).toBeVisible();
-
-    await page.getByTestId('setup-finish-btn').click();
+    await page.getByTestId('landing-open-workspace-btn').click();
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
     await expect(page).toHaveURL(/\?view=workspace/);
+
+    if (testInfo.project.name === 'mobile') {
+      await page.getByTestId('mobile-tab-workflow').click();
+    }
+
+    await expect(page.getByTestId('company-switcher')).toBeVisible();
+    await page.getByTestId('import-company-btn').click();
+    await expect(page.getByTestId('import-company-sheet')).toBeVisible();
+
+    await page.getByTestId('import-sample-btn').click();
+    await expect(page.getByTestId('import-company-name')).toHaveValue('Atelier Donau e.U.');
+    await page.getByTestId('import-submit-btn').click();
+    await expect(page.getByTestId('import-company-sheet')).toBeHidden();
+
+    await expect(page.getByTestId('company-switcher')).toContainText('Atelier Donau e.U.');
+    if (testInfo.project.name === 'desktop') {
+      await expect(page.getByTestId('topbar-active-company')).toHaveText('Atelier Donau e.U.');
+    }
+
+    await page.getByTestId('rail-tab-audit').click();
+    await expect(page.getByTestId('financial-audit-card')).toBeVisible();
+    await expect(page.getByTestId('financial-audit-card')).toContainText('92');
+
+    await page.getByTestId('rail-tab-documents').click();
+    await expect(page.getByTestId('company-documents-panel')).toBeVisible();
+    await expect(page.getByTestId('company-documents-panel')).toContainText('34981204');
+
+    await page.reload();
+    await expect(page.getByTestId('workspace-shell')).toBeVisible();
+    if (testInfo.project.name === 'mobile') {
+      await page.getByTestId('mobile-tab-workflow').click();
+    }
+    await expect(page.getByTestId('company-switcher')).toContainText('Atelier Donau e.U.');
 
     await page.getByTestId('topbar-brand-home-btn').click();
     await expect(page.getByTestId('landing-page')).toBeVisible();

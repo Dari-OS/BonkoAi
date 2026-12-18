@@ -289,7 +289,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
             data-testid="capability-work"
             aria-label={`${tWorkspace('capabilityStrip.workLabel')}: ${workPresentation.valueLabel} (${tapHint})`}
             className={cn(
-              'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+              'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
               STAMP_VARIANT_STYLES[workPresentation.variant],
             )}
           >
@@ -318,7 +318,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
             data-testid="capability-invoices"
             aria-label={`${tWorkspace('capabilityStrip.invoicesLabel')}: ${invoicePresentation.valueLabel} (${tapHint})`}
             className={cn(
-              'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+              'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
               STAMP_VARIANT_STYLES[invoicePresentation.variant],
             )}
           >
@@ -375,7 +375,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
                 data-testid={`capability-deadline-${deadline.id}`}
                 aria-label={`${deadlinePrefix}: ${countdownLabel} (${tapHint})`}
                 className={cn(
-                  'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+                  'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
                   STAMP_VARIANT_STYLES[deadlineVariant],
                 )}
               >
