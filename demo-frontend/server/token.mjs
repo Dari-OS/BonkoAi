@@ -4,15 +4,17 @@ import { fileURLToPath } from 'node:url'
 import { config as loadEnv } from 'dotenv'
 import { RoomAgentDispatch, RoomConfiguration } from '@livekit/protocol'
 import { AccessToken } from 'livekit-server-sdk'
+import { readLiveKitConfig } from './config.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const webRoot = path.resolve(__dirname, '..')
 
-loadEnv({ path: path.join(webRoot, '.env.local') })
-loadEnv({ path: path.join(webRoot, '.env') })
+const startupEnv = {}
+loadEnv({ path: path.join(webRoot, '.env.local'), processEnv: startupEnv, quiet: true })
+loadEnv({ path: path.join(webRoot, '.env'), processEnv: startupEnv, quiet: true })
 
-const PORT = Number(process.env.TOKEN_PORT || 8788)
-const AGENT_NAME = process.env.LIVEKIT_AGENT_NAME || 'bonkoai'
+const PORT = Number(process.env.TOKEN_PORT || startupEnv.TOKEN_PORT || 8788)
+const AGENT_NAME = process.env.LIVEKIT_AGENT_NAME || startupEnv.LIVEKIT_AGENT_NAME || 'bonkoai'
 
 function cors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -41,9 +43,7 @@ function readQuery(req) {
 }
 
 async function mintToken({ room, identity, name }) {
-  const apiKey = process.env.LIVEKIT_API_KEY
-  const apiSecret = process.env.LIVEKIT_API_SECRET
-  const livekitUrl = process.env.LIVEKIT_URL
+  const { apiKey, apiSecret, url: livekitUrl } = readLiveKitConfig(webRoot)
 
   if (!apiKey || !apiSecret || !livekitUrl) {
     const missing = [
@@ -102,11 +102,12 @@ const server = http.createServer(async (req, res) => {
     const { pathname, room, identity, name } = readQuery(req)
 
     if (pathname === '/health' || pathname === '/api/health') {
+      const { apiKey, apiSecret, url } = readLiveKitConfig(webRoot)
       sendJson(res, 200, {
         ok: true,
         agent: AGENT_NAME,
         configured: Boolean(
-          process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
+          url && apiKey && apiSecret,
         ),
       })
       return
@@ -143,8 +144,9 @@ const server = http.createServer(async (req, res) => {
 })
 
 server.listen(PORT, '127.0.0.1', () => {
+  const { apiKey, apiSecret, url } = readLiveKitConfig(webRoot)
   const configured = Boolean(
-    process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
+    url && apiKey && apiSecret,
   )
   console.log(
     `[token] listening on http://127.0.0.1:${PORT} (agent=${AGENT_NAME}, configured=${configured})`,

@@ -32,6 +32,14 @@ export function App() {
     }
   }, [])
 
+  const changeReplay = useCallback((next: boolean) => {
+    replayRef.current = next
+    sendRef.current = null
+    setConnected(false)
+    setStatus(null)
+    setReplay(next)
+  }, [])
+
   const sendBack = useCallback(async (nodeId: string) => {
     if (replayRef.current) {
       setStatus('Replay sample is on — back commands are paused.')
@@ -75,6 +83,9 @@ export function App() {
 
       <div className="workspace">
         <CallColumn
+          key={replay ? 'replay' : 'live'}
+          replay={replay}
+          onReplay={changeReplay}
           onState={onState}
           onConnected={onConnected}
           sendBack={sendBack}
@@ -83,7 +94,7 @@ export function App() {
         <PathColumn
           state={displayState}
           replay={replay}
-          onReplay={setReplay}
+          onReplay={changeReplay}
           onBack={(nodeId) => {
             void sendBack(nodeId)
           }}

@@ -77,6 +77,11 @@ cd demo-frontend && cp .env.example .env.local && npm install && npm run dev
 
 Opens `http://127.0.0.1:5173/`. Without LiveKit keys, enable **Replay sample**.
 
+For a local call without a LiveKit Cloud project, install [LiveKit Server](https://docs.livekit.io/transport/self-hosting/local/) and run `livekit-server --dev --bind 127.0.0.1`.
+Set `LIVEKIT_URL=ws://127.0.0.1:7880`, `LIVEKIT_API_KEY=devkey`, and `LIVEKIT_API_SECRET=secret` in both local env files. These are local development credentials only. The agent still needs a working `MAZED_API_KEY`; the shared event key may hit its concurrent-session limit.
+The token server reloads credentials on each request and can also read them from `agent/.env.local`. After changing agent credentials, restart the voice worker.
+Replay mode never joins a call or requests camera/microphone access.
+
 ## Hackathon
 
 Grok Build Hackathon Vienna, 18 Dec 2026. The submission needs a public GitHub repo plus a demo of at most 2 minutes.

@@ -14,6 +14,9 @@ import { Track, type Room } from 'livekit-client'
 import { parseSessionState, slugPart } from '../format'
 import { COMMAND_TOPIC, TREE_TOPIC, type BackCommand, type SessionState } from '../types'
 
+const tokenEndpoint = import.meta.env.VITE_TOKEN_ENDPOINT || '/api/token'
+const usesLocalTokenServer = tokenEndpoint === '/api/token'
+
 interface Connection {
   url: string
   token: string
@@ -22,27 +25,47 @@ interface Connection {
 }
 
 interface CallColumnProps {
+  replay: boolean
+  onReplay: (next: boolean) => void
   onState: (state: SessionState) => void
   onConnected: (connected: boolean) => void
   sendBack: (nodeId: string) => Promise<void>
   registerSend: (send: ((nodeId: string) => Promise<void>) | null) => void
 }
 
-export function CallColumn({ onState, onConnected, registerSend }: CallColumnProps) {
+export function CallColumn({ replay, onReplay, onState, onConnected, registerSend }: CallColumnProps) {
   const [roomName, setRoomName] = useState('bonkoai')
   const [connection, setConnection] = useState<Connection | null>(null)
   const [joining, setJoining] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [configuration, setConfiguration] = useState<'checking' | 'ready' | 'missing'>(
+    usesLocalTokenServer ? 'checking' : 'ready',
+  )
+
+  async function checkConfiguration() {
+    setConfiguration('checking')
+    try {
+      const response = await fetch('/api/health')
+      const health = await response.json() as { configured?: boolean }
+      setConfiguration(response.ok && health.configured === false ? 'missing' : 'ready')
+    } catch {
+      // Let the token endpoint report its actual error if health is unavailable.
+      setConfiguration('ready')
+    }
+  }
+
+  useEffect(() => {
+    if (!replay && usesLocalTokenServer) void checkConfiguration()
+  }, [replay])
 
   async function join(choices: LocalUserChoices) {
-    if (joining) return
+    if (joining || replay || configuration !== 'ready') return
     setJoining(true)
     setError(null)
     try {
       const identity = `${slugPart(choices.username, 'founder')}-${Math.random().toString(36).slice(2, 6)}`
       const room = slugPart(roomName, 'bonkoai')
-      const endpoint = import.meta.env.VITE_TOKEN_ENDPOINT || '/api/token'
-      const target = new URL(endpoint, window.location.origin)
+      const target = new URL(tokenEndpoint, window.location.origin)
       target.searchParams.set('room', room)
       target.searchParams.set('identity', identity)
       if (choices.username.trim()) target.searchParams.set('name', choices.username.trim())
@@ -81,6 +104,34 @@ export function CallColumn({ onState, onConnected, registerSend }: CallColumnPro
     } finally {
       setJoining(false)
     }
+  }
+
+  if (replay || configuration !== 'ready') {
+    return (
+      <div className="room-column">
+        <div className="room-frame">
+          <div className="join-card">
+            <h2>{replay ? 'Demo replay' : configuration === 'checking' ? 'Checking live call…' : 'Live call needs configuration'}</h2>
+            <p className="join-lead">
+              {replay
+                ? 'Explore the sample founding path, including the dormant VAT branch and draft checklist. This replay does not start a voice call.'
+                : configuration === 'checking'
+                  ? 'Checking that the voice service is ready before opening your microphone and camera.'
+                  : 'The voice service is not configured yet. You can explore the demo now, or retry once the service is ready.'}
+            </p>
+            {replay ? (
+              <button type="button" onClick={() => onReplay(false)}>Switch to live call</button>
+            ) : configuration === 'missing' ? (
+              <>
+                <button type="button" onClick={() => onReplay(true)}>Open demo replay</button>
+                {' '}
+                <button type="button" onClick={() => { void checkConfiguration() }}>Check again</button>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    )
   }
 
   if (!connection) {
