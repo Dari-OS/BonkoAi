@@ -298,3 +298,30 @@ fn example_graph_is_valid_and_uses_known_tools() {
         .build()
         .unwrap();
 }
+
+/// Every graph in the repository's `graphs/` folder loads and only names the
+/// four bundled tools.
+#[cfg(feature = "all-tools")]
+#[test]
+fn repository_graphs_are_valid() {
+    use bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
+
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../graphs");
+    let mut count = 0;
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().is_some_and(|e| e == "json") {
+            let graph =
+                Graph::from_path(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            GraphAgent::builder(Scripted::default().model(), graph)
+                .tool(ReadFile::new(".").unwrap())
+                .tool(WebSearch::new(bonko_tools::BraveSearch::new("unused")))
+                .tool(Browser::default())
+                .tool(RunJs::new())
+                .build()
+                .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            count += 1;
+        }
+    }
+    assert!(count > 0, "no graphs found in {dir}");
+}
