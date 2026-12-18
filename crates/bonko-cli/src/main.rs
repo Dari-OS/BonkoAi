@@ -12,8 +12,10 @@
 //! bonko -g research -f report.md "Summarize it" # attach text, a PDF or an image
 //! ```
 //!
-//! After an answer, type a follow-up at the `>` prompt; `/attach PATH`
-//! attaches a file to the next message. Ctrl-C cancels a run in progress
+//! When the agent asks something (a line starting with `?`), type the answer
+//! at the `>` prompt and the run continues where it paused. After an answer,
+//! type a follow-up there; `/attach PATH` attaches a file to the next
+//! message (also to an answer, when the question asks for a document). Ctrl-C cancels a run in progress
 //! and quits when idle; Ctrl-D quits.
 //!
 //! The session token from `register` or `login` is kept per server in
@@ -482,7 +484,7 @@ async fn main() -> anyhow::Result<()> {
                 let frame = frame?;
                 out.frame(&frame);
                 match frame["type"].as_str() {
-                    Some("run_finished") => {
+                    Some("run_finished" | "run_paused") => {
                         in_flight.clear();
                         running = false;
                         out.prompt();
@@ -588,14 +590,16 @@ impl Printer {
             "company_updated" => eprintln!("  ✓ saved to your company profile"),
             "run_started" => {
                 self.streamed = false;
-                if f["follow_up"] == true {
+                if f["answer"] == true {
+                    eprintln!("(answer)");
+                } else if f["follow_up"] == true {
                     eprintln!("(follow-up)");
                 }
             }
             "step" => eprintln!("\n▸ {} ({})", s("id"), s("title")),
             "tool_start" => {
                 let name = s("name");
-                if name != "next_step" && name != "reenter_step" {
+                if !matches!(name.as_str(), "next_step" | "reenter_step" | "ask_user") {
                     eprintln!("  · {name} {}", cut(&f["args"].to_string(), 160));
                 }
             }
@@ -624,11 +628,26 @@ impl Printer {
                 };
                 eprintln!("\n[steps: {}{reentered}]", path.join(" → "));
             }
+            "run_paused" => {
+                if self.streamed {
+                    println!();
+                }
+                println!("\n? {}", s("question"));
+                eprintln!("[paused at {}; type your answer]", last_step(f));
+            }
             "run_failed" => eprintln!("\n[run failed ({}): {}]", s("code"), s("message")),
             "error" => eprintln!("[error ({}): {}]", s("code"), s("message")),
             _ => {}
         }
     }
+}
+
+fn last_step(f: &Value) -> &str {
+    f["path"]
+        .as_array()
+        .and_then(|a| a.last())
+        .and_then(Value::as_str)
+        .unwrap_or("?")
 }
 
 fn cut(s: &str, max: usize) -> String {
