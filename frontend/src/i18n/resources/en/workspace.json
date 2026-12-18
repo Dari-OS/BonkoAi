@@ -1,0 +1,170 @@
+{
+  "topBar": {
+    "brandTitle": "Bonko",
+    "brandContext": "Einzelunternehmen Filing Dossier (AT)",
+    "caseProfileButton": "Case profile",
+    "settingsButton": "Settings",
+    "mobileMenuButton": "Menu",
+    "localeSwitchAria": "Choose language",
+    "themeSwitchAria": "Switch color theme",
+    "localeDeLabel": "DE-AT",
+    "localeEnLabel": "EN",
+    "themeLightLabel": "Light",
+    "themeDarkLabel": "Dark"
+  },
+  "capabilityStrip": {
+    "sectionAria": "Current legal capability and deadlines",
+    "workLabel": "Work",
+    "workAllowed": "Allowed",
+    "workNotYet": "Not yet",
+    "workBlocked95": "Blocked (§ 95 GewO)",
+    "invoicesLabel": "Invoices",
+    "invoicesFull": "Unrestricted",
+    "invoicesLimited400": "Up to {{amount}} gross",
+    "invoicesNotYet": "Not yet",
+    "deadlinesLabel": "Deadlines",
+    "noActiveDeadlines": "No active deadline",
+    "deadlineSvsLabel": "SVS",
+    "deadlineFinanzamtLabel": "Verf 24",
+    "tapForDetails": "View details"
+  },
+  "banners": {
+    "audioUnlockTitle": "Browser blocked audio playback",
+    "audioUnlockBody": "Your browser requires a click to enable spoken assistant audio for this session.",
+    "audioUnlockAction": "Enable audio",
+    "returnSessionTitle": "Welcome back to your dossier",
+    "returnSessionBody": "You have {{count}} pending authority responses. Check if any official notices have arrived.",
+    "returnSessionOpenTracker": "Review pending authorities",
+    "returnSessionDismiss": "Dismiss notice",
+    "reconnectTitle": "Connection interrupted",
+    "reconnectBody": "Automatic reconnect in progress (attempt {{attempt}}). Your draft is preserved.",
+    "reconnectNow": "Reconnect now",
+    "offlineNotice": "No internet connection detected."
+  },
+  "mobileTabs": {
+    "assistantTab": "Assistant",
+    "planTab": "Founding plan ({{count}})",
+    "trackerSheetTrigger": "{{phaseLabel}} | {{count}} open items"
+  },
+  "transcript": {
+    "feedAria": "Conversation transcript",
+    "emptyTitle": "Start setting up your Einzelunternehmen",
+    "emptyDescription": "Describe your planned business activity, check your ID Austria status, or share an official form via screen or camera.",
+    "emptyActionSpeak": "Start with voice",
+    "emptyActionType": "Type your activity",
+    "emptyActionProfile": "Open case profile",
+    "roleUser": "You",
+    "roleAssistant": "Assistant",
+    "roleSystem": "System",
+    "modalityText": "Text",
+    "modalityVoice": "Voice",
+    "modalityMultimodal": "Multimodal",
+    "statusOptimistic": "Sending",
+    "statusInterim": "Live transcript",
+    "statusStreaming": "Responding",
+    "statusInterrupted": "Interrupted",
+    "statusFailed": "Delivery failed",
+    "retrySend": "Retry send",
+    "interruptedMarker": "(interrupted)",
+    "scrollToLatest": "Jump to latest",
+    "newMessagesAvailable": "{{count}} new messages",
+    "interimLabel": "Speaking now",
+    "attachmentLabel": "{{source}} ({{width}}x{{height}})"
+  },
+  "tools": {
+    "statusRunning": "Running",
+    "statusSucceeded": "Updated",
+    "statusFailed": "Failed",
+    "undoAction": "Undo",
+    "undoneLabel": "Undone",
+    "affectedSteps": "Steps: {{steps}}",
+    "names": {
+      "update_workflow_facts": "Updated case facts",
+      "update_workflow_step": "Updated procedure step",
+      "lookup_gisa_trade": "Checked trade classification",
+      "check_kleinunternehmer_rule": "Checked Kleinunternehmer threshold",
+      "analyze_shared_screen": "Analyzed shared screen",
+      "verify_authority_document": "Verified authority document",
+      "fallback": "Tool: {{toolName}}"
+    }
+  },
+  "factProposal": {
+    "title": "Conflicting value from conversation",
+    "description": "You manually locked {{factLabel}}. Apply the value suggested during the session?",
+    "currentValue": "Current value",
+    "proposedValue": "Proposed",
+    "accept": "Apply",
+    "keepLocked": "Keep locked value",
+    "lockedBadge": "Manually locked"
+  },
+  "composer": {
+    "inputLabel": "Message to the founding assistant",
+    "inputPlaceholder": "Ask a question or describe your business activity (e.g. IT consulting, small business exemption)...",
+    "sendButton": "Send",
+    "sendWithInterrupt": "Send and interrupt",
+    "characterCount": "{{count}} characters",
+    "shortcutsHint": "Press Enter to send, hold Space for Push-to-Talk, press Esc to interrupt"
+  },
+  "caseProfile": {
+    "title": "Case profile & legal assumptions",
+    "description": "Manual edits immediately recalculate your work and invoice capabilities and prevent silent overwrites by the assistant.",
+    "lockedFactBadge": "Locked",
+    "unlockFact": "Unlock field",
+    "lockFact": "Lock field",
+    "previewDiffTitle": "Impact of pending edits",
+    "noChanges": "No unsaved changes.",
+    "applyChanges": "Apply changes",
+    "exportCalendarIcs": "Export deadlines to calendar (.ics)",
+    "exportCalendarDescription": "Downloads local calendar reminders for your 1-month SVS and Finanzamt (Verf 24) deadlines.",
+    "fields": {
+      "businessStartDate": "Planned business start date",
+      "citizenshipGroup": "Citizenship group",
+      "idAustriaStatus": "ID Austria status",
+      "isFirstTimeFounder": "First-time founder (NeuFöG)",
+      "useUspEgruendungBundle": "Use USP eGründung bundle",
+      "activityDescription": "Business activity description",
+      "tradeCategory": "Trade classification",
+      "qualificationProof": "Qualification proof (Befähigungsnachweis)",
+      "expectedAnnualGrossRevenueEur": "Expected annual gross revenue (EUR)",
+      "expectedAnnualProfitEur": "Expected annual profit (EUR)",
+      "isAlsoEmployedAsvg": "Also employed under ASVG",
+      "vatRegime": "VAT regime",
+      "hasEuCrossBorderServices": "Cross-border EU B2B services or acquisitions",
+      "finanzamtRequestedClarification": "Finanzamt requested clarification (Ergänzungsersuchen)",
+      "plansEmployees": "Plans to hire employees",
+      "wantsFantasyName": "Wants fantasy trade name in Firmenbuch (e.U.)"
+    },
+    "options": {
+      "citizenshipGroup": {
+        "unknown": "Not specified yet",
+        "at": "Austrian citizen",
+        "non_at": "Non-Austrian citizen"
+      },
+      "idAustriaStatus": {
+        "unknown": "Not specified yet",
+        "full": "Full function active",
+        "basic": "Basic function (upgrade required)",
+        "none": "No ID Austria yet"
+      },
+      "tradeCategory": {
+        "unknown": "Not classified yet",
+        "freies_gewerbe": "Freies Gewerbe (free trade)",
+        "reglementiertes_gewerbe_standard": "Reglementiertes Gewerbe (standard)",
+        "zuverlaessigkeitsgewerbe_95": "Zuverlässigkeitsgewerbe (§ 95 GewO)",
+        "neuer_selbststaendiger": "Neuer Selbstständiger (non-trade)",
+        "freier_beruf": "Freier Beruf (regulated profession)"
+      },
+      "qualificationProof": {
+        "unknown": "Not specified yet",
+        "available": "Complete proof available",
+        "missing": "Missing or individual review needed",
+        "not_applicable": "Not applicable"
+      },
+      "vatRegime": {
+        "unknown": "Not specified yet",
+        "kleinunternehmer": "Kleinunternehmerregelung (VAT-exempt)",
+        "regelbesteuerung": "Regelbesteuerung (standard VAT)"
+      }
+    }
+  }
+}

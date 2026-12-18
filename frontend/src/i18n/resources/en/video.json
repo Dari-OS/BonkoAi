@@ -1,0 +1,34 @@
+{
+  "modes": {
+    "off": "Video off",
+    "camera": "Camera",
+    "screen": "Share screen"
+  },
+  "stage": {
+    "title": "Document and screen stage",
+    "collapsedPill": "Show video preview",
+    "expandSplit": "Expand document view",
+    "collapsePip": "Dock picture-in-picture",
+    "minimizePill": "Minimize view",
+    "aiObservingCamera": "AI sees camera",
+    "aiObservingScreen": "AI sees screen",
+    "aiPaused": "Vision paused",
+    "aiIdle": "No active video feed",
+    "lastFrameLabel": "Last frame sent: {{time}} ({{width}}x{{height}})",
+    "pauseVision": "Pause vision",
+    "resumeVision": "Resume vision",
+    "sendCurrentFrame": "Send current frame",
+    "stopSharing": "Stop sharing",
+    "cameraPreviewAlt": "Local camera preview for document review",
+    "screenPreviewAlt": "Shared screen or authority portal tab"
+  },
+  "privacy": {
+    "sensitiveFormTitle": "Privacy tip for official forms",
+    "sensitiveFormTip": "Share only a single browser tab (such as USP or FinanzOnline) and pause vision before typing passwords or TANs.",
+    "tabShareTip": "Recommended: share a single tab"
+  },
+  "errors": {
+    "screenShareUnsupported": "Screen sharing is not supported in this browser. Use the camera to show documents instead.",
+    "trackEndedByBrowser": "Sharing was stopped via the browser control."
+  }
+}

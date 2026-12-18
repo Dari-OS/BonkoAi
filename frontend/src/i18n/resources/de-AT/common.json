@@ -1,0 +1,73 @@
+{
+  "appName": "Bonko Gründungsassistenz",
+  "appSubtitle": "Einzelunternehmen in Österreich",
+  "skipToContent": "Zum Hauptbereich springen",
+  "actions": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "save": "Speichern",
+    "reset": "Zurücksetzen",
+    "retry": "Erneut versuchen",
+    "continue": "Fortfahren",
+    "back": "Zurück",
+    "undo": "Rückgängig",
+    "edit": "Bearbeiten",
+    "apply": "Übernehmen",
+    "discard": "Verwerfen",
+    "export": "Exportieren",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "openExternal": "Portal öffnen",
+    "expand": "Erweitern",
+    "collapse": "Einklappen",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "menu": "Menü"
+  },
+  "states": {
+    "loading": "Wird geladen...",
+    "empty": "Noch keine Einträge vorhanden.",
+    "error": "Ein Fehler ist aufgetreten.",
+    "ready": "Bereit",
+    "unknown": "Unbekannt",
+    "yes": "Ja",
+    "no": "Nein",
+    "optional": "Optional",
+    "required": "Erforderlich",
+    "recommended": "Empfohlen",
+    "notApplicable": "Nicht zutreffend"
+  },
+  "connection": {
+    "disconnected": "Nicht verbunden",
+    "requestingPermissions": "Berechtigungen werden geprüft",
+    "fetchingToken": "Sitzung wird vorbereitet",
+    "connecting": "Verbindung wird hergestellt",
+    "connected": "Verbunden",
+    "reconnecting": "Verbindung wird wiederhergestellt",
+    "error": "Verbindungsfehler",
+    "sessionExpired": "Sitzung abgelaufen",
+    "reconnectAttempt": "Neuverbindungsversuch {{attempt}}"
+  },
+  "time": {
+    "days": "{{count}} Tage",
+    "dayOne": "1 Tag",
+    "seconds": "{{count}} s",
+    "minutes": "{{count}} Min.",
+    "today": "Heute",
+    "justNow": "Gerade eben",
+    "elapsedOfRange": "Tag {{elapsed}} (üblich {{min}} bis {{max}} Tage)",
+    "daysRemaining": "noch {{count}} Tage",
+    "overdueDays": "{{count}} Tage überfällig",
+    "dueOn": "Frist bis {{date}}"
+  },
+  "a11y": {
+    "externalLinkNotice": "Öffnet in neuem Tab",
+    "loadingRegion": "Inhalt wird geladen",
+    "closeDialog": "Dialog schließen",
+    "openMenu": "Menü öffnen",
+    "statusChanged": "Status aktualisiert: {{status}}"
+  }
+}

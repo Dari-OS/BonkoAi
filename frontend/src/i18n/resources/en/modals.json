@@ -1,0 +1,46 @@
+{
+  "permissionsPreflight": {
+    "title": "Allow microphone and camera access",
+    "description": "For voice guidance and document review, your browser needs access to your microphone (and optionally your camera).",
+    "micLabel": "Microphone for spoken questions",
+    "cameraLabel": "Camera for printed letters and notices (optional)",
+    "textOnlyOption": "Continue in text mode",
+    "grantAndConnect": "Allow and connect",
+    "browserBlockedTitle": "Access blocked in browser",
+    "osBlockedMacOsHint": "Also check your operating system privacy settings for microphone and screen recording permissions.",
+    "firefoxHint": "Select your preferred audio input in the browser prompt, or continue in text mode."
+  },
+  "idleWarning": {
+    "title": "Session pausing soon due to inactivity",
+    "description": "Without activity, the live connection will close in {{seconds}} seconds. Your founding plan and transcript remain saved.",
+    "extendSession": "Extend session",
+    "endNow": "End session"
+  },
+  "reconnect": {
+    "title": "Reconnecting session",
+    "description": "Attempt {{attempt}} in progress. Missed events will sync automatically.",
+    "retryNow": "Retry now",
+    "endSession": "End session"
+  },
+  "fatalError": {
+    "title": "Unable to maintain connection",
+    "retry": "Reconnect",
+    "continueTextOnly": "Continue in text mode",
+    "resetSession": "Reset session"
+  },
+  "sessionEnded": {
+    "title": "Session ended",
+    "reasonIdleTimeout": "The session closed after reaching the inactivity timeout.",
+    "reasonMaxDuration": "The maximum session duration was reached.",
+    "reasonServerShutdown": "The session service restarted. You can start a new session.",
+    "reasonUserEnded": "You ended the session.",
+    "startNewSession": "Start new session",
+    "exportPlan": "Export deadlines (.ics)"
+  },
+  "endConfirm": {
+    "title": "End this session?",
+    "description": "Voice and screen sharing will close. You can review your founding plan later from the case profile.",
+    "confirmEnd": "End session",
+    "stayConnected": "Stay connected"
+  }
+}

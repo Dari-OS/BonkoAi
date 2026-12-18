@@ -1,0 +1,34 @@
+{
+  "modes": {
+    "off": "Video aus",
+    "camera": "Kamera",
+    "screen": "Bildschirm teilen"
+  },
+  "stage": {
+    "title": "Dokument- und Bildschirmansicht",
+    "collapsedPill": "Bildquelle einblenden",
+    "expandSplit": "Dokumentenansicht groß",
+    "collapsePip": "Als kleines Bild",
+    "minimizePill": "Ansicht minimieren",
+    "aiObservingCamera": "KI sieht Kamera",
+    "aiObservingScreen": "KI sieht Bildschirm",
+    "aiPaused": "Bildübertragung pausiert",
+    "aiIdle": "Keine Bildübertragung aktiv",
+    "lastFrameLabel": "Letztes Einzelbild: {{time}} ({{width}}x{{height}})",
+    "pauseVision": "Übertragung pausieren",
+    "resumeVision": "Übertragung fortsetzen",
+    "sendCurrentFrame": "Aktuelles Bild senden",
+    "stopSharing": "Freigabe beenden",
+    "cameraPreviewAlt": "Lokale Kameravorschau für Dokumente",
+    "screenPreviewAlt": "Geteilter Bildschirm oder Behördentab"
+  },
+  "privacy": {
+    "sensitiveFormTitle": "Datenschutz-Hinweis für Behördenformulare",
+    "sensitiveFormTip": "Teilen Sie möglichst nur den einzelnen Browser-Tab (z. B. USP oder FinanzOnline) und pausieren Sie die Übertragung vor Passwörtern oder TANs.",
+    "tabShareTip": "Empfohlen: Nur einen Tab teilen"
+  },
+  "errors": {
+    "screenShareUnsupported": "Bildschirmfreigabe wird auf diesem Gerät nicht unterstützt. Nutzen Sie stattdessen die Kamera für Dokumente.",
+    "trackEndedByBrowser": "Die Freigabe wurde über das Browser-Menü beendet."
+  }
+}

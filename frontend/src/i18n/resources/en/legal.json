@@ -1,0 +1,21 @@
+{
+  "disclaimerTitle": "Legal notice (verified {{lastVerifiedDate}})",
+  "disclaimerBody": "Thresholds and statutory deadlines reflect Austrian rules for {{effectiveYear}} for structured guidance only and do not constitute binding tax or legal advice.",
+  "noBindingTaxLegalAdvice": "Consult WKO Gründerservice, a certified tax advisor, SVS, or Finanzamt for binding determinations in your specific case.",
+  "officialPortalsOnlyTitle": "Use official government portals only",
+  "officialPortalsOnlyBody": "Enter filing details exclusively on verified domains (.gv.at, svs.at, gruenderservice.at, elda.at). Standard trade registration in GISA carries no state filing fee.",
+  "bmfPhishingWarningTitle": "FinanzOnline phishing protection",
+  "bmfPhishingWarningBody": "Finanzamt and FinanzOnline never ask for login credentials, TANs, or payment details via SMS or email links. Always navigate directly to finanzonline.bmf.gv.at.",
+  "idAustriaSecurityTip": "Pause screen sharing before entering ID Austria codes, passwords, or banking details.",
+  "statutoryCitations": {
+    "gewo340": "§ 340 Abs. 1 GewO (immediate operation upon complete filing)",
+    "gewo95": "§ 95 GewO (reliability-checked trades pending final ruling)",
+    "ustgKleinunternehmer": "§ 6 Abs. 1 Z 27 UStG (Kleinunternehmer VAT exemption)",
+    "ustgKleinbetragsrechnung": "§ 11 Abs. 6 UStG (small-amount invoice rule)",
+    "gsvgSvs": "GSVG (SVS mandatory insurance and exemption caps)",
+    "baoVerf24": "§ 120, § 121 BAO (1-month tax opening notice, Verf 24)",
+    "asvgElda": "§ 33 ASVG (ELDA registration before first workday)",
+    "ugbFirmenbuch": "§ 189 UGB (accounting and Firmenbuch thresholds)"
+  },
+  "portalUrlsLabel": "Official Austrian portals"
+}

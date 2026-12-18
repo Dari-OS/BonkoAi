@@ -1,0 +1,139 @@
+{
+  "terms": {
+    "einzelunternehmen": {
+      "official": "Einzelunternehmen",
+      "gloss": "Die einfachste Rechtsform für Einzelgründer in Österreich ohne Mindestkapital, mit voller persönlicher Haftung.",
+      "where": "USP / GISA / Verf 24"
+    },
+    "idAustria": {
+      "official": "ID Austria",
+      "gloss": "Staatlicher elektronischer Identitätsnachweis in der App ID Austria (ersetzt seit 20.06.2025 die App Digitales Amt).",
+      "where": "App ID Austria / LPD / Finanzamt / Gemeinde"
+    },
+    "neufogNeufoe2": {
+      "official": "NeuFöG (Formular NeuFö 2)",
+      "gloss": "Neugründungs-Förderungsgesetz: Befreiung von Firmenbuchgebühren (e.U.), Stempelgebühren und 12 Monaten Lohnnebenkosten bei Erstgründung.",
+      "where": "WKO Gründerservice / USP eGründung"
+    },
+    "freiesGewerbe": {
+      "official": "Freies Gewerbe",
+      "gloss": "Gewerbliche Tätigkeit ohne gesetzlichen Befähigungsnachweis; Ausübung startet sofort mit Einlangen der vollständigen GISA-Anmeldung.",
+      "where": "GISA / USP"
+    },
+    "reglementiertesGewerbe": {
+      "official": "Reglementiertes Gewerbe (§ 94 GewO)",
+      "gloss": "Gewerbe mit vorgeschriebenem Befähigungsnachweis. Liegt dieser vollständig vor, greift der sofortige Beginn nach § 340 Abs. 1 GewO.",
+      "where": "GISA / Bezirksverwaltungsbehörde"
+    },
+    "zuverlaessigkeitsgewerbe": {
+      "official": "Zuverlässigkeitsgewerbe (§ 95 GewO)",
+      "gloss": "Besonders sensible Gewerbe (z. B. Baumeister, Sicherheitsgewerbe, Vermögensberatung), bei denen erst nach Rechtskraft des Bescheids gearbeitet werden darf.",
+      "where": "Bezirksverwaltungsbehörde / Magistrat"
+    },
+    "neuerSelbststaendiger": {
+      "official": "Neuer Selbstständiger",
+      "gloss": "Selbstständige Tätigkeit außerhalb der Gewerbeordnung (z. B. Vortragende, Autoren, Psychotherapeuten) ohne GISA-Anmeldung und ohne WKO-Mitgliedschaft.",
+      "where": "SVS / Finanzamt (Verf 24)"
+    },
+    "freierBeruf": {
+      "official": "Freier Beruf",
+      "gloss": "Verkammerter freier Beruf mit eigener Berufsordnung (z. B. Rechtsanwalt, Steuerberater, Arzt, Architekt).",
+      "where": "Zuständige Berufskammer / Finanzamt"
+    },
+    "befaehigungsnachweis": {
+      "official": "Befähigungsnachweis",
+      "gloss": "Gesetzlich vorgeschriebener Nachweis fachlicher Kenntnisse und Praxis für ein reglementiertes Gewerbe.",
+      "where": "WKO / Gewerbebehörde"
+    },
+    "gisa": {
+      "official": "GISA (Gewerbeinformationssystem Austria)",
+      "gloss": "Zentrales österreichisches Gewerberegister, über das Gewerbeanmeldungen abgewickelt und mit einer GISA-Zahl bestätigt werden.",
+      "where": "USP / gisa.gv.at"
+    },
+    "usp": {
+      "official": "USP (Unternehmensserviceportal)",
+      "gloss": "Zentrales Behördenportal für Unternehmen in Österreich inklusive eGründung und Mein Postkorb.",
+      "where": "usp.gv.at"
+    },
+    "egruendung": {
+      "official": "eGründung (GISA-Express)",
+      "gloss": "Gebündelter Online-Antrag im USP für Gewerbeanmeldung, SVS und Finanzamt in einem Ablauf.",
+      "where": "usp.gv.at"
+    },
+    "meinPostkorb": {
+      "official": "Mein Postkorb (eZustellung)",
+      "gloss": "Elektronisches Postfach im USP für rechtsverbindliche Behördenschriftstücke abseits der FinanzOnline Databox.",
+      "where": "usp.gv.at"
+    },
+    "svs": {
+      "official": "SVS (Sozialversicherung der Selbständigen)",
+      "gloss": "Pflichtversicherung für Kranken-, Pensions- und Unfallversicherung von Gewerbetreibenden und Neuen Selbstständigen.",
+      "where": "svs.at / USP"
+    },
+    "svsKleinunternehmer": {
+      "official": "SVS Kleinunternehmer-Ausnahme",
+      "gloss": "Mögliche Befreiung von SVS Kranken- und Pensionsversicherung bei niedrigem Umsatz und Gewinn; Unfallversicherung bleibt aufrecht.",
+      "where": "SVS Antrag (svs.at)"
+    },
+    "mehrfachversicherung": {
+      "official": "Mehrfachversicherung (ASVG + GSVG)",
+      "gloss": "Gleichzeitige Pflichtversicherung als Angestellter (ASVG) und Selbstständiger (GSVG) mit Berücksichtigung der jährlichen Höchstbeitragsgrundlage.",
+      "where": "SVS / ÖGK"
+    },
+    "finanzOnline": {
+      "official": "FinanzOnline",
+      "gloss": "Elektronisches Portal der österreichischen Finanzverwaltung für Verf 24, Steuererklärungen, UID-Antrag und Bescheide.",
+      "where": "finanzonline.bmf.gv.at"
+    },
+    "databox": {
+      "official": "FinanzOnline Databox",
+      "gloss": "Elektronischer Briefkasten innerhalb von FinanzOnline, in den Steuernummer-Bescheide und Ergänzungsersuchen zugestellt werden.",
+      "where": "FinanzOnline"
+    },
+    "verf24": {
+      "official": "Fragebogen Verf 24",
+      "gloss": "Formular zur Anzeige der Eröffnung einer gewerblichen oder beruflichen Tätigkeit beim Finanzamt binnen 1 Monat.",
+      "where": "FinanzOnline / USP eGründung"
+    },
+    "steuernummer": {
+      "official": "Steuernummer",
+      "gloss": "Österreichische Abgabenkontonummer vom Finanzamt für Steuererklärungen und inländische Rechnungen.",
+      "where": "FinanzOnline Databox"
+    },
+    "uidNummer": {
+      "official": "UID-Nummer (ATU...)",
+      "gloss": "Umsatzsteuer-Identifikationsnummer für Rechnungen mit USt-Ausweis bei Regelbesteuerung sowie für EU-Geschäfte.",
+      "where": "FinanzOnline (Verf 24 / U 15)"
+    },
+    "kleinunternehmerregelung": {
+      "official": "Kleinunternehmerregelung",
+      "gloss": "Unechte Umsatzsteuerbefreiung unter der gesetzlichen Bruttoumsatzgrenze; kein USt-Ausweis auf Rechnungen und kein Vorsteuerabzug.",
+      "where": "Verf 24 / UStG"
+    },
+    "kleinbetragsrechnung": {
+      "official": "Kleinbetragsrechnung (§ 11 Abs. 6 UStG)",
+      "gloss": "Vereinfachte Rechnung bis zur gesetzlichen Brutto-Höchstgrenze ohne Pflichtangabe der eigenen UID-Nummer.",
+      "where": "Rechnungslegung"
+    },
+    "ergaenzungsersuchen": {
+      "official": "Ergänzungsersuchen",
+      "gloss": "Rückfrage des Finanzamts nach Verf 24 oder UID-Antrag zur Plausibilitätsprüfung der unternehmerischen Tätigkeit.",
+      "where": "FinanzOnline Databox"
+    },
+    "oegkDienstgeberkontonummer": {
+      "official": "ÖGK Dienstgeberkontonummer",
+      "gloss": "Erforderliche Kennnummer der Österreichischen Gesundheitskasse vor Anstellung des ersten Mitarbeiters.",
+      "where": "ÖGK / USP"
+    },
+    "elda": {
+      "official": "ELDA",
+      "gloss": "Elektronischer Datenaustausch der österreichischen Sozialversicherungsträger für die Anmeldung von Dienstnehmern vor Arbeitsantritt.",
+      "where": "elda.at"
+    },
+    "firmenbuch": {
+      "official": "Firmenbuch (e.U.)",
+      "gloss": "Öffentliches Unternehmensregister beim Landesgericht; für Einzelunternehmen optional für Fantasienamen oder verpflichtend ab den UGB-Grenzen.",
+      "where": "USP / Firmenbuchgericht"
+    }
+  }
+}

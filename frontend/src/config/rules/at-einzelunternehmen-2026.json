@@ -1,0 +1,36 @@
+{
+  "jurisdiction": "AT",
+  "legalForm": "Einzelunternehmen",
+  "effectiveYear": 2026,
+  "lastVerifiedDate": "2026-04-01",
+  "thresholds": {
+    "ustKleinunternehmerGrossEur": 55000,
+    "ustToleranceUpperGrossEur": 60500,
+    "ustTolerancePercent": 10,
+    "svsKleinunternehmerTurnoverGrossEur": 55000,
+    "svsGeringfuegigkeitMonthlyEur": 551.1,
+    "svsKleinunternehmerProfitAnnualEur": 6613.2,
+    "svsAccidentMonthlyEur": 12.95,
+    "svsAccidentQuarterlyEur": 38.85,
+    "kleinbetragsrechnungGrossEur": 400,
+    "b2bRecipientUidThresholdGrossEur": 10000,
+    "euAcquisitionThresholdEur": 11000,
+    "firmenbuchConsecutive2YrEur": 700000,
+    "firmenbuchSingleYrEur": 1000000
+  },
+  "deadlinesDays": {
+    "svsRegistrationDays": 30,
+    "finanzamtVerf24Days": 30,
+    "gewoAuthorityMaxDays": 90,
+    "eldaEmergencyVollmeldungDays": 7,
+    "idAustriaActivationValidityDays": 90
+  },
+  "appsAndPortals": {
+    "eidApp": "ID Austria",
+    "uspUrl": "https://www.usp.gv.at",
+    "finanzOnlineUrl": "https://finanzonline.bmf.gv.at",
+    "svsUrl": "https://www.svs.at",
+    "wkoGruenderserviceUrl": "https://www.gruenderservice.at",
+    "eldaUrl": "https://www.elda.at"
+  }
+}
