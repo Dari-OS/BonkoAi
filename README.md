@@ -20,7 +20,7 @@ Three processes:
    - Publishes `SessionState` on the LiveKit text topic `bonkoai.tree`.
    - Listens on `bonkoai.command` for `{"type":"back","node_id"}` and `{"type":"answer","fact","value"}`.
    - Agent name dispatched: `bonkoai`.
-   - **In progress:** Gmail send from the agent; Mazed text AI on the same Percept provider (not vision-only).
+   - **In progress:** Gmail send from the agent.
 3. **demo-frontend/** — temporary Vite React demo UI (teammate owns the real frontend).
    - Mints a LiveKit token that dispatches agent `bonkoai`.
    - Renders the tree (active path and faded dormant branch), facts, and documents.
