@@ -7,6 +7,7 @@ const nodeSchema = z.object({
 });
 export const FoundingSessionSchema = z.object({
   session_id: z.string(), done: z.boolean(), facts: z.record(z.string(), z.unknown()),
+  voice_review: z.object({ id: z.string().min(1), value: z.string() }).optional(),
   current: z.object({
     node_id: z.string(), title: z.string(), say: z.string(),
     fact: z.string().nullable(), value_type: z.string().nullable(),
@@ -17,7 +18,11 @@ export const FoundingSessionSchema = z.object({
   documents: z.array(z.object({ id: z.string(), title: z.string(), summary: z.string() })),
 });
 export type FoundingSession = z.infer<typeof FoundingSessionSchema>;
-export type FoundingCommand = { type: 'answer'; fact: string; value: string } | { type: 'back'; node_id: string } | { type: 'documents' };
+export type FoundingCommand =
+  | { type: 'answer'; fact: string; value: string; review_id?: string }
+  | { type: 'cancel_review'; review_id: string }
+  | { type: 'back'; node_id: string }
+  | { type: 'documents' };
 export const EmailEvent = z.discriminatedUnion('type', [
   z.object({ type: z.literal('draft'), draft_id: z.string(), to: z.string(), subject: z.string(), body: z.string() }),
   z.object({ type: z.literal('sent'), draft_id: z.string(), to: z.string() }),

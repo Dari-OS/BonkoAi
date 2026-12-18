@@ -6,6 +6,12 @@
   "type": "object",
   "required": ["session_id", "done", "facts", "current", "nodes", "dormant", "documents"],
   "properties": {
+    "voice_review": {
+      "description": "Voice worker proposal only. The client confirms after five seconds unless edited or cancelled.",
+      "type": "object",
+      "required": ["id", "value"],
+      "properties": {"id": {"type": "string"}, "value": {"type": "string"}}
+    },
     "session_id": { "type": "string" },
     "done": {
       "type": "boolean",
