@@ -6,8 +6,8 @@
 //! answered from the conversation or re-enter the graph at a step the model
 //! picks. See [`protocol`] and the README for the frames.
 //!
-//! Documents are uploaded over HTTP (`POST /documents`) and attached to a
-//! `message` by id; see [`documents`].
+//! Documents (text, PDFs, images) are uploaded over HTTP
+//! (`POST /documents`) and attached to a `message` by id; see [`documents`].
 //!
 //! [`Server::router`] gives an axum router; the `bonko-server` binary serves
 //! it with the default model and the four bundled tools.
@@ -37,7 +37,7 @@ use futures::{SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::documents::{Documents, Limits, UploadError, prompt_with};
+use crate::documents::{Documents, Limits, UploadError, message_with};
 use crate::protocol::{ClientMsg, PROTOCOL_VERSION, ServerMsg, event_frame};
 
 /// Largest frame a client may send.
@@ -215,8 +215,9 @@ struct UploadQuery {
     name: Option<String>,
 }
 
-/// `POST /documents?name=FILE` with the file's bytes (UTF-8 text or a PDF)
-/// as the body: stores its text and answers `{id, name, format, bytes}`.
+/// `POST /documents?name=FILE` with the file's bytes (UTF-8 text, a PDF, or
+/// a PNG or JPEG image) as the body: stores it and answers
+/// `{id, name, format, bytes}`.
 async fn upload_document(
     State(server): State<Server>,
     headers: HeaderMap,
@@ -249,10 +250,7 @@ async fn upload_document(
                         limits.max_upload, limits.max_document
                     ),
                 ),
-                UploadError::NotText => (
-                    StatusCode::UNSUPPORTED_MEDIA_TYPE,
-                    "only UTF-8 text and PDF documents are supported".to_owned(),
-                ),
+                UploadError::Unsupported(why) => (StatusCode::UNSUPPORTED_MEDIA_TYPE, why),
                 UploadError::Unreadable(why) => (StatusCode::UNPROCESSABLE_ENTITY, why),
                 UploadError::Full => (
                     StatusCode::INSUFFICIENT_STORAGE,
@@ -465,7 +463,7 @@ impl Connection {
         };
         self.runs += 1;
         let follow_up = open.session.is_follow_up();
-        let prompt = prompt_with(&text, &docs);
+        let prompt = message_with(&text, &docs);
         self.run = Some((self.runs, open.session.send(prompt)));
         ServerMsg::RunStarted {
             run: self.runs,

@@ -406,3 +406,34 @@ async fn bad_uploads_are_refused() {
     .await;
     assert!(foreign.starts_with("HTTP/1.1 403"), "{foreign}");
 }
+
+#[tokio::test]
+async fn uploaded_images_reach_the_model_as_images() {
+    let script = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("A red square."),
+    ]);
+    let addr = serve_scripted(script.clone(), Vec::new()).await;
+
+    let png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR-rest-of-image";
+    let up = http(&addr, "POST", "/documents?name=square.png", "", png).await;
+    assert!(up.starts_with("HTTP/1.1 201"), "{up}");
+    let up = body_json(&up);
+    assert_eq!(up["format"], "image");
+    assert_eq!(up["bytes"], png.len());
+    let gif = http(&addr, "POST", "/documents?name=a.gif", "", b"GIF89a....").await;
+    assert!(gif.starts_with("HTTP/1.1 415"), "{gif}");
+
+    let mut c = Client::connect(&addr).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    assert_eq!(c.recv().await["type"], "ready");
+    c.send(json!({ "type": "message", "text": "What is it?", "documents": [up["id"]] }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(frames.last().unwrap()["answer"], "A red square.");
+
+    let first = script.seen.lock().unwrap()[0].clone();
+    assert!(first.contains("Image(Image"), "{first}");
+    assert!(first.contains("PNG"), "{first}");
+    assert!(first.contains("square.png"), "{first}");
+}

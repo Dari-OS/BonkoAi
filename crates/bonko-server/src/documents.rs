@@ -1,13 +1,14 @@
-//! Uploaded documents: text files and PDFs a client posts to
+//! Uploaded documents: text files, PDFs and images a client posts to
 //! `POST /documents` and then attaches to a `message` by id. A PDF is
-//! stored as the text extracted from it. The server puts their text into the
-//! prompt, so they work with every graph and stay in the conversation for
-//! follow-ups.
+//! stored as the text extracted from it. Text goes into the prompt; images
+//! go to the model as image parts of the same user message. Either way they
+//! stay in the conversation for follow-ups.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use bonko_agent::message::{DocumentSourceKind, Image, ImageMediaType, Message, UserContent};
 use serde::Serialize;
 
 /// An uploaded document.
@@ -15,9 +16,46 @@ use serde::Serialize;
 pub struct Document {
     /// The file name the client gave.
     pub name: String,
-    /// Its text.
-    pub text: Arc<str>,
+    /// What it holds.
+    pub content: Content,
     at: Instant,
+}
+
+/// What a document holds.
+#[derive(Debug, Clone)]
+pub enum Content {
+    /// Text: a text file's, or a PDF's extracted text.
+    Text(Arc<str>),
+    /// An image, sent to the model as is.
+    Image {
+        /// The file's bytes.
+        bytes: Arc<[u8]>,
+        /// PNG or JPEG.
+        media_type: ImageMediaType,
+    },
+}
+
+impl Content {
+    /// Stored size in bytes.
+    pub fn len(&self) -> usize {
+        match self {
+            Self::Text(text) => text.len(),
+            Self::Image { bytes, .. } => bytes.len(),
+        }
+    }
+
+    /// Whether nothing is stored.
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// The text, for a text document.
+    pub fn as_text(&self) -> Option<&str> {
+        match self {
+            Self::Text(text) => Some(text),
+            Self::Image { .. } => None,
+        }
+    }
 }
 
 /// What `POST /documents` answers.
@@ -27,9 +65,10 @@ pub struct Uploaded {
     pub id: String,
     /// The file name.
     pub name: String,
-    /// `text` or `pdf`.
+    /// `text`, `pdf` or `image`.
     pub format: Format,
-    /// Size of the stored text in bytes (for a PDF, of its extracted text).
+    /// Stored size in bytes: of the text (for a PDF, its extracted text) or
+    /// the image.
     pub bytes: usize,
 }
 
@@ -41,6 +80,8 @@ pub enum Format {
     Text,
     /// A PDF.
     Pdf,
+    /// A PNG or JPEG image.
+    Image,
 }
 
 /// Why an upload was refused.
@@ -50,8 +91,8 @@ pub enum UploadError {
     Empty,
     /// The text is over [`Limits::max_document`].
     TooLarge,
-    /// Neither UTF-8 text nor a PDF.
-    NotText,
+    /// Not UTF-8 text, a PDF, or an image type the model reads.
+    Unsupported(String),
     /// A PDF whose text could not be read: broken, encrypted, or scanned
     /// pages without a text layer.
     Unreadable(String),
@@ -64,7 +105,8 @@ pub enum UploadError {
 pub struct Limits {
     /// Largest document text, in bytes (for a PDF, its extracted text).
     pub max_document: usize,
-    /// Largest upload body, in bytes. PDFs are much larger than their text.
+    /// Largest upload body, in bytes, so also the largest image. PDFs are
+    /// much larger than their text.
     pub max_upload: usize,
     /// Most bytes held at once.
     pub max_total: usize,
@@ -105,36 +147,41 @@ impl Documents {
         self.limits
     }
 
-    /// Stores `body` (text or PDF) as document `name`. Reading a large PDF
-    /// takes a while: call it off the async runtime.
+    /// Stores `body` (text, PDF or image) as document `name`. Reading a
+    /// large PDF takes a while: call it off the async runtime.
     pub fn add(&self, name: &str, body: &[u8]) -> Result<Uploaded, UploadError> {
         if body.len() > self.limits.max_upload {
             return Err(UploadError::TooLarge);
         }
-        let (text, format) = to_text(body)?;
-        self.add_text(name, &text, format)
+        let (content, format) = decode(body)?;
+        self.add_content(name, content, format)
     }
 
-    /// Stores `text` as document `name`.
-    pub fn add_text(
+    /// Stores `content` as document `name`.
+    pub fn add_content(
         &self,
         name: &str,
-        text: &str,
+        content: Content,
         format: Format,
     ) -> Result<Uploaded, UploadError> {
-        if text.trim().is_empty() {
-            return Err(UploadError::Empty);
-        }
-        if text.len() > self.limits.max_document {
-            return Err(UploadError::TooLarge);
+        match &content {
+            Content::Text(text) if text.trim().is_empty() => return Err(UploadError::Empty),
+            Content::Text(text) if text.len() > self.limits.max_document => {
+                return Err(UploadError::TooLarge);
+            }
+            Content::Image { bytes, .. } if bytes.len() > self.limits.max_upload => {
+                return Err(UploadError::TooLarge);
+            }
+            _ => {}
         }
         let name = clean_name(name);
+        let size = content.len();
 
         let mut docs = self.docs.lock().unwrap_or_else(|e| e.into_inner());
         let ttl = self.limits.ttl;
         docs.retain(|_, d| d.at.elapsed() < ttl);
-        let held: usize = docs.values().map(|d| d.text.len()).sum();
-        if held + text.len() > self.limits.max_total {
+        let held: usize = docs.values().map(|d| d.content.len()).sum();
+        if held + size > self.limits.max_total {
             return Err(UploadError::Full);
         }
         let id = format!("doc_{}", uuid::Uuid::new_v4().simple());
@@ -142,7 +189,7 @@ impl Documents {
             id.clone(),
             Document {
                 name: name.clone(),
-                text: text.into(),
+                content,
                 at: Instant::now(),
             },
         );
@@ -150,7 +197,7 @@ impl Documents {
             id,
             name,
             format,
-            bytes: text.len(),
+            bytes: size,
         })
     }
 
@@ -183,18 +230,38 @@ pub fn is_pdf(body: &[u8]) -> bool {
         .any(|w| w == b"%PDF-")
 }
 
-/// The text of `body`: UTF-8 text as is (without a byte-order mark), a PDF's
-/// extracted text.
-pub fn to_text(body: &[u8]) -> Result<(String, Format), UploadError> {
+/// What `body` holds: a PNG or JPEG image as is, a PDF's extracted text,
+/// UTF-8 text without a byte-order mark.
+pub fn decode(body: &[u8]) -> Result<(Content, Format), UploadError> {
     if body.is_empty() {
         return Err(UploadError::Empty);
     }
-    if is_pdf(body) {
-        return pdf_text(body).map(|t| (t, Format::Pdf));
+    match ImageMediaType::sniff(body) {
+        Some(media_type @ (ImageMediaType::PNG | ImageMediaType::JPEG)) => {
+            let content = Content::Image {
+                bytes: body.into(),
+                media_type,
+            };
+            return Ok((content, Format::Image));
+        }
+        Some(other) => {
+            return Err(UploadError::Unsupported(format!(
+                "{} images are not supported; Grok reads PNG and JPEG",
+                other.extension().to_uppercase()
+            )));
+        }
+        None => {}
     }
-    let text = std::str::from_utf8(body).map_err(|_| UploadError::NotText)?;
+    if is_pdf(body) {
+        return pdf_text(body).map(|t| (Content::Text(t.into()), Format::Pdf));
+    }
+    let text = std::str::from_utf8(body).map_err(|_| {
+        UploadError::Unsupported(
+            "only UTF-8 text, PDF, PNG and JPEG documents are supported".to_owned(),
+        )
+    })?;
     let text = text.strip_prefix('\u{feff}').unwrap_or(text);
-    Ok((text.to_owned(), Format::Text))
+    Ok((Content::Text(text.into()), Format::Text))
 }
 
 fn pdf_text(body: &[u8]) -> Result<String, UploadError> {
@@ -259,16 +326,46 @@ fn clean_name(name: &str) -> String {
     }
 }
 
-/// The prompt for `text` with `docs` attached: each document in a
-/// `<document>` element, then the user's text.
-pub fn prompt_with(text: &str, docs: &[Document]) -> String {
+/// The user message for `text` with `docs` attached: each image as an image
+/// part after a line naming it, then one text part with each text document
+/// in a `<document>` element and the user's text.
+pub fn message_with(text: &str, docs: &[Document]) -> Message {
+    let mut parts = Vec::new();
+    for doc in docs {
+        if let Content::Image { bytes, media_type } = &doc.content {
+            parts.push(UserContent::text(format!(
+                "The user attached the image \"{}\":",
+                doc.name
+            )));
+            parts.push(UserContent::Image(Image {
+                data: DocumentSourceKind::Raw(bytes.to_vec()),
+                media_type: Some(media_type.clone()),
+                ..Image::default()
+            }));
+        }
+    }
+    let texts: Vec<&Document> = docs
+        .iter()
+        .filter(|d| d.content.as_text().is_some())
+        .collect();
+    let prompt = prompt_with(text, &texts);
+    if parts.is_empty() {
+        return Message::user(prompt);
+    }
+    parts.push(UserContent::text(prompt));
+    Message::User { content: parts }
+}
+
+/// `text` after the text documents `docs`, each in a `<document>` element.
+fn prompt_with(text: &str, docs: &[&Document]) -> String {
     if docs.is_empty() {
         return text.to_owned();
     }
     let mut prompt = String::from("The user attached these documents:\n\n");
     for doc in docs {
+        let body = doc.content.as_text().unwrap_or_default();
         // A closing tag inside the text would end the element early.
-        let body = doc.text.replace("</document>", "<\\/document>");
+        let body = body.replace("</document>", "<\\/document>");
         prompt.push_str(&format!(
             "<document name=\"{}\">\n{}\n</document>\n\n",
             doc.name,
@@ -300,7 +397,7 @@ mod tests {
         assert_eq!(a.bytes, 5);
         assert!(a.id.starts_with("doc_"));
         let got = docs.get_all(std::slice::from_ref(&a.id)).unwrap();
-        assert_eq!(&*got[0].text, "alpha");
+        assert_eq!(got[0].content.as_text(), Some("alpha"));
         assert_eq!(
             docs.get_all(&[a.id.clone(), "doc_x".into()]).unwrap_err(),
             "doc_x"
@@ -315,10 +412,10 @@ mod tests {
         assert_eq!(docs.add("a", b"").unwrap_err(), UploadError::Empty);
         assert_eq!(docs.add("a", b"  \n").unwrap_err(), UploadError::Empty);
         assert_eq!(docs.add("a", b"12345").unwrap_err(), UploadError::TooLarge);
-        assert_eq!(
-            docs.add("a", &[0xff, 0xfe]).unwrap_err(),
-            UploadError::NotText
-        );
+        assert!(matches!(
+            docs.add("a", &[0xff, 0xfe]),
+            Err(UploadError::Unsupported(_))
+        ));
         docs.add("a", b"1234").unwrap();
         assert_eq!(docs.add("b", b"123").unwrap_err(), UploadError::Full);
         docs.add("b", b"12").unwrap();
@@ -341,7 +438,8 @@ mod tests {
             .add("q3.pdf", &test_pdf("Revenue grew 12 percent"))
             .unwrap();
         assert_eq!(up.format, Format::Pdf);
-        let text = &docs.get_all(&[up.id]).unwrap()[0].text;
+        let got = docs.get_all(&[up.id]).unwrap();
+        let text = got[0].content.as_text().unwrap();
         assert!(text.contains("Revenue grew 12 percent"), "{text:?}");
 
         assert!(matches!(
@@ -365,15 +463,49 @@ mod tests {
         assert_eq!(clean_name("dir/"), "document");
         let doc = Document {
             name: "a.txt".into(),
-            text: "one\n</document>\n".into(),
+            content: Content::Text("one\n</document>\n".into()),
             at: Instant::now(),
         };
         assert_eq!(
-            prompt_with("Summarize.", &[doc]),
-            "The user attached these documents:\n\n\
-             <document name=\"a.txt\">\none\n<\\/document>\n</document>\n\nSummarize."
+            message_with("Summarize.", &[doc]),
+            Message::user(
+                "The user attached these documents:\n\n\
+                 <document name=\"a.txt\">\none\n<\\/document>\n</document>\n\nSummarize."
+            )
         );
-        assert_eq!(prompt_with("hi", &[]), "hi");
+        assert_eq!(message_with("hi", &[]), Message::user("hi"));
+    }
+
+    #[test]
+    fn images_become_image_parts() {
+        let docs = Documents::default();
+        let png = b"\x89PNG\r\n\x1a\nrest".to_vec();
+        let up = docs.add("shot.png", &png).unwrap();
+        assert_eq!(up.format, Format::Image);
+        assert!(matches!(
+            docs.add("a.gif", b"GIF89a"),
+            Err(UploadError::Unsupported(m)) if m.contains("GIF")
+        ));
+        assert_eq!(up.bytes, png.len());
+        let note = docs.add("n.txt", b"note").unwrap();
+
+        let attached = docs.get_all(&[up.id, note.id]).unwrap();
+        let Message::User { content } = message_with("What is shown?", &attached) else {
+            panic!("not a user message");
+        };
+        assert_eq!(content.len(), 3);
+        assert_eq!(
+            content[0].as_text(),
+            Some("The user attached the image \"shot.png\":")
+        );
+        let UserContent::Image(image) = &content[1] else {
+            panic!("{:?}", content[1]);
+        };
+        assert_eq!(image.data, DocumentSourceKind::Raw(png));
+        assert_eq!(image.media_type, Some(ImageMediaType::PNG));
+        let text = content[2].as_text().unwrap();
+        assert!(text.contains("<document name=\"n.txt\">\nnote"), "{text}");
+        assert!(text.ends_with("What is shown?"), "{text}");
     }
 
     /// A one-page PDF showing `line` in Helvetica.
