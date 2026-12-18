@@ -16,7 +16,7 @@
 //! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
 //! let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
 //!     .tool(ReadFile::new(".")?)
-//!     .tool(WebSearch::brave_from_env()?)
+//!     .tool(WebSearch::from_env()?)
 //!     .tool(RunJs::new())
 //!     .build()?;
 //!

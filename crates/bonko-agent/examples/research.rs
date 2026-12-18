@@ -2,7 +2,7 @@
 //!
 //! ```sh
 //! export XAI_API_KEY=...              # model
-//! export BRAVE_SEARCH_API_KEY=...     # web_search
+//! export TAVILY_API_KEY=...           # web_search
 //! cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in feet?"
 //! ```
 //!
@@ -26,7 +26,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let browser = Browser::default();
     let agent = GraphAgent::grok(Graph::from_path(graph_path)?)?
         .tool(ReadFile::new(".")?)
-        .tool(WebSearch::brave_from_env()?)
+        .tool(WebSearch::from_env()?)
         .tool(browser.clone())
         .tool(RunJs::new())
         .build()?;

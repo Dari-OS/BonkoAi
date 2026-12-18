@@ -13,7 +13,7 @@ rig model works too.
 | Crate | What it holds |
 |---|---|
 | `bonko-graph` | Step-graph types, JSON loading and validation, and `Walk` (position + path). No LLM code. |
-| `bonko-tools` | Four rig tools, each behind a feature: `read_file` (`fs`), `web_search` (`web-search`, Brave), `browser` (`browser`, Chromium via DevTools), `run_js` (`js`, QuickJS sandbox). |
+| `bonko-tools` | Four rig tools, each behind a feature: `read_file` (`fs`), `web_search` (`web-search`, Tavily by default, or Brave), `browser` (`browser`, Chromium via DevTools), `run_js` (`js`, QuickJS sandbox). |
 | `bonko-agent` | `GraphAgent`: a graph, tools and a rig model in one runnable agent. |
 
 ## Graph file
@@ -70,7 +70,7 @@ use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
 // Grok by default (XAI_API_KEY; BONKO_MODEL overrides the model id).
 let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
     .tool(ReadFile::new(".")?)
-    .tool(WebSearch::brave_from_env()?)
+    .tool(WebSearch::from_env()?)
     .tool(Browser::default())
     .tool(RunJs::new())
     .append_preamble("You are a careful research assistant.")
@@ -91,7 +91,7 @@ To use another model, pass it to `GraphAgent::builder(model, graph)` instead, e.
 
 ```sh
 export XAI_API_KEY=...
-export BRAVE_SEARCH_API_KEY=...
+export TAVILY_API_KEY=...
 cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in feet?"
 ```
 
@@ -101,8 +101,9 @@ cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in 
 
 - **read_file**: text files under one root folder; `..` and symlinks out of the root are refused.
   Optional line `offset`/`limit`; output capped (100 kB default).
-- **web_search**: Brave Search API (`BRAVE_SEARCH_API_KEY`). Implement `SearchBackend` for
-  another provider.
+- **web_search**: Tavily Search API by default (`TAVILY_API_KEY`, via `WebSearch::from_env`).
+  Brave is built in too (`WebSearch::brave_from_env`, `BRAVE_SEARCH_API_KEY`). Implement
+  `SearchBackend` for another provider.
 - **browser**: one Chromium tab kept across calls. Actions: `open`, `text`, `links`, `click`,
   `type`, `screenshot` (saved as PNG; the path is returned). Needs Chromium or Chrome installed.
 - **run_js**: QuickJS with built-ins only (no fs, network, timers or modules), a fresh runtime
@@ -118,5 +119,6 @@ The toolchain is pinned in `rust-toolchain.toml` (rig 0.47 needs Rust 1.97.1).
 ```sh
 cargo test --workspace                                # offline; uses a scripted model
 cargo test -p bonko-tools -- --ignored browser        # needs local Chromium
+cargo test -p bonko-tools -- --ignored tavily         # needs TAVILY_API_KEY
 cargo test -p bonko-tools -- --ignored brave          # needs BRAVE_SEARCH_API_KEY
 ```

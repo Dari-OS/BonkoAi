@@ -289,10 +289,10 @@ fn example_graph_is_valid_and_uses_known_tools() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/research.json");
     let graph = Graph::from_path(path).unwrap();
     let model = Scripted::default();
-    // Brave is only contacted when the tool is called, so a dummy key is fine.
+    // Tavily is only contacted when the tool is called, so a dummy key is fine.
     GraphAgent::builder(model.model(), graph)
         .tool(ReadFile::new(".").unwrap())
-        .tool(WebSearch::new(bonko_tools::BraveSearch::new("unused")))
+        .tool(WebSearch::new(bonko_tools::TavilySearch::new("unused")))
         .tool(Browser::default())
         .tool(RunJs::new())
         .build()
