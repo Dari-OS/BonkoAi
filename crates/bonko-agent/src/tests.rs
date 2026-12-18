@@ -1061,3 +1061,44 @@ async fn ask_user_records_requested_documents() {
     assert_eq!(q2.text, "Noch etwas?");
     assert!(q2.documents.is_empty());
 }
+
+#[tokio::test]
+async fn ask_user_refuses_bundled_multi_question_list_and_accepts_single_question() {
+    let model = Scripted::new(vec![
+        call(
+            "1",
+            "ask_user",
+            json!({
+                "question": "Bitte beantworten Sie:\n1. Was wollen Sie machen?\n2. Staatsbürgerschaft?\n3. ID Austria?"
+            }),
+        ),
+        call(
+            "2",
+            "ask_user",
+            json!({
+                "question": "Wie sieht Ihre ID Austria aus?\n(a) Vollfunktion\n(b) Basisfunktion\n(c) Keine\n\nDetails unter https://id-austria.gv.at/de?tab=1"
+            }),
+        ),
+        call(
+            "3",
+            "ask_user",
+            json!({
+                "question": "Soll ich diese Werte eintragen?\n1. Name: Alpha\n2. Stadt: Wien\n3. Branche: IT?",
+                "confirm": true
+            }),
+        ),
+    ]);
+    let session = agent(&model, graph(None)).session();
+
+    let first = session.send("Start").finish().await.unwrap();
+    let q1 = first.question.unwrap();
+    assert!(!q1.confirm);
+    assert!(q1.text.starts_with("Wie sieht Ihre ID Austria aus?"));
+    assert!(
+        has_feedback(&model.seen()[1].history, "too many questions in one `ask_user` call"),
+        "bundled multi-question call must be refused and fed back"
+    );
+
+    let confirmed = session.send("(a) Vollfunktion").finish().await.unwrap();
+    assert!(confirmed.question.unwrap().confirm);
+}

@@ -154,8 +154,8 @@ export function buildOpeningPrompt(
 
   const base =
     locale === 'en'
-      ? 'Please start the workflow and ask me your first question.'
-      : 'Bitte starte den Ablauf und stelle mir deine erste Frage.';
+      ? 'Please start the workflow and ask me only your first short question (one question at a time).'
+      : 'Bitte starte den Ablauf und stelle mir zuerst nur deine erste kurze Frage (immer nur eine Frage nach der anderen).';
 
   if (extras.length === 0) {
     return base;

@@ -14,10 +14,15 @@ which step you are at and what to do there, and lists the steps that may follow 
 condition for taking each one. Do the current step's work with the tools available, then move \
 on by calling the `next_step` tool as soon as one condition is met. Only the tools for the \
 current step are available. When a step cannot go on without something only the user knows \
-(a fact about them, a decision, a document), call `ask_user` with one clear question: the task \
-pauses and continues at the same step with their answer. Before you change anything outside \
-the conversation for the user (enter values into a website's form, upload a file, submit), \
-show them exactly what you will do and call `ask_user` with `confirm: true`; go ahead only \
+(a fact about them, a decision, a document), ask step-by-step using `ask_user`: ask ONLY ONE \
+short, focused question per `ask_user` call (1–2 sentences, optionally short choices like \
+(a), (b), (c) for that single question), never a bundled questionnaire or numbered list of \
+multiple topics. This one-question-at-a-time rule overrides any step instruction that asks \
+for a numbered list or everything in one message; after the user replies, ask the next \
+missing item in another `ask_user` call until all needed facts for the step are settled. \
+The sole exception is `confirm: true`: before you change anything outside the conversation \
+for the user (enter values into a website's form, upload a file, submit), show them exactly \
+what you will do with every value and call `ask_user` with `confirm: true`; go ahead only \
 once they approved it. When you reach a final step, finish its work and give your final answer \
 as plain text.";
 
@@ -37,6 +42,13 @@ pub fn render_step(walk: &Walk) -> String {
              your final answer as plain text.\n",
         );
     } else {
+        out.push_str(
+            "\nIMPORTANT pacing rule: If this step lists several facts to gather, skip anything \
+             already known from the task, company profile, or conversation, and use `ask_user` \
+             for ONLY ONE single, short missing question now (no numbered multi-question lists, \
+             except when listing values for `confirm: true`). You will continue at this step and \
+             can ask the next question after the user answers.\n",
+        );
         out.push_str("\n## Next steps\n\n");
         for t in &step.next {
             let title = walk
@@ -69,8 +81,10 @@ pub fn render_answer(answer: &Answering) -> String {
     if !answer.question.confirm {
         return format!(
             "## The user's answer\n\nAt this step you asked the user (with `{ASK_USER}`):\n\n\
-             > {quoted}\n\nTheir latest message is the answer. Use it and continue this step. If \
-             it does not answer the question, work with what it does say, or ask again.\n"
+             > {quoted}\n\nTheir latest message is the answer. Use it, save any settled company \
+             facts if available, and continue this step: if another fact is still needed, call \
+             `{ASK_USER}` with ONLY the single next missing question; once you have enough to \
+             proceed, move on with `{NEXT_STEP}`.\n"
         );
     }
     if answer.approved {
