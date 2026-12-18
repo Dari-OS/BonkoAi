@@ -15,5 +15,12 @@ playwright-report/
 coverage/
 
 # Local environment overrides
+.env
 .env.local
 .env.*.local
+.venv/
+__pycache__/
+*.py[cod]
+.python-version
+.DS_Store
+*.log

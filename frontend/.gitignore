@@ -1,0 +1,16 @@
+# Agent skills (local customization metadata)
+.agents/skills/
+
+# Dependencies & builds
+node_modules/
+dist/
+.vite/
+
+# Testing artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Local environment overrides
+.env.local
+.env.*.local
