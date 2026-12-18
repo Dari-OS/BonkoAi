@@ -54,20 +54,20 @@ export function CallColumn({ onState, onConnected, registerSend }: CallColumnPro
           body = JSON.parse(raw) as { token?: string; url?: string; error?: string }
         } catch {
           throw new Error(
-            `Token server returned non-JSON (HTTP ${response.status}). Use Replay sample, or set LIVEKIT_* in web/.env.local.`,
+            `Token server returned non-JSON (HTTP ${response.status}). Use Replay sample, or set LIVEKIT_* in demo-frontend/.env.local.`,
           )
         }
       } else if (!response.ok) {
         throw new Error(
           response.status === 503 || response.status === 404
-            ? 'LiveKit is not configured. Copy web/.env.example to web/.env.local, or use Replay sample.'
+            ? 'LiveKit is not configured. Copy demo-frontend/.env.example to demo-frontend/.env.local, or use Replay sample.'
             : `Token server error (HTTP ${response.status}). Use Replay sample without joining.`,
         )
       }
       if (!response.ok || !body.token || !body.url) {
         throw new Error(
           body.error ||
-            'LiveKit keys missing. Copy web/.env.example to web/.env.local, or use Replay sample on the path.',
+            'LiveKit keys missing. Copy demo-frontend/.env.example to demo-frontend/.env.local, or use Replay sample on the path.',
         )
       }
       setConnection({

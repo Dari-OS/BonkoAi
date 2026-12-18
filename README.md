@@ -20,10 +20,11 @@ Three processes:
    - Publishes `SessionState` on the LiveKit text topic `bonkoai.tree`.
    - Listens on `bonkoai.command` for `{"type":"back","node_id"}` and `{"type":"answer","fact","value"}`.
    - Agent name dispatched: `bonkoai`.
-3. **web/** — Vite React.
+3. **demo-frontend/** — temporary Vite React demo UI (teammate owns the real frontend).
    - Mints a LiveKit token that dispatches agent `bonkoai`.
    - Renders the tree (active path and faded dormant branch), facts, and documents.
    - Camera and screen share so Percept-1 can see a Meldezettel or the GISA page.
+   - Vite proxies `/api` to the token server on `127.0.0.1:8788`.
 
 Backtracking: answers stay in memory. Stepping back to a question recomputes the path. Abandoned nodes stay visible as dormant.
 
@@ -59,11 +60,13 @@ Agent:
 cd agent && cp .env.local.example .env.local && uv run bonkoai-voice dev
 ```
 
-Web:
+Demo frontend:
 
 ```bash
-cd web && cp .env.example .env.local && npm install && npm run dev
+cd demo-frontend && cp .env.example .env.local && npm install && npm run dev
 ```
+
+Opens `http://127.0.0.1:5173/`. Without LiveKit keys, enable **Replay sample**.
 
 ## Hackathon
 

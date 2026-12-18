@@ -51,7 +51,7 @@ async function mintToken({ room, identity, name }) {
       !apiKey && 'LIVEKIT_API_KEY',
       !apiSecret && 'LIVEKIT_API_SECRET',
     ].filter(Boolean)
-    const error = `Missing LiveKit env: ${missing.join(', ')}. Copy web/.env.example to web/.env.local.`
+    const error = `Missing LiveKit env: ${missing.join(', ')}. Copy demo-frontend/.env.example to demo-frontend/.env.local.`
     const err = new Error(error)
     err.status = 503
     throw err

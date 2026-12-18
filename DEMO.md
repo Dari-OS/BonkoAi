@@ -10,4 +10,4 @@ Englisch sprechen. Der Baum und das Dokumentenpanel bleiben sichtbar.
 - **1:15** — Ein Blatt Papier als Adresse vor die Kamera halten, oder eine Adresse tippen. Der Agent bietet den Checklist-Entwurf an.
 - **1:25** — Auf das Dokumentenpanel zeigen.
 
-**Backup, falls Percept-1 ausfällt:** Der Replay-Sample-Schalter in der Web-App zeigt denselben Baum mit dem dormant Zweig.
+**Backup, falls Percept-1 ausfällt:** `cd demo-frontend && npm run dev` → Replay-Sample-Schalter zeigt denselben Baum mit dem dormant Zweig (`http://127.0.0.1:5173/?replay=1`).
