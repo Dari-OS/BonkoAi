@@ -71,7 +71,7 @@ document), the model calls `ask_user { "question": "..." }`. The run then **paus
 before the next model call, and `RunOutput::question` holds the question (`path` ends at the
 step that asked). The session keeps the paused run, and its next message is the answer: that
 run continues at the same step, with the question shown next to the step's instructions
-until the model moves on. Graphs ask for this in their instructions ("frage mit `ask_user`
+until the model moves on. Graphs ask for this in their instructions ("Frag mit `ask_user`
 nach …"); `ask_user` is built in, so it isn't listed in a step's `tools`. One question per
 pause: a second call in the same run is refused, as is a call at a final step or from a
 resting follow-up. If the answer's run fails, the question stays pending.
@@ -137,7 +137,8 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
 - `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
   Firmenbuch), researched against official sources as of December 2026. The guiding agent
-  states its assumptions when facts are missing and ends with a personal checklist.
+  asks once for the facts it needs (keeping stated defaults for harmless gaps) and ends
+  with a personal checklist.
 - Follow-up workflows for a running sole proprietorship, same structure (sections `s0`… ending
   in a `…_zeitplan` and `…_fertig` step). Their research rests mostly on statute texts (RIS)
   and a few official pages; unverified values are marked "prüfen" or "Schätzung" in the step
@@ -164,9 +165,9 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
   - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
 - `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
   photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
-  ready to type into FinanzOnline; it files nothing. When documents are missing it ends at an
-  `…_unterlagen_anfordern` step that lists them and names the step to re-enter on the
-  follow-up. Kennzahlen are from the 2025 forms until the 2026 ones are published.
+  ready to type into FinanzOnline; it files nothing. When documents are missing it asks for
+  them with `ask_user` and continues once they are attached to the answer; it ends at an
+  `…_unterlagen_anfordern` step only if the person can't get them now. Kennzahlen are from the 2025 forms until the 2026 ones are published.
 
 ```sh
 # with bonko-server running (see below):
