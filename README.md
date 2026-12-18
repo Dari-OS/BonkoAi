@@ -20,7 +20,7 @@ Three processes:
    - Publishes `SessionState` on the LiveKit text topic `bonkoai.tree`.
    - Listens on `bonkoai.command` for `{"type":"back","node_id"}` and `{"type":"answer","fact","value"}`.
    - Agent name dispatched: `bonkoai`.
-   - **In progress:** Gmail send from the agent.
+   - Optional Gmail `send_email` tool (checklist / reminder) via `GMAIL_*` in `agent/.env.local`.
 3. **demo-frontend/** — temporary Vite React demo UI (teammate owns the real frontend).
    - Mints a LiveKit token that dispatches agent `bonkoai`.
    - Renders the tree (active path and faded dormant branch), facts, and documents.
@@ -60,6 +60,14 @@ Agent:
 ```bash
 cd agent && cp .env.local.example .env.local && uv run bonkoai-voice dev
 ```
+
+Gmail (optional — checklist / reminder emails via `send_email`):
+
+1. Set `GMAIL_USER` in `agent/.env.local` (never commit secrets).
+2. Either `GMAIL_APP_PASSWORD` (Google Account → Security → App passwords), or
+   `GMAIL_CLIENT_ID` + `GMAIL_CLIENT_SECRET` + `GMAIL_REFRESH_TOKEN`
+   (scope `https://www.googleapis.com/auth/gmail.send`).
+3. Optional `GMAIL_FROM` (defaults to `GMAIL_USER`).
 
 Demo frontend:
 

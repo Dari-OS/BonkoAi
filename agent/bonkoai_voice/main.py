@@ -16,6 +16,8 @@ from livekit.plugins import mazed
 
 from bonkoai_voice.contract import COMMAND_TOPIC, TREE_TOPIC
 from bonkoai_voice.engine import Engine, EngineError, from_env
+from bonkoai_voice.gmail import GmailError, configured as gmail_configured
+from bonkoai_voice.gmail import send_email as gmail_send
 
 logger = logging.getLogger("bonkoai")
 
@@ -27,7 +29,9 @@ Verf24/FinanzOnline, and SVS themselves.
 
 Follow the current step from the founding engine. Use record_answer for facts,
 prepare_documents when the path is done, and go_back only if the founder wants
-to change an earlier answer. Keep answers short. Speak English only.
+to change an earlier answer. When they give an email address, use send_email to
+mail the checklist draft or a short next-step reminder. Keep answers short.
+Speak English only.
 """.strip()
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -111,7 +115,28 @@ def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
         say = current.get("say") or "Ask the question again."
         return f"Stepped back to {current.get('title', node_id)}. {say}"
 
-    return [record_answer, prepare_documents, go_back]
+    @function_tool
+    async def send_email(to: str, subject: str, body: str) -> str:
+        """Email the founder a checklist draft or a short next-step reminder.
+
+        Args:
+            to: Recipient email address the founder provided.
+            subject: Short subject line.
+            body: Plain-text checklist or reminder. Include that this is a draft
+                and not tax advice.
+        """
+        if not gmail_configured():
+            return (
+                "Gmail is not configured on this worker. Tell them the checklist "
+                "is in the documents panel, and that email send needs GMAIL_* env."
+            )
+        try:
+            result = await gmail_send(to, subject, body)
+        except GmailError as exc:
+            return f"Could not send email: {exc}"
+        return f"Email sent to {result['to']} ({result['via']})."
+
+    return [record_answer, prepare_documents, go_back, send_email]
 
 
 server = AgentServer()
