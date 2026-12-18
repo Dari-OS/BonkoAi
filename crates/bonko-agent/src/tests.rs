@@ -474,10 +474,74 @@ async fn reenter_to_unknown_step_is_refused() {
 }
 
 #[tokio::test]
-async fn failed_run_is_not_kept() {
-    let model = Scripted::new(vec![call("1", "echo", json!({}))]);
+async fn run_stopped_at_a_step_limit_is_kept_and_resumed() {
+    let model = Scripted::new(vec![
+        call("1", "echo", json!({ "found": "fact one" })),
+        // The step's one call is spent: the run stops before this one.
+        call("2", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
     let session = agent(&model, graph(Some(1))).session();
+    let err = session.send("go").finish().await.unwrap_err();
+    assert!(err.to_string().contains("used its 1 model calls"), "{err}");
+    assert!(session.is_resuming());
+    assert!(!session.is_follow_up());
+    assert_eq!(session.path(), ["gather"]);
+    assert!(
+        format!("{:?}", session.history()).contains("fact one"),
+        "the work so far is kept"
+    );
+    let mentions = |h: Vec<Message>| format!("{h:?}").matches("fact one").count();
+    let kept = mentions(session.history());
+
+    // The next message continues at `gather`, with a fresh step budget.
+    let (events, out) = collect(session.send("continue")).await;
+    let out = out.unwrap();
+    assert_eq!(out.answer, "Done.");
+    assert_eq!(step_ids(&events), ["gather", "answer"]);
+    assert_eq!(out.path, ["gather", "answer"]);
+    let resumed = &model.seen()[1];
+    assert!(
+        resumed.system.contains("Continuing after an interruption"),
+        "{}",
+        resumed.system
+    );
+    assert!(resumed.system.contains("used its 1 model calls"));
+    assert!(has_feedback(&resumed.history, "fact one"));
+    assert!(!model.seen()[2].system.contains("Continuing after"));
+    assert!(!session.is_resuming());
+    assert!(session.is_follow_up());
+    assert_eq!(mentions(session.history()), kept, "nothing is stored twice");
+}
+
+#[tokio::test]
+async fn run_out_of_budget_is_kept() {
+    let model = Scripted::new(vec![
+        call("1", "echo", json!({})),
+        call("2", "echo", json!({})),
+    ]);
+    let agent = GraphAgent::builder(model.model(), graph(None))
+        .tool(Echo)
+        .max_turns(2)
+        .build()
+        .unwrap();
+    let session = agent.session();
+    let err = session.send("go").finish().await.unwrap_err();
+    assert!(
+        matches!(err, RunError::Prompt(PromptError::MaxTurns { .. })),
+        "{err}"
+    );
+    assert!(session.is_resuming());
+    assert_eq!(session.path(), ["gather"]);
+}
+
+#[tokio::test]
+async fn provider_failure_is_not_kept() {
+    // The script is empty: the first model call fails.
+    let model = Scripted::new(Vec::new());
+    let session = agent(&model, graph(None)).session();
     session.send("go").finish().await.unwrap_err();
+    assert!(!session.is_resuming());
     assert!(!session.is_follow_up());
     assert!(session.history().is_empty());
 }

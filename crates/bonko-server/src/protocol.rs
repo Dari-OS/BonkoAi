@@ -59,6 +59,9 @@ pub enum ServerMsg {
         /// Whether the message answers the question the last run paused on;
         /// the run continues at the step that asked.
         answer: bool,
+        /// Whether the run continues one that failed after doing some work
+        /// (`run_failed` with `resumable: true`), at the step it stopped at.
+        resuming: bool,
     },
     /// The run finished with an answer.
     RunFinished {
@@ -93,8 +96,7 @@ pub enum ServerMsg {
         /// The whole profile as now saved.
         company: CompanyProfile,
     },
-    /// The run ended without an answer. The message is not kept in the
-    /// conversation; send it again to retry.
+    /// The run ended without an answer.
     RunFailed {
         /// The run.
         run: u64,
@@ -102,6 +104,10 @@ pub enum ServerMsg {
         code: &'static str,
         /// Human-readable reason.
         message: String,
+        /// Whether the run's work was kept: the next `message` (such as
+        /// "continue") resumes at the step it stopped at. Otherwise the
+        /// message was not kept; send it again to retry.
+        resumable: bool,
     },
     /// The client's frame was refused. The connection stays open.
     Error {
@@ -141,12 +147,14 @@ impl ServerMsg {
         }
     }
 
-    /// The `run_failed` frame for `err`.
-    pub fn failed(run: u64, err: &RunError) -> Self {
+    /// The `run_failed` frame for `err`; `resumable` if the session kept
+    /// the run's work.
+    pub fn failed(run: u64, err: &RunError, resumable: bool) -> Self {
         Self::RunFailed {
             run,
             code: failure_code(err),
             message: err.to_string(),
+            resumable,
         }
     }
 }

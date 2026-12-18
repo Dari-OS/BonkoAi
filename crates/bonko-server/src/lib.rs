@@ -700,6 +700,7 @@ impl Connection {
                     run,
                     code: "cancelled",
                     message: "the client cancelled the run".to_owned(),
+                    resumable: false,
                 },
                 None => ServerMsg::error("idle", "no run is in progress"),
             },
@@ -802,12 +803,14 @@ impl Connection {
         self.runs += 1;
         let follow_up = open.session.is_follow_up();
         let answer = open.session.pending_question().is_some();
+        let resuming = open.session.is_resuming();
         let prompt = message_with(&text, &docs);
         self.run = Some((self.runs, open.session.send(prompt)));
         ServerMsg::RunStarted {
             run: self.runs,
             follow_up,
             answer,
+            resuming,
         }
     }
 
@@ -833,7 +836,8 @@ impl Connection {
                     Ok(out) => ServerMsg::finished(run, out),
                     Err(e) => {
                         tracing::warn!("run {run} failed: {e}");
-                        ServerMsg::failed(run, e)
+                        let resumable = self.open.as_ref().is_some_and(|o| o.session.is_resuming());
+                        ServerMsg::failed(run, e, resumable)
                     }
                 };
                 vec![json(&msg)]

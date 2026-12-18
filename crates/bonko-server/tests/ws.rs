@@ -328,11 +328,13 @@ async fn protocol_errors_keep_the_socket_open() {
     c.send(json!({ "type": "cancel" })).await;
     let failed = c.until("run_failed").await;
     assert_eq!(failed.last().unwrap()["code"], "cancelled");
+    assert_eq!(failed.last().unwrap()["resumable"], false);
 
     // Still usable: the script is spent, so the model fails.
     c.send(json!({ "type": "message", "text": "go" })).await;
     let failed = c.until("run_failed").await;
     assert_eq!(failed.last().unwrap()["code"], "model");
+    assert_eq!(failed.last().unwrap()["resumable"], false);
 }
 
 #[tokio::test]
@@ -827,4 +829,48 @@ async fn agent_saves_the_company_and_other_graphs_see_it() {
     let mut c = Client::connect(&addr, &bob).await;
     c.send(json!({ "type": "start", "graph": "other" })).await;
     assert_eq!(c.recv().await["company"]["name"], Value::Null);
+}
+
+#[tokio::test]
+async fn a_run_out_of_budget_is_resumed() {
+    let script = Scripted::new(vec![
+        call("1", "update_company_profile", json!({ "name": "Gamma" })),
+        // Budget of one model call spent: the run stops before this one.
+        call("2", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
+    let graphs = BTreeMap::from([("demo".to_owned(), graph())]);
+    let model_script = script.clone();
+    let app = Server::new(graphs, Accounts::in_memory().unwrap(), move |g: &Graph| {
+        let model = Model::new(MockScript::new("scripted"), model_script.clone());
+        Ok(GraphAgent::builder(model, g.clone()).max_turns(1).into())
+    })
+    .router();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = format!("127.0.0.1:{}", listener.local_addr().unwrap().port());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    assert_eq!(c.recv().await["type"], "ready");
+
+    c.send(json!({ "type": "message", "text": "go" })).await;
+    let failed = c.until("run_failed").await;
+    let failed = failed.last().unwrap();
+    assert_eq!(failed["code"], "max_turns");
+    assert_eq!(failed["resumable"], true);
+
+    c.send(json!({ "type": "message", "text": "continue" }))
+        .await;
+    let frames = c.until("run_failed").await;
+    let started = &frames[0];
+    assert_eq!(started["resuming"], true, "{started}");
+    assert_eq!(started["follow_up"], false);
+    // Still a budget of one per run: it moves on, then stops again.
+    assert_eq!(frames.last().unwrap()["resumable"], true);
+    c.send(json!({ "type": "message", "text": "continue" }))
+        .await;
+    let done = c.until("run_finished").await;
+    assert_eq!(done.last().unwrap()["answer"], "Done.");
+    assert_eq!(done.last().unwrap()["path"], json!(["gather", "answer"]));
 }

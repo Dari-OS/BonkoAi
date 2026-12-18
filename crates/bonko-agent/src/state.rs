@@ -20,6 +20,9 @@ pub struct RunState {
     /// The question an earlier run paused on and the step it was asked at:
     /// this run's prompt is the user's answer.
     pub answering: Option<(String, String)>,
+    /// Why an earlier run stopped before its step was done, and that step:
+    /// this run continues the work there.
+    pub resumed: Option<(String, String)>,
 }
 
 impl RunState {
@@ -31,6 +34,7 @@ impl RunState {
             reentered: None,
             asked: None,
             answering: None,
+            resumed: None,
         }
     }
 
@@ -52,6 +56,16 @@ impl RunState {
         }
     }
 
+    /// A run that continues the step `walk` stands on, where an earlier run
+    /// stopped for `reason` before the step was done.
+    pub fn resuming(walk: Walk, reason: String) -> Self {
+        let step = walk.current_id().to_owned();
+        Self {
+            resumed: Some((step, reason)),
+            ..Self::walking(walk)
+        }
+    }
+
     /// Whether the run may end here: a follow-up that never re-entered, or
     /// any final step.
     pub fn can_finish(&self) -> bool {
@@ -65,6 +79,17 @@ impl RunState {
             .as_ref()
             .filter(|(step, _)| step == self.walk.current_id())
             .map(|(_, question)| question.as_str())
+    }
+}
+
+impl RunState {
+    /// Why the earlier run stopped, while this run is still at the step it
+    /// stopped at.
+    pub fn open_resume(&self) -> Option<&str> {
+        self.resumed
+            .as_ref()
+            .filter(|(step, _)| step == self.walk.current_id())
+            .map(|(_, reason)| reason.as_str())
     }
 }
 

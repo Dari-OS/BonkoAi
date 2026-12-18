@@ -99,7 +99,10 @@ impl StepHook {
                 .preamble(system)
                 .active_tools(self.with_global(vec![REENTER_STEP.to_owned()])));
         }
-        let answer = state.open_answer().map(prompt::render_answer);
+        let answer = state
+            .open_answer()
+            .map(prompt::render_answer)
+            .or_else(|| state.open_resume().map(prompt::render_resumed));
         let walk = &mut state.walk;
         let turns = walk.record_turn();
         let step = walk.current();

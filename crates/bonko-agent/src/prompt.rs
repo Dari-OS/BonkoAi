@@ -69,6 +69,17 @@ pub fn render_answer(question: &str) -> String {
     )
 }
 
+/// The note shown at a step an earlier run stopped at before it was done.
+pub fn render_resumed(reason: &str) -> String {
+    format!(
+        "## Continuing after an interruption\n\nAn earlier attempt at this step stopped before it \
+         was done ({}). What it found is in the conversation above. Continue this step from where \
+         it stopped, without repeating work already done, and take the user's latest message \
+         into account.\n",
+        reason.trim()
+    )
+}
+
 /// The section shown instead of the current step while a follow-up rests at
 /// the final step the earlier work ended at.
 pub fn render_followup(walk: &Walk) -> String {

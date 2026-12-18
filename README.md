@@ -267,7 +267,7 @@ Server → client:
 | `type` | Fields | |
 |---|---|---|
 | `ready` | `graph`, `spec`, `protocol` (`3`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
-| `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
+| `run_started` | `run`, `follow_up`, `answer`, `resuming` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. `resuming`: the run continues one that failed with `resumable: true`. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
@@ -276,7 +276,7 @@ Server → client:
 | `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
-| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
+| `run_failed` | `run`, `code`, `message`, `resumable` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. `resumable: true` (after `stopped`, `max_turns`, `unfinished`): the run's work is kept, and the next message (such as "weiter") continues at the step it stopped at. Otherwise (`cancelled`, `model`) the message is not kept; send it again to retry. |
 | `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
 From a web page on the same site, after logging in (the cookie goes along):
