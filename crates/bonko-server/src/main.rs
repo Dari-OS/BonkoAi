@@ -15,16 +15,25 @@
 //! - `BONKO_CREATION_GRAPH`: the graph that founds a company, default
 //!   `gruendung_einzelunternehmen` when that graph is loaded. `none` turns
 //!   it off.
+//! - `BONKO_BROWSER`: `headless` (default) or `window`. With `window` the
+//!   browser opens a visible window on this machine, where the user logs in
+//!   to portals themselves, so the agent can fill in forms for them; run the
+//!   server on the user's own computer for that.
+//! - `BONKO_BROWSER_PROFILE`: a Chromium profile folder kept between
+//!   conversations (logins, cookies); default a fresh temporary one. With a
+//!   shared profile, only one conversation can use the browser at a time.
 
 use std::net::SocketAddr;
+use std::path::PathBuf;
 
 use anyhow::{Context, bail};
 use bonko_agent::GraphAgent;
-use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
+use bonko_agent::bonko_tools::{Browser, BrowserConfig, ReadFile, RunJs, WebSearch};
 use bonko_server::accounts::Accounts;
 use bonko_server::documents::Limits;
-use bonko_server::{Server, SessionAgent, load_graphs};
+use bonko_server::{ConversationEnv, Server, SessionAgent, load_graphs};
 use futures::FutureExt;
+use rig_core::tool::Tool as _;
 
 fn env(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
@@ -71,14 +80,29 @@ async fn main() -> anyhow::Result<()> {
     let files = ReadFile::new(env("BONKO_FILES").unwrap_or_else(|| ".".to_owned()))
         .context("BONKO_FILES")?;
 
-    let factory = move |graph: &bonko_agent::bonko_graph::Graph| {
-        // One browser tab per conversation, closed when it ends.
-        let browser = Browser::default();
+    let window = match env("BONKO_BROWSER").as_deref() {
+        None | Some("headless") => false,
+        Some("window") => true,
+        Some(other) => bail!("BONKO_BROWSER must be `window` or `headless`, not `{other}`"),
+    };
+    let profile = env("BONKO_BROWSER_PROFILE").map(PathBuf::from);
+
+    let factory = move |graph: &bonko_agent::bonko_graph::Graph, conv: &ConversationEnv| {
+        // One browser tab per conversation, closed when it ends. It may
+        // upload the files the user attached; any call that changes a page
+        // waits for the user's approval.
+        let browser = Browser::new(BrowserConfig {
+            headless: !window,
+            profile_dir: profile.clone(),
+            upload_dir: Some(conv.files.clone()),
+            ..BrowserConfig::default()
+        });
         let agent = GraphAgent::builder(model.clone(), graph.clone())
             .tool(files.clone())
             .tool(search.clone())
             .tool(browser.clone())
-            .tool(RunJs::new());
+            .tool(RunJs::new())
+            .needs_confirmation(Browser::NAME, Browser::changes_page);
         Ok(SessionAgent {
             agent,
             close: Some(async move { browser.close().await }.boxed()),

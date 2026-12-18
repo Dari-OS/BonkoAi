@@ -242,7 +242,7 @@
     },
     "s2_bknr": {
       "title": "Beitragskontonummer (Dienstgeberkontonummer) bei der ÖGK anfordern",
-      "instructions": "Erkläre, wie die Beitragskontonummer angefordert wird, und öffne zur Kontrolle per browser oegk.at/bknr (ÖGK, Stand 01.01.2026: 'Hier können Sie die Beitragskontonummer online anfordern'). Fakten: Die Beitragskontonummer ist der zentrale Ordnungsbegriff für die Abrechnung der SV-Beiträge. Sie wird einmalig anlässlich des ersten Dienstnehmers über das Online-Formular der ÖGK angefordert, ohne Unterlagen und laut USP kostenlos. Hat die Person bereits eine Steuerberatung oder einen Personalverrechner beauftragt, kann auch dieser die Nummer anfordern. Ob das USP-Dienstgeberangebot (usp.gv.at, Login mit ID Austria) einen eigenen Antrag anbietet, ist nicht bestätigt; das ÖGK-Formular ist der gesicherte Weg. Typische Angaben (nicht offiziell bestätigt; im Formular prüfen): Name und Adresse der Inhaberin/des Inhabers, Betriebsstätte (das Bundesland bestimmt die zuständige ÖGK-Landesstelle), Steuernummer bzw. GISA-Zahl, Branche, voraussichtlicher Beschäftigungsbeginn, Kontaktdaten. Wartezeit: Eine offizielle Bearbeitungsdauer veröffentlicht die ÖGK nicht ('wird bei Bedarf vergeben'); auch der Zustellweg (Post/E-Mail) ist nicht offiziell angegeben. SCHÄTZUNG: einige Werktage bis ca. 2 Wochen. Empfehlung: spätestens 2 Wochen vor dem ersten Arbeitstag anfordern. Parallel möglich: Lohnverrechnung auswählen, ELDA-Zugang vorbereiten, BV-Kasse vergleichen, NeuFö-2-Formular besorgen, Dienstvertrag fertigstellen. Auslöser für den nächsten Schritt im echten Ablauf: die Nummer liegt vor. Bei Verzögerung (mehr als ca. 7 Werktage ohne Antwort): bei der ÖGK nachfragen (Zentrale 05 0766-0; die zuständige Dienstgeber-Servicenummer des Bundeslandes per Websuche auf gesundheitskasse.at ermitteln). Kommt die Nummer nicht rechtzeitig, den Arbeitsbeginn verschieben: Auch eine Vor-Ort-Anmeldung setzt voraus, dass die Beitragskontonummer vorhanden ist oder unverzüglich angefordert wird; eine Beschäftigung ohne Anmeldung ist verboten. Für den Zeitplan festhalten: 'Beitragskontonummer anfordern' = Wartezeit auf dem kritischen Pfad vor dem ersten Arbeitstag.",
+      "instructions": "Erkläre, wie die Beitragskontonummer angefordert wird, und öffne zur Kontrolle per browser oegk.at/bknr (ÖGK, Stand 01.01.2026: 'Hier können Sie die Beitragskontonummer online anfordern'). Fakten: Die Beitragskontonummer ist der zentrale Ordnungsbegriff für die Abrechnung der SV-Beiträge. Sie wird einmalig anlässlich des ersten Dienstnehmers über das Online-Formular der ÖGK angefordert, ohne Unterlagen und laut USP kostenlos. Hat die Person bereits eine Steuerberatung oder einen Personalverrechner beauftragt, kann auch dieser die Nummer anfordern. Ob das USP-Dienstgeberangebot (usp.gv.at, Login mit ID Austria) einen eigenen Antrag anbietet, ist nicht bestätigt; das ÖGK-Formular ist der gesicherte Weg. Typische Angaben (nicht offiziell bestätigt; im Formular prüfen): Name und Adresse der Inhaberin/des Inhabers, Betriebsstätte (das Bundesland bestimmt die zuständige ÖGK-Landesstelle), Steuernummer bzw. GISA-Zahl, Branche, voraussichtlicher Beschäftigungsbeginn, Kontaktdaten. Wartezeit: Eine offizielle Bearbeitungsdauer veröffentlicht die ÖGK nicht ('wird bei Bedarf vergeben'); auch der Zustellweg (Post/E-Mail) ist nicht offiziell angegeben. SCHÄTZUNG: einige Werktage bis ca. 2 Wochen. Empfehlung: spätestens 2 Wochen vor dem ersten Arbeitstag anfordern. Parallel möglich: Lohnverrechnung auswählen, ELDA-Zugang vorbereiten, BV-Kasse vergleichen, NeuFö-2-Formular besorgen, Dienstvertrag fertigstellen. Auslöser für den nächsten Schritt im echten Ablauf: die Nummer liegt vor. Bei Verzögerung (mehr als ca. 7 Werktage ohne Antwort): bei der ÖGK nachfragen (Zentrale 05 0766-0; die zuständige Dienstgeber-Servicenummer des Bundeslandes per Websuche auf gesundheitskasse.at ermitteln). Kommt die Nummer nicht rechtzeitig, den Arbeitsbeginn verschieben: Auch eine Vor-Ort-Anmeldung setzt voraus, dass die Beitragskontonummer vorhanden ist oder unverzüglich angefordert wird; eine Beschäftigung ohne Anmeldung ist verboten. Für den Zeitplan festhalten: 'Beitragskontonummer anfordern' = Wartezeit auf dem kritischen Pfad vor dem ersten Arbeitstag.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Online-Anforderung der Beitragskontonummer (ÖGK) auf der ÖGK-Website (oegk.at) im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person die Nummer selbst anfordert (nicht, wenn eine bereits beauftragte Steuerberatung oder Personalverrechnung das übernimmt). Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s2_bknr_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -250,10 +250,14 @@
       "next": [
         {
           "to": "s2_lohnverrechnung",
-          "when": "Die Anforderung ist gestellt oder erklärt (Wartezeit läuft; weiter mit der Wahl der Lohnverrechnung)"
+          "when": "Die Anforderung ist gestellt oder erklärt, oder die Person fordert die Nummer selbst mit Anleitung an (Wartezeit läuft; weiter mit der Wahl der Lohnverrechnung)"
+        },
+        {
+          "to": "s2_bknr_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Anforderung der Beitragskontonummer im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 4
+      "max_turns": 6
     },
     "s2_lohnverrechnung": {
       "title": "Lohnverrechnung: selbst machen oder auslagern",
@@ -306,7 +310,7 @@
     },
     "s2_anmeldung": {
       "title": "Anmeldung bei der ÖGK vor Arbeitsantritt",
-      "instructions": "Erkläre die Anmeldung; prüfe den aktuellen Stand per web_search auf usp.gv.at und gesundheitskasse.at. Fakten: Jede beschäftigte Person ist VOR Arbeitsantritt anzumelden (§ 33 ASVG), also auch am selben Tag, aber bevor sie zu arbeiten beginnt. Das gilt auch für geringfügig, fallweise und befristet Beschäftigte, Lehrlinge und freie Dienstnehmer; bei fallweise Beschäftigten ist für jeden Beschäftigungstag eine eigene Anmeldung nötig. Pflichtangaben laut USP (Stand 27.01.2026): Beitragskontonummer, Name, Versicherungsnummer bzw. Geburtsdatum, Tag der Beschäftigungsaufnahme, Ausmaß der vereinbarten Arbeitszeit, Versicherungsumfang (Voll- oder Teilversicherung), Beschäftigungsbereich (Arbeiter/Angestellter), Beginn der Betrieblichen Vorsorge, Angabe ob freier Dienstvertrag. Die übrigen Daten (Entgelt, Beitragsgruppe) folgen mit der ersten mBGM bis 15. des Folgemonats (Abschnitt 3). Das Arbeitszeitausmaß ist also Pflichtangabe; ab wann genau, ist nicht verifiziert und für die Person auch nicht entscheidend. Hat der Mitarbeiter keine Versicherungsnummer (z. B. erstmals in Österreich beschäftigt): mit Geburtsdatum anmelden; die Nummer wird im Zuge der Anmeldung angefordert. Übermittlung nur per ELDA (selbst oder durch den Dienstleister); ELDA-Bestätigung/Protokoll speichern und dem Mitarbeiter eine Kopie der Anmeldung aushändigen. Strafen: Verwaltungsstrafe nach § 111 Abs 2 ASVG 730 € bis 2.180 €, im Wiederholungsfall 2.180 € bis 5.000 €, bei erstmaligem geringem Verschulden Herabsetzung auf 365 € möglich (RIS, Fassung seit 1.1.2021); zusätzlich Beitragszuschlag nach § 113 ASVG (aktuelle Beträge per Websuche prüfen; nicht verifiziert). Frag nicht mit `ask_user` nach, ob die Übermittlung geklappt hat; die Anmeldung liegt meist noch in der Zukunft. Geh vom geplanten Ablauf aus, außer das Gespräch sagt, dass ELDA vor Arbeitsbeginn nicht nutzbar ist. Wartezeit: keine; die Bestätigung kommt in ELDA unmittelbar. Für den Zeitplan: Anmeldung spätestens am ersten Arbeitstag vor Arbeitsbeginn (besser einige Tage vorher); erst danach darf die Person arbeiten.",
+      "instructions": "Erkläre die Anmeldung; prüfe den aktuellen Stand per web_search auf usp.gv.at und gesundheitskasse.at. Fakten: Jede beschäftigte Person ist VOR Arbeitsantritt anzumelden (§ 33 ASVG), also auch am selben Tag, aber bevor sie zu arbeiten beginnt. Das gilt auch für geringfügig, fallweise und befristet Beschäftigte, Lehrlinge und freie Dienstnehmer; bei fallweise Beschäftigten ist für jeden Beschäftigungstag eine eigene Anmeldung nötig. Pflichtangaben laut USP (Stand 27.01.2026): Beitragskontonummer, Name, Versicherungsnummer bzw. Geburtsdatum, Tag der Beschäftigungsaufnahme, Ausmaß der vereinbarten Arbeitszeit, Versicherungsumfang (Voll- oder Teilversicherung), Beschäftigungsbereich (Arbeiter/Angestellter), Beginn der Betrieblichen Vorsorge, Angabe ob freier Dienstvertrag. Die übrigen Daten (Entgelt, Beitragsgruppe) folgen mit der ersten mBGM bis 15. des Folgemonats (Abschnitt 3). Das Arbeitszeitausmaß ist also Pflichtangabe; ab wann genau, ist nicht verifiziert und für die Person auch nicht entscheidend. Hat der Mitarbeiter keine Versicherungsnummer (z. B. erstmals in Österreich beschäftigt): mit Geburtsdatum anmelden; die Nummer wird im Zuge der Anmeldung angefordert. Übermittlung nur per ELDA (selbst oder durch den Dienstleister); ELDA-Bestätigung/Protokoll speichern und dem Mitarbeiter eine Kopie der Anmeldung aushändigen. Strafen: Verwaltungsstrafe nach § 111 Abs 2 ASVG 730 € bis 2.180 €, im Wiederholungsfall 2.180 € bis 5.000 €, bei erstmaligem geringem Verschulden Herabsetzung auf 365 € möglich (RIS, Fassung seit 1.1.2021); zusätzlich Beitragszuschlag nach § 113 ASVG (aktuelle Beträge per Websuche prüfen; nicht verifiziert). Frag nicht mit `ask_user` nach, ob die Übermittlung geklappt hat; die Anmeldung liegt meist noch in der Zukunft. Geh vom geplanten Ablauf aus, außer das Gespräch sagt, dass ELDA vor Arbeitsbeginn nicht nutzbar ist. Wartezeit: keine; die Bestätigung kommt in ELDA unmittelbar. Für den Zeitplan: Anmeldung spätestens am ersten Arbeitstag vor Arbeitsbeginn (besser einige Tage vorher); erst danach darf die Person arbeiten.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Anmeldung des Dienstnehmers in ELDA Online auf dem Unternehmensserviceportal (USP) im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person die Anmeldung selbst macht (Weg über s2_elda_zugang, nicht über einen Dienstleister), die Beitragskontonummer vorliegt und die Anmeldung jetzt ansteht; liegt der Arbeitsbeginn noch weit in der Zukunft, kann die Person später zurückkommen. Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s2_elda_anmeldung_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -314,14 +318,18 @@
       "next": [
         {
           "to": "s2_neufoe",
-          "when": "Die Anmeldung wurde per ELDA übermittelt (oder ist für den ersten Arbeitstag fix geplant)"
+          "when": "Die Anmeldung wurde per ELDA übermittelt (oder ist für den ersten Arbeitstag fix geplant), auch wenn die Person sie selbst mit Anleitung macht"
         },
         {
           "to": "s2_vor_ort",
           "when": "ELDA kann vor Arbeitsbeginn nicht genutzt werden (kein PC/Internet und keine Lohnverrechnung beauftragt, Dienstleister nicht erreichbar oder technischer Ausfall), und der Arbeitsbeginn steht unmittelbar bevor"
+        },
+        {
+          "to": "s2_elda_anmeldung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Anmeldung des Dienstnehmers in ELDA Online im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s2_vor_ort": {
       "title": "Ausnahme: Vor-Ort-Anmeldung per Fax oder Telefon",
@@ -654,6 +662,88 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s2_bknr_ausfuellen": {
+      "title": "Beitragskontonummer-Anforderung (ÖGK) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Online-Anforderung der Beitragskontonummer (ÖGK) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Vor- und Zuname der Inhaberin/des Inhabers, Wohnadresse, Firmenwortlaut (falls eingetragen), Adresse der Betriebsstätte (bestimmt die zuständige ÖGK-Landesstelle), Steuernummer bzw. GISA-Zahl, Branche bzw. Tätigkeit, voraussichtlicher Beschäftigungsbeginn des ersten Dienstnehmers, Kontaktdaten (Telefon, E-Mail), gewünschter Zustellweg. Feldliste nicht amtlich bestätigt; im Formular prüfen.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Unterlagen sind laut ÖGK nicht nötig; lade nur hoch, was das Formular ausdrücklich verlangt.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Online-Anforderung der Beitragskontonummer (ÖGK) auf oegk.at eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s2_bknr`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://www.oegk.at/bknr mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (auf der Seite den Link zur Online-Anforderung der Beitragskontonummer öffnen; die ÖGK verlangt für die elektronische Einreichung die ID Austria; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s2_bknr_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s2_bknr`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_bknr_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s2_bknr",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s2_bknr_absenden": {
+      "title": "Beitragskontonummer-Anforderung (ÖGK) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich die Anforderung der Beitragskontonummer jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Anforderung geht an die ÖGK und wird dort bearbeitet; die Nummer kommt danach per Post oder E-Mail (Wartezeit laut s2_bknr). Eine doppelte Anforderung vermeiden; zurückziehen geht nur über die ÖGK.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Absenden“, „Senden“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (E-Mail-Bestätigung bzw. Post der ÖGK; Nachfrage bei der ÖGK unter Angabe des Datums);\n- eine `screenshot`-Datei als Beleg.\nFür den Zeitplan: Datum der Anforderung = Start der Wartezeit auf die Beitragskontonummer.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s2_bknr_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_lohnverrechnung",
+          "when": "Die Anforderung ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab (Wartezeit läuft; weiter mit der Wahl der Lohnverrechnung)"
+        },
+        {
+          "to": "s2_bknr_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s2_bknr",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
+    },
+    "s2_elda_anmeldung_ausfuellen": {
+      "title": "ELDA-Anmeldung des Dienstnehmers im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Anmeldung des Dienstnehmers in ELDA Online für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Beitragskontonummer, Vor- und Zuname, Versicherungsnummer bzw. Geburtsdatum (ohne Versicherungsnummer), Geschlecht und Staatsangehörigkeit falls verlangt, Tag der Beschäftigungsaufnahme, Ausmaß der vereinbarten Arbeitszeit, Versicherungsumfang (Voll- oder Teilversicherung), Beschäftigungsbereich (Arbeiter/Angestellter), Beginn der Betrieblichen Vorsorge, freier Dienstvertrag ja/nein. Werte aus Abschnitt 1 (Vertrag, Arbeitszeit, geringfügig ja/nein) übernehmen.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Für die Anmeldung sind normalerweise keine Dateien nötig.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Anmeldung des Dienstnehmers in ELDA Online auf dem USP eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s2_anmeldung`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Fehlt im USP das ELDA-Verfahrensrecht: erkläre, wie es der USP-Administrator vergibt (laut USP bis zu 60 Minuten bis es wirkt), und geh zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Mein USP → ELDA Online → Versichertenmeldung „Anmeldung“; ELDA Online braucht ein USP-Konto mit dem Verfahrensrecht für ELDA, der Login geht nur mit ID Austria (bzw. EU-Login); Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s2_elda_anmeldung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s2_anmeldung`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_elda_anmeldung_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s2_anmeldung",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s2_elda_anmeldung_absenden": {
+      "title": "ELDA-Anmeldung des Dienstnehmers nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich die Anmeldung des Dienstnehmers bei der ÖGK jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Anmeldung gilt damit bei der ÖGK als erstattet (§ 33 ASVG); Korrekturen gehen danach nur über eine Änderungs- oder Stornomeldung in ELDA.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Senden“, „Übermitteln“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (ELDA-Protokoll bzw. Meldungsübersicht in ELDA Online; eine Kopie der Anmeldung erhält der Dienstnehmer);\n- eine `screenshot`-Datei als Beleg.\nErinnere daran, dem Dienstnehmer eine Kopie der Anmeldung auszuhändigen.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s2_elda_anmeldung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_neufoe",
+          "when": "Die Anmeldung ist abgesendet und das ELDA-Protokoll festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s2_elda_anmeldung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s2_anmeldung",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
     }
   }
 }

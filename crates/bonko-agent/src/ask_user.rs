@@ -11,6 +11,12 @@ use crate::{ASK_USER, REENTER_STEP};
 /// after the call, as a [`RunOutput`](crate::RunOutput) whose `question` is
 /// set; the session's next message is the user's answer, and the run that
 /// takes it continues at the same step.
+///
+/// A question with `confirm` asks the user to approve what it lists. Only
+/// [`Session::approve`](crate::Session::approve) approves it, never the
+/// model; tool calls that need confirmation (see
+/// [`GraphAgentBuilder::needs_confirmation`](crate::GraphAgentBuilder::needs_confirmation))
+/// run only after that, and only at the step that asked.
 #[derive(Clone)]
 pub struct AskUser {
     state: SharedState,
@@ -22,8 +28,9 @@ impl AskUser {
         Self { state }
     }
 
-    /// Record `question`, so the run pauses before its next model call.
-    pub fn ask(&self, question: &str) -> Result<String, AskError> {
+    /// Record `question`, so the run pauses before its next model call. With
+    /// `confirm`, it asks for approval and drops any approval held so far.
+    pub fn ask(&self, question: &str, confirm: bool) -> Result<String, AskError> {
         let question = question.trim();
         if question.is_empty() {
             return Err(AskError::Empty);
@@ -38,7 +45,13 @@ impl AskUser {
         if state.asked.is_some() {
             return Err(AskError::AlreadyAsked);
         }
-        state.asked = Some(question.to_owned());
+        state.asked = Some(Question {
+            text: question.to_owned(),
+            confirm,
+        });
+        if confirm {
+            state.approved = None;
+        }
         Ok(
             "The question goes to the user and the run pauses now. Their answer arrives as the \
             next user message; you continue at this step then. Do nothing more in this turn."
@@ -47,12 +60,26 @@ impl AskUser {
     }
 }
 
+/// A question a run paused on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Question {
+    /// The question, as the model wrote it.
+    pub text: String,
+    /// The user is asked to approve what it lists: a client should offer to
+    /// approve (with [`Session::approve`](crate::Session::approve)) or to
+    /// answer in words, which declines.
+    pub confirm: bool,
+}
+
 /// Arguments of `ask_user`.
 #[derive(Debug, Deserialize)]
 pub struct AskArgs {
     /// The question, written to the user. Several related questions may go
     /// in one, as a short list.
     pub question: String,
+    /// Ask the user to approve what the question lists.
+    #[serde(default)]
+    pub confirm: bool,
 }
 
 /// Why `ask_user` refused.
@@ -90,7 +117,10 @@ impl Tool for AskUser {
         "Ask the user something only they can answer (a fact about them, a choice, a document to \
          upload) when the current step cannot go on without it. The run pauses after this call \
          and continues at the same step with their answer. Put everything you need into one \
-         question, and don't ask for what the conversation already says."
+         question, and don't ask for what the conversation already says. Set `confirm` to ask \
+         them to approve an action first (such as entering values into a website's form): list \
+         exactly what you will do and with which values. Only their explicit approval permits \
+         it, at this step."
             .to_owned()
     }
 
@@ -101,6 +131,10 @@ impl Tool for AskUser {
                 "question": {
                     "type": "string",
                     "description": "The question for the user, in their language."
+                },
+                "confirm": {
+                    "type": "boolean",
+                    "description": "Ask the user to approve what the question lists."
                 }
             },
             "required": ["question"]
@@ -112,6 +146,6 @@ impl Tool for AskUser {
         _ctx: &mut ToolContext,
         args: Self::Args,
     ) -> Result<String, ToolExecutionError> {
-        Ok(self.ask(&args.question)?)
+        Ok(self.ask(&args.question, args.confirm)?)
     }
 }

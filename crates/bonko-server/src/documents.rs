@@ -3,7 +3,11 @@
 //! stored as the text extracted from it. Text goes into the prompt; images
 //! go to the model as image parts of the same user message. Either way they
 //! stay in the conversation for follow-ups.
+//!
+//! A PDF's original bytes are kept too, so the agent's browser can upload
+//! the file itself (see [`Document::file`]).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -20,8 +24,26 @@ pub struct Document {
     pub name: String,
     /// What it holds.
     pub content: Content,
+    /// The uploaded bytes, when they differ from the content (a PDF's).
+    original: Option<Arc<[u8]>>,
     owner: UserId,
     at: Instant,
+}
+
+impl Document {
+    /// The file as uploaded, for putting it into a website's upload field.
+    pub fn file(&self) -> Cow<'_, [u8]> {
+        match (&self.original, &self.content) {
+            (Some(bytes), _) => Cow::Borrowed(bytes),
+            (None, Content::Text(text)) => Cow::Borrowed(text.as_bytes()),
+            (None, Content::Image { bytes, .. }) => Cow::Borrowed(bytes),
+        }
+    }
+
+    /// Bytes this document holds in the store.
+    fn held(&self) -> usize {
+        self.content.len() + self.original.as_ref().map_or(0, |b| b.len())
+    }
 }
 
 /// What a document holds.
@@ -111,7 +133,7 @@ pub struct Limits {
     /// Largest upload body, in bytes, so also the largest image. PDFs are
     /// much larger than their text.
     pub max_upload: usize,
-    /// Most bytes held at once.
+    /// Most bytes held at once: texts, images, and the PDFs as uploaded.
     pub max_total: usize,
     /// How long a document can be attached after its upload.
     pub ttl: Duration,
@@ -157,7 +179,8 @@ impl Documents {
             return Err(UploadError::TooLarge);
         }
         let (content, format) = decode(body)?;
-        self.add_content(owner, name, content, format)
+        let original = (format == Format::Pdf).then(|| Arc::from(body));
+        self.insert(owner, name, content, format, original)
     }
 
     /// Stores `content` as `owner`'s document `name`.
@@ -167,6 +190,17 @@ impl Documents {
         name: &str,
         content: Content,
         format: Format,
+    ) -> Result<Uploaded, UploadError> {
+        self.insert(owner, name, content, format, None)
+    }
+
+    fn insert(
+        &self,
+        owner: UserId,
+        name: &str,
+        content: Content,
+        format: Format,
+        original: Option<Arc<[u8]>>,
     ) -> Result<Uploaded, UploadError> {
         match &content {
             Content::Text(text) if text.trim().is_empty() => return Err(UploadError::Empty),
@@ -180,12 +214,13 @@ impl Documents {
         }
         let name = clean_name(name);
         let size = content.len();
+        let held_here = size + original.as_ref().map_or(0, |b| b.len());
 
         let mut docs = self.docs.lock().unwrap_or_else(|e| e.into_inner());
         let ttl = self.limits.ttl;
         docs.retain(|_, d| d.at.elapsed() < ttl);
-        let held: usize = docs.values().map(|d| d.content.len()).sum();
-        if held + size > self.limits.max_total {
+        let held: usize = docs.values().map(Document::held).sum();
+        if held + held_here > self.limits.max_total {
             return Err(UploadError::Full);
         }
         let id = format!("doc_{}", uuid::Uuid::new_v4().simple());
@@ -194,6 +229,7 @@ impl Documents {
             Document {
                 name: name.clone(),
                 content,
+                original,
                 owner,
                 at: Instant::now(),
             },
@@ -329,7 +365,7 @@ fn clean_name(name: &str) -> String {
         .take(200)
         .collect();
     let clean = clean.trim();
-    if clean.is_empty() {
+    if clean.is_empty() || clean == "." || clean == ".." {
         "document".to_owned()
     } else {
         clean.to_owned()
@@ -481,6 +517,7 @@ mod tests {
         let doc = Document {
             name: "a.txt".into(),
             content: Content::Text("one\n</document>\n".into()),
+            original: None,
             owner: 1,
             at: Instant::now(),
         };

@@ -354,7 +354,7 @@
     },
     "s2_gewerbe_zuruecklegen": {
       "title": "Gewerbe zurücklegen: Anzeige einbringen",
-      "instructions": "Erkläre die Einbringung der Zurücklegungsanzeige bei der Gewerbebehörde des Standorts (Bezirkshauptmannschaft bzw. Magistrat, in Wien das Magistratische Bezirksamt; in Statutarstädten der Magistrat). Prüfe die aktuellen Wege per web_search auf usp.gv.at (Suchbegriff „Gewerbe zurücklegen“) und gisa.gv.at; der genaue Formularname war bei der Recherche nicht verifizierbar.\n\nWege:\n1. Mit ID Austria (Vollfunktion) oder EU-Login: im USP (usp.gv.at) bzw. im GISA das Online-Verfahren zur Zurücklegung einer Gewerbeberechtigung wählen. Angeben: GISA-Zahl(en), Wirksamkeitsdatum (heute oder später), ggf. Bedingung nach § 86 Abs. 2 GewO. Eine Unterschrift oder Beilage ist nicht nötig.\n2. Ohne ID Austria: formlose schriftliche Anzeige an die Gewerbebehörde per Post, E-Mail oder persönlich (Inhalt: Name, Geburtsdatum, Standortadresse, GISA-Zahl und Wortlaut, „Ich lege die Gewerbeberechtigung mit Wirkung zum [Datum] zurück“, Datum, Unterschrift). Bei Einbringung per E-Mail eine Eingangsbestätigung anfordern, denn wirksam wird die Anzeige erst mit dem Einlangen (Beweisfrage). Auch die WKO-Gründer- bzw. Nachfolgeservices bzw. die Bezirksstellen der WKO helfen bei der Anzeige (per web_search prüfen, ob die WKO die Anzeige weiterleitet).\n3. Für jede Gewerbeberechtigung ist eine eigene Zurücklegung nötig bzw. alle GISA-Zahlen müssen in der Anzeige stehen. Werden nur einzelne zurückgelegt, bleiben die anderen samt WKO-Mitgliedschaft und GSVG-Versicherung bestehen; vermerke das ausdrücklich.\n\nKosten: Die Zurücklegung ist gebührenfrei (keine Bundesgebühr, keine Verwaltungsabgabe). Das entspricht der Gebührenfreiheit der Gewerbeanmeldung im Gründungsgraphen; per web_search auf usp.gv.at bestätigen, nicht amtlich verifiziert.\n\nWartezeit (für den Zeitplan): Rechtlich ist die Zurücklegung mit Einlangen bzw. zum genannten Tag wirksam. Es wird nichts genehmigt, die Person muss also auf nichts warten. Die Behörde trägt das Endigungsdatum im GISA ein. Die Bestätigung bzw. ein aktualisierter GISA-Auszug kommt nach SCHÄTZUNG binnen 1 bis 4 Wochen (keine amtliche Frist gefunden), beim Online-Weg oft schneller. Parallel laufen Firmenbuch, SVS (Schritt 3) und Finanzamt (Schritt 4). Kommt nach 4 Wochen nichts, im GISA (öffentliche Abfrage) nachsehen, ob die Berechtigung als beendet aufscheint; sonst bei der Gewerbebehörde nachfragen und die Eingangsbestätigung vorlegen. Die SVS und die WKO erhalten die GISA-Änderung über den Datenaustausch (in Schritt 3 prüfen); trotzdem die GISA-Bestätigung für SVS und Finanzamt aufbewahren.",
+      "instructions": "Erkläre die Einbringung der Zurücklegungsanzeige bei der Gewerbebehörde des Standorts (Bezirkshauptmannschaft bzw. Magistrat, in Wien das Magistratische Bezirksamt; in Statutarstädten der Magistrat). Prüfe die aktuellen Wege per web_search auf usp.gv.at (Suchbegriff „Gewerbe zurücklegen“) und gisa.gv.at; der genaue Formularname war bei der Recherche nicht verifizierbar.\n\nWege:\n1. Mit ID Austria (Vollfunktion) oder EU-Login: im USP (usp.gv.at) bzw. im GISA das Online-Verfahren zur Zurücklegung einer Gewerbeberechtigung wählen. Angeben: GISA-Zahl(en), Wirksamkeitsdatum (heute oder später), ggf. Bedingung nach § 86 Abs. 2 GewO. Eine Unterschrift oder Beilage ist nicht nötig.\n2. Ohne ID Austria: formlose schriftliche Anzeige an die Gewerbebehörde per Post, E-Mail oder persönlich (Inhalt: Name, Geburtsdatum, Standortadresse, GISA-Zahl und Wortlaut, „Ich lege die Gewerbeberechtigung mit Wirkung zum [Datum] zurück“, Datum, Unterschrift). Bei Einbringung per E-Mail eine Eingangsbestätigung anfordern, denn wirksam wird die Anzeige erst mit dem Einlangen (Beweisfrage). Auch die WKO-Gründer- bzw. Nachfolgeservices bzw. die Bezirksstellen der WKO helfen bei der Anzeige (per web_search prüfen, ob die WKO die Anzeige weiterleitet).\n3. Für jede Gewerbeberechtigung ist eine eigene Zurücklegung nötig bzw. alle GISA-Zahlen müssen in der Anzeige stehen. Werden nur einzelne zurückgelegt, bleiben die anderen samt WKO-Mitgliedschaft und GSVG-Versicherung bestehen; vermerke das ausdrücklich.\n\nKosten: Die Zurücklegung ist gebührenfrei (keine Bundesgebühr, keine Verwaltungsabgabe). Das entspricht der Gebührenfreiheit der Gewerbeanmeldung im Gründungsgraphen; per web_search auf usp.gv.at bestätigen, nicht amtlich verifiziert.\n\nWartezeit (für den Zeitplan): Rechtlich ist die Zurücklegung mit Einlangen bzw. zum genannten Tag wirksam. Es wird nichts genehmigt, die Person muss also auf nichts warten. Die Behörde trägt das Endigungsdatum im GISA ein. Die Bestätigung bzw. ein aktualisierter GISA-Auszug kommt nach SCHÄTZUNG binnen 1 bis 4 Wochen (keine amtliche Frist gefunden), beim Online-Weg oft schneller. Parallel laufen Firmenbuch, SVS (Schritt 3) und Finanzamt (Schritt 4). Kommt nach 4 Wochen nichts, im GISA (öffentliche Abfrage) nachsehen, ob die Berechtigung als beendet aufscheint; sonst bei der Gewerbebehörde nachfragen und die Eingangsbestätigung vorlegen. Die SVS und die WKO erhalten die GISA-Änderung über den Datenaustausch (in Schritt 3 prüfen); trotzdem die GISA-Bestätigung für SVS und Finanzamt aufbewahren.\n\nBrowser-Angebot (Zurücklegung der Gewerbeberechtigung online): Steht noch nicht fest, wie die Person die Online-Zurücklegung der Gewerbeberechtigung (GISA über das USP) erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s2_gisa_zuruecklegung_ausfuellen`.",
       "tools": [
         "web_search",
         "browser"
@@ -362,14 +362,18 @@
       "next": [
         {
           "to": "s2_betriebsstaetten_gf",
-          "when": "Es gibt weitere Betriebsstätten, eine bestellte gewerberechtliche Geschäftsführung oder eine genehmigte Betriebsanlage"
+          "when": "Es gibt weitere Betriebsstätten, eine bestellte gewerberechtliche Geschäftsführung oder eine genehmigte Betriebsanlage, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
         },
         {
           "to": "s2_wko",
-          "when": "Nichts davon trifft zu (nur ein Standort, keine Geschäftsführung, keine genehmigte Betriebsanlage) oder es ist unbekannt (Annahme: trifft nicht zu)"
+          "when": "Nichts davon trifft zu (nur ein Standort, keine Geschäftsführung, keine genehmigte Betriebsanlage) oder es ist unbekannt (Annahme: trifft nicht zu), und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s2_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Online-Zurücklegung der Gewerbeberechtigung (GISA/USP) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s2_betriebsstaetten_gf": {
       "title": "Weitere Betriebsstätten, Geschäftsführung und Betriebsanlage",
@@ -652,7 +656,7 @@
     },
     "s4_finanzamt_meldung": {
       "title": "Betriebsaufgabe dem Finanzamt melden, Vorauszahlungen herabsetzen",
-      "instructions": "1. Meldung der Betriebsaufgabe (Pflicht): § 120 Abs 2 BAO verlangt, die Aufgabe eines gewerblichen Betriebs oder einer sonstigen selbständigen Tätigkeit dem für die Umsatzsteuer zuständigen Finanzamt anzuzeigen. Frist: binnen einem Monat ab dem Ereignis (§ 121 BAO), also spätestens Tag 0 + 1 Monat. Ein eigenes Pflichtformular gibt es dafür nicht. Weg: in FinanzOnline (ID Austria) unter 'Weitere Services' bzw. 'Eingaben' → 'Anbringen' / 'Sonstige Anbringen' ein formloses Schreiben senden (Menüpfad vor Ort prüfen, er ändert sich gelegentlich), oder per Post bzw. persönlich beim Finanzamt Österreich. Inhalt: Name, Steuernummer, Datum der Betriebsaufgabe, Art (Aufgabe/Veräußerung/Übergabe), Hinweis auf Gewerbezurücklegung bzw. Firmenbuchlöschung, Bitte um Stilllegung der UID (falls vorhanden) und um Herabsetzung der Vorauszahlungen (Punkt 2). Kopie bzw. Screenshot der Übermittlung aufbewahren.\nHinweis: Die Gewerbebehörde meldet die Zurücklegung über GISA an andere Stellen; das ersetzt die Anzeige an das Finanzamt NICHT.\n\n2. Einkommensteuer-Vorauszahlungen: Das Finanzamt schreibt Vorauszahlungen auf Basis des letzten Bescheids vor (Fälligkeit 15.2., 15.5., 15.8., 15.11.). Nach der Aufgabe fällt der laufende Gewinn weg; die Person beantragt in FinanzOnline ('Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen') die Herabsetzung für das laufende Jahr und für Folgejahre auf 0 € bzw. auf den voraussichtlichen Betrag. Frist: Für das laufende Jahr nur, wenn der Antrag bis 30. September gestellt wird (§ 45 Abs 3 und 4 EStG). Achtung: Im Jahr der Aufgabe fällt meist ein Aufgabegewinn an (Schritt s4_aufgabegewinn); dann NICHT auf 0 herabsetzen, sondern die voraussichtliche Steuer (mit run_js grob schätzen) als Vorauszahlung belassen oder zurücklegen, sonst droht eine hohe Nachzahlung und ggf. Anspruchszinsen (§ 205 BAO, ab 1. Oktober des Folgejahres). Für Jahre NACH dem Aufgabejahr: Herabsetzung auf 0 beantragen, wenn keine anderen Einkünfte mit Vorauszahlungspflicht bestehen (Pension und Lohn werden über Lohnsteuer abgerechnet).\n\n3. Steuernummer: Sie bleibt bestehen, bis alle Veranlagungen (auch für das Aufgabejahr) und allfällige Nachforderungen erledigt sind. FinanzOnline-Zugang behalten; Bescheide kommen in die Databox. Abgabenkonto im Auge behalten (Guthaben: Rückzahlungsantrag über FinanzOnline).\n\nWartezeiten für den Zeitplan: Meldung Betriebsaufgabe: Frist Tag 0 + 1 Monat (§ 121 BAO). Bescheid über Herabsetzung der Vorauszahlungen: Schätzung 1–4 Wochen (keine offizielle Angabe). Antrag für das laufende Jahr nur bis 30.9. möglich. Läuft parallel zu Gewerbe, SVS und Firmenbuch; wartet auf nichts. Verifiziere Menüpfade und Fristen auf bmf.gv.at bzw. usp.gv.at.",
+      "instructions": "1. Meldung der Betriebsaufgabe (Pflicht): § 120 Abs 2 BAO verlangt, die Aufgabe eines gewerblichen Betriebs oder einer sonstigen selbständigen Tätigkeit dem für die Umsatzsteuer zuständigen Finanzamt anzuzeigen. Frist: binnen einem Monat ab dem Ereignis (§ 121 BAO), also spätestens Tag 0 + 1 Monat. Ein eigenes Pflichtformular gibt es dafür nicht. Weg: in FinanzOnline (ID Austria) unter 'Weitere Services' bzw. 'Eingaben' → 'Anbringen' / 'Sonstige Anbringen' ein formloses Schreiben senden (Menüpfad vor Ort prüfen, er ändert sich gelegentlich), oder per Post bzw. persönlich beim Finanzamt Österreich. Inhalt: Name, Steuernummer, Datum der Betriebsaufgabe, Art (Aufgabe/Veräußerung/Übergabe), Hinweis auf Gewerbezurücklegung bzw. Firmenbuchlöschung, Bitte um Stilllegung der UID (falls vorhanden) und um Herabsetzung der Vorauszahlungen (Punkt 2). Kopie bzw. Screenshot der Übermittlung aufbewahren.\nHinweis: Die Gewerbebehörde meldet die Zurücklegung über GISA an andere Stellen; das ersetzt die Anzeige an das Finanzamt NICHT.\n\n2. Einkommensteuer-Vorauszahlungen: Das Finanzamt schreibt Vorauszahlungen auf Basis des letzten Bescheids vor (Fälligkeit 15.2., 15.5., 15.8., 15.11.). Nach der Aufgabe fällt der laufende Gewinn weg; die Person beantragt in FinanzOnline ('Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen') die Herabsetzung für das laufende Jahr und für Folgejahre auf 0 € bzw. auf den voraussichtlichen Betrag. Frist: Für das laufende Jahr nur, wenn der Antrag bis 30. September gestellt wird (§ 45 Abs 3 und 4 EStG). Achtung: Im Jahr der Aufgabe fällt meist ein Aufgabegewinn an (Schritt s4_aufgabegewinn); dann NICHT auf 0 herabsetzen, sondern die voraussichtliche Steuer (mit run_js grob schätzen) als Vorauszahlung belassen oder zurücklegen, sonst droht eine hohe Nachzahlung und ggf. Anspruchszinsen (§ 205 BAO, ab 1. Oktober des Folgejahres). Für Jahre NACH dem Aufgabejahr: Herabsetzung auf 0 beantragen, wenn keine anderen Einkünfte mit Vorauszahlungspflicht bestehen (Pension und Lohn werden über Lohnsteuer abgerechnet).\n\n3. Steuernummer: Sie bleibt bestehen, bis alle Veranlagungen (auch für das Aufgabejahr) und allfällige Nachforderungen erledigt sind. FinanzOnline-Zugang behalten; Bescheide kommen in die Databox. Abgabenkonto im Auge behalten (Guthaben: Rückzahlungsantrag über FinanzOnline).\n\nWartezeiten für den Zeitplan: Meldung Betriebsaufgabe: Frist Tag 0 + 1 Monat (§ 121 BAO). Bescheid über Herabsetzung der Vorauszahlungen: Schätzung 1–4 Wochen (keine offizielle Angabe). Antrag für das laufende Jahr nur bis 30.9. möglich. Läuft parallel zu Gewerbe, SVS und Firmenbuch; wartet auf nichts. Verifiziere Menüpfade und Fristen auf bmf.gv.at bzw. usp.gv.at.\n\nBrowser-Angebot (Anzeige der Betriebsaufgabe in FinanzOnline): Steht noch nicht fest, wie die Person die Anzeige der Betriebsaufgabe als Anbringen in FinanzOnline erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s4_fon_betriebsaufgabe_ausfuellen`.",
       "tools": [
         "web_search",
         "browser",
@@ -661,14 +665,18 @@
       "next": [
         {
           "to": "s4_registrierkasse",
-          "when": "Die Person hat eine Registrierkasse im Einsatz"
+          "when": "Die Person hat eine Registrierkasse im Einsatz, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
         },
         {
           "to": "s4_aufgabegewinn",
-          "when": "Keine Registrierkasse im Einsatz"
+          "when": "Keine Registrierkasse im Einsatz, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s4_fon_betriebsaufgabe_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Anzeige der Betriebsaufgabe (Anbringen) in FinanzOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s4_registrierkasse": {
       "title": "Registrierkasse außer Betrieb nehmen",
@@ -782,6 +790,96 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s2_gisa_zuruecklegung_ausfuellen": {
+      "title": "Zurücklegung der Gewerbeberechtigung online im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko die Online-Zurücklegung der Gewerbeberechtigung (GISA über das USP) im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: GISA-Zahl und Wortlaut jeder zurückzulegenden Gewerbeberechtigung, Standort, Sozialversicherungsnummer bzw. Firmenbuchnummer, Wirksamkeitsdatum (heute oder später), ggf. Bedingung nach § 86 Abs. 2 GewO.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (keine nötig).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Zurücklegung der Gewerbeberechtigung auf dem USP bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular (im USP das Online-Verfahren „Gewerbeberechtigung – Zurücklegung“ (läuft über GISA) wählen; in Wien ggf. das Online-Formular der Stadt Wien; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s2_gisa_zuruecklegung_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_gisa_zuruecklegung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s2_betriebsstaetten_gf",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (es gibt weitere Betriebsstätten, eine gewerberechtliche Geschäftsführung oder eine genehmigte Betriebsanlage)"
+        },
+        {
+          "to": "s2_wko",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (nichts davon trifft zu oder unbekannt)"
+        }
+      ]
+    },
+    "s2_gisa_zuruecklegung_absenden": {
+      "title": "Zurücklegung der Gewerbeberechtigung online nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich die Zurücklegung der Gewerbeberechtigung jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Zurücklegung ist nach dem Einlangen bei der Behörde unwiderruflich; die Gewerbeberechtigung endet zum angegebenen Datum, und über GISA erfahren WKO und SVS davon.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (USP-Postfach bzw. Bestätigung der Gewerbebehörde, später GISA-Auszug);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s2_gisa_zuruecklegung_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_betriebsstaetten_gf",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (es gibt weitere Betriebsstätten, eine gewerberechtliche Geschäftsführung oder eine genehmigte Betriebsanlage)"
+        },
+        {
+          "to": "s2_wko",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (nichts davon trifft zu oder unbekannt)"
+        },
+        {
+          "to": "s2_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s4_fon_betriebsaufgabe_ausfuellen": {
+      "title": "Anzeige der Betriebsaufgabe in FinanzOnline im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko die Anzeige der Betriebsaufgabe als Anbringen in FinanzOnline im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: Betreff, vollständiger Text des Anbringens (Name, Steuernummer, Datum und Art der Betriebsaufgabe, Hinweis auf Gewerbezurücklegung bzw. Firmenbuchlöschung, Bitte um Stilllegung der UID falls vorhanden, Bitte um Herabsetzung der Vorauszahlungen mit gewünschtem Betrag je Jahr, ohne den Aufgabegewinn zu vergessen).\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. GISA-Bestätigung der Zurücklegung, falls angehängt).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n   - Zeig den vollständigen Text des Anbringens in der Bestätigung, nicht nur eine Zusammenfassung.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Anzeige der Betriebsaufgabe auf FinanzOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria oder FinanzOnline-Zugangsdaten mit Zwei-Faktor-Code): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular („Eingaben“ → „Anbringen“ bzw. „Weitere Services“ → „Sonstige Anbringen“; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s4_fon_betriebsaufgabe_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s4_fon_betriebsaufgabe_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s4_registrierkasse",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (die Person hat eine Registrierkasse im Einsatz)"
+        },
+        {
+          "to": "s4_aufgabegewinn",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (keine Registrierkasse im Einsatz)"
+        }
+      ]
+    },
+    "s4_fon_betriebsaufgabe_absenden": {
+      "title": "Anzeige der Betriebsaufgabe in FinanzOnline nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich die Anzeige der Betriebsaufgabe jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Betriebsaufgabe ist dem Finanzamt nach § 120 BAO angezeigt und die Monatsfrist gewahrt; das Anbringen kann nicht zurückgeholt werden.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (FinanzOnline, Databox bzw. übermittelte Anbringen);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s4_fon_betriebsaufgabe_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s4_registrierkasse",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (die Person hat eine Registrierkasse im Einsatz)"
+        },
+        {
+          "to": "s4_aufgabegewinn",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (keine Registrierkasse im Einsatz)"
+        },
+        {
+          "to": "s4_fon_betriebsaufgabe_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

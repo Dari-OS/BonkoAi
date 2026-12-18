@@ -276,7 +276,7 @@
     },
     "s1_anmeldung": {
       "title": "Weiteres Gewerbe anmelden",
-      "instructions": "Melde jedes zusätzliche Gewerbe bei der Gewerbebehörde des STANDORTS an (BH bzw. Magistrat, in Wien Magistratisches Bezirksamt; ist der Standort des neuen Gewerbes ein anderer als bisher, gilt dessen Behörde – Standortfragen in Abschnitt 2). Wege: online über usp.gv.at mit ID Austria, Formular 'Gewerbe – Anmeldung' (GISA; bei vollständigen Voraussetzungen sofortige Erledigung per GISA-Express), persönlich/schriftlich bei der Behörde oder mit kostenloser Hilfe des WKO-Gründerservice. Unterlagen: Personaldokumente entfallen, weil die Person bereits im GISA eingetragen ist (usp.gv.at); Befähigungsnachweis bzw. rechtskräftiger Bescheid (§ 19/§ 373c) bei reglementierten Gewerben; bei Bestellung eines Geschäftsführers dessen Unterlagen (siehe s1_gf_bestellen) gleich mitschicken; Gewerbewortlaut, Standort, gewünschter Beginn. Kosten: keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at). Die NeuFöG-Befreiungen der Gründung gelten hier nicht, sind aber für die Anmeldung selbst nicht nötig. Jedes Gewerbe erhält eine eigene GISA-Zahl. Zusätzliche Register: Versicherungsvermittlung erst nach Eintragung im Versicherungsvermittlerregister (GISA) mit Nachweis der Berufshaftpflicht; Reisebüro mit Pauschalreisen: Eintragung im Veranstalterverzeichnis/Insolvenzabsicherung vor dem Verkauf (mit web_search prüfen). Wartezeiten (§ 340 GewO, § 5 Abs 1): freie Gewerbe und reglementierte Gewerbe mit vollständigem Befähigungsnachweis bzw. Geschäftsführer: Ausübung ab Einlangen der vollständigen Anmeldung; Eintragung ins GISA und Auszug binnen höchstens 3 Monaten (oft sofort bei GISA-Express, sonst SCHÄTZUNG 1–3 Wochen); § 95-Gewerbe: Feststellungsbescheid binnen 3 Monaten (§ 340 Abs 2), Zustellung per RSb, Ausübung erst ab Rechtskraft (nach 4 Wochen Beschwerdefrist oder früher bei Rechtsmittelverzicht); individuelle Befähigung/Anerkennung: ab Rechtskraft des Bescheids. Fehlen Voraussetzungen, stellt die Behörde das mit Bescheid fest und untersagt die Ausübung (§ 340 Abs 3). Dauert es länger als 3 Monate: bei der Behörde nachfragen; Säumnisbeschwerde (§ 8 VwGVG) nur als letztes Mittel. Hinweis für Abschnitt 4: Mit dem neuen Gewerbe entsteht automatisch eine Mitgliedschaft in der zuständigen WKO-Fachgruppe (ggf. zusätzliche Grundumlage); die Behörde übermittelt die Anmeldung an SVS und WKO. Halte je Gewerbe fest: Einreichdatum, GISA-Zahl (sobald bekannt), 'darf ausüben ab', offene Bescheide mit erwarteter Dauer.",
+      "instructions": "Melde jedes zusätzliche Gewerbe bei der Gewerbebehörde des STANDORTS an (BH bzw. Magistrat, in Wien Magistratisches Bezirksamt; ist der Standort des neuen Gewerbes ein anderer als bisher, gilt dessen Behörde – Standortfragen in Abschnitt 2). Wege: online über usp.gv.at mit ID Austria, Formular 'Gewerbe – Anmeldung' (GISA; bei vollständigen Voraussetzungen sofortige Erledigung per GISA-Express), persönlich/schriftlich bei der Behörde oder mit kostenloser Hilfe des WKO-Gründerservice. Unterlagen: Personaldokumente entfallen, weil die Person bereits im GISA eingetragen ist (usp.gv.at); Befähigungsnachweis bzw. rechtskräftiger Bescheid (§ 19/§ 373c) bei reglementierten Gewerben; bei Bestellung eines Geschäftsführers dessen Unterlagen (siehe s1_gf_bestellen) gleich mitschicken; Gewerbewortlaut, Standort, gewünschter Beginn. Kosten: keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at). Die NeuFöG-Befreiungen der Gründung gelten hier nicht, sind aber für die Anmeldung selbst nicht nötig. Jedes Gewerbe erhält eine eigene GISA-Zahl. Zusätzliche Register: Versicherungsvermittlung erst nach Eintragung im Versicherungsvermittlerregister (GISA) mit Nachweis der Berufshaftpflicht; Reisebüro mit Pauschalreisen: Eintragung im Veranstalterverzeichnis/Insolvenzabsicherung vor dem Verkauf (mit web_search prüfen). Wartezeiten (§ 340 GewO, § 5 Abs 1): freie Gewerbe und reglementierte Gewerbe mit vollständigem Befähigungsnachweis bzw. Geschäftsführer: Ausübung ab Einlangen der vollständigen Anmeldung; Eintragung ins GISA und Auszug binnen höchstens 3 Monaten (oft sofort bei GISA-Express, sonst SCHÄTZUNG 1–3 Wochen); § 95-Gewerbe: Feststellungsbescheid binnen 3 Monaten (§ 340 Abs 2), Zustellung per RSb, Ausübung erst ab Rechtskraft (nach 4 Wochen Beschwerdefrist oder früher bei Rechtsmittelverzicht); individuelle Befähigung/Anerkennung: ab Rechtskraft des Bescheids. Fehlen Voraussetzungen, stellt die Behörde das mit Bescheid fest und untersagt die Ausübung (§ 340 Abs 3). Dauert es länger als 3 Monate: bei der Behörde nachfragen; Säumnisbeschwerde (§ 8 VwGVG) nur als letztes Mittel. Hinweis für Abschnitt 4: Mit dem neuen Gewerbe entsteht automatisch eine Mitgliedschaft in der zuständigen WKO-Fachgruppe (ggf. zusätzliche Grundumlage); die Behörde übermittelt die Anmeldung an SVS und WKO. Halte je Gewerbe fest: Einreichdatum, GISA-Zahl (sobald bekannt), 'darf ausüben ab', offene Bescheide mit erwarteter Dauer.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Gewerbeanmeldung („Gewerbe – Anmeldung“, GISA) für das weitere Gewerbe auf dem USP bzw. GISA im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person ID Austria hat (s0_zugang) und Wortlaut, Standort und gegebenenfalls Befähigungsnachweis bzw. Geschäftsführer feststehen. Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s1_gewerbe_anmeldung_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -284,10 +284,14 @@
       "next": [
         {
           "to": "s1_uebergabe",
-          "when": "Anmeldung(en) eingereicht oder fest geplant"
+          "when": "Anmeldung(en) eingereicht oder fest geplant, auch wenn die Person sie selbst mit Anleitung einbringt"
+        },
+        {
+          "to": "s1_gewerbe_anmeldung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Gewerbeanmeldung für das weitere Gewerbe im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s1_uebergabe": {
       "title": "Abschnitt 1 zusammenfassen und an Standort-Teil übergeben",
@@ -363,7 +367,7 @@
     },
     "s2_verlegung_anzeigen": {
       "title": "Standortverlegung anzeigen (§ 46 Abs. 2 Z 2 GewO)",
-      "instructions": "Erkläre die Anzeige der Standortverlegung (Gesetzestexte § 46 und § 345 GewO auf ris.bka.gv.at, Ablauf auf usp.gv.at bzw. gisa.gv.at prüfen):\n- Zuständig: die Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat; in Wien das Magistratische Bezirksamt) des NEUEN Standorts (§ 345 Abs. 2 GewO). Das gilt auch, wenn der neue Standort in einem anderen Bezirk oder Bundesland liegt. Die neue Behörde verständigt die bisherige Behörde (§ 46 Abs. 4 GewO). Achtung, Korrektur zu einer verbreiteten Annahme: Die Anzeige geht nicht an die bisherige Behörde.\n- Frist: spätestens am Tag, an dem die Tätigkeit am neuen Standort aufgenommen wird (§ 46 Abs. 2 GewO). Empfehlung: einige Tage vorher einreichen.\n- Für JEDE betroffene Gewerbeberechtigung gesondert anzeigen (mehrere Gewerbe → mehrere Anzeigen bzw. alle im Formular auswählen).\n- Weg: online im GISA (gisa.gv.at, Anzeige der Standortverlegung) bzw. über die Gewerbe-Services im USP mit ID Austria; alternativ schriftlich oder persönlich bei der Behörde. Angaben: GISA-Zahl, neue Adresse, Datum der Verlegung. Beilagen meist keine; bei Drittstaatsangehörigen ggf. Aufenthaltstitel.\n- Kosten: nach unserem Kenntnisstand gebührenfrei wie die Gewerbeanmeldung (prüfen; Schätzung).\n- Ab wann arbeiten: ab der Anzeige (spätestens am Tag der Aufnahme). Ein Bescheid ist nicht nötig. Liegen die Voraussetzungen vor, trägt die Behörde den neuen Standort ins GISA ein und verständigt die Person (§ 345 Abs. 4 GewO). Liegen sie nicht vor, stellt sie das mit Bescheid fest und untersagt die Tätigkeit (§ 345 Abs. 5 GewO).\n- Reglementiertes Gewerbe mit gewerberechtlichem Geschäftsführer: Der GF muss auch am neuen Standort seine Aufgabe tatsächlich wahrnehmen können (§ 39 GewO); wenn das wegen der Entfernung nicht mehr geht, in Abschnitt 1 bzw. bei der Behörde klären.\n- Betriebsanlage: Bei genehmigungspflichtiger Anlage am neuen Ort darf dort erst nach dem Genehmigungsbescheid gearbeitet werden (Abschnitt 3). Die Genehmigung am alten Ort geht nicht mit.\n- Firmenbuch: Bei e.U. ist eine Verlegung der Geschäftsanschrift bzw. des Sitzes auch im Firmenbuch anzumelden (Abschnitt 4).\n\nWartezeit für den Zeitplan: Eintragung ins GISA und Verständigung: keine gesetzliche Frist, Schätzung wenige Tage bis 3 Wochen. Die Person darf in dieser Zeit schon am neuen Standort arbeiten. Dauert es länger als ca. 4 Wochen: bei der neuen Behörde nachfragen und im GISA-Auszug (gisa.gv.at/abfrage) prüfen. Parallel möglich: Abschnitt 3 und die Folgemeldungen aus Abschnitt 4 vorbereiten.",
+      "instructions": "Erkläre die Anzeige der Standortverlegung (Gesetzestexte § 46 und § 345 GewO auf ris.bka.gv.at, Ablauf auf usp.gv.at bzw. gisa.gv.at prüfen):\n- Zuständig: die Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat; in Wien das Magistratische Bezirksamt) des NEUEN Standorts (§ 345 Abs. 2 GewO). Das gilt auch, wenn der neue Standort in einem anderen Bezirk oder Bundesland liegt. Die neue Behörde verständigt die bisherige Behörde (§ 46 Abs. 4 GewO). Achtung, Korrektur zu einer verbreiteten Annahme: Die Anzeige geht nicht an die bisherige Behörde.\n- Frist: spätestens am Tag, an dem die Tätigkeit am neuen Standort aufgenommen wird (§ 46 Abs. 2 GewO). Empfehlung: einige Tage vorher einreichen.\n- Für JEDE betroffene Gewerbeberechtigung gesondert anzeigen (mehrere Gewerbe → mehrere Anzeigen bzw. alle im Formular auswählen).\n- Weg: online im GISA (gisa.gv.at, Anzeige der Standortverlegung) bzw. über die Gewerbe-Services im USP mit ID Austria; alternativ schriftlich oder persönlich bei der Behörde. Angaben: GISA-Zahl, neue Adresse, Datum der Verlegung. Beilagen meist keine; bei Drittstaatsangehörigen ggf. Aufenthaltstitel.\n- Kosten: nach unserem Kenntnisstand gebührenfrei wie die Gewerbeanmeldung (prüfen; Schätzung).\n- Ab wann arbeiten: ab der Anzeige (spätestens am Tag der Aufnahme). Ein Bescheid ist nicht nötig. Liegen die Voraussetzungen vor, trägt die Behörde den neuen Standort ins GISA ein und verständigt die Person (§ 345 Abs. 4 GewO). Liegen sie nicht vor, stellt sie das mit Bescheid fest und untersagt die Tätigkeit (§ 345 Abs. 5 GewO).\n- Reglementiertes Gewerbe mit gewerberechtlichem Geschäftsführer: Der GF muss auch am neuen Standort seine Aufgabe tatsächlich wahrnehmen können (§ 39 GewO); wenn das wegen der Entfernung nicht mehr geht, in Abschnitt 1 bzw. bei der Behörde klären.\n- Betriebsanlage: Bei genehmigungspflichtiger Anlage am neuen Ort darf dort erst nach dem Genehmigungsbescheid gearbeitet werden (Abschnitt 3). Die Genehmigung am alten Ort geht nicht mit.\n- Firmenbuch: Bei e.U. ist eine Verlegung der Geschäftsanschrift bzw. des Sitzes auch im Firmenbuch anzumelden (Abschnitt 4).\n\nWartezeit für den Zeitplan: Eintragung ins GISA und Verständigung: keine gesetzliche Frist, Schätzung wenige Tage bis 3 Wochen. Die Person darf in dieser Zeit schon am neuen Standort arbeiten. Dauert es länger als ca. 4 Wochen: bei der neuen Behörde nachfragen und im GISA-Auszug (gisa.gv.at/abfrage) prüfen. Parallel möglich: Abschnitt 3 und die Folgemeldungen aus Abschnitt 4 vorbereiten.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Anzeige der Standortverlegung („Standortwechsel für Einzelunternehmen“) auf dem USP im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person ID Austria hat und ihr Einzelunternehmen im USP registriert ist (laut USP reicht die USP-Benutzerkennung allein für diesen Antrag nicht). Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s2_standortwechsel_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -375,10 +379,14 @@
         },
         {
           "to": "s2_bundesland_folgen",
-          "when": "Die Verlegung ist angezeigt (oder der Ablauf erklärt) und es kommt keine weitere Betriebsstätte dazu"
+          "when": "Die Verlegung ist angezeigt (oder der Ablauf erklärt, auch wenn die Person sie selbst mit Anleitung anzeigt) und es kommt keine weitere Betriebsstätte dazu"
+        },
+        {
+          "to": "s2_standortwechsel_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Anzeige der Standortverlegung im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s2_betriebsstaette_anzeigen": {
       "title": "Weitere Betriebsstätte anzeigen (§ 46 Abs. 2 Z 1 GewO)",
@@ -733,6 +741,92 @@
       "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Schritten (0–4) zusammengeführt. Behaupte NICHT 'Änderung durchgeführt, alle Folgemeldungen erledigt', solange noch Bescheide (Betriebsanlage, Befähigung), GISA-Auszug, Firmenbucheintragung, WKO-Vorschreibung oder Bestätigungen ausstehen oder Beträge nicht verifiziert sind. Formuliere z. B.: 'Sie dürfen das neue Gewerbe ab [Datum] ausüben bzw. ab [Datum] am neuen Standort arbeiten. Noch offen sind: …'. Aufbau: 1) Kurzfazit: Welche Änderungen (weiteres Gewerbe frei bzw. reglementiert bzw. über Nebenrecht § 32 GewO ohne Anmeldung; Standortverlegung; weitere Betriebsstätte; Betriebsanlage genehmigungspflichtig ja/nein; gewerberechtlicher GF); Freigabe-Zeitpunkte. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt (chronologisch ab Tag 0 bzw. mit Datum). Spalten: Zeitpunkt bzw. Zeitraum, Aufgabe oder Ereignis, Stelle/Portal (usp.gv.at/GISA, Bezirkshauptmannschaft bzw. Magistrat, WKO, SVS, FinanzOnline, ELDA bzw. ÖGK, Gemeinde, Firmenbuchgericht), Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. 'Schätzung', Status. Danach zwei, drei Sätze: was parallel läuft, was kritisch ist, was bei Verzögerung zu tun ist. 3) Personalisierte Checkliste je Stelle (Gewerbebehörde, WKO, SVS, Finanzamt inkl. Registrierkasse, ÖGK bzw. Gemeinde, Firmenbuch, Geschäftspapiere bzw. Impressum, Versicherungen) mit Unterlagen, Kosten (falls bekannt) und Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen (z. B. 'keine Gewerbeanmeldung nötig, da Nebenrecht nach § 32 GewO'; 'kein Firmenbuch, da nicht eingetragen'). 4) Noch offen: alles, worauf gewartet wird, mit erwartetem Eingang und nächstem Schritt. 5) Auswirkungen auf Steuer und SV: Kleinunternehmergrenze (55.000 €, 10 %-Toleranz), SVS-Kleinunternehmer-Ausnahme, Beitragsnachbemessung, Grundumlage je Fachgruppe, Kommunalsteuer – mit den in Schritt 4 errechneten Zahlen. 6) Liste aller getroffenen Annahmen. 7) Unsicherheiten: unverifizierte Beträge und Fristen (z. B. Grundumlage 2027, Registrierkassen-Fristen, Firmenbuch-Form und Gebühr, Beitragskontonummer bei Bundeslandwechsel), geschätzte Wartezeiten; Empfehlung, wann WKO-Fachgruppe, Steuerberatung oder Notar:in hinzugezogen werden sollte. 8) Quellen-Links (offizielle Seiten). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
       "next": [],
       "max_turns": 1
+    },
+    "s1_gewerbe_anmeldung_ausfuellen": {
+      "title": "Gewerbeanmeldung (weiteres Gewerbe) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Gewerbeanmeldung („Gewerbe – Anmeldung“, GISA) für das weitere Gewerbe für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Gewerbewortlaut (genau wie in s1_gewerbe_einordnen festgelegt), Gewerbeart (frei oder reglementiert), Standort, gewünschter Beginn, Angaben zur bereits eingetragenen Person (GISA-Zahl einer bestehenden Berechtigung, Name, Geburtsdatum), gegebenenfalls gewerberechtlicher Geschäftsführer mit dessen Daten. Mehrere Gewerbe: je Gewerbe eine eigene Anmeldung.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Typisch bei reglementierten Gewerben: Befähigungsnachweis bzw. rechtskräftiger Bescheid (§ 19/§ 373c); bei einem Geschäftsführer dessen Unterlagen (Zustimmung, Befähigung, SV-Anmeldung). Personaldokumente entfallen meist, weil die Person bereits im GISA eingetragen ist.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Gewerbeanmeldung („Gewerbe – Anmeldung“, GISA) für das weitere Gewerbe auf dem USP bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s1_anmeldung`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Mein USP → Gewerbe-Services bzw. GISA → „Gewerbe – Anmeldung“; alternativ direkt https://www.gisa.gv.at; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s1_gewerbe_anmeldung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s1_anmeldung`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s1_gewerbe_anmeldung_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s1_gewerbe_anmeldung_absenden": {
+      "title": "Gewerbeanmeldung (weiteres Gewerbe) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich die Gewerbeanmeldung jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Anmeldung ist damit bei der Gewerbebehörde des Standorts eingebracht; bei freien und vollständig belegten reglementierten Gewerben darf ab dem Einlangen ausgeübt werden. Die Behörde meldet das Gewerbe an WKO (Fachgruppe, Grundumlage) und SVS; rückgängig nur durch Zurücklegung bei der Behörde.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Absenden“, „Einbringen“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung im USP bzw. GISA, bei GISA-Express sofort der GISA-Auszug, sonst Post der Behörde);\n- eine `screenshot`-Datei als Beleg.\nHalte je Gewerbe fest: Einreichdatum, GISA-Zahl (sobald bekannt), „darf ausüben ab“.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s1_gewerbe_anmeldung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Alle Anmeldungen sind abgesendet und die Bestätigungen festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s1_gewerbe_anmeldung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern, oder ein weiteres Gewerbe soll im Browser angemeldet werden"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
+    },
+    "s2_standortwechsel_ausfuellen": {
+      "title": "Anzeige der Standortverlegung im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Anzeige der Standortverlegung („Standortwechsel für Einzelunternehmen“) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: GISA-Zahl jeder betroffenen Gewerbeberechtigung (alle auswählen, die mitgehen), neue Standortadresse, Datum der Verlegung (Aufnahme am neuen Standort), gegebenenfalls Firmenbuchnummer oder Sozialversicherungsnummer, falls das Formular sie verlangt.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Beilagen sind meist keine nötig; bei Drittstaatsangehörigen gegebenenfalls der Aufenthaltstitel.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Anzeige der Standortverlegung („Standortwechsel für Einzelunternehmen“) auf dem USP eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s2_verlegung_anzeigen`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Mein USP → Gewerbe-Services → „Standortwechsel für Einzelunternehmen“; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s2_standortwechsel_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s2_verlegung_anzeigen`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_standortwechsel_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s2_verlegung_anzeigen",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s2_standortwechsel_absenden": {
+      "title": "Anzeige der Standortverlegung nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich die Anzeige der Standortverlegung jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Anzeige geht an die Gewerbebehörde des neuen Standorts (§ 345 Abs. 2 GewO); ab dem Einlangen darf am neuen Standort gearbeitet werden. Rückgängig nur mit einer neuen Anzeige an die Behörde.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Absenden“, „Einbringen“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung bzw. Nachrichten im USP, später der aktualisierte GISA-Auszug (gisa.gv.at/abfrage));\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s2_standortwechsel_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_betriebsstaette_anzeigen",
+          "when": "Abgesendet und Bestätigung festgehalten (oder die Person sendet selbst ab), und zusätzlich soll eine weitere Betriebsstätte eröffnet werden"
+        },
+        {
+          "to": "s2_bundesland_folgen",
+          "when": "Abgesendet und Bestätigung festgehalten (oder die Person sendet selbst ab), und es kommt keine weitere Betriebsstätte dazu"
+        },
+        {
+          "to": "s2_standortwechsel_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s2_verlegung_anzeigen",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
     }
   }
 }
