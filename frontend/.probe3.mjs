@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const out = '/tmp/claude-1000/s/145783495620/scratchpad/shots';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: '/tmp/claude-1000/s/145783495620/scratchpad/state.json' });
+const p = await ctx.newPage();
+p.on('pageerror', e => console.log('ERR', e.message));
+p.on('websocket', ws => { ws.on('framereceived', f => { const s = String(f.payload); if (!s.includes('text_delta')) console.log('<', s.slice(0, 160)); }); });
+await p.goto('http://127.0.0.1:5174/?view=workspace');
+await p.waitForTimeout(6000);
+await p.screenshot({ path: `${out}/probe_ws.png` });
+await b.close();
