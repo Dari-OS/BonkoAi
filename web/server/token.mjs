@@ -89,46 +89,56 @@ async function mintToken({ room, identity, name }) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const method = (req.method || 'GET').toUpperCase()
-
-  if (method === 'OPTIONS') {
-    cors(res)
-    res.writeHead(204)
-    res.end()
-    return
-  }
-
-  const { pathname, room, identity, name } = readQuery(req)
-
-  if (pathname === '/health' || pathname === '/api/health') {
-    sendJson(res, 200, {
-      ok: true,
-      agent: AGENT_NAME,
-      configured: Boolean(
-        process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
-      ),
-    })
-    return
-  }
-
-  if (pathname !== '/api/token' && pathname !== '/token') {
-    sendJson(res, 404, { error: 'Not found' })
-    return
-  }
-
-  if (method !== 'GET' && method !== 'POST') {
-    sendJson(res, 405, { error: 'Method not allowed' })
-    return
-  }
-
   try {
-    const body = await mintToken({ room, identity, name })
-    sendJson(res, 200, body)
+    const method = (req.method || 'GET').toUpperCase()
+
+    if (method === 'OPTIONS') {
+      cors(res)
+      res.writeHead(204)
+      res.end()
+      return
+    }
+
+    const { pathname, room, identity, name } = readQuery(req)
+
+    if (pathname === '/health' || pathname === '/api/health') {
+      sendJson(res, 200, {
+        ok: true,
+        agent: AGENT_NAME,
+        configured: Boolean(
+          process.env.LIVEKIT_URL && process.env.LIVEKIT_API_KEY && process.env.LIVEKIT_API_SECRET,
+        ),
+      })
+      return
+    }
+
+    if (pathname !== '/api/token' && pathname !== '/token') {
+      sendJson(res, 404, { error: 'Not found' })
+      return
+    }
+
+    if (method !== 'GET' && method !== 'POST') {
+      sendJson(res, 405, { error: 'Method not allowed' })
+      return
+    }
+
+    try {
+      const body = await mintToken({ room, identity, name })
+      sendJson(res, 200, body)
+    } catch (err) {
+      const status = typeof err?.status === 'number' ? err.status : 500
+      const message = err instanceof Error ? err.message : 'Token mint failed'
+      console.error('[token]', message)
+      sendJson(res, status, { error: message })
+    }
   } catch (err) {
-    const status = typeof err?.status === 'number' ? err.status : 500
-    const message = err instanceof Error ? err.message : 'Token mint failed'
-    console.error('[token]', message)
-    sendJson(res, status, { error: message })
+    const message = err instanceof Error ? err.message : 'Unexpected token server error'
+    console.error('[token] fatal', message)
+    if (!res.headersSent) {
+      sendJson(res, 500, { error: message })
+    } else {
+      res.end()
+    }
   }
 })
 
