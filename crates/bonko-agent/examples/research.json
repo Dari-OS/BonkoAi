@@ -1,0 +1,40 @@
+{
+  "start": "plan",
+  "steps": {
+    "plan": {
+      "title": "Plan",
+      "instructions": "Restate the question in one sentence and list the facts you need to answer it. Do not search yet.",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        { "to": "search", "when": "you have listed the facts you need" }
+      ]
+    },
+    "search": {
+      "title": "Search",
+      "instructions": "Use web_search to find sources for the facts you listed. Open the most promising pages with the browser (action `open`) and read them. Note each fact with its URL.",
+      "tools": ["web_search", "browser"],
+      "max_turns": 15,
+      "next": [
+        { "to": "compute", "when": "you have the facts, and some of them need a calculation or comparison" },
+        { "to": "answer", "when": "you have every fact you need and nothing needs calculating" }
+      ]
+    },
+    "compute": {
+      "title": "Compute",
+      "instructions": "Use run_js to do any arithmetic, unit conversion or comparison the answer needs. Show the inputs you used.",
+      "tools": ["run_js"],
+      "max_turns": 6,
+      "next": [
+        { "to": "answer", "when": "the calculations are done" },
+        { "to": "search", "when": "a calculation showed you are missing a fact" }
+      ]
+    },
+    "answer": {
+      "title": "Answer",
+      "instructions": "Write a short answer to the original question. Cite the URLs you used. Say plainly if a fact could not be confirmed.",
+      "tools": [],
+      "max_turns": 2
+    }
+  }
+}

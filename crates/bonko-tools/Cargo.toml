@@ -1,0 +1,28 @@
+[package]
+name = "bonko-tools"
+description = "Rig tools for BonkoAi agents: file read, web search, browser, JavaScript"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["fs", "web-search", "browser", "js"]
+fs = ["dep:tokio"]
+web-search = ["dep:reqwest"]
+browser = ["dep:chromiumoxide", "dep:futures", "dep:tokio"]
+js = ["dep:rquickjs", "dep:tokio"]
+
+[dependencies]
+rig-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+chromiumoxide = { workspace = true, optional = true }
+futures = { workspace = true, optional = true }
+rquickjs = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio.workspace = true
+tempfile.workspace = true
