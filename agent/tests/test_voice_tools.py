@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock
 
 from livekit.plugins.mazed._tools import run_tool, tool_schemas
 
-from bonkoai_voice.main import _build_tools
+from bonkoai_voice.main import _build_tools, _review_command
 from bonkoai_voice.engine import MockEngine
 
 
@@ -29,6 +29,35 @@ class VoiceToolProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def call(self, name, **arguments):
         return await run_tool(self.tools, {'name': name, 'arguments': json.dumps(arguments)})
 
+    async def review(self, value):
+        before = self.state
+        result = await self.call('record_answer', value=value)
+        self.assertFalse(result['error'], result)
+        self.assertIn('REVIEW', result['output'])
+        self.assertEqual(self.state['facts'], before['facts'])
+        self.assertEqual(self.state['current'], before['current'])
+        proposal = self.state['voice_review']
+        self.assertEqual(proposal['value'], value)
+        return dict(type='answer', review_id=proposal['id'],
+                    fact=self.state['current']['fact'], value=value)
+
+    async def confirm(self, value):
+        command = await self.review(value)
+        self.state = await _review_command(self.engine, self.state, command)
+        self.assertIsNone(await _review_command(self.engine, self.state, command))
+
+    async def test_replace_edit_and_cancel(self):
+        old = await self.review('web design')
+        latest = await self.review('programming')
+        self.assertIsNone(await _review_command(self.engine, self.state, old))
+        self.state = await _review_command(self.engine, self.state, {**latest, 'type': 'cancel_review'})
+        self.assertNotIn('voice_review', self.state)
+        self.assertIsNone(await _review_command(self.engine, self.state, latest))
+        command = await self.review('programming')
+        command['value'] = 'web design'
+        saved = await _review_command(self.engine, self.state, command)
+        self.assertEqual(saved['facts']['activity'], 'web design')
+
     async def test_real_plugin_schema_and_complete_voice_flow(self):
         schemas = {item['name']: item for item in tool_schemas(self.tools)}
         self.assertEqual(schemas['record_answer']['parameters']['required'], ['value'])
@@ -37,12 +66,10 @@ class VoiceToolProtocolTests(unittest.IsolatedAsyncioTestCase):
             ('20000', 'vat_option'), ('stay_exempt', 'full_name'),
             ('Demo Founder', 'business_address'),
         ]:
-            result = await self.call('record_answer', value=value)
-            self.assertFalse(result['error'], result)
+            await self.confirm(value)
             self.assertEqual(self.state['current']['fact'], expected_fact)
-            self.assertIn(expected_fact, result['output'])
-        result = await self.call('record_answer', value='Vienna, Test Street 1')
-        self.assertIn('prepare_documents', result['output'])
+        await self.confirm('Vienna, Test Street 1')
+        self.assertTrue(self.state['done'])
         result = await self.call('prepare_documents')
         self.assertFalse(result['error'])
         self.assertTrue(self.state['documents'])
@@ -51,12 +78,11 @@ class VoiceToolProtocolTests(unittest.IsolatedAsyncioTestCase):
         rejected = await self.call('record_answer', fact='annual_revenue_eur', value='80000')
         self.assertTrue(rejected['error'])
         self.assertEqual(self.state['current']['fact'], 'activity')
-        await self.call('record_answer', value='web design')
-        await self.call('record_answer', value='full_time')
-        await self.call('record_answer', value='20000')
+        await self.confirm('web design')
+        await self.confirm('full_time')
+        await self.confirm('20000')
         result = await self.call('go_back', node_id='ask_revenue')
         self.assertIn('annual_revenue_eur', result['output'])
-        result = await self.call('record_answer', value='80000')
-        self.assertFalse(result['error'])
+        await self.confirm('80000')
         self.assertEqual(self.state['current']['fact'], 'full_name')
         self.assertTrue(self.state['dormant'])

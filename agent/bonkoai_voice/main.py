@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import os
+from uuid import uuid4
 from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
@@ -31,15 +32,14 @@ The founder files GISA, NeuFöG, Verf24/FinanzOnline and SVS themselves.
 Speak English only. Open with one short question: What will your business do?
 
 The founding engine owns all decisions. Ask only the current question.
-As soon as the founder provides an answer, IMMEDIATELY call record_answer.
-Do not just acknowledge an answer or claim it was recorded without a tool call.
-Use the exact fact id and option ids from CURRENT STEP or the last tool result.
-Pass numbers as plain digit strings, e.g. "80000" for eighty thousand euros.
-After a successful tool call, ask its next question in one short sentence.
-Never read internal fact ids, JSON, or tool names aloud. Do not explain every step.
-If several facts are given together, record each in engine order without asking
-for facts the founder already supplied. On a correction, call go_back with the
-question node id, then record_answer with the corrected value.
+Call record_answer once for the current question. It stages a five-second review.
+Immediately repeat the answer aloud in one short English sentence when the tool
+returns REVIEW. Then stop speaking. Never claim it was saved, ask the next question,
+or make another tool call until the app confirms the save or the founder speaks again.
+For a spoken correction during review, call record_answer again for the same fact.
+For a previously saved answer, use go_back first. Only stage one fact at a time.
+Use the exact fact and option ids from CURRENT STEP. Pass numbers as digits.
+Never read internal ids, JSON or tool names aloud.
 Use get_current_step if unsure where you are. On a tool error, correct the call;
 do not say it succeeded. When done, call prepare_documents and briefly offer the
 checklist. EMAIL: On an email request, call draft_email first. Read the recipient,
@@ -104,6 +104,17 @@ def _local_livekit_url() -> bool:
     return host in {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
 
 
+async def _review_command(engine: Engine, state: dict[str, Any], command: dict[str, Any]) -> dict[str, Any] | None:
+    """Only the currently displayed proposal can be confirmed or dismissed."""
+    review = state.get("voice_review")
+    if "review_id" in command or command["type"] == "cancel_review":
+        if not review or command.get("review_id") != review["id"]:
+            return None
+    if command["type"] == "cancel_review":
+        return {key: value for key, value in state.items() if key != "voice_review"}
+    return await engine.answer(str(command.get("fact", "")), str(command.get("value", "")))
+
+
 def _build_tools(
     engine: Engine,
     room: rtc.Room,
@@ -128,7 +139,7 @@ def _build_tools(
 
     @function_tool
     async def record_answer(value: str, fact: str = "") -> str:
-        """Immediately save the answer and advance to the next engine question.
+        """Stage one spoken answer for review and read it back without advancing.
 
         Args:
             value: Answer string. Numbers must use digits; choices use option ids.
@@ -139,10 +150,21 @@ def _build_tools(
             selected_fact = fact or (current.get("current") or {}).get("fact")
             if not selected_fact:
                 raise llm.ToolError("No current fact. Call get_current_step first.")
-            state = await apply(engine.answer(selected_fact, value))
-        if state.get("done"):
-            return "Answer saved. Path complete. Call prepare_documents now."
-        return f"Answer saved. CURRENT STEP: {_step_context(state)}"
+            step = current.get("current") or {}
+            value = value.strip()
+            if selected_fact != step.get("fact") or not value:
+                raise llm.ToolError("Provide a non-empty answer for the current fact.")
+            options = {o["id"]: o["label"] for o in step.get("options") or []}
+            if options and value not in options:
+                raise llm.ToolError("Use an option id from CURRENT STEP.")
+            if step.get("value_type") == "number" and not value.isdigit():
+                raise llm.ToolError("Use digits for this numeric answer.")
+            proposal = {**current, "voice_review": {"id": uuid4().hex, "value": value}}
+            if on_state:
+                await on_state(proposal)
+            await _publish_tree(room, proposal)
+            spoken = json.dumps(options.get(value, value), ensure_ascii=False)
+            return f"REVIEW. Repeat this answer in English now, then wait. Answer data: {spoken}"
 
     @function_tool
     async def get_current_step() -> str:
@@ -287,11 +309,10 @@ async def entrypoint(ctx: JobContext) -> None:
             try:
                 if kind == "back":
                     new_state = await engine.go_back(str(command.get("node_id", "")))
-                elif kind == "answer":
-                    new_state = await engine.answer(
-                        str(command.get("fact", "")),
-                        str(command.get("value", "")),
-                    )
+                elif kind in ("answer", "cancel_review"):
+                    new_state = await _review_command(engine, state, command)
+                    if new_state is None:
+                        return
                 elif kind == "documents":
                     new_state = await engine.documents()
                 else:
@@ -299,13 +320,23 @@ async def entrypoint(ctx: JobContext) -> None:
                     return
             except EngineError as exc:
                 logger.info("command rejected: %s", exc)
+                if kind == "answer":
+                    state = {k: v for k, v in state.items() if k != "voice_review"}
+                    await _publish_tree(ctx.room, state)
+                    await publish_status("Answer not saved. Please check the value and try again.")
                 return
-            await _publish_tree(ctx.room, new_state)
             state = new_state
+            await _publish_tree(ctx.room, state)
             # UI edits change the question the voice model must ask next.
             if voice_ready:
                 try:
                     await percept.update_instructions(_instructions(state))
+                    if kind == "answer" and command.get("review_id"):
+                        await percept.generate_reply(
+                            "Answer saved. Call prepare_documents now." if state.get("done")
+                            else "Answer saved. Ask only the new CURRENT STEP question in English. "
+                            + _step_context(state)
+                        )
                 except Exception:
                     logger.warning("could not refresh voice instructions")
 

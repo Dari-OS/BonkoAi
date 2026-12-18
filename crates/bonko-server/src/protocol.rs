@@ -9,7 +9,7 @@ use serde_json::Value;
 use crate::company::CompanyProfile;
 
 /// Protocol version sent in `ready`.
-pub const PROTOCOL_VERSION: u32 = 2;
+pub const PROTOCOL_VERSION: u32 = 3;
 
 /// A frame from the client.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
@@ -20,7 +20,8 @@ pub enum ClientMsg {
         /// A graph id from `GET /graphs`.
         graph: String,
     },
-    /// The first task, or a follow-up once a run finished.
+    /// The first task, the answer to a paused run's question, or a
+    /// follow-up once a run finished.
     Message {
         /// The user's text.
         text: String,
@@ -55,6 +56,9 @@ pub enum ServerMsg {
         run: u64,
         /// Whether the run answers a follow-up.
         follow_up: bool,
+        /// Whether the message answers the question the last run paused on;
+        /// the run continues at the step that asked.
+        answer: bool,
     },
     /// The run finished with an answer.
     RunFinished {
@@ -69,6 +73,17 @@ pub enum ServerMsg {
         reentered: Option<String>,
         /// Token usage of this run.
         usage: Value,
+    },
+    /// The run paused to ask the user something. The next `message` is the
+    /// answer; its run continues at the step that asked.
+    RunPaused {
+        /// The run.
+        run: u64,
+        /// The question for the user.
+        question: String,
+        /// Every step visited in this conversation, ending with the step
+        /// that asked.
+        path: Vec<String>,
     },
     /// The agent saved facts about the user's company during run `run`.
     /// Follows the `tool_end` of `update_company_profile`.
@@ -107,8 +122,16 @@ impl ServerMsg {
         }
     }
 
-    /// The `run_finished` frame for `out`.
+    /// The `run_finished` frame for `out`, or `run_paused` if it asked a
+    /// question.
     pub fn finished(run: u64, out: &RunOutput) -> Self {
+        if let Some(question) = &out.question {
+            return Self::RunPaused {
+                run,
+                question: question.clone(),
+                path: out.path.clone(),
+            };
+        }
         Self::RunFinished {
             run,
             answer: out.answer.clone(),
