@@ -315,5 +315,178 @@
         "detail": "Austrian UID numbers must start with ATU followed by 8 digits."
       }
     }
+  },
+  "advisor": {
+    "name": "Bonko",
+    "tagline": "Your agent for founding a business in Austria",
+    "newConversation": "New conversation",
+    "conversationAria": "Conversation with Bonko",
+    "you": "You",
+    "status": {
+      "connecting": "Starting",
+      "working": "Working",
+      "waiting": "Waiting for you",
+      "approval": "Needs your approval",
+      "done": "Done",
+      "offline": "Offline"
+    },
+    "activity": {
+      "starting": "Bonko is getting ready…",
+      "thinking": "Thinking…",
+      "tools": {
+        "web_search": "Searching official Austrian sources…",
+        "browser": "Working in an official portal…",
+        "run_js": "Calculating…",
+        "read_file": "Reading reference material…",
+        "update_company_profile": "Saving your details…",
+        "fallback": "Working…"
+      }
+    },
+    "approval": {
+      "title": "Bonko needs your approval",
+      "body": "Nothing happens until you approve. To change something, just reply.",
+      "approve": "Approve",
+      "change": "Change something",
+      "message": "Approved."
+    },
+    "composer": {
+      "label": "Message to Bonko",
+      "placeholder": "Reply to Bonko…",
+      "placeholderChange": "What should Bonko change?",
+      "placeholderFiles": "Add a note to your files (optional)",
+      "placeholderDone": "Ask a follow-up question…",
+      "placeholderBusy": "Bonko is working. You can already type…",
+      "send": "Send",
+      "stop": "Stop",
+      "attach": "Add files or photos",
+      "hint": "Enter sends, Shift+Enter adds a line",
+      "requested": "Bonko needs: {{docs}}",
+      "uploading": "Uploading…",
+      "removeFile": "Remove {{name}}",
+      "dropHint": "Drop files to attach them",
+      "filesHint": "PDF, image, CSV or text",
+      "dictate": "Dictate",
+      "dictateStop": "Stop dictation",
+      "voiceMode": "Voice mode",
+      "footer": "Bonko can make mistakes. Check important details before you submit.",
+      "image": "Image"
+    },
+    "signIn": {
+      "title": "Sign in and Bonko takes over",
+      "body": "Bonko does the research, prepares the forms and only asks you what it cannot find out itself.",
+      "action": "Sign in or create account"
+    },
+    "offline": {
+      "title": "Bonko server not reachable",
+      "body": "Start bonko-server (cargo run -p bonko-server) and try again.",
+      "retry": "Try again"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "restart": "Restart conversation"
+    },
+    "emailDraft": {
+      "title": "Email draft, not sent yet",
+      "to": "To {{to}}",
+      "hint": "Reply “send it” to send it, or tell Bonko what to change.",
+      "sent": "Email sent to {{to}}"
+    },
+    "panel": {
+      "title": "Bonko at work",
+      "open": "Activity",
+      "now": "Right now",
+      "nowIdle": "Waiting for you to sign in",
+      "nowStarting": "Getting ready",
+      "nowWaiting": "Waiting for your answer",
+      "nowApproval": "Waiting for your approval",
+      "nowDone": "Everything is prepared",
+      "handled": "Done by Bonko",
+      "handledEmpty": "Every step Bonko finishes shows up here.",
+      "knows": "What Bonko knows",
+      "knowsEmpty": "Bonko saves your details here as you talk.",
+      "prepared": "Prepared for you",
+      "preparedEmpty": "Your personal checklist appears here once Bonko is done.",
+      "checklist": "Personal checklist",
+      "disclaimer": "Bonko is not a tax adviser. Bonko prepares, you submit."
+    },
+    "fields": {
+      "name": "Business name",
+      "owner": "Owner",
+      "legal_form": "Legal form",
+      "stage": "Stage",
+      "activity": "Activity",
+      "trade": "Trade wording",
+      "trade_kind": "Trade type",
+      "industry": "Industry",
+      "founded_on": "Start date",
+      "address": "Address",
+      "state": "Federal state",
+      "insurance": "Insurance",
+      "tax_number": "Tax number",
+      "vat_id": "VAT ID",
+      "small_business": "Small business rule",
+      "register_number": "Company register",
+      "gisa_number": "GISA number",
+      "employees": "Employees"
+    },
+    "stages": {
+      "planned": "Planned",
+      "active": "Active",
+      "dormant": "Dormant",
+      "closed": "Closed"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "controls": {
+      "settings": "Settings",
+      "theme": "Switch color theme",
+      "language": "Switch language",
+      "voice": "Voice and camera",
+      "signIn": "Sign in",
+      "account": "Account",
+      "home": "Back to start page"
+    },
+    "sidebar": {
+      "history": "Chats",
+      "empty": "Your earlier chats show up here.",
+      "current": "Current chat",
+      "collapse": "Hide sidebar",
+      "expand": "Show sidebar",
+      "delete": "Delete chat"
+    },
+    "archived": {
+      "banner": "This is an earlier chat. You can read it, but not continue it.",
+      "back": "Back to current chat"
+    },
+    "details": {
+      "show": "Show details",
+      "hide": "Hide details"
+    },
+    "message": {
+      "copy": "Copy",
+      "copied": "Copied"
+    },
+    "steps": {
+      "done": "Steps done: {{count}}"
+    },
+    "hero": {
+      "title": "Hi, I'm Bonko",
+      "body": "I am getting everything ready for you."
+    },
+    "trace": {
+      "worked": "Worked for {{duration}}",
+      "working": "Working",
+      "actions": "{{count}} actions",
+      "seconds": "{{count}} s",
+      "route": "Picked the topic: {{title}}",
+      "tools": {
+        "web_search": "Searched the web",
+        "browser": "Used an official portal",
+        "run_js": "Calculated",
+        "read_file": "Read a document",
+        "update_company_profile": "Saved your details",
+        "fallback": "Used a tool: {{name}}"
+      }
+    }
   }
 }

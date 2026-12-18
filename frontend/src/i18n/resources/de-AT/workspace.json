@@ -315,5 +315,178 @@
         "detail": "Österreichische UID muss mit ATU gefolgt von 8 Ziffern beginnen."
       }
     }
+  },
+  "advisor": {
+    "name": "Bonko",
+    "tagline": "Ihr Agent für die Unternehmensgründung in Österreich",
+    "newConversation": "Neues Gespräch",
+    "conversationAria": "Gespräch mit Bonko",
+    "you": "Sie",
+    "status": {
+      "connecting": "Startet",
+      "working": "Arbeitet",
+      "waiting": "Wartet auf Sie",
+      "approval": "Braucht Ihre Freigabe",
+      "done": "Fertig",
+      "offline": "Getrennt"
+    },
+    "activity": {
+      "starting": "Bonko macht sich bereit…",
+      "thinking": "Denkt nach…",
+      "tools": {
+        "web_search": "Durchsucht offizielle österreichische Quellen…",
+        "browser": "Arbeitet in einem Behördenportal…",
+        "run_js": "Rechnet…",
+        "read_file": "Liest Unterlagen…",
+        "update_company_profile": "Speichert Ihre Angaben…",
+        "fallback": "Arbeitet…"
+      }
+    },
+    "approval": {
+      "title": "Bonko braucht Ihre Freigabe",
+      "body": "Ohne Ihre Freigabe passiert nichts. Wenn Sie etwas ändern möchten, antworten Sie einfach.",
+      "approve": "Freigeben",
+      "change": "Etwas ändern",
+      "message": "Freigegeben."
+    },
+    "composer": {
+      "label": "Nachricht an Bonko",
+      "placeholder": "Antworten Sie Bonko…",
+      "placeholderChange": "Was soll Bonko ändern?",
+      "placeholderFiles": "Notiz zu den Dateien (optional)",
+      "placeholderDone": "Stellen Sie eine Anschlussfrage…",
+      "placeholderBusy": "Bonko arbeitet. Sie können schon tippen…",
+      "send": "Senden",
+      "stop": "Stoppen",
+      "attach": "Dateien oder Fotos hinzufügen",
+      "hint": "Enter sendet, Umschalt+Enter für neue Zeile",
+      "requested": "Bonko braucht: {{docs}}",
+      "uploading": "Wird hochgeladen…",
+      "removeFile": "{{name}} entfernen",
+      "dropHint": "Dateien hier ablegen, um sie anzuhängen",
+      "filesHint": "PDF, Bild, CSV oder Text",
+      "dictate": "Diktieren",
+      "dictateStop": "Diktat beenden",
+      "voiceMode": "Sprachmodus",
+      "footer": "Bonko kann Fehler machen. Prüfen Sie wichtige Angaben vor dem Einreichen.",
+      "image": "Bild"
+    },
+    "signIn": {
+      "title": "Melden Sie sich an, dann übernimmt Bonko",
+      "body": "Bonko recherchiert, bereitet die Formulare vor und fragt Sie nur, was es nicht selbst herausfinden kann.",
+      "action": "Anmelden oder Konto erstellen"
+    },
+    "offline": {
+      "title": "Bonko-Server nicht erreichbar",
+      "body": "Starten Sie den bonko-server (cargo run -p bonko-server) und versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "restart": "Gespräch neu starten"
+    },
+    "emailDraft": {
+      "title": "E-Mail-Entwurf, noch nicht gesendet",
+      "to": "An {{to}}",
+      "hint": "Antworten Sie „senden“, oder sagen Sie Bonko, was es ändern soll.",
+      "sent": "E-Mail an {{to}} gesendet"
+    },
+    "panel": {
+      "title": "Bonko bei der Arbeit",
+      "open": "Aktivität",
+      "now": "Gerade",
+      "nowIdle": "Wartet auf Ihre Anmeldung",
+      "nowStarting": "Macht sich bereit",
+      "nowWaiting": "Wartet auf Ihre Antwort",
+      "nowApproval": "Wartet auf Ihre Freigabe",
+      "nowDone": "Alles ist vorbereitet",
+      "handled": "Von Bonko erledigt",
+      "handledEmpty": "Hier erscheint jeder Schritt, den Bonko erledigt.",
+      "knows": "Was Bonko weiß",
+      "knowsEmpty": "Bonko speichert hier Ihre Angaben, während Sie schreiben.",
+      "prepared": "Für Sie vorbereitet",
+      "preparedEmpty": "Ihre persönliche Checkliste erscheint hier, sobald Bonko fertig ist.",
+      "checklist": "Persönliche Checkliste",
+      "disclaimer": "Bonko ist keine Steuerberatung. Bonko bereitet vor, Sie reichen ein."
+    },
+    "fields": {
+      "name": "Firmenname",
+      "owner": "Inhaber:in",
+      "legal_form": "Rechtsform",
+      "stage": "Phase",
+      "activity": "Tätigkeit",
+      "trade": "Gewerbewortlaut",
+      "trade_kind": "Gewerbeart",
+      "industry": "Branche",
+      "founded_on": "Beginn",
+      "address": "Adresse",
+      "state": "Bundesland",
+      "insurance": "Versicherung",
+      "tax_number": "Steuernummer",
+      "vat_id": "UID-Nummer",
+      "small_business": "Kleinunternehmerregelung",
+      "register_number": "Firmenbuch",
+      "gisa_number": "GISA-Zahl",
+      "employees": "Mitarbeitende"
+    },
+    "stages": {
+      "planned": "In Planung",
+      "active": "Aktiv",
+      "dormant": "Ruhend",
+      "closed": "Geschlossen"
+    },
+    "yes": "Ja",
+    "no": "Nein",
+    "controls": {
+      "settings": "Einstellungen",
+      "theme": "Farbschema wechseln",
+      "language": "Sprache wechseln",
+      "voice": "Sprache und Kamera",
+      "signIn": "Anmelden",
+      "account": "Konto",
+      "home": "Zur Startseite"
+    },
+    "sidebar": {
+      "history": "Chats",
+      "empty": "Ihre früheren Chats erscheinen hier.",
+      "current": "Aktueller Chat",
+      "collapse": "Seitenleiste ausblenden",
+      "expand": "Seitenleiste einblenden",
+      "delete": "Chat löschen"
+    },
+    "archived": {
+      "banner": "Dies ist ein früherer Chat. Sie können ihn lesen, aber nicht fortsetzen.",
+      "back": "Zurück zum aktuellen Chat"
+    },
+    "details": {
+      "show": "Details einblenden",
+      "hide": "Details ausblenden"
+    },
+    "message": {
+      "copy": "Kopieren",
+      "copied": "Kopiert"
+    },
+    "steps": {
+      "done": "Erledigte Schritte: {{count}}"
+    },
+    "hero": {
+      "title": "Hallo, ich bin Bonko",
+      "body": "Ich bereite alles für Sie vor."
+    },
+    "trace": {
+      "worked": "{{duration}} gearbeitet",
+      "working": "Arbeitet",
+      "actions": "{{count}} Aktionen",
+      "seconds": "{{count}} s",
+      "route": "Thema gewählt: {{title}}",
+      "tools": {
+        "web_search": "Im Web gesucht",
+        "browser": "Behördenportal verwendet",
+        "run_js": "Berechnet",
+        "read_file": "Dokument gelesen",
+        "update_company_profile": "Angaben gespeichert",
+        "fallback": "Werkzeug verwendet: {{name}}"
+      }
+    }
   }
 }
