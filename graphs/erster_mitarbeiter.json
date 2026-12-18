@@ -1,0 +1,659 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage: Unternehmen, geplante Stelle und Bewerberin/Bewerber erfassen",
+      "instructions": "Lies aus der Aufgabe die bekannten Fakten heraus und halte sie fest. Frage gezielt nach, was fehlt; nenne bei jeder fehlenden Angabe die Standardannahme und trage sie in eine Liste „Annahmen“ ein.\n\nZum Unternehmen:\n1. Besteht das Einzelunternehmen bereits? Gewerbeberechtigung (GISA-Auszug), Zulassung eines Kammerberufs oder Tätigkeit als Neue/r Selbständige/r. Seit wann (Gründungsmonat = Monat des ersten werbenden Auftretens nach außen; wichtig für NeuFöG, s0_neufoe)? Ist das Gewerbe aktiv oder ruhend gemeldet? Ein ruhendes Gewerbe muss bei der WKO wieder in Betrieb gemeldet werden, bevor jemand für diesen Betrieb eingestellt wird (Wiederaufnahme ist formlos und kostenlos; Schätzung: sofort bis wenige Tage).\n2. Bundesland und Gemeinde des Arbeitsortes (wichtig für DZ, Kommunalsteuer, zuständige AMS-Geschäftsstelle).\n3. Branche bzw. WKO-Fachgruppe (für den Kollektivvertrag in Abschnitt 1).\n4. Gibt es schon eine Beitragskontonummer bei der ÖGK (dann war früher schon jemand angestellt, und das hier ist nicht der „erste“ Dienstnehmer im Sinn der Förderungen)?\n\nZur geplanten Stelle:\n5. Geplanter erster Arbeitstag (Datum). Unbekannt: Annahme „in 4 Wochen“ und Zeitplan relativ zu diesem Tag rechnen.\n6. Wochenstunden, Monatsentgelt (brutto, ungefähr), Tätigkeit, befristet oder unbefristet, Arbeitsort.\n7. Ist eine Lehre geplant (Lehrling)? Dann wird das in Abschnitt 1 behandelt.\n\nZur Person, die eingestellt werden soll:\n8. Alter. Unter 15 bzw. vor Ende der Schulpflicht ist eine Beschäftigung grundsätzlich verboten (Kinder- und Jugendlichen-Beschäftigungsgesetz, KJBG). 15 bis 17 Jahre: Jugendliche nach KJBG (strengere Arbeitszeit-, Nacht- und Sonntagsregeln, Verzeichnis der Jugendlichen; Details in Abschnitt 1/4) und Ausbildungspflicht bis 18 (AusbildungsG/ausbildungbis18.at): Eine reine Hilfsarbeit ohne Ausbildung erfüllt die Ausbildungspflicht in der Regel nicht; zuständig für die Pflicht sind die Erziehungsberechtigten, aber empfiehl bei 15- bis 17-Jährigen eine Lehre oder die Abklärung mit der Koordinierungsstelle AusBildung bis 18 (per web_search prüfen). Unbekannt: Annahme volljährig.\n9. Staatsbürgerschaft und Aufenthaltsstatus (Art des Aufenthaltstitels, Ausweis für Vertriebene, Asylverfahren). Unbekannt: Annahme Österreich/EU, aber deutlich als Prüfpunkt vermerken, denn eine unerlaubte Beschäftigung kostet nach § 28 Abs. 1 Z 1 AuslBG 1.000 bis 10.000 € pro Person (siehe s0_arbeitsmarkt).\n10. Hat die Person eine österreichische Sozialversicherungsnummer? Fehlt sie, kann die Anmeldung trotzdem erfolgen; die ÖGK vergibt dann eine Nummer (in Abschnitt 2 behandelt). Ausweis und Meldezettel der Person bereitlegen lassen.\n\nStufe danach ein:\n- Kein Unternehmen vorhanden (weder Gewerbe noch Kammerberuf noch Neue Selbständigkeit) → Abbruch mit Verweis auf den Gründungsgraphen (s0_abbruch_kein_unternehmen).\n- Sonst weiter.\n\nLege für die Schlussantwort eine Liste „Zeitplan“ an. In jedem Schritt mit Wartezeit trägst du ein: was gewartet wird, die erwartete Dauer (mit Quelle oder als „Schätzung“ markiert), was parallel erledigt werden kann, was den nächsten Schritt auslöst und was bei Verzögerung zu tun ist. Grundsatz für den ganzen Ablauf: Niemand darf vor der Anmeldung bei der ÖGK und (falls nötig) vor der Arbeitsmarktzulassung zu arbeiten beginnen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_abbruch_kein_unternehmen",
+          "when": "Es gibt (noch) kein Unternehmen: weder Gewerbeberechtigung noch Kammerberuf noch angemeldete Neue Selbständigkeit"
+        },
+        {
+          "to": "s0_zugang",
+          "when": "Das Unternehmen besteht (auch wenn das Gewerbe ruhend gemeldet ist und erst wieder in Betrieb genommen wird) oder es wird angenommen, dass es besteht"
+        }
+      ]
+    },
+    "s0_abbruch_kein_unternehmen": {
+      "title": "Abbruch: Zuerst das Unternehmen gründen",
+      "instructions": "Erkläre auf Deutsch, warum dieser Ablauf hier endet: Er setzt ein bestehendes Einzelunternehmen voraus (Gewerbeberechtigung, Zulassung eines Kammerberufs oder angemeldete Neue Selbständigkeit), weil Beitragskontonummer, Kollektivvertrag (über die Fachgruppe), Lohnabgaben und NeuFöG am Unternehmen hängen.\n\nAlternativen und nächste Schritte:\n- Unternehmen gründen: Graph „gruendung_einzelunternehmen“ (Gewerbeanmeldung über USP/GISA, SVS, Finanzamt). Der erste Mitarbeiter kann dort gleich mitgeplant werden. Tipp: Das Formular NeuFö 2 schon bei der Gründung besorgen, weil es später die Lohnnebenkosten für die ersten Dienstnehmer senkt (DB, DZ, Wohnbauförderungsbeitrag, UV-Beitrag).\n- Geht es eigentlich um eine Hilfe im Privathaushalt (Putzen, Kinderbetreuung, Gartenarbeit), braucht es kein Unternehmen: Dafür gibt es den Dienstleistungsscheck (Infos auf oesterreich.gv.at bzw. dienstleistungsscheck-online.at; aktuelle Werte per web_search prüfen) oder eine Anmeldung als privater Dienstgeber bei der ÖGK.\n- Wer nur gelegentlich Hilfe von Familienangehörigen hat: Auch mittätige Angehörige können sozialversicherungspflichtig sein; das ist erst nach der Gründung zu klären.\n\nFasse die gesammelten Fakten und Annahmen kurz zusammen, damit die Person sie im Gründungsablauf wiederverwenden kann.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s0_zugang": {
+      "title": "Digitaler Zugang: ID Austria, USP und Lohnverrechnung klären",
+      "instructions": "Kläre, wie die Person die Dienstgeber-Behördenwege erledigt. Prüfe aktuelle Details auf usp.gv.at und id-austria.gv.at.\n\n1. Selbst über das Unternehmensserviceportal (usp.gv.at): Login mit ID Austria (Vollfunktion) bzw. EU-Login. Über das USP erreicht man das Dienstgeber-Dashboard der ÖGK (Beitragskontonummer beantragen), ELDA (Anmeldung, mBGM) und FinanzOnline (seit 1.10.2025 USP-Einstieg nur mehr mit ID Austria oder EU-Login). Ist das Unternehmen im USP noch nicht registriert, registriert die Person es beim ersten Login (sie ist dann USP-Administrator und kann weiteren Personen Rechte geben). Keine Wartezeit (Schätzung: Minuten).\n2. Fehlt die ID Austria: Fälle wie im Gründungsgraphen (s0_id_austria dort): Upgrade online in wenigen Minuten, wenn eine behördlich registrierte Basisfunktion besteht; sonst Termin bei Passbehörde (BH, Magistrat), Gemeinde, Landespolizeidirektion oder Finanzamt. Wartezeit auf den Termin: Schätzung 1 bis 4 Wochen (regional sehr unterschiedlich, keine offizielle Angabe); danach Aktivierung zu Hause am selben Tag (Frist 3 Monate). Mitnehmen: amtlicher Lichtbildausweis, Smartphone mit App „ID Austria“ bzw. FIDO2-Schlüssel.\n3. Alternative ohne eigenen Zugang: Lohnverrechnung an Steuerberatung, Bilanzbuchhaltung oder selbständige Personalverrechnung auslagern. Diese melden mit Vollmacht über ihre eigene ELDA-Software; die Person braucht dann selbst keine ID Austria für ÖGK und Finanzamt. Kosten: Schätzung 20 bis 60 € pro Dienstnehmer und Monat (keine offizielle Angabe; Angebote einholen). Für einen einzelnen Dienstnehmer ist das bei Personen ohne Lohnverrechnungskenntnisse meist die sicherere Wahl. Die Entscheidung „selbst oder extern“ wird in Abschnitt 2 umgesetzt; hier nur festhalten.\n\nIst unbekannt, ob eine ID Austria vorhanden ist, nimm an, dass keine vorhanden ist, und plane die Wartezeit ein.\n\nZeitplan: Fehlt die ID Austria und will die Person selbst melden, liegt der Termin auf dem kritischen Pfad VOR dem Antrag auf Beitragskontonummer (Abschnitt 2). Parallel möglich: Arbeitsmarktzugang prüfen, NeuFö 2 besorgen, Kollektivvertrag ermitteln. Auslöser: ID Austria aktiviert oder Lohnverrechnung beauftragt. Bei Verzögerung: andere Registrierungsbehörde wählen oder die Meldungen an eine Steuerberatung bzw. Personalverrechnung übergeben.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_arbeitsmarkt",
+          "when": "Immer, nachdem der Zugangsweg (selbst mit ID Austria/EU-Login oder über eine beauftragte Lohnverrechnung) geklärt ist"
+        }
+      ]
+    },
+    "s0_arbeitsmarkt": {
+      "title": "Arbeitsmarktzugang der Bewerberin/des Bewerbers prüfen (AuslBG)",
+      "instructions": "Prüfe, ob die Person ohne Bewilligung beschäftigt werden darf. Rechtsgrundlage ist das Ausländerbeschäftigungsgesetz (AuslBG; ris.bka.gv.at, Gesetzesnummer 10008365). Prüfe Details aktuell auf migration.gv.at und ams.at.\n\nKeine Bewilligung nötig (freier Arbeitsmarktzugang bzw. AuslBG gilt nicht), u. a.:\n- Österreichische, EU-, EWR- und Schweizer Staatsangehörige (auch Kroatien, seit 1.7.2020 ohne Übergangsfrist).\n- Familienangehörige von Österreicherinnen/Österreichern bzw. EWR-Bürgerinnen/Bürgern mit entsprechendem Aufenthaltsrecht (z. B. Aufenthaltskarte, Daueraufenthaltskarte, Aufenthaltstitel „Familienangehöriger“).\n- Inhaberinnen/Inhaber von „Daueraufenthalt – EU“ und „Rot-Weiß-Rot – Karte plus“.\n- Asylberechtigte und subsidiär Schutzberechtigte.\n- Vertriebene aus der Ukraine mit „Ausweis für Vertriebene“ (§ 62 AsylG): Das AuslBG gilt für sie nicht (§ 1 Abs. 2 lit. k AuslBG, geltende Fassung auf RIS, abgerufen 12/2026). Gültigkeit des Ausweises prüfen; die Verlängerung des vorübergehenden Schutzes per web_search (migration.gv.at, bfa.gv.at) für 2027 verifizieren.\n\nBewilligung nötig bzw. an einen bestimmten Arbeitgeber gebunden:\n- Rot-Weiß-Rot-Karte und Blaue Karte EU gelten für einen bestimmten Arbeitgeber. Wer so eine Karte für einen anderen Arbeitgeber hat, braucht für den Wechsel eine neue Karte bzw. Änderung (Antrag bei der Niederlassungsbehörde).\n- Drittstaatsangehörige ohne einen der obigen Titel (z. B. Studierende, Saisoniers, Aufenthaltsbewilligungen, Niederlassungsbewilligung ohne Arbeitsmarktzugang): Beschäftigungsbewilligung durch das AMS.\n- Asylwerbende: Beschäftigungsbewilligung möglich, wenn der Antrag auf internationalen Schutz seit drei Monaten registriert ist und ein Recht auf Verbleib besteht; NICHT bei beschleunigtem Verfahren (§ 4 Abs. 1 Z 1 lit. b AuslBG in der Fassung nach dem EU-Migrations- und Asylpaket, ab 12.6.2026; RIS, abgerufen 12/2026).\n- Personen ohne rechtmäßigen Aufenthalt: keine Beschäftigung möglich.\n\nWie prüfen: Original des Aufenthaltstitels bzw. Ausweises zeigen lassen (Kartenrückseite bzw. Anmerkungsfeld zum Arbeitsmarktzugang, Gültigkeitsdatum) und eine Kopie zum Personalakt nehmen. Im Zweifel beim AMS (Service für Unternehmen der zuständigen Geschäftsstelle) nachfragen, bevor die Person beginnt.\n\nFolgen bei Fehlern: Unerlaubte Beschäftigung kostet pro Person 1.000 bis 10.000 € (Wiederholung 2.000 bis 20.000 €; bei mehr als drei Personen höher), § 28 Abs. 1 Z 1 AuslBG.\n\nFehlt die Angabe zur Staatsbürgerschaft, nimm EU an, vermerke es aber als offenen Prüfpunkt vor dem ersten Arbeitstag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s0_neufoe",
+          "when": "Die Person hat freien Arbeitsmarktzugang (AT/EU/EWR/CH, gleichgestellte Familienangehörige, Daueraufenthalt – EU, RWR-Karte plus, Asylberechtigte, subsidiär Schutzberechtigte, Ukraine-Vertriebene mit Ausweis) oder bereits eine gültige Bewilligung bzw. RWR-Karte/Blaue Karte für genau dieses Unternehmen, oder die Staatsbürgerschaft ist unbekannt und EU wird angenommen"
+        },
+        {
+          "to": "s0_bewilligung",
+          "when": "Die Person braucht eine Beschäftigungsbewilligung, eine Rot-Weiß-Rot-Karte oder Blaue Karte EU für dieses Unternehmen (Drittstaatsangehörige ohne freien Zugang, Asylwerbende, Kartenwechsel)"
+        },
+        {
+          "to": "s0_abbruch_keine_zulassung",
+          "when": "Die Person hat keinen rechtmäßigen Aufenthalt oder ist eine Asylwerberin/ein Asylwerber im beschleunigten Verfahren bzw. mit Antrag kürzer als drei Monate registriert und will sofort beginnen"
+        }
+      ]
+    },
+    "s0_bewilligung": {
+      "title": "Beschäftigungsbewilligung, Rot-Weiß-Rot-Karte oder Blaue Karte EU beantragen",
+      "instructions": "Erkläre den passenden Weg und prüfe Formulare, Gebühren und Grenzen aktuell auf ams.at, migration.gv.at und oesterreich.gv.at (Werte 2027 per web_search verifizieren).\n\nWeg A: Beschäftigungsbewilligung (Person ist schon in Österreich, z. B. Asylwerbende, Studierende, Saisoniers, andere Aufenthaltsbewilligungen):\n- Antrag stellt der Arbeitgeber bei der für den Arbeitsort zuständigen regionalen Geschäftsstelle des AMS (Formular auf ams.at unter „Formulare“ bzw. online über das eAMS-Konto für Unternehmen).\n- Das AMS prüft in der Regel die Arbeitsmarktlage (Ersatzkraftverfahren: Gibt es geeignete vorgemerkte Arbeitsuchende?) sowie Einhaltung von Lohn- und Arbeitsbedingungen (KV-Entgelt). Stelle deshalb die Stelle mit KV-konformem Entgelt aus (Abschnitt 1) und rechne mit Vermittlungsvorschlägen des AMS.\n- Entscheidungsfrist: binnen sechs Wochen (§ 20a AuslBG). Gebühren: laut ams.at fallen für Anträge nach AuslBG Gebühren an (aktuelle Höhe auf ams.at prüfen).\n- Die Bewilligung ist an Arbeitgeber, Arbeitsplatz und Dauer gebunden; Gültigkeit im Bescheid ablesen.\n\nWeg B: Rot-Weiß-Rot-Karte (Fachkräfte in Mangelberufen, sonstige Schlüsselkräfte, besonders Hochqualifizierte, Studienabsolventen, Stammmitarbeiter) oder Blaue Karte EU:\n- Antrag durch die Person bei der österreichischen Vertretungsbehörde im Ausland oder (bei rechtmäßigem Aufenthalt bzw. visumfrei) im Inland; der Arbeitgeber kann den Antrag in Österreich bei der Niederlassungsbehörde (BH/Magistrat, in Wien MA 35) für die Person einbringen. Dazu gehört die Arbeitgebererklärung (Formular auf migration.gv.at).\n- Das AMS prüft Punkte bzw. Mindestentgelt (Schwellenwerte für 2026/2027 auf migration.gv.at prüfen).\n- Dauer: Schätzung 6 bis 12 Wochen insgesamt (gesetzliche Frist und reale Dauer per web_search prüfen; nicht verifiziert). Gebühren: Schätzung rund 160 bis 200 € inkl. Kartenausstellung (nicht verifiziert, auf oesterreich.gv.at prüfen).\n\nAuslöser und Warten:\n- Die Person darf erst mit positivem Bescheid bzw. ausgehändigter Karte zu arbeiten beginnen. darf_beschaeftigen = nein bis dahin.\n- Parallel möglich: Kollektivvertrag und Entgelt (Abschnitt 1), NeuFö 2 (s0_neufoe), Beitragskontonummer (Abschnitt 2), Arbeitsplatzevaluierung.\n- Nach Arbeitsbeginn: Beginn und Ende der Beschäftigung binnen drei Tagen der regionalen AMS-Geschäftsstelle melden (§ 26 Abs. 5 AuslBG; gilt für Personen ohne Daueraufenthalt – EU), Strafe bis 2.000 € (§ 28 Abs. 1 Z 3 AuslBG).\n- Bei Verzögerung über die Frist hinaus: beim AMS bzw. der Niederlassungsbehörde nach dem Stand fragen; Arbeitsbeginn verschieben, nicht „vorab“ arbeiten lassen.\n- Bei Ablehnung: Begründung prüfen; Beschwerde an das Bundesverwaltungsgericht (bei AMS-Bescheiden) bzw. Landesverwaltungsgericht (bei Niederlassungsbehörde) binnen vier Wochen möglich. Bis zur Entscheidung keine Beschäftigung.\n\nZeitplan: Antrag sofort nach Zusage an die Person stellen; Wartezeit Weg A bis 6 Wochen (§ 20a AuslBG), Weg B Schätzung 6 bis 12 Wochen; liegt auf dem kritischen Pfad vor dem ersten Arbeitstag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_neufoe",
+          "when": "Bewilligung bzw. Karte wurde erteilt, oder der Antrag ist gestellt und die Person will die übrigen Vorbereitungen parallel weiterführen (Arbeitsbeginn erst nach Bescheid, im Zeitplan als offen führen)"
+        },
+        {
+          "to": "s0_abbruch_keine_zulassung",
+          "when": "Der Antrag wurde rechtskräftig abgelehnt bzw. die Person verzichtet auf ein Rechtsmittel und es gibt keinen anderen Zulassungsweg"
+        }
+      ]
+    },
+    "s0_abbruch_keine_zulassung": {
+      "title": "Abbruch: Keine Arbeitsmarktzulassung für diese Person",
+      "instructions": "Erkläre auf Deutsch, warum die Einstellung dieser Person derzeit nicht möglich ist (kein rechtmäßiger Aufenthalt, Asylantrag noch keine drei Monate registriert bzw. beschleunigtes Verfahren, oder Bewilligung/Karte rechtskräftig abgelehnt), und dass eine Beschäftigung ohne Zulassung nach § 28 Abs. 1 Z 1 AuslBG mit 1.000 bis 10.000 € pro Person bestraft wird (Wiederholung höher).\n\nAlternativen:\n- Bei Asylwerbenden: abwarten, bis der Antrag drei Monate registriert ist, dann Beschäftigungsbewilligung beim AMS beantragen (Frist sechs Wochen, § 20a AuslBG).\n- Bei Ablehnung: Beschwerde binnen vier Wochen prüfen lassen (Beratung z. B. bei der WKO, Arbeiterkammer oder einer Rechtsberatung); prüfen, ob ein anderer Weg passt (z. B. RWR-Karte als Fachkraft in einem Mangelberuf statt Beschäftigungsbewilligung).\n- Eine andere Bewerberin/einen anderen Bewerber suchen (AMS-Stellenvermittlung, eJob-Room); dann diesen Ablauf von vorne beginnen.\n- Keine Umgehung über Scheinselbständigkeit oder Werkverträge empfehlen.\n\nFasse Fakten, Annahmen und bereits erledigte Vorbereitungen (ID Austria, NeuFö 2) zusammen, damit sie für eine andere Person weiterverwendet werden können.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s0_neufoe": {
+      "title": "NeuFöG: Lohnnebenkosten-Befreiung für den ersten Dienstnehmer prüfen",
+      "instructions": "Prüfe, ob die Befreiung nach dem Neugründungs-Förderungsgesetz (NeuFöG, § 1 Z 7) für diese Einstellung greift, und kläre das Formular. Verifiziere Regeln und Stand 2027 per web_search auf wko.at (Gründerservice, „Neugründungsförderung“), usp.gv.at, bmf.gv.at und ris.bka.gv.at; achte auf Änderungen durch Budgetmaßnahmen.\n\nVoraussetzungen:\n- Das Unternehmen ist eine Neugründung im Sinn des NeuFöG (neue betriebliche Struktur, die Person war in den 5 Jahren davor nicht vergleichbar beherrschend tätig; keine bloße Betriebsübernahme — bei Übernahme gibt es KEINE Lohnnebenkosten-Befreiung).\n- Der Dienstnehmer wird innerhalb von 36 Monaten ab dem Gründungsmonat (Gründungsmonat plus 35 Folgemonate) beschäftigt. Berechne mit run_js aus Gründungsmonat und geplantem Arbeitsbeginn, ob das Fenster offen ist und bis wann es läuft.\n- Befreiung für höchstens 12 Kalendermonate pro Dienstverhältnis (endet spätestens mit dem 36-Monats-Fenster). Ab dem 12. Kalendermonat nach dem Gründungsmonat nur mehr für die ersten drei Dienstnehmer — beim ersten Dienstnehmer also immer erfüllt.\n\nWas entfällt: Dienstgeberbeitrag zum FLAF (DB), Zuschlag zum DB (DZ), Wohnbauförderungsbeitrag (Dienstgeberanteil) und Unfallversicherungsbeitrag. Was bleibt: Kranken-, Pensions- und Arbeitslosenversicherung, BV-Beitrag, Kommunalsteuer, Lohnsteuer. Gib eine grobe Ersparnis mit run_js an (z. B. DB 3,7 % + DZ ca. 0,3–0,4 % + WF-DG 0,5 % + UV ca. 1,1 % des Bruttos; Sätze 2027 prüfen) und kennzeichne sie als Schätzung.\n\nFormular:\n- Fall 1: Die Person hat bei der Gründung bereits ein bestätigtes NeuFö 2 (Papier oder über die eGründung am USP) erhalten → dieses verwenden.\n- Fall 2: Kein NeuFö 2 vorhanden → das Formular „Erklärung der Neugründung“ (NeuFö 2) jetzt nachholen: Beratung durch die gesetzliche Berufsvertretung (WKO-Gründerservice bzw. Bezirksstelle; bei Kammerberufen die eigene Kammer; bei Neuen Selbständigen ohne Berufsvertretung die SVS), die die Beratung auf dem Formular bestätigt. Beratung auch telefonisch/per Video möglich; meist kostenlos (vorab fragen). Ob die nachträgliche Ausstellung nur für die Lohnnebenkosten möglich ist und welche Formularfassung gilt, bei der WKO bzw. auf bmf.gv.at verifizieren (nicht verifiziert).\n- Vorlage: Das bestätigte Formular wird bei der Anmeldung des Dienstnehmers bzw. vor der ersten Beitragsabrechnung der ÖGK vorgelegt und zum Lohnkonto genommen; der Finanzamtsprüfung (Lohnabgaben) muss es vorliegen. Ohne Formular rechtzeitig vor den betroffenen Abgaben gibt es keine Befreiung; ob eine nachträgliche Korrektur möglich ist, verifizieren (Annahme: nicht rückwirkend).\n\nWartezeit: Beratungstermin beim WKO-Gründerservice Schätzung einige Tage bis 2 Wochen (keine offizielle Angabe); über USP mit telefonischer Beratung oft am selben Tag. Parallel möglich: alles aus Abschnitt 1 und Beitragskontonummer. Auslöser für den nächsten Schritt: Formular bestätigt, oder festgestellt, dass keine Befreiung zusteht (Fenster abgelaufen, Betriebsübernahme, vorher vergleichbar tätig). Bei Verzögerung: andere Bezirksstelle oder Video-Beratung; spätestens vor der ersten mBGM/Lohnabgaben (15. des Folgemonats) vorliegen haben.\n\nIst der Gründungsmonat unbekannt, frage nach; sonst nimm an, dass das 36-Monats-Fenster abgelaufen ist (keine Befreiung), und vermerke das.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem geklärt ist, ob die NeuFöG-Befreiung zusteht und wie das Formular beschafft bzw. vorgelegt wird (oder dass keine Befreiung zusteht)"
+        }
+      ]
+    },
+    "s1_start": {
+      "title": "Vertragsart festlegen: Dienstvertrag, geringfügig, freier Dienstvertrag oder Lehrling",
+      "instructions": "Lege mit der Person die Vertragsart fest. Nutze die in Abschnitt 0 gesammelten Fakten (geplanter Arbeitsbeginn, Wochenstunden, Tätigkeit, Alter und Staatsbürgerschaft der Bewerberin bzw. des Bewerbers, NeuFö-Status). Fehlt etwas, frag nach; Standardannahme ohne Antwort: echter Dienstvertrag als Angestellte/r in Teilzeit, Arbeitsbeginn in 4 Wochen. Entscheidungsregeln: 1) LEHRLING: Soll die Person einen Lehrberuf (Lehrberufsliste) im Betrieb erlernen, ist es ein Lehrverhältnis. Es gibt KEINE Altersobergrenze (auch Erwachsene können eine Lehre machen); Voraussetzung ist die erfüllte allgemeine Schulpflicht (9 Schuljahre), praktisch also meist ab 15. Unter 18 gelten zusätzlich das Kinder- und Jugendlichen-Beschäftigungsgesetz (KJBG: max. 8 h/Tag bzw. 40 h/Woche, grundsätzlich keine Nachtarbeit) und die Ausbildungspflicht bis 18 (eine reine Hilfstätigkeit ohne Ausbildung erfüllt sie in der Regel nicht; darauf hinweisen). Dann weiter zu s1_lehrling. 2) ECHTER DIENSTVERTRAG: Die Person arbeitet persönlich, weisungsgebunden (Arbeitszeit, Arbeitsort, Arbeitsablauf), eingebunden in den Betrieb, mit Betriebsmitteln des Unternehmens. Das ist bei einer ersten Mitarbeiterin, einem ersten Mitarbeiter fast immer der Fall. Unterscheide: a) Vollzeit (gesetzliche Normalarbeitszeit 40 h/Woche, viele Kollektivverträge 38,5 h oder weniger); b) Teilzeit (darunter; Mehrarbeit bis zur Vollzeit ist mit 25 % Zuschlag zu bezahlen, § 19d Abs 3a AZG, Ausnahmen prüfen); c) geringfügig: monatliches Entgelt höchstens die Geringfügigkeitsgrenze. Wert 2026: 551,10 € pro Monat (eine Tagesgrenze gibt es seit 2017 nicht mehr). Für 2027 berichten Fachquellen (Forvis Mazars, KPMG, Herbst 2026), dass die Grenze nach § 824 ASVG eingefroren bleibt, also wieder 551,10 €; das ist zum Stand Dezember 2026 als 'voraussichtlich' gemeldet. Prüfe den endgültigen Wert per web_search auf gesundheitskasse.at bzw. wko.at ('Geringfügigkeitsgrenze 2027'). Auch geringfügig Beschäftigte sind echte Dienstnehmer mit Kollektivvertrag, Urlaub, Sonderzahlungen und Anmeldung vor Arbeitsantritt. Achtung: Sonderzahlungen zählen bei der Grenze nicht mit, aber ein KV-Mindestlohn kann das Stundenausmaß nach oben begrenzen (rechne in s1_kosten nach). Hinweis: Seit 1.1.2026 dürfen Arbeitslose mit AMS-Bezug grundsätzlich nicht mehr geringfügig dazuverdienen (Ausnahmen u. a. bei langer Vorbeschäftigung); wenn die Bewerberin bzw. der Bewerber AMS-Geld bezieht, das per web_search auf ams.at prüfen lassen (unverifiziert). Alle drei Varianten: weiter zu s1_kollektivvertrag. 3) FREIER DIENSTVERTRAG (§ 4 Abs 4 ASVG): Nur wenn die Person zwar persönlich und auf Dauer Dienstleistungen erbringt, aber im Wesentlichen ohne eigene Betriebsmittel und OHNE persönliche Weisungsgebundenheit (freie Zeiteinteilung, kein fixer Arbeitsplatz, kein Kontrollsystem). Weiter zu s1_freier_dienstvertrag. 4) WERKVERTRAG / Selbständige mit eigenem Gewerbe: Ist eigentlich gar keine Einstellung (konkretes Werk, Gewährleistung, eigene Gewerbeberechtigung der Auftragnehmerin bzw. des Auftragnehmers). Weise darauf hin, dass Kettenaufträge an eine Person, die faktisch wie eine Angestellte arbeitet, als Scheinselbständigkeit nachverrechnet werden. Wenn die Person trotzdem jemanden einstellen will, mit 2) weiter. Für den Zeitplan: in diesem Schritt keine Wartezeit; die Entscheidung bestimmt aber die Fristen der Folgeschritte (Lehrling: Feststellungsbescheid VOR Lehrbeginn).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_lehrling",
+          "when": "Es soll ein Lehrling in einem Lehrberuf ausgebildet werden"
+        },
+        {
+          "to": "s1_freier_dienstvertrag",
+          "when": "Die Tätigkeit soll ohne persönliche Weisungsbindung als freier Dienstvertrag laufen oder die Person ist unsicher, ob ein freier Dienstvertrag möglich ist"
+        },
+        {
+          "to": "s1_kollektivvertrag",
+          "when": "Echter Dienstvertrag (Vollzeit, Teilzeit oder geringfügig) steht fest"
+        }
+      ]
+    },
+    "s1_lehrling": {
+      "title": "Lehrling: Ausbildungsberechtigung, Ausbilder, Lehrvertrag und Fristen",
+      "instructions": "Kläre alle Voraussetzungen für den ersten Lehrling und prüfe Fristen und Formulare per web_search auf wko.at (Lehrlingsstelle des Bundeslandes), usp.gv.at ('Lehrvertrag Eintragung') und ris.bka.gv.at (Berufsausbildungsgesetz, BAG). 1) Ausbildungsberechtigung: Der Betrieb braucht eine Gewerbeberechtigung, die zur Ausübung der Tätigkeiten des Lehrberufs berechtigt, und muss so eingerichtet sein, dass alle Fertigkeiten des Berufsbilds vermittelt werden können (sonst Ausbildungsverbund). Bildet der Betrieb zum ersten Mal in diesem Lehrberuf aus, ist VOR der Eintragung des ersten Lehrvertrags ein Feststellungsbescheid der Lehrlingsstelle nötig (Antrag über das eService bzw. Formular der Lehrlingsstelle; die Arbeiterkammer wird angehört, meist mit Betriebsbesichtigung). Wartezeit: keine offizielle Dauer veröffentlicht; SCHÄTZUNG 3 bis 8 Wochen. Daher den Antrag sofort stellen, möglichst 2 Monate vor Lehrbeginn; die kostenlose Lehrstellenberatung der WKO hilft dabei. 2) Ausbilderin bzw. Ausbilder: Die Inhaberin bzw. der Inhaber selbst oder eine Mitarbeiterin bzw. ein Mitarbeiter braucht die Ausbilderprüfung oder einen gleichwertigen Ausbilderkurs (ca. 40 Stunden, WIFI/BFI, Kosten SCHÄTZUNG 400 bis 700 €). Ersatz u. a. durch Meisterprüfung oder Befähigungsprüfung, die die Ausbilderprüfung enthält; Gleichhaltungen per web_search prüfen. Fehlt sie, Kurs vor Lehrbeginn einplanen (Kurse meist mehrmals im Jahr; SCHÄTZUNG Wartezeit auf einen Kurstermin 2 bis 8 Wochen). 3) Lehrvertrag: schriftlich auf dem Formular der WKO, unterschrieben vom Lehrberechtigten, vom Lehrling und bei Minderjährigen auch von den Erziehungsberechtigten. Probezeit im Lehrverhältnis: die ersten 3 Monate (§ 15 BAG; bei Berufsschule in Lehrgangsform Sonderregel prüfen). 4) Fristen: Anmeldung des Lehrvertrags zur Eintragung bei der Lehrlingsstelle der WKO des Bundeslandes 'ohne unnötigen Aufschub, jedenfalls binnen drei Wochen nach Beginn des Lehrverhältnisses' (§ 20 BAG; WKO Vorarlberg/Niederösterreich bestätigen 3 Wochen). Anmeldung des Lehrlings bei der zuständigen Berufsschule binnen 2 Wochen ab Lehrbeginn. Die SV-Anmeldung bei der ÖGK erfolgt trotzdem VOR Arbeitsantritt (Abschnitt 2). Eintragung durch die Lehrlingsstelle: SCHÄTZUNG 2 bis 4 Wochen; bei Mängeln wird eine Frist zur Behebung gesetzt, bei Verweigerung ergeht ein Bescheid. 5) Entgelt: Lehrlingsentschädigung laut Kollektivvertrag je Lehrjahr (in s1_kollektivvertrag ermitteln). Lehrlinge haben begünstigte SV-Beiträge (u. a. keine KV-Beiträge in den ersten Lehrjahren je nach Beginn; aktuelle Sätze auf gesundheitskasse.at prüfen). 6) Merken für später (Abschnitt 3): Basisförderung der betrieblichen Lehrstellenförderung über lehre-foerdern.at bzw. die Lehrlingsstelle, Antrag jeweils nach Ende eines Lehrjahres; die genaue Antragsfrist per web_search prüfen (unverifiziert). Für den Zeitplan festhalten: Feststellungsbescheid (Schätzung 3 bis 8 Wochen) und Ausbilderkurs liegen auf dem kritischen Pfad VOR Lehrbeginn und können parallel laufen; Berufsschulanmeldung bis Lehrbeginn + 2 Wochen; Lehrvertragsanmeldung bis Lehrbeginn + 3 Wochen; Eintragung danach Schätzung 2 bis 4 Wochen (blockiert nichts). Ist der Bescheid oder die Ausbilderqualifikation bis zum gewünschten Termin nicht erreichbar, Alternativen nennen: Lehrbeginn verschieben, Ausbildungsverbund, oder vorerst als normale Dienstnehmerin bzw. normaler Dienstnehmer einstellen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_kollektivvertrag",
+          "when": "Ausbildungsberechtigung und Ausbilder sind vorhanden oder rechtzeitig bis Lehrbeginn erreichbar"
+        },
+        {
+          "to": "s1_start",
+          "when": "Lehre ist nicht (rechtzeitig) möglich und die Person will die Stelle stattdessen als normalen Dienstvertrag besetzen"
+        }
+      ]
+    },
+    "s1_freier_dienstvertrag": {
+      "title": "Freier Dienstvertrag prüfen: Abgrenzung und Scheinselbständigkeit",
+      "instructions": "Prüfe mit der Person anhand konkreter Fragen, ob wirklich ein freier Dienstvertrag nach § 4 Abs 4 ASVG vorliegt. Fragen: Muss die Person zu festen Zeiten an einem festen Ort arbeiten? Bekommt sie laufend Weisungen zum Arbeitsablauf und wird kontrolliert? Darf sie sich vertreten lassen und Aufträge ablehnen? Arbeitet sie mit eigenen Betriebsmitteln? Hat sie andere Auftraggeber? Überwiegen persönliche Weisungsgebundenheit und Eingliederung, ist es ein ECHTER Dienstvertrag, egal wie der Vertrag heißt. Folgen einer Falscheinstufung (Scheinselbständigkeit): Die ÖGK bzw. die Prüfung lohnabhängiger Abgaben (PLB) stuft rückwirkend um; Nachzahlung der Dienstgeber- und Dienstnehmeranteile, der Lohnabgaben und Differenzen auf KV-Lohn, Urlaub und Sonderzahlungen; Beitragsrecht verjährt grundsätzlich nach 3 Jahren, bei Verletzung der Meldepflicht nach 5 Jahren (§ 68 ASVG; per web_search auf ris.bka.gv.at prüfen). Was beim freien Dienstvertrag gilt: Anmeldung bei der ÖGK VOR Arbeitsantritt wie bei Dienstnehmern (bzw. geringfügig unter der Geringfügigkeitsgrenze), Dienstgeberbeiträge inkl. BV-Kasse 1,53 %, DB, DZ und Kommunalsteuer fallen an; KEIN Kollektivvertrag, kein gesetzlicher Urlaubsanspruch, keine Sonderzahlungen, kein Arbeitszeitgesetz; Lohnsteuer wird nicht einbehalten, die Person versteuert selbst (Einkommensteuer, ggf. Umsatzsteuer). Dienstzettel: Auch freie Dienstnehmer haben Anspruch auf eine schriftliche Aufzeichnung der wesentlichen Rechte und Pflichten (§ 1164a ABGB). Hat die Person ein eigenes Gewerbe und arbeitet unternehmerisch, kann stattdessen ein Werkvertrag vorliegen; Zuordnung bei Unsicherheit über das Versicherungszuordnungsgesetz (Antrag bei ÖGK/SVS) klären lassen, Wartezeit: keine offizielle Dauer, SCHÄTZUNG einige Wochen; das verzögert den Beginn nicht zwingend, schützt aber vor Nachforderungen. Empfiehl bei Zweifel klar den echten Dienstvertrag. Für den Zeitplan: keine eigene Wartezeit, außer eine Zuordnungsprüfung wird beantragt.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s1_kollektivvertrag",
+          "when": "Die Prüfung ergibt einen echten Dienstvertrag oder die Person entscheidet sich zur Sicherheit dafür"
+        },
+        {
+          "to": "s1_kosten",
+          "when": "Freier Dienstvertrag ist plausibel und wird gewählt (kein Kollektivvertrag nötig)"
+        }
+      ]
+    },
+    "s1_kollektivvertrag": {
+      "title": "Kollektivvertrag ermitteln, Einstufung und Mindestentgelt",
+      "instructions": "Ermittle den anwendbaren Kollektivvertrag (KV) und das Mindestentgelt. Österreich hat KEINEN gesetzlichen Mindestlohn; die Untergrenze ergibt sich aus dem KV (rund 98 % der Arbeitsverhältnisse sind erfasst). 1) Zuständigkeit: Bei WKO-Mitgliedschaft gilt der KV der Fachgruppe bzw. des Fachverbands, dem die Gewerbeberechtigung zugeordnet ist. Die Fachgruppe steht im WKO Firmen A-Z bzw. auf dem GISA-Auszug/ Kammermitgliedschaft; den KV-Text und die aktuelle Lohn- bzw. Gehaltstabelle auf kollektivvertrag.at (KV-System der WKO) oder wko.at suchen. Mehrere Gewerbeberechtigungen: maßgeblich ist der Bereich mit der maßgeblichen wirtschaftlichen Bedeutung bzw. bei getrennten Betriebsabteilungen der jeweilige KV; bei Zweifel kostenlos bei der Arbeitsrechtsabteilung der WKO des Bundeslandes nachfragen. Freie Berufe ohne WKO-Mitgliedschaft (z. B. Ärztinnen, Rechtsanwälte, Ziviltechniker): eigener Berufs-KV der jeweiligen Kammer oder ein Mindestlohntarif; gibt es beides nicht, nur Sittenwidrigkeitsgrenze und ortsübliche Bezahlung. 2) Einstufung: Verwendungsgruppe/Beschäftigungsgruppe nach Tätigkeit, dazu anrechenbare Vordienstzeiten bzw. Berufsjahre laut KV erfragen (Lebenslauf, Zeugnisse). Arbeiter oder Angestellte (KV-Unterschied!) klären. Für Lehrlinge die Lehrlingsentschädigung des KV je Lehrjahr nehmen. 3) Werte: Mindestgrundgehalt bzw. Stundenlohn für 2026 aus der Tabelle; da KV-Erhöhungen meist zum 1.1., 1.4., 1.5. oder 1.7. wirken, per web_search prüfen, ob für den Arbeitsbeginn bereits die 2027-Tabelle gilt (Abschluss oft erst im Herbst/Winter verhandelt; ist sie noch nicht veröffentlicht, das als offenen Punkt festhalten und mit dem 2026-Wert plus Puffer rechnen). Aus dem KV außerdem notieren: wöchentliche Normalarbeitszeit (z. B. 38,5 oder 40 h), Sonderzahlungen (Urlaubs- und Weihnachtsremuneration, meist je ein Monatsbezug; das '13. und 14. Gehalt' ist KV-Recht, nicht Gesetz), Zulagen, Überstundenregelungen, Kündigungsfristen/-termine, Probezeitregelung, Verfallsfristen. 4) Bei Teilzeit Mindestentgelt aliquot (Stunden ÷ KV-Normalarbeitszeit). Bei geringfügig: prüfen, wie viele Stunden höchstens unter der Geringfügigkeitsgrenze möglich sind. Für den Zeitplan: keine behördliche Wartezeit; Rückfrage bei der WKO SCHÄTZUNG 1 bis 5 Werktage.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_kosten",
+          "when": "KV, Einstufung und Mindestentgelt (oder eine gekennzeichnete Annahme) stehen fest"
+        }
+      ]
+    },
+    "s1_kosten": {
+      "title": "Entgelt und Arbeitgeberkosten berechnen (run_js)",
+      "instructions": "Berechne mit run_js die Kosten für die Person und zeige sie als Tabelle (monatlich und jährlich). Hole vorher per web_search die aktuellen Sätze (wko.at 'Lohnnebenkosten', 'Beitragswesen Dienstnehmer 2026/2027', gesundheitskasse.at) und vermerke, welche Werte für 2027 noch nicht kundgemacht sind. Eingaben: vereinbartes Bruttomonatsentgelt (mindestens KV-Mindestentgelt aus s1_kollektivvertrag), Anzahl Bezüge (meist 14 laut KV), Bundesland, Vertragsart, NeuFö-Status. Richtwerte 2026 (verifizieren): Dienstgeberanteil Sozialversicherung für Angestellte/Arbeiter rund 21 % (KV, PV, AV, UV 1,1 %, IE, Wohnbauförderung; in Wien seit 1.1.2026 Wohnbauförderung für Dienstgeber 0,75 % statt 0,5 %); Dienstnehmeranteil 18,07 %, Wien 18,32 % (bei niedrigen Einkommen reduzierte AV für den Dienstnehmer); Dienstgeberbeitrag zum FLAF (DB) 3,7 % (für 2027 ist eine Senkung angekündigt; per web_search prüfen, unverifiziert); Zuschlag zum DB (DZ) je nach Bundesland ca. 0,3 bis 0,4 %; Kommunalsteuer 3 %; Mitarbeitervorsorge/BV-Kasse 1,53 % ab dem 2. Monat. Höchstbeitragsgrundlage 2026: 6.930 € monatlich (Sonderzahlungen 13.860 € jährlich); 2027 voraussichtlich 7.410 € (Forvis Mazars, nicht kundgemacht). Geringfügig Beschäftigte: Dienstgeber zahlt nur UV 1,1 % und BV 1,53 % sowie DB/DZ/Kommunalsteuer; übersteigt die Summe aller geringfügigen Entgelte im Betrieb 826,65 € pro Monat (2026, 2027 voraussichtlich unverändert), zusätzlich die pauschale Dienstgeberabgabe (Satz 2026 auf wko.at „Aktuelle Werte Lohnverrechnung“ prüfen; Quellen nennen teils 16,4 %, teils 19,4 %; für 2027 wird eine Erhöhung berichtet, unverifiziert). Lehrlinge: begünstigte Sätze, Sätze per web_search holen. Freier Dienstvertrag: keine Sonderzahlungen, sonst ähnliche Dienstgeberabgaben. NeuFö 2 (wenn in Abschnitt 0 bejaht): DB, DZ, Wohnbauförderungsbeitrag und UV entfallen für höchstens 12 Monate je Dienstverhältnis innerhalb von 36 Monaten ab Gründung (ab dem 12. Monat nach Gründung nur für die ersten drei Dienstnehmer); KV-, PV- und AV-Beiträge, IE und Kommunalsteuer bleiben. Rechenregel im Code: Jahreskosten = Brutto × Bezüge × (1 + Summe Dienstgebersätze), Sonderzahlungen gesondert bis zur SZ-Höchstbeitragsgrundlage; Ergebnis typischerweise ca. 29 bis 31 % Aufschlag auf das Jahresbrutto. Zusätzlich Kosten für Lohnverrechnung (SCHÄTZUNG Steuerberatung 25 bis 50 € pro Dienstnehmer und Monat), Arbeitskleidung, Schulungen nennen. Biete an, mit dem Brutto-Netto-Rechner des BMF (bmf.gv.at) das Netto für die Bewerberin bzw. den Bewerber gegenzuprüfen. Kennzeichne alle Annahmen. Für den Zeitplan: keine Wartezeit.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_vertrag",
+          "when": "Kosten sind berechnet und die Person will mit diesem Entgelt einstellen"
+        },
+        {
+          "to": "s1_start",
+          "when": "Die Kosten sind zu hoch und die Person will Stunden oder Vertragsart ändern"
+        }
+      ]
+    },
+    "s1_vertrag": {
+      "title": "Dienstvertrag bzw. Dienstzettel nach § 2 AVRAG, Probezeit und Befristung",
+      "instructions": "Hilf der Person, den schriftlichen Vertrag vorzubereiten, und prüfe die aktuelle Fassung per web_search auf ris.bka.gv.at (§ 2 AVRAG, idF BGBl. I Nr. 11/2024, in Kraft seit 28.3.2024) und wko.at (Muster-Dienstzettel bzw. Musterdienstvertrag der Fachgruppe). 1) Pflicht: Der Arbeitgeber muss unverzüglich nach Beginn des Arbeitsverhältnisses einen Dienstzettel aushändigen, in Papierform oder mit Zustimmung der Arbeitnehmerin bzw. des Arbeitnehmers elektronisch; gebührenfrei. Die Pflicht entfällt, wenn ein schriftlicher Arbeitsvertrag alle Angaben enthält. Gilt seit 2024 unabhängig von der Dauer des Arbeitsverhältnisses. Empfehlung: Dienstvertrag VOR Arbeitsbeginn unterschreiben, er ersetzt dann den Dienstzettel. 2) Pflichtinhalte (§ 2 Abs 2 AVRAG; Liste gegen RIS prüfen): Name und Anschrift von Arbeitgeber und Arbeitnehmer, Sitz des Unternehmens; Beginn; bei Befristung das Ende; Dauer der Kündigungsfrist, Kündigungstermin und Hinweis auf das einzuhaltende Kündigungsverfahren; gewöhnlicher Arbeitsort bzw. Hinweis auf wechselnde Arbeitsorte; Einstufung in das KV-Schema; vorgesehene Verwendung bzw. kurze Beschreibung der Tätigkeit; Grundentgelt und weitere Entgeltbestandteile (z. B. Sonderzahlungen, Überstundenvergütung), Fälligkeit und Art der Auszahlung; Urlaubsausmaß; vereinbarte tägliche bzw. wöchentliche Normalarbeitszeit; Bezeichnung des anwendbaren Kollektivvertrags bzw. von Betriebsvereinbarungen und wo sie aufliegen; Name und Anschrift des Sozialversicherungsträgers (ÖGK) und der Betrieblichen Vorsorgekasse (die BV-Kasse wird in Abschnitt 2 gewählt, Name dann nachtragen); Dauer und Bedingungen einer Probezeit; gegebenenfalls Anspruch auf vom Arbeitgeber bereitgestellte Fortbildung. Bei Auslandseinsatz über 1 Monat zusätzliche Angaben vor Abreise. Fehlt der Dienstzettel, droht seit 2024 eine Verwaltungsstrafe nach § 7a AVRAG (Höhe auf ris.bka.gv.at prüfen). Freie Dienstnehmer: Aufzeichnung nach § 1164a ABGB. Lehrlinge: Lehrvertrag aus s1_lehrling. 3) Probezeit: höchstens 1 Monat, in der beide Seiten jederzeit ohne Frist und Grund lösen können (§ 19 Abs 2 AngG, § 1158 Abs 2 ABGB); ein KV kann Kürzeres vorsehen; Lehrlinge 3 Monate. 4) Befristung: zulässig mit festem Enddatum; eine Probezeit kann vorangestellt werden. Kündigung während der Befristung nur, wenn ausdrücklich vereinbart und die Befristung lang genug ist. Wiederholte Befristungen (Kettendienstverträge) ohne sachliche Rechtfertigung gelten als unbefristet. 5) Kündigungsfristen: Für Angestellte und seit 1.10.2021 auch für Arbeiter gesetzlich mindestens 6 Wochen zum Quartalsende, steigend mit Dienstjahren (§ 20 AngG; Arbeiter: § 1159 ABGB, Branchen-KV-Ausnahmen per web_search prüfen); Quartalsende kann auf 15. oder Monatsletzten geändert werden. 6) Weitere Klauseln nur bei Bedarf: All-in, Konkurrenzklausel (nur über einer Entgeltgrenze), Ausbildungskostenrückersatz, Überstundenpauschale. Ein Muster ist keine Rechtsberatung; bei Sonderklauseln Arbeitsrechtsberatung der WKO (kostenlos für Mitglieder) empfehlen. Für den Zeitplan festhalten: Dienstvertrag vor Arbeitsbeginn unterschreiben; spätestens unverzüglich nach Beginn Dienstzettel; BV-Kassen-Name nachtragen, sobald gewählt (Abschnitt 2).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Vertragsart, Entgelt und Vertrag bzw. Dienstzettel sind vorbereitet; weiter mit ÖGK-Beitragskontonummer, Lohnverrechnung und Anmeldung"
+        }
+      ]
+    },
+    "s2_start": {
+      "title": "ÖGK-Teil: Ausgangslage klären",
+      "instructions": "Jetzt geht es um die Sozialversicherung: Beitragskontonummer, Lohnverrechnung, ELDA-Zugang, Anmeldung vor Arbeitsantritt, Neugründungsförderung (NeuFö 2) und Betriebliche Vorsorgekasse. Übernimm aus Abschnitt 1 Vertragsart (echter Dienstvertrag, geringfügig, freier Dienstvertrag, Lehrling), geplanten ersten Arbeitstag, Wochenstunden und Entgelt. Frage die Person: 1) Gibt es schon eine Beitragskontonummer (auch Dienstgeberkontonummer genannt) bei der ÖGK, z. B. aus einer früheren Beschäftigung? 2) Wie viele Tage sind es noch bis zum geplanten ersten Arbeitstag? 3) Soll die Lohnverrechnung selbst gemacht oder ausgelagert werden? Default, wenn unbekannt: keine Beitragskontonummer vorhanden, Lohnverrechnung noch offen. Wichtig für die Reihenfolge: Ohne Beitragskontonummer ist keine Anmeldung möglich, und ohne Anmeldung darf die Person nicht zu arbeiten beginnen (§ 33 ASVG). Auch geringfügig und fallweise Beschäftigte, freie Dienstnehmer und Lehrlinge müssen vor Arbeitsantritt angemeldet werden (usp.gv.at 'Anmelden von Personal', Stand 27.01.2026). Ist der Arbeitsbeginn in weniger als ca. 2 Wochen und es gibt noch keine Beitragskontonummer, weise darauf hin, dass der Beginn eventuell verschoben werden muss. Die ÖGK fasst die Schritte unter oegk.at/erstmalsdienstgeber ('Erstmals Dienstgeber') zusammen; diese Seite per browser als Checkliste nutzen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_bknr",
+          "when": "Es gibt noch keine Beitragskontonummer bei der ÖGK (oder die Person weiß es nicht)"
+        },
+        {
+          "to": "s2_lohnverrechnung",
+          "when": "Eine Beitragskontonummer ist bereits vorhanden"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_bknr": {
+      "title": "Beitragskontonummer (Dienstgeberkontonummer) bei der ÖGK anfordern",
+      "instructions": "Erkläre, wie die Beitragskontonummer angefordert wird, und öffne zur Kontrolle per browser oegk.at/bknr (ÖGK, Stand 01.01.2026: 'Hier können Sie die Beitragskontonummer online anfordern'). Fakten: Die Beitragskontonummer ist der zentrale Ordnungsbegriff für die Abrechnung der SV-Beiträge. Sie wird einmalig anlässlich des ersten Dienstnehmers über das Online-Formular der ÖGK angefordert, ohne Unterlagen und laut USP kostenlos. Hat die Person bereits eine Steuerberatung oder einen Personalverrechner beauftragt, kann auch dieser die Nummer anfordern. Ob das USP-Dienstgeberangebot (usp.gv.at, Login mit ID Austria) einen eigenen Antrag anbietet, ist nicht bestätigt; das ÖGK-Formular ist der gesicherte Weg. Typische Angaben (nicht offiziell bestätigt; im Formular prüfen): Name und Adresse der Inhaberin/des Inhabers, Betriebsstätte (das Bundesland bestimmt die zuständige ÖGK-Landesstelle), Steuernummer bzw. GISA-Zahl, Branche, voraussichtlicher Beschäftigungsbeginn, Kontaktdaten. Wartezeit: Eine offizielle Bearbeitungsdauer veröffentlicht die ÖGK nicht ('wird bei Bedarf vergeben'); auch der Zustellweg (Post/E-Mail) ist nicht offiziell angegeben. SCHÄTZUNG: einige Werktage bis ca. 2 Wochen. Empfehlung: spätestens 2 Wochen vor dem ersten Arbeitstag anfordern. Parallel möglich: Lohnverrechnung auswählen, ELDA-Zugang vorbereiten, BV-Kasse vergleichen, NeuFö-2-Formular besorgen, Dienstvertrag fertigstellen. Auslöser für den nächsten Schritt im echten Ablauf: die Nummer liegt vor. Bei Verzögerung (mehr als ca. 7 Werktage ohne Antwort): bei der ÖGK nachfragen (Zentrale 05 0766-0; die zuständige Dienstgeber-Servicenummer des Bundeslandes per Websuche auf gesundheitskasse.at ermitteln). Kommt die Nummer nicht rechtzeitig, den Arbeitsbeginn verschieben: Auch eine Vor-Ort-Anmeldung setzt voraus, dass die Beitragskontonummer vorhanden ist oder unverzüglich angefordert wird; eine Beschäftigung ohne Anmeldung ist verboten. Für den Zeitplan festhalten: 'Beitragskontonummer anfordern' = Wartezeit auf dem kritischen Pfad vor dem ersten Arbeitstag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_lohnverrechnung",
+          "when": "Die Anforderung ist gestellt oder erklärt (Wartezeit läuft; weiter mit der Wahl der Lohnverrechnung)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_lohnverrechnung": {
+      "title": "Lohnverrechnung: selbst machen oder auslagern",
+      "instructions": "Hilf bei der Entscheidung, wer Anmeldungen und Lohnverrechnung erledigt. Optionen: A) Selbst mit Lohnverrechnungs-Software bzw. ELDA Online. Realistisch nur bei einfachem Fall (z. B. ein geringfügig Beschäftigter) und Bereitschaft zum Einarbeiten. Fehlerrisiken: falsche KV-Einstufung, Sonderzahlungen, Beitragsgruppe, fehlerhafte mBGM (Säumniszuschläge). B) Auslagern an eine Steuerberatung, eine Bilanzbuchhaltung oder eine Personalverrechnerin/einen Personalverrechner. Personalverrechner und Bilanzbuchhalter dürfen nach dem Bilanzbuchhaltungsgesetz (BiBuG) die Personalverrechnung übernehmen; die genaue Befugnis (z. B. Vertretung gegenüber Finanzamt) per web_search auf ris.bka.gv.at bzw. wko.at prüfen (nicht verifiziert). Kosten: keine offiziellen Tarife. SCHÄTZUNG (nicht belegt): ca. 20 bis 60 € pro Dienstnehmer und Monat für die laufende Abrechnung, dazu teils Einrichtungsgebühr und Jahresarbeiten (L16); Angebote von 2 bis 3 Anbietern einholen, als Annahme kennzeichnen. Frage nach Anzahl geplanter Mitarbeiter, Vorkenntnissen und ob schon eine Steuerberatung beauftragt ist (dann meist dort mitbetreuen lassen). Default, wenn unklar: Auslagern an die bestehende Steuerberatung bzw. einen Personalverrechner, weil der erste Mitarbeiter fehleranfällig ist. Wartezeit: Auswahl und Vertrag SCHÄTZUNG 1 bis 2 Wochen; parallel zur Beitragskontonummer.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_elda_zugang",
+          "when": "Die Person macht Anmeldung und Lohnverrechnung selbst"
+        },
+        {
+          "to": "s2_vollmacht",
+          "when": "Die Person beauftragt Steuerberatung, Bilanzbuchhaltung oder Personalverrechner"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_elda_zugang": {
+      "title": "ELDA-Zugang einrichten (Selbstabrechner)",
+      "instructions": "Erkläre, wie die Person Meldungen selbst übermittelt; prüfe Details per browser auf elda.at und usp.gv.at. Fakten: Anmeldung, Abmeldung und mBGM gelten nur als erstattet, wenn sie per ELDA übermittelt werden; Papier, E-Mail und Telefon gelten als nicht erstattet (USP, Stand 27.01.2026). Zugangswege: 1) Über den USP: Im USP registrierte Unternehmer können ELDA und weitere Onlineverfahren mit einem einzigen Login nutzen (usp.gv.at, Login mit ID Austria). Für Einzelunternehmer meist der einfachste Weg. 2) ELDA Online (Webanwendung auf elda.at) nach 'Registrierung zu ELDA' auf elda.at. 3) ELDA Software bzw. Lohnverrechnungsprogramm mit ELDA-Schnittstelle. Achtung: Laut elda.at wird das Übertragungsmodul der ELDA Software nach 31.12.2026 nicht mehr weiterentwickelt; Nachfolger ist das Transfer-Webservice (verfügbar seit 2.2.2026). Ab 2027 daher keine Neueinrichtung mit dem alten Übertragungsmodul empfehlen und beim Software-Anbieter nachfragen, ob er das Transfer-Webservice unterstützt. Kosten von ELDA Online/Registrierung sind nicht offiziell bestätigt; per browser auf elda.at prüfen. ELDA-Kontakt laut elda.at: Tel. 05 0766-14502700, elda@oegk.at. Wartezeit: Über den USP bei aktivem USP-Konto keine eigene Wartezeit bekannt. Fehlt das USP-Konto, ist ID Austria Voraussetzung; Registrierung SCHÄTZUNG am selben Tag. Separate ELDA-Registrierung: Dauer nicht veröffentlicht, SCHÄTZUNG wenige Tage. Empfehlung: Zugang spätestens eine Woche vor dem ersten Arbeitstag testen. Für den Zeitplan festhalten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_anmeldung",
+          "when": "Der ELDA-Zugang ist eingerichtet oder erklärt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_vollmacht": {
+      "title": "Dienstleister beauftragen und bevollmächtigen",
+      "instructions": "Erkläre die Beauftragung eines externen Lohnverrechners. 1) Schriftlicher Auftrag mit Leistungsumfang: Anforderung der Beitragskontonummer (falls noch offen), Anmeldung, monatliche Abrechnung und mBGM, Lohnabgaben, Abmeldung, Jahresarbeiten (L16 bis Ende Februar), Hilfe bei der BV-Kasse. 2) Vollmacht: Der Dienstleister meldet mit seiner eigenen ELDA-Software im Namen des Dienstgebers und braucht dafür eine Vollmacht (meist Formular des Dienstleisters). Für FinanzOnline (Lohnabgaben, L16) erfolgt die Vertretung über die Berufsbefugnis des Dienstleisters; die genauen Vorgaben per web_search auf bmf.gv.at bzw. wko.at prüfen (nicht verifiziert). 3) Unterlagen an den Dienstleister: Beitragskontonummer, Stammdaten des Mitarbeiters (Name, Adresse, Versicherungsnummer oder Geburtsdatum, Staatsbürgerschaft, Bankverbindung), Dienstvertrag/Dienstzettel, KV und Einstufung, Wochenstunden und Arbeitszeiteinteilung, Eintrittsdatum, ggf. NeuFö-2-Formular, Vordienstzeiten. 4) Die Verantwortung für die rechtzeitige Anmeldung bleibt beim Dienstgeber (§ 33 ASVG; Strafen nach § 111 ASVG treffen den Dienstgeber). Vereinbaren: Daten spätestens einige Werktage vor Arbeitsbeginn übergeben (SCHÄTZUNG 2 bis 5 Werktage) und die ELDA-Bestätigung der Anmeldung vor Arbeitsbeginn weiterleiten lassen. Wartezeit: Vertrag und Vollmacht SCHÄTZUNG 1 bis 2 Wochen; parallel zur Beitragskontonummer.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_anmeldung",
+          "when": "Der Dienstleister ist beauftragt oder die Beauftragung ist erklärt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_anmeldung": {
+      "title": "Anmeldung bei der ÖGK vor Arbeitsantritt",
+      "instructions": "Erkläre die Anmeldung; prüfe den aktuellen Stand per web_search auf usp.gv.at und gesundheitskasse.at. Fakten: Jede beschäftigte Person ist VOR Arbeitsantritt anzumelden (§ 33 ASVG), also auch am selben Tag, aber bevor sie zu arbeiten beginnt. Das gilt auch für geringfügig, fallweise und befristet Beschäftigte, Lehrlinge und freie Dienstnehmer; bei fallweise Beschäftigten ist für jeden Beschäftigungstag eine eigene Anmeldung nötig. Pflichtangaben laut USP (Stand 27.01.2026): Beitragskontonummer, Name, Versicherungsnummer bzw. Geburtsdatum, Tag der Beschäftigungsaufnahme, Ausmaß der vereinbarten Arbeitszeit, Versicherungsumfang (Voll- oder Teilversicherung), Beschäftigungsbereich (Arbeiter/Angestellter), Beginn der Betrieblichen Vorsorge, Angabe ob freier Dienstvertrag. Die übrigen Daten (Entgelt, Beitragsgruppe) folgen mit der ersten mBGM bis 15. des Folgemonats (Abschnitt 3). Das Arbeitszeitausmaß ist also Pflichtangabe; ab wann genau, ist nicht verifiziert und für die Person auch nicht entscheidend. Hat der Mitarbeiter keine Versicherungsnummer (z. B. erstmals in Österreich beschäftigt): mit Geburtsdatum anmelden; die Nummer wird im Zuge der Anmeldung angefordert. Übermittlung nur per ELDA (selbst oder durch den Dienstleister); ELDA-Bestätigung/Protokoll speichern und dem Mitarbeiter eine Kopie der Anmeldung aushändigen. Strafen: Verwaltungsstrafe nach § 111 Abs 2 ASVG 730 € bis 2.180 €, im Wiederholungsfall 2.180 € bis 5.000 €, bei erstmaligem geringem Verschulden Herabsetzung auf 365 € möglich (RIS, Fassung seit 1.1.2021); zusätzlich Beitragszuschlag nach § 113 ASVG (aktuelle Beträge per Websuche prüfen; nicht verifiziert). Frage, ob die Übermittlung geklappt hat. Wartezeit: keine; die Bestätigung kommt in ELDA unmittelbar. Für den Zeitplan: Anmeldung spätestens am ersten Arbeitstag vor Arbeitsbeginn (besser einige Tage vorher); erst danach darf die Person arbeiten.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_neufoe",
+          "when": "Die Anmeldung wurde per ELDA übermittelt (oder ist für den ersten Arbeitstag fix geplant)"
+        },
+        {
+          "to": "s2_vor_ort",
+          "when": "ELDA kann vor Arbeitsbeginn nicht genutzt werden (kein PC/Internet und keine Lohnverrechnung beauftragt, Dienstleister nicht erreichbar oder technischer Ausfall), und der Arbeitsbeginn steht unmittelbar bevor"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_vor_ort": {
+      "title": "Ausnahme: Vor-Ort-Anmeldung per Fax oder Telefon",
+      "instructions": "Erkläre die Ausnahme und prüfe sie per browser auf oegk.at/vor-ort-anmeldung (ÖGK, Stand 01.01.2026). Die Vor-Ort-Anmeldung ist nur zulässig, wenn die Anmeldung per ELDA unzumutbar oder wegen eines Ausfalls nicht vor Arbeitsantritt möglich ist, z. B. wenn die meldepflichtige Stelle keinen PC/Internetzugang hat und die Lohnverrechnung nicht ausgelagert ist, der beauftragte Dienstleister nicht erreichbar ist oder eine Filiale ohne PC/Internet einstellt. Sie ist jedenfalls vor Arbeitsbeginn zu erstatten. Wege: Telefax 05 0766 1461 oder Telefon 05 0766 1460 (ELDA-Callcenter der ÖGK). Angaben: Beitragskontonummer (muss vorhanden sein oder unverzüglich angefordert werden), Name und Versicherungsnummer bzw. Geburtsdatum, Tag der Beschäftigungsaufnahme. Danach muss die elektronische Anmeldung binnen 7 Tagen ab Beginn der Pflichtversicherung über ELDA nachgeholt werden, sonst liegt eine Meldefristverletzung vor (USP, Stand 27.01.2026). Die ÖGK empfiehlt grundsätzlich, auch in Eile per ELDA zu melden. Fehlende Vorbereitung (z. B. ELDA-Zugang nie eingerichtet, obwohl möglich) ist kein Ausfall; im Zweifel den Arbeitsbeginn verschieben. Für den Zeitplan: Frist erster Arbeitstag + 7 Tage für die ELDA-Nachmeldung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_neufoe",
+          "when": "Die Vor-Ort-Anmeldung ist erstattet und die Nachmeldung eingeplant, oder der Arbeitsbeginn wird verschoben"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_neufoe": {
+      "title": "Neugründungsförderung (NeuFö 2) für den ersten Mitarbeiter",
+      "instructions": "Prüfe, ob die Lohnnebenkosten-Befreiung nach dem Neugründungs-Förderungsgesetz (NeuFöG) greift; verifiziere per web_search auf wko.at ('Neugründungs-Förderungsgesetz Neugründer FAQ', Stand 01.01.2026), ob es für 2027 Änderungen gibt. Voraussetzung: Der Betrieb ist eine Neugründung im Sinne des NeuFöG (kein Vorbetrieb, keine bloße Übertragung oder Rechtsformänderung), und der Dienstnehmer wird im Kalendermonat der Neugründung oder in den folgenden 35 Kalendermonaten beschäftigt. Befreit sind für höchstens 12 Kalendermonate pro Dienstverhältnis: Dienstgeberbeitrag zum FLAF (DB), Zuschlag zum DB (DZ), Wohnbauförderungsbeitrag des Dienstgebers und Unfallversicherungsbeitrag. Ab dem 12. Kalendermonat nach der Neugründung (im 2. und 3. Jahr) gilt die Befreiung nur noch für die ersten drei Dienstnehmer. Nicht befreit: KV-, PV-, AV-Beiträge, Kommunalsteuer, BV-Beitrag, Lohnsteuer. Formular: NeuFö 2 (Erklärung der Neugründung), bestätigt durch die gesetzliche Berufsvertretung (bei Gewerbetreibenden die WKO bzw. das WKO-Gründerservice). Hat die Person bereits ein NeuFö-Formular aus der Gründung, prüfen, ob es die Dienstgeberbeiträge schon abdeckt. Vorlage: spätestens mit der ersten Anmeldung eines Dienstnehmers bei der ÖGK und beim Finanzamt (WKO); praktisch auch dem Lohnverrechner übergeben und zum Lohnkonto nehmen. Wurde die Erklärung zu spät vorgelegt, per Websuche bzw. bei der Steuerberatung prüfen, ob die Befreiung noch nachträglich geltend gemacht werden kann (nicht verifiziert). Wartezeit: Bestätigung durch die WKO SCHÄTZUNG sofort bis 1 Woche; parallel zur Beitragskontonummer, möglichst vor der ersten Anmeldung erledigen. Liegt keine Neugründung vor oder ist die 36-Monats-Frist vorbei, das kurz sagen und weitergehen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_bv_kasse",
+          "when": "Immer (NeuFö geprüft, erledigt oder nicht anwendbar)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_bv_kasse": {
+      "title": "Betriebliche Vorsorgekasse wählen; Abmeldung kennen",
+      "instructions": "1) Betriebliche Vorsorgekasse (BV-Kasse, 'Abfertigung neu', BMSVG): Für jeden Dienstnehmer, auch geringfügig Beschäftigte und freie Dienstnehmer, zahlt der Dienstgeber 1,53 % des Entgelts, ab dem 2. Monat des Dienstverhältnisses, gemeinsam mit den SV-Beiträgen an die ÖGK. Der Dienstgeber wählt eine BV-Kasse und schließt einen Beitrittsvertrag ab; ohne Betriebsrat entscheidet der Dienstgeber und informiert die Beschäftigten. Liste der Vorsorgekassen per web_search auf wko.at (Fachverband Vorsorgekassen) und kurz vergleichen (Kosten, Veranlagungsergebnis). Frist: Wird nicht binnen 6 Monaten ab Beginn des ersten Arbeitsverhältnisses, für das Beiträge abzuführen sind, ein Beitrittsvertrag geschlossen, startet das Zuweisungsverfahren (§ 10 i.V.m. § 27a BMSVG): Die ÖGK fordert auf, binnen weiterer 3 Monate eine Kasse zu wählen; geschieht das nicht, wird eine Kasse zugewiesen, ohne Wahlmöglichkeit (WKO, Stand 01.01.2026). Empfehlung: Kasse bereits vor der ersten Beitragsfälligkeit wählen und der Lohnverrechnung bekannt geben. Wartezeit: Beitrittsvertrag SCHÄTZUNG 1 bis 2 Wochen; parallel. Für den Zeitplan: harte Frist 6 Monate ab erstem Beschäftigungsbeginn, Empfehlung im ersten Monat. 2) Abmeldung (zur Info): Endet das Dienstverhältnis (auch in der Probezeit), ist binnen 7 Tagen ab Ende der Pflichtversicherung per ELDA abzumelden; Ende des Entgeltanspruchs, Ende des Beschäftigungsverhältnisses und Abmeldegrund angeben. Bei Kündigungsentschädigung bzw. Urlaubsersatzleistung verlängert sich die Pflichtversicherung, Abmeldedatum ist dann deren letzter Tag (USP 'Abmelden von Personal', Stand 27.01.2026). Änderungen (z. B. Stundenausmaß) per Änderungsmeldung melden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer (weiter mit der laufenden Lohnverrechnung und den Lohnnebenkosten)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_start": {
+      "title": "Lohnverrechnung: Ausgangslage klären",
+      "instructions": "Abschnitt 3 behandelt die laufende Lohnverrechnung ab dem ersten Arbeitsmonat. Voraussetzung aus Abschnitt 2: Der Dienstnehmer ist vor Arbeitsantritt per ELDA bei der ÖGK angemeldet, die Beitragskontonummer liegt vor, und es ist entschieden, ob die Person die Lohnverrechnung selbst macht oder an Steuerberatung, Bilanzbuchhaltung bzw. Personalverrechnung auslagert. Kläre bzw. übernimm aus den bisherigen Angaben: 1) Bundesland der Betriebsstätte (bestimmt den DZ-Satz und die Gemeinde für die Kommunalsteuer). 2) Vereinbartes monatliches Bruttoentgelt und Wochenstunden laut KV-Einstufung aus Abschnitt 1. 3) Anzahl der Sonderzahlungen laut KV (meist 14 Bezüge). 4) Art der Beschäftigung: voll/teilzeit, geringfügig, Lehrling. 5) Gründungsdatum des Unternehmens und ob eine NeuFöG-Erklärung für Dienstnehmer vorliegt. 6) Erster Arbeitstag (daraus folgen alle Fristen). 7) Alter des Dienstnehmers (DB und DZ entfallen ab dem 60. Lebensjahr). Weiß die Person etwas nicht, gilt als Annahme: Vollzeit-Angestellter, 14 Bezüge, kein NeuFöG, Bundesland = Wohnsitz der Person; halte die Annahme fest. Macht eine externe Stelle die Lohnverrechnung, erkläre die Pflichten trotzdem: Die Person bleibt als Dienstgeber für Zahlung und Fristen haftbar, und die Abgaben werden vom eigenen Konto bezahlt. Keine eigene Wartezeit in diesem Schritt.",
+      "next": [
+        {
+          "to": "s3_kosten",
+          "when": "Immer (zuerst Kosten berechnen)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_kosten": {
+      "title": "Brutto-Netto und Arbeitgeber-Gesamtkosten berechnen",
+      "instructions": "Berechne mit run_js eine grobe Kostenübersicht und kennzeichne sie als Schätzung. Prüfe die Sätze vorher per web_search (wko.at 'Aktuelle Werte Lohnverrechnung', gesundheitskasse.at 'Beitragssätze', bmf.gv.at Brutto-Netto-Rechner). Ab 1.1.2027 gelten neue Werte (Höchstbeitragsgrundlage, Geringfügigkeitsgrenze, Steuertarif): Liegt der Arbeitsbeginn 2027, die 2027-Werte verwenden, falls veröffentlicht, sonst die 2026-Werte und darauf hinweisen. Belegte Werte (WKO, Stand 1.1.2026): DB 3,7 %; DZ je Bundesland: Burgenland 0,40 %, Kärnten 0,37 %, Niederösterreich 0,33 %, Oberösterreich 0,31 %, Salzburg 0,35 %, Steiermark 0,34 %, Tirol 0,39 %, Vorarlberg 0,33 %, Wien 0,36 %; Kommunalsteuer 3 %. DB, DZ und Kommunalsteuer: Freigrenze 1.460 € pro Monat (gesamte Lohnsumme des Betriebs); bis zu dieser Grenze wird die Bemessungsgrundlage um 1.095 € gekürzt. Wien zusätzlich U-Bahn-Steuer 2 € pro begonnener Woche und Dienstnehmer (nicht bei Dienstnehmern über 55 oder bis 10 Wochenstunden). BV-Beitrag 1,53 %. Ungefähre Werte, die vor der Verwendung zu prüfen sind: Dienstgeberanteil SV für Angestellte rund 21 % (KV, PV, AV, UV 1,1 %, WF 0,5 %, in Wien seit 1.1.2026 0,75 %, IE-Zuschlag), Dienstnehmeranteil rund 18 %, bei kleinen Einkommen ermäßigte AV für Dienstnehmer. SV-Beiträge nur bis zur Höchstbeitragsgrundlage (2026: 6.930 € pro Monat laut WKO; 2027 voraussichtlich 7.410 €, nicht kundgemacht; auf gesundheitskasse.at prüfen). Rechenweg: Arbeitgeberkosten pro Jahr = Brutto × Anzahl Bezüge × (1 + DG-SV + DB + DZ + 3 % KommSt + 1,53 % BV) bei Vollzeit; als Faustregel rund 30 % über dem Bruttogehalt. Netto: Brutto minus DN-SV, dann Lohnsteuer nach dem Tarif (2026 laut BMF prüfen; Stufen ca. 0 % bis 13.539 €, 20 %, 30 %, 40 %, 48 %, 50 %, 55 %) unter Berücksichtigung des Verkehrsabsetzbetrags. Sonderzahlungen (13. und 14. Bezug) werden begünstigt versteuert: 620 € steuerfrei, darüber 6 % bis zum Jahressechstel. Gib das Ergebnis als Tabelle aus (Brutto, DN-SV, LSt, Netto, DG-Abgaben einzeln, Monat und Jahr) und verweise für verbindliche Zahlen auf den BMF-Brutto-Netto-Rechner bzw. die Lohnverrechnung. Bei NeuFöG die befreiten Positionen (DB, DZ, WF, UV) in einer zweiten Spalte weglassen. Keine Wartezeit.",
+      "next": [
+        {
+          "to": "s3_lohnkonto",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 5
+    },
+    "s3_lohnkonto": {
+      "title": "Lohnkonto führen und monatliche Abrechnung",
+      "instructions": "Erkläre die Pflichten der monatlichen Abrechnung. 1) Lohnkonto (§ 76 EStG, Lohnkontenverordnung 2006): Für jeden Dienstnehmer ab dem ersten Monat ein Lohnkonto führen, mit Name, Versicherungsnummer, Wohnsitz, Beschäftigungsbeginn, Familienbonus Plus oder Absetzbeträge laut Formular E 30 bzw. E 1, gezahlten Bezügen (laufend und sonstig), SV-Beiträgen, Lohnsteuer, steuerfreien Bezügen, Pendlerpauschale laut Formular L 34 EDV (Pendlerrechner) sowie Bemessungsgrundlagen für DB, DZ und Kommunalsteuer. Am ersten Arbeitstag beim Dienstnehmer die Formulare E 30 (Absetzbeträge, Familienbonus) und gegebenenfalls L 34 EDV einholen. Aufbewahrung 7 Jahre (§ 132 BAO). 2) Jeden Monat dem Dienstnehmer einen Abrechnungsbeleg (Lohnzettel) mit Bezügen, Abzügen und Bemessungsgrundlagen aushändigen (§ 78 Abs. 5 EStG). 3) Entgelt laut KV bzw. Dienstvertrag pünktlich auszahlen. Der Fälligkeitstag steht im KV, meist der Monatsletzte. 4) Wer selbst abrechnet, braucht eine Lohnverrechnungssoftware mit ELDA-Schnittstelle bzw. den Zugang über USP und FinanzOnline. Wer auslagert: Personalverrechnung kostet laut Schätzung etwa 20 bis 60 € pro Dienstnehmer und Monat (kein amtlicher Wert, Angebote einholen); bis zum 5. des Folgemonats Stunden, Krankenstände und Urlaube an die Lohnverrechnung melden (Schätzung, mit der Kanzlei vereinbaren). Für den Zeitplan festhalten: Lohnkonto ab Tag 1, erste Abrechnung am Ende des ersten Arbeitsmonats.",
+      "next": [
+        {
+          "to": "s3_sv_monatlich",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4
+    },
+    "s3_sv_monatlich": {
+      "title": "Monatlich an die ÖGK: mBGM, SV-Beiträge und BV-Beitrag",
+      "instructions": "Prüfe die Werte per web_search auf gesundheitskasse.at. 1) mBGM (monatliche Beitragsgrundlagenmeldung) jeden Monat über ELDA bis zum 15. des Folgemonats übermitteln (§ 34 ASVG). Sonderregel: Beginnt die Beschäftigung nach dem 15. eines Monats, ist die mBGM für diesen ersten Monat erst bis zum 15. des übernächsten Monats fällig. Das auf gesundheitskasse.at bestätigen. 2) SV-Beiträge (DG- und DN-Anteil zusammen; der DN-Anteil wird vom Lohn einbehalten) sind im Selbstabrechnerverfahren bis zum 15. des Folgemonats auf dem Beitragskonto bei der ÖGK einzuzahlen. Mit diesen Beiträgen gehen auch AK-Umlage, WF-Beitrag, IE-Zuschlag und der BV-Beitrag an die ÖGK. Empfehlung: SEPA-Lastschriftmandat bei der ÖGK erteilen, damit keine Frist versäumt wird. 3) Betriebliche Vorsorge (BV, 'Abfertigung neu'): 1,53 % des monatlichen Entgelts inklusive Sonderzahlungen, ab dem 2. Monat des Dienstverhältnisses; der erste Monat ist beitragsfrei, außer bei Wiedereinstellung beim selben Dienstgeber binnen 12 Monaten. Bezahlt wird über die ÖGK, die an die gewählte BV-Kasse weiterleitet. Die BV-Kasse muss gewählt sein, sonst folgt das Zuweisungsverfahren (siehe Abschnitt 2). 4) Folgen bei Verspätung: Bei verspäteter mBGM kann die ÖGK einen Säumniszuschlag nach § 114 ASVG vorschreiben; die Höhe hängt vom Fall ab, aktuelle Beträge auf gesundheitskasse.at prüfen. Bei verspäteter Zahlung fallen Verzugszinsen nach § 59 ASVG an; den aktuellen Zinssatz auf gesundheitskasse.at prüfen. Bei Arbeitsbeginn ohne Anmeldung (festgestellt bei einer Kontrolle) setzt es einen Beitragszuschlag nach § 113 ASVG (Größenordnung rund 400 € plus 600 € pro nicht gemeldeter Person; nicht verifiziert, prüfen) und Verwaltungsstrafen. Kann die Person nicht zahlen, vor Fristablauf bei der ÖGK Ratenzahlung bzw. Stundung beantragen. Für den Zeitplan festhalten: erste mBGM und erste SV-Zahlung am 15. des Folgemonats nach dem ersten Arbeitsmonat (bzw. des übernächsten Monats bei Beginn nach dem 15.); BV-Beitrag ab dem 2. Beschäftigungsmonat; danach jeden 15.",
+      "next": [
+        {
+          "to": "s3_finanzamt_gemeinde",
+          "when": "Immer"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5
+    },
+    "s3_finanzamt_gemeinde": {
+      "title": "Monatlich an Finanzamt und Gemeinde: Lohnsteuer, DB, DZ, Kommunalsteuer",
+      "instructions": "1) An das Finanzamt (Finanzamt Österreich, Abgabenkonto des Unternehmens; Steuernummer aus der Gründung) bis zum 15. des Folgemonats: einbehaltene Lohnsteuer (L), Dienstgeberbeitrag DB 3,7 % und Zuschlag DZ (Satz je Bundesland, siehe Kostenschritt). Bemessungsgrundlage ist die Bruttolohnsumme inklusive Sonderzahlungen. Für Dienstnehmer über 60 entfallen DB und DZ. Freigrenze 1.460 € pro Monat bzw. Freibetrag 1.095 €. Bei der Überweisung die Verrechnungsweisung mit Abgabenart und Zeitraum angeben, z. B. L, DB, DZ mm/jjjj (über FinanzOnline 'Zahlung' bzw. die Zahlungsanweisung). Die Zahlung ist keine eigene Erklärung; die Jahresmeldung erfolgt über den Lohnzettel L16 (Jahresschritt). 2) An die Gemeinde der Betriebsstätte bis zum 15. des Folgemonats: Kommunalsteuer 3 % der Bruttolohnsumme (gleiche Freigrenze 1.460 € bzw. Freibetrag 1.095 €), auf das Konto der Gemeinde. Bankdaten und Steuernummer bei der Gemeinde erfragen; viele Gemeinden vergeben bei der ersten Zahlung ein Kommunalsteuerkonto. 3) Verspätung: Säumniszuschlag nach § 217 BAO von 2 % der nicht rechtzeitig bezahlten Abgabe, weitere je 1 % nach 3 und nach 6 Monaten; unter 50 € wird er nicht festgesetzt. Bei der Kommunalsteuer gelten die Regeln der jeweiligen Gemeinde nach BAO; bei Zahlungsproblemen vor Fälligkeit Ratenzahlung bzw. Stundung beantragen (§ 212 BAO). 4) Achtung NeuFöG: Liegt eine gültige Erklärung vor, entfallen DB und DZ (nicht Lohnsteuer und Kommunalsteuer). Für den Zeitplan festhalten: erste Zahlung L, DB, DZ und KommSt am 15. des Monats nach dem ersten Arbeitsmonat, danach monatlich.",
+      "next": [
+        {
+          "to": "s3_neufoeg",
+          "when": "Die Person nimmt die Neugründungsförderung (NeuFöG) für diesen Dienstnehmer in Anspruch und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_geringfuegig",
+          "when": "Der Dienstnehmer ist geringfügig beschäftigt und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_lehrling",
+          "when": "Der Dienstnehmer ist ein Lehrling und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_jahrespflichten",
+          "when": "Alle zutreffenden Sonderfälle sind besprochen oder keiner trifft zu"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4
+    },
+    "s3_neufoeg": {
+      "title": "NeuFöG-Befreiung für Dienstnehmer in der Praxis",
+      "instructions": "Prüfe die Details per web_search auf usp.gv.at und wko.at ('Neugründungsförderung Lohnnebenkosten'). Laut Referenzgraph Gründung gilt: Für Dienstnehmer eines neu gegründeten Betriebs entfallen DB zum FLAF, DZ, Wohnbauförderungsbeitrag (DG-Anteil) und UV-Beitrag. Das gilt innerhalb von 36 Monaten ab der Gründung (Gründungsmonat plus 35 Monate) für jeweils höchstens 12 Monate pro Dienstverhältnis; ab dem 12. Kalendermonat nach der Gründung nur noch für die ersten drei Dienstnehmer. Es bleiben: Lohnsteuer, Kommunalsteuer, KV-, PV- und AV-Beiträge, AK-Umlage, IE-Zuschlag, BV-Beitrag und die DN-Anteile. Praxis: Die NeuFöG-Erklärung (im Referenzgraph 'NeuFö 2' genannt; die genaue Formularbezeichnung für Neugründung und Dienstnehmer auf usp.gv.at prüfen) muss mit der Gründungsberatung (WKO-Gründerservice bzw. gesetzliche Berufsvertretung) bestätigt sein. Sie wird der ÖGK und dem Finanzamt vorgelegt und zum Lohnkonto genommen. In der mBGM rechnet die Lohnverrechnung die befreiten Beiträge mit dem entsprechenden Abschlag ab; DB und DZ werden in diesen Monaten nicht abgeführt. Wurde die Erklärung zu spät vorgelegt: Bei ÖGK und Finanzamt eine Korrektur bzw. Rückforderung beantragen und klären, ob das rückwirkend möglich ist (nicht verifiziert, prüfen). Am Ende der 12 Monate pro Dienstnehmer die Abrechnung umstellen, das Enddatum in den Zeitplan eintragen und daran erinnern. Wartezeit: keine eigene; der Beratungstermin beim WKO-Gründerservice dauert Schätzungen zufolge wenige Tage bis 1 Woche und sollte vor der ersten mBGM erledigt sein.",
+      "next": [
+        {
+          "to": "s3_geringfuegig",
+          "when": "Der Dienstnehmer ist geringfügig beschäftigt und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_lehrling",
+          "when": "Der Dienstnehmer ist ein Lehrling und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_jahrespflichten",
+          "when": "Alle zutreffenden Sonderfälle sind besprochen oder keiner trifft zu"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s3_geringfuegig": {
+      "title": "Geringfügig Beschäftigte",
+      "instructions": "Prüfe die Werte per web_search auf gesundheitskasse.at ('Geringfügigkeitsgrenze 2027'). Geringfügig ist, wer im Monat höchstens die Geringfügigkeitsgrenze verdient (2026: 551,10 €; der Wert für 2027 wird jährlich neu kundgemacht und ist zu prüfen). Der Dienstnehmer ist dann nur unfallversichert. Der Dienstgeber zahlt UV-Beitrag 1,1 % und BV-Beitrag 1,53 % (ab dem 2. Monat), dazu wie bei allen Dienstnehmern DB, DZ und Kommunalsteuer (im Rahmen der Freigrenze 1.460 €). Pauschale Dienstgeberabgabe: Übersteigt die Summe der Entgelte aller geringfügig Beschäftigten im Monat das 1,5-Fache der Geringfügigkeitsgrenze (2026: 826,65 €), fällt die DG-Abgabe an (Satz 2026 auf wko.at „Aktuelle Werte Lohnverrechnung“ prüfen; Quellen nennen teils 16,4 %, teils 19,4 %; für 2027 wird eine Erhöhung berichtet, unverifiziert). Sie ist jährlich mit der Abrechnung für Dezember, also bis 15. Jänner des Folgejahres, abzuführen; monatliche Zahlung ist laut ÖGK möglich (prüfen). Bei einem einzigen geringfügig Beschäftigten wird die Grenze nicht überschritten. mBGM, Lohnkonto, L16 und Kommunalsteuer gelten wie bei allen Dienstnehmern. Wird die Grenze in einem Monat überschritten (z. B. durch Überstunden), ist der Dienstnehmer in diesem Monat voll versichert; die Lohnverrechnung muss das korrekt melden. Für den Zeitplan: DG-Abgabe bis 15. Jänner des Folgejahres.",
+      "next": [
+        {
+          "to": "s3_neufoeg",
+          "when": "Die Person nimmt die Neugründungsförderung (NeuFöG) für diesen Dienstnehmer in Anspruch und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_lehrling",
+          "when": "Der Dienstnehmer ist ein Lehrling und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_jahrespflichten",
+          "when": "Alle zutreffenden Sonderfälle sind besprochen oder keiner trifft zu"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4
+    },
+    "s3_lehrling": {
+      "title": "Lehrlinge: Beiträge und Lehrlingsförderung",
+      "instructions": "1) Beiträge: Für Lehrlinge gelten begünstigte SV-Sätze (unter anderem kein UV-Beitrag und ermäßigte Sätze); die aktuellen DG- und DN-Sätze für Lehrlinge per web_search auf gesundheitskasse.at prüfen, ebenso ob Lehrlingsentschädigungen von DB, DZ bzw. Kommunalsteuer befreit sind (vor Verwendung prüfen, nicht verifiziert). BV-Beitrag 1,53 % gilt auch für Lehrlinge. 2) Basisförderung (§ 19c BAG; Quelle wko.at/lehre/basisfoerderung, Stand 06.07.2026): Bisher 3 kollektivvertragliche Bruttolehrlingsentschädigungen für das 1. Lehrjahr, 2 für das 2. und je 1 für das 3. und 4. Lehrjahr (aliquot bei Halbjahren oder Anrechnung). Für Lehrjahre, die ab 1.7.2026 enden, gibt es nur noch 75 % dieser Bemessung. Ausnahme: Pro Lehrbetrieb und Kalenderjahr kann ein Lehrling gewählt werden, für den 100 % gezahlt werden. Voraussetzungen: Das Lehrjahr muss vollständig absolviert oder regulär beendet sein, die Entschädigung darf nicht unter dem KV liegen, und der Betrieb muss ausbildungsberechtigt sein. Antrag bevorzugt online über das Lehre.Fördern-Online-Service (LOS, los.wko.at), alternativ per Formular an die Förderstelle der Lehrlingsstelle der WKO. FRIST: 3 Monate nach Ende des jeweiligen Lehrjahres. Es besteht kein Rechtsanspruch, die Förderung hängt von den Budgetmitteln ab. Die Mittel 2026 sind laut WKO ausgeschöpft: Anträge werden weiter bearbeitet, Auszahlungen beginnen erst ab der zweiten Jännerhälfte 2027, die letzten Anträge aus 2026 voraussichtlich im 2. Quartal 2027. Wartezeit daher realistisch mehrere Monate (Quelle WKO; für 2027 aktuell prüfen). 3) Weitere Förderungen (Ausbildungsverbund, Prämie bei ausgezeichneter oder guter Lehrabschlussprüfung, Kurse) auf wko.at/lehre/foerderungen-lehre prüfen. Für den Zeitplan: Ende des 1. Lehrjahres plus höchstens 3 Monate als Antragsfrist eintragen.",
+      "next": [
+        {
+          "to": "s3_neufoeg",
+          "when": "Die Person nimmt die Neugründungsförderung (NeuFöG) für diesen Dienstnehmer in Anspruch und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_geringfuegig",
+          "when": "Der Dienstnehmer ist geringfügig beschäftigt und das ist noch nicht besprochen"
+        },
+        {
+          "to": "s3_jahrespflichten",
+          "when": "Alle zutreffenden Sonderfälle sind besprochen oder keiner trifft zu"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s3_jahrespflichten": {
+      "title": "Sonderzahlungen und jährliche Pflichten",
+      "instructions": "1) Sonderzahlungen: Urlaubszuschuss und Weihnachtsremuneration (13. und 14. Bezug) sind gesetzlich nicht vorgeschrieben, sondern ergeben sich aus dem KV bzw. dem Dienstvertrag; Fälligkeit laut KV (häufig Urlaubszuschuss mit Juni-Gehalt, Weihnachtsremuneration bis Ende November oder Anfang Dezember). Im Eintrittsjahr anteilig (aliquot). Lohnsteuer: 620 € frei, darüber 6 % bis zum Jahressechstel; Freigrenze 2.100 € (prüfen). SV mit eigener Höchstbeitragsgrundlage für Sonderzahlungen. DB, DZ, Kommunalsteuer und BV fallen voll an. 2) Lohnzettel L16 für jeden Dienstnehmer elektronisch über ELDA oder FinanzOnline bis Ende Februar des Folgejahres (§ 84 EStG; auf Papier nur, wenn keine elektronische Übermittlung zumutbar ist, dann bis Ende Jänner). Endet das Dienstverhältnis unterjährig, ist der L16 bis Ende des Folgemonats zu übermitteln. 3) Kommunalsteuererklärung für das Vorjahr bis 31. März elektronisch über FinanzOnline an die Gemeinde (§ 11 Abs. 4 KommStG). 4) Geringfügige: DG-Abgabe bis 15. Jänner (falls zutreffend). 5) Prüfungen: Lohnabgaben und SV werden in der gemeinsamen Prüfung lohnabhängiger Abgaben (PLB) durch Finanzamt bzw. ÖGK geprüft; Lohnkonten und Belege 7 Jahre aufbewahren. 6) Ab 1.1. des Folgejahres neue Werte (Höchstbeitragsgrundlage, Geringfügigkeitsgrenze, Steuertarif, KV-Erhöhung) einpflegen; per web_search prüfen und die Lohnverrechnung beauftragen. Fasse für den Zeitplan alle wiederkehrenden Fristen dieses Abschnitts zusammen: monatlich jeden 15. mBGM, SV mit BV, L, DB, DZ und KommSt; 15. Jänner DG-Abgabe; Ende Februar L16; 31. März Kommunalsteuererklärung; Lehrling 3 Monate nach Lehrjahresende Basisförderung; NeuFöG-Ende pro Dienstnehmer nach 12 Monaten.",
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer (weiter zu Arbeitnehmerschutz und Aufzeichnungspflichten)"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4
+    },
+    "s4_start": {
+      "title": "Arbeitnehmerschutz und Aufzeichnungen: Ausgangslage klären",
+      "instructions": "Ab dem ersten Arbeitnehmer gilt das ArbeitnehmerInnenschutzgesetz (ASchG) voll, auch für eine einzige Teilzeit- oder geringfügig beschäftigte Kraft und für Lehrlinge. Kläre aus den bisherigen Schritten oder frage nach (Standardannahme in Klammern): 1) Art der Arbeitsplätze: reiner Büro-/Bildschirmarbeitsplatz oder Werkstatt, Baustelle, Gastronomie, Handel, Außendienst, Homeoffice (Annahme: gemischt, also nicht reines Büro). 2) Arbeitsort: eigene Betriebsstätte, Kundenstandorte, Homeoffice. 3) Wie viele Arbeitnehmer regelmäßig geplant sind (Annahme: 1; zählt für Präventivdienst-Intervalle und den vereinfachten Dokumentationsweg bis 10 AN). 4) Ist die Person unter 18 (Lehrling oder Jugendlicher)? 5) Ist die Person eine Frau (relevant für die Mutterschutz-Evaluierung nach § 2a MSchG, unabhängig von einer Schwangerschaft)? 6) Fixe Arbeitszeiten oder Gleitzeit/freie Zeiteinteilung? 7) Wer macht die Lohnverrechnung (aus Abschnitt 2)? Erkläre kurz, dass dieser Abschnitt keine Behördenanmeldung enthält, die den Arbeitsbeginn blockiert: Evaluierung und Dokument sollen VOR dem ersten Arbeitstag stehen, die AUVA-Erstbegehung kommt typischerweise erst danach. Für den Zeitplan festhalten: keine Wartezeit in diesem Schritt.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_evaluierung",
+          "when": "Immer, sobald die Fakten geklärt oder als Annahme festgehalten sind"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_evaluierung": {
+      "title": "Arbeitsplatzevaluierung und Sicherheits- und Gesundheitsschutzdokument",
+      "instructions": "Rechtsgrundlage: §§ 4, 5, 7 und 14 ASchG sowie DOK-VO (Verordnung über die Sicherheits- und Gesundheitsschutzdokumente). Der Arbeitgeber muss die Gefahren am Arbeitsplatz ermitteln und beurteilen (Evaluierung, inkl. arbeitsbedingter psychischer Belastungen), Maßnahmen festlegen und schriftlich dokumentieren. Zeitpunkt: vor bzw. spätestens mit Beginn der Beschäftigung (gesetzlich kein fixes Datum; Arbeitsinspektion verlangt das Dokument bei Kontrolle sofort). Nach Unfällen, neuen Arbeitsstoffen, geänderten Abläufen oder Vorfällen mit erhöhter psychischer Fehlbeanspruchung anpassen (usp.gv.at 'Arbeitsplatzevaluierung', Stand 16.01.2025). Vereinfachung: Bei regelmäßig nicht mehr als 10 Arbeitnehmern UND wenn keine Gefahren bestehen, für die Schutzmaßnahmen festzulegen sind, genügt das vereinfachte Dokument nach dem Muster der Anlage zur DOK-VO (§ 2 DOK-VO). Das trifft meist nur bei reiner Büroarbeit zu; bei Werkstatt, Gastro, Bau, Handel mit Leitern/Lasten usw. ist ein normales Dokument mit Gefahren und Maßnahmen nötig. Die äußere Form ist frei, nur Mindestinhalte sind vorgegeben. Hilfsmittel (kostenlos): eval.at (AUVA, branchenspezifische Evaluierungshilfen und Merkblätter), WKO-Branchenleitfäden; verifiziere die aktuelle Adresse per web_search. Beteiligung: Präventivfachkräfte (Sicherheitsfachkraft, Arbeitsmediziner) sind beizuziehen, über AUVAsicher kostenlos (nächster Schritt); der Arbeitgeber kann den ersten Entwurf selbst erstellen und bei der Erstbegehung prüfen lassen. Arbeitnehmer müssen Zugang zum Dokument haben und werden vor Arbeitsbeginn unterwiesen (§ 14 ASchG: Unterweisung bei Eintritt, dokumentieren mit Datum und Unterschrift). Persönliche Schutzausrüstung, die die Evaluierung ergibt, stellt der Arbeitgeber kostenlos bei. Strafen nach § 130 ASchG (Verwaltungsstrafe, Bezirksverwaltungsbehörde): aktuelle Spanne per web_search auf ris.bka.gv.at prüfen, nicht aus dem Gedächtnis nennen. Für den Zeitplan: 'Evaluierung + Dokument + Erstunterweisung: Aktion der Person, Ziel spätestens Tag 0 (erster Arbeitstag); Aufwand ca. 1 bis 3 Tage (Schätzung)'.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_praeventivdienste",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_praeventivdienste": {
+      "title": "Präventivdienste: AUVAsicher oder Unternehmermodell",
+      "instructions": "Jeder Arbeitgeber braucht ab dem ersten Arbeitnehmer sicherheitstechnische und arbeitsmedizinische Betreuung (§§ 73 ff ASchG). Arbeitsstätten mit bis zu 50 Arbeitnehmern (Unternehmen insgesamt höchstens 250) bekommen sie kostenlos über AUVAsicher, die Präventionszentren der AUVA (§ 78a ASchG; AUVAsicher-Informationsbroschüre 2024 auf auva.at). Es gilt das Antragsprinzip: Die AUVA kommt nur, wenn der Arbeitgeber die Betreuung verlangt (WKO 'Präventivdienste in Klein- und Mittelbetrieben'). Vorgehen: Auf auva.at 'AUVAsicher' die Betreuung anfordern (Online-Anforderung bzw. Formular oder telefonisch bei der AUVAsicher-Stelle der zuständigen Landesstelle; aktuellen Weg mit browser prüfen). Angaben: Firmenwortlaut, Adresse der Arbeitsstätte, Branche, Anzahl Arbeitnehmer, Ansprechperson. Die AUVA darf die Betreuung ablehnen, wenn der Arbeitgeber die nötigen Informationen nicht liefert (§ 78a ASchG). Begehungsintervalle (§ 77a Abs 2 ASchG): 1 bis 10 Arbeitnehmer mindestens einmal in zwei Kalenderjahren; bei reinen Büroarbeitsplätzen (und vergleichbaren Belastungen) mindestens einmal in drei Kalenderjahren, dabei Erstbegehung durch Arbeitsmediziner (§ 77a Abs 3a); 11 bis 50 Arbeitnehmer mindestens einmal im Kalenderjahr. Lehrlinge zählen grundsätzlich mit (Sonderregel bis 53 AN, wenn nur Lehrlinge/begünstigte Behinderte die 50 überschreiten). Nach jeder Begehung schickt das Präventionszentrum schriftliche Ergebnisse und Verbesserungsvorschläge; diese umsetzen und zum Sicherheits- und Gesundheitsschutzdokument legen. Wartezeit auf die Erstbegehung: keine offizielle Angabe; Schätzung mehrere Wochen bis wenige Monate (z. B. 4 bis 12 Wochen). Die Begehung muss nicht vor dem ersten Arbeitstag stattfinden; die Anforderung sollte aber spätestens mit Beschäftigungsbeginn abgeschickt sein. Kommt nach 3 Monaten keine Terminanfrage: bei der AUVAsicher-Stelle nachfragen und die Anforderung (mit Datum) aufbewahren. Alternative Unternehmermodell (§ 78b ASchG): Der Arbeitgeber mit bis zu 50 Arbeitnehmern kann die Aufgaben der Sicherheitsfachkraft selbst übernehmen, wenn er die nötigen Kenntnisse durch eine Ausbildung nachweist (AUVA bietet Kurse an); die arbeitsmedizinische Betreuung bleibt trotzdem nötig. Umfang, Dauer und Kosten der Ausbildung per web_search auf auva.at prüfen (nicht verifiziert). Empfehlung für den ersten Mitarbeiter: AUVAsicher, weil kostenlos und ohne Ausbildung. Für den Zeitplan: 'AUVAsicher anfordern: Aktion, Tag 0 oder früher; Erstbegehung: Wartezeit, Schätzung 4 bis 12 Wochen, blockiert den Arbeitsbeginn nicht; danach wiederkehrend alle 2 Kalenderjahre (Büro: 3), ab 11 AN jährlich'.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_erste_hilfe_brandschutz",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_erste_hilfe_brandschutz": {
+      "title": "Erste Hilfe, Brandschutz, Sicherheitsvertrauensperson",
+      "instructions": "Erste Hilfe (§ 26 ASchG, § 40 AStV): Es müssen ausreichend Ersthelfer bestellt und während der Betriebszeit anwesend sein, abhängig von der Zahl der gleichzeitig anwesenden Arbeitnehmer. Bei sehr kleinen Betrieben kann auch der Arbeitgeber selbst Ersthelfer sein, wenn er meist anwesend ist; die übliche Ausbildung ist ein 16-Stunden-Erste-Hilfe-Kurs (Rotes Kreuz, Samariterbund u. a.) mit Auffrischung in regelmäßigen Abständen. Kursdauer, Auffrischungsintervall und Kopfzahlen aus § 40 AStV per web_search auf ris.bka.gv.at oder auva.at verifizieren (nicht verifiziert). Erste-Hilfe-Kasten nach Gefährdung und Anzahl der Arbeitnehmer bereithalten. Brandschutz (§ 25 ASchG): Personen für Brandbekämpfung und Evakuierung benennen, ausreichend Arbeitnehmer in der Handhabung der Feuerlöscher unterweisen, geeignete Löschmittel bereitstellen (Art und Anzahl laut AStV, Überprüfung der Feuerlöscher regelmäßig, Intervall nachschlagen). Ein Brandschutzbeauftragter ist für einen Kleinbetrieb normalerweise nur nötig, wenn die Behörde es vorschreibt (z. B. erhöhte Brandgefahr oder Betriebsanlagengenehmigung); bei Zweifel Betriebsanlagenbescheid prüfen. Sicherheitsvertrauensperson (§ 10 ASchG): erst wenn regelmäßig mehr als 10 Arbeitnehmer beschäftigt sind, beim ersten Mitarbeiter also nicht. Für den Zeitplan: 'Ersthelfer festlegen und Kurs buchen: Aktion, möglichst vor Tag 0, sonst Kurstermin in den ersten Wochen (Wartezeit Kurstermin: Schätzung 1 bis 6 Wochen); Feuerlöscher und Unterweisung: vor Tag 0'.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_arbeitszeit_lohnunterlagen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_arbeitszeit_lohnunterlagen": {
+      "title": "Arbeitszeitaufzeichnungen und Lohnunterlagen bereithalten",
+      "instructions": "Arbeitszeitaufzeichnungen (§ 26 AZG, § 25 ARG; usp.gv.at 'Arbeitszeitaufzeichnungen', Stand 16.01.2025): ab dem ersten Arbeitstag für jeden Arbeitnehmer Beginn und Ende der Arbeitszeit sowie der Ruhepausen; dazu Arbeit in der Wochen-, Ersatz- oder Feiertagsruhe (Ort, Dauer, Art) und bei Durchrechnung Beginn und Dauer des Durchrechnungszeitraums. Erleichterungen: (a) Fixe, schriftlich festgelegte Arbeitszeiteinteilung: keine laufenden Aufzeichnungen, nur Bestätigung der Einhaltung zumindest am Ende jeder Entgeltzahlungsperiode und auf Verlangen der Arbeitsinspektion; Abweichungen laufend aufzeichnen. (b) Pausen: Wenn Pausenzeiten schriftlich vereinbart sind (ohne Betriebsrat Einzelvereinbarung), müssen nur Abweichungen aufgezeichnet werden. (c) Arbeitnehmer bestimmt Lage der Arbeitszeit und Arbeitsort überwiegend selbst oder arbeitet überwiegend im Homeoffice: nur die Dauer der Tagesarbeitszeit aufzeichnen. (d) Aufzeichnung durch den Arbeitnehmer ist möglich, der Arbeitgeber bleibt verantwortlich (anleiten, einsammeln, kontrollieren). Arbeitnehmer haben das Recht, einmal monatlich kostenlos ihre Aufzeichnungen übermittelt zu bekommen. Strafen (§ 28 AZG, Bezirksverwaltungsbehörde): mangelhafte Aufzeichnungen 20 bis 436 €, fehlende Aufzeichnungen 72 bis 1.815 € (Wiederholung ab 145 €), je Arbeitnehmer gesondert, wenn die tatsächliche Arbeitszeit dadurch nicht feststellbar ist (Quelle: § 28 AZG, Beträge vor Ausgabe auf ris.bka.gv.at gegenprüfen). Fehlen Aufzeichnungen, werden Überstundenansprüche des Arbeitnehmers in der Praxis schwer zu widerlegen (Verfallsfristen gehemmt; genauen § per web_search prüfen). Empfehlung: einfache Vorlage (Tabelle oder App), monatlich mit der Lohnverrechnung abgleichen. Lohnunterlagen (Lohn- und Sozialdumping-Bekämpfungsgesetz, LSD-BG): Der Arbeitgeber muss Unterlagen bereithalten, mit denen sich die richtige Entlohnung nach KV prüfen lässt: Dienstvertrag oder Dienstzettel, Lohnzettel/Lohnabrechnungen, Lohnzahlungsnachweise (Überweisungsbelege), Arbeitszeitaufzeichnungen, Unterlagen zur Einstufung (Lohngruppe, Vordienstzeiten), Anmeldung zur Sozialversicherung. Kontrollen machen ÖGK (Lohnabgabenprüfung), Finanzpolizei und Bauarbeiter-Urlaubs- und Abfertigungskasse (BUAK, nur Bau). Ort/Form der Bereithaltung, Strafen für Nichtbereithalten und für Unterentlohnung per browser in §§ 22, 28, 29 LSD-BG auf ris.bka.gv.at nachlesen und nennen (Beträge nicht verifiziert; seit der Novelle 2021 gilt kein Kumulationsprinzip mehr). Dem Arbeitnehmer eine Kopie der ÖGK-Anmeldung aushändigen (Rechtsgrundlage im ASVG per web_search bestätigen). Aufbewahrung: Lohnkonto und Lohnunterlagen mindestens 7 Jahre (§ 132 BAO); für SV-Prüfungen und Pensionsfragen länger sinnvoll. Für den Zeitplan: 'Arbeitszeiterfassung einrichten: vor Tag 0; Bestätigung bzw. Abgleich: wiederkehrend am Ende jedes Abrechnungsmonats; Lohnunterlagen-Mappe: ab Tag 0 laufend'.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_aushang_datenschutz",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_aushang_datenschutz": {
+      "title": "Aushänge, Kollektivvertrag auflegen, Datenschutz für Mitarbeiterdaten",
+      "instructions": "Aushangpflichten: Das Deregulierungsgesetz 2017 (BGBl I 40/2017, ab 1.7.2017 laut WKO) hat die meisten Pflichten, ganze Gesetzestexte (z. B. AZG, ARG, ASchG, MSchG, KJBG) auszuhängen, abgeschafft; viele ältere Branchenseiten sind veraltet. Prüfe per web_search (wko.at 'Aushangpflichtige Gesetze', ris.bka.gv.at), was 2027 noch gilt. Nach derzeitigem Stand übliche Restpflichten (nicht vollständig verifiziert): Aushang oder elektronische Zugänglichmachung von Beginn und Ende der Normalarbeitszeit und der Ruhepausen (§ 25 AZG) sowie der Wochenruhe (ARG); Gleichbehandlungsgesetz den Arbeitnehmern zugänglich machen (GlBG; Aushang oder elektronisch); den anzuwendenden Kollektivvertrag im Betrieb auflegen bzw. zugänglich machen (§ 15 ArbVG); Namen und Erreichbarkeit der Ersthelfer, Präventivfachkräfte (AUVAsicher) und Brandschutz-/Evakuierungspersonen bekannt machen (ASchG; Aushang am schwarzen Brett ist der praktische Weg). Bei Jugendlichen gelten zusätzliche Bekanntmachungen nach KJBG (nächster Schritt). Datenschutz (DSGVO, DSG): Bei Einstellung den Arbeitnehmer nach Art 13 DSGVO schriftlich informieren (Zwecke: Lohnverrechnung, SV-Meldungen, Arbeitszeit; Empfänger: ÖGK, Finanzamt, Steuerberatung/Lohnverrechner, BV-Kasse; Speicherdauer; Rechte); mit einem externen Lohnverrechner einen Auftragsverarbeitungsvertrag (Art 28 DSGVO) schließen, falls dieser als Auftragsverarbeiter tätig ist (Steuerberater sehen sich oft als eigener Verantwortlicher, nachfragen). Verzeichnis von Verarbeitungstätigkeiten (Art 30 DSGVO): Die Ausnahme für unter 250 Mitarbeiter greift bei Lohnverrechnung praktisch nicht, weil die Verarbeitung regelmäßig ist und Gesundheitsdaten (Krankenstände) betrifft; daher kurzes Verzeichnis anlegen (Muster bei WKO). Bewerberdaten abgelehnter Bewerber nach Ablauf der Frist für Ansprüche nach dem Gleichbehandlungsgesetz löschen (in der Praxis ca. 6 bis 7 Monate; genaue GlBG-Frist per web_search prüfen). Personalakt getrennt und zugriffsgeschützt führen; Krankenstandsbestätigungen ohne Diagnose. Für den Zeitplan: 'Aushänge, KV auflegen, DSGVO-Information, Verarbeitungsverzeichnis: Aktionen bis Tag 0; Löschung Bewerberdaten: ca. 7 Monate nach Absage (Schätzung)'.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_sonderfaelle",
+          "when": "Die neue Arbeitskraft ist unter 18 Jahre (Lehrling oder Jugendlicher) oder eine Frau"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Die Arbeitskraft ist ein Mann ab 18 Jahren"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_sonderfaelle": {
+      "title": "Sonderfälle: Mutterschutz und Jugendliche (KJBG)",
+      "instructions": "Nur die zutreffenden Teile behandeln. A) Arbeitnehmerin (Mutterschutzgesetz): Schon bei der Evaluierung prüfen, ob die Arbeitsplätze für werdende und stillende Mütter Gefahren bergen und welche Maßnahmen dann gelten (§ 2a MSchG); im Sicherheits- und Gesundheitsschutzdokument vermerken. Teilt eine Arbeitnehmerin eine Schwangerschaft mit, muss der Arbeitgeber unverzüglich das Arbeitsinspektorat schriftlich verständigen (§ 3 Abs 6 MSchG; Online-Formular 'Meldung einer Schwangerschaft' auf arbeitsinspektion.gv.at per browser prüfen) und eine Kopie der Arbeitnehmerin geben. Absolutes Beschäftigungsverbot 8 Wochen vor und nach der Entbindung, Verbot bestimmter Arbeiten (z. B. schweres Heben, gefährliche Stoffe, Nachtarbeit grundsätzlich), Kündigungs- und Entlassungsschutz. Diese Punkte sind keine Startbedingung, aber in die Liste der laufenden Pflichten aufnehmen. Werte und Paragraphen per web_search auf arbeitsinspektion.gv.at oder usp.gv.at bestätigen. B) Jugendliche unter 18 (Kinder- und Jugendlichen-Beschäftigungsgesetz KJBG und KJBG-VO): Evaluierung muss die besonderen Gefahren für Jugendliche berücksichtigen (Alter, fehlende Erfahrung); verbotene und eingeschränkte Arbeiten laut KJBG-VO beachten (für Lehrlinge teilweise unter Aufsicht erlaubt). Arbeitszeit grundsätzlich höchstens 8 Stunden täglich und 40 Stunden wöchentlich, Nachtruhe, verlängerte Ruhepausen und Wochenfreizeit nach KJBG; Überstunden für Jugendliche unter 18 grundsätzlich verboten (Ausnahmen ab 16 eng). Verzeichnis der beschäftigten Jugendlichen führen (§ 26 KJBG) und Arbeitszeitaufzeichnungen ohne Erleichterungen der Erwachsenen bedenken. Jugendliche sind zur jährlichen Jugendlichenuntersuchung (ÖGK) freizustellen. Genaue Stundenwerte, Nachtruhezeiten, Aushang- bzw. Bekanntmachungspflichten nach KJBG und das aktuelle Formular per web_search auf usp.gv.at/arbeitsinspektion.gv.at bestätigen; nichts davon aus dem Gedächtnis als sicher ausgeben. Unter 15 bzw. vor Ende der Schulpflicht: keine Beschäftigung (Kinderarbeitsverbot) außer engen Ausnahmen; dann auf diese Grenze hinweisen. Für den Zeitplan: 'Evaluierung Jugendliche/Mutterschutz: vor Tag 0; Meldung Schwangerschaft: unverzüglich nach Mitteilung (nur falls zutreffend); Jugendlichenuntersuchung: jährlich'.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Freigabe-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = geplanter erster Arbeitstag der neuen Arbeitskraft; ist dieser noch offen, Tag 0 = heutiges Entscheidungsdatum und Arbeitsbeginn als frühestmöglichen Termin aus dem kritischen Pfad errechnen. Ist ein Datum bekannt, echte Kalenderdaten ausrechnen (Fristen, die auf Samstag, Sonntag oder Feiertag fallen, enden am nächsten Werktag; run_js ist hier nicht nötig, sorgfältig rechnen). Kategorien: (a) Vorbereitung vor Tag 0 (ID Austria, Klärung Arbeitsmarktzugang, NeuFö-2-Erklärung, KV-Einstufung, Dienstvertrag/Dienstzettel, Beitragskontonummer, Wahl der Lohnverrechnung, Evaluierung und Sicherheits- und Gesundheitsschutzdokument, AUVAsicher-Anforderung, Arbeitszeiterfassung, DSGVO-Information); (b) Aktionen der Person mit Datum; (c) Wartezeiten mit Spanne und Quelle bzw. 'Schätzung' (z. B. Bescheid AMS/Rot-Weiß-Rot-Karte, Beitragskontonummer, Eintragung Lehrvertrag, AUVA-Erstbegehung, Ersthelferkurs); (d) gesetzliche Fristen (ÖGK-Anmeldung vor Arbeitsantritt; Dienstzettel bei Beginn; Lehrvertrag an die Lehrlingsstelle binnen 3 Wochen ab Lehrbeginn; BV-Kasse-Auswahl; erste mBGM sowie Lohnsteuer, DB, DZ, Kommunalsteuer und SV-Beiträge bis 15. des Folgemonats; L16 bis Ende Februar; Kommunalsteuererklärung bis 31. März; Lehrlings-Basisförderung nach Lehrjahr; so wie in den jeweiligen Abschnitten verifiziert, nicht die Werte aus diesem Satz übernehmen, wenn ein Abschnitt Abweichendes festgestellt hat); (e) Freigaben ('darf beschäftigen ab' = Arbeitsmarktzugang geklärt UND ÖGK-Anmeldung erfolgt). Kritischer Pfad zum ersten Arbeitstag: bei Drittstaatsangehörigen ohne freien Arbeitsmarktzugang zuerst Bewilligung bzw. Rot-Weiß-Rot-Karte (längste Wartezeit), dann Beitragskontonummer (falls noch keine), dann ELDA-Anmeldung vor Arbeitsantritt. Parallel und NICHT auf dem kritischen Pfad: KV-Ermittlung und Vertrag, NeuFö 2, Wahl Lohnverrechnung, BV-Kasse, Evaluierung, AUVAsicher-Anforderung und Erstbegehung, Ersthelferkurs, Aushänge, Datenschutz; Eintragung des Lehrvertrags und die Lehrlingsförderung laufen nach Beginn. Status je Eintrag: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'wiederkehrend' oder 'nur falls zutreffend'. Für jede Wartezeit festhalten, was sie auslöst (z. B. 'Beitragskontonummer erhalten → ELDA-Anmeldung abschicken'; 'Bescheid AMS → Arbeitsbeginn fixieren'; 'Terminvorschlag AUVA → Begehung, Ergebnisse ins Dokument') und ab wann nachgefragt werden soll (Faustregel: wenn die obere Spanne überschritten ist). Wiederkehrende Termine als eigene Liste: monatlich (Arbeitszeitbestätigung, Lohnabrechnung, mBGM und Abgaben bis 15.), jährlich (L16, Kommunalsteuererklärung, Jugendlichenuntersuchung), alle 2 Kalenderjahre AUVA-Begehung (Büro: 3, ab 11 AN jährlich), Erste-Hilfe-Auffrischung.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Zeitplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (Abschnitte 0 bis 4) zusammengeführt. Behaupte NICHT, dass alles erledigt ist: Typischerweise sind noch offen z. B. Beitragskontonummer oder ELDA-Bestätigung, ggf. Bescheid AMS bzw. Rot-Weiß-Rot-Karte, Eintragung des Lehrvertrags, BV-Kasse-Vertrag, AUVA-Erstbegehung, Ersthelferkurs; und die laufenden Pflichten beginnen erst. Formuliere z. B.: 'Sie dürfen [Name/die Arbeitskraft] ab [Datum] beschäftigen, sobald die ÖGK-Anmeldung vor Arbeitsbeginn abgeschickt ist. Noch offen: …'. Aufbau: 1) Kurzfazit: Art des Dienstverhältnisses (Vollzeit, Teilzeit, geringfügig, Lehrling, freier Dienstvertrag), anzuwendender KV und Einstufung, Mindestbrutto und geschätzte Arbeitgeber-Gesamtkosten (als Schätzung gekennzeichnet), NeuFö ja/nein, Lohnverrechnung selbst oder extern, frühestes 'darf beschäftigen ab'. 2) ZEITPLAN als Tabelle aus dem vorigen Schritt, chronologisch ab Tag 0 bzw. mit echten Daten. Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal (z. B. AMS, ÖGK, ELDA, USP, FinanzOnline, Gemeinde, WKO-Lehrlingsstelle, AUVA), Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle oder 'Schätzung', Status. Danach in zwei, drei Sätzen: was parallel läuft, was kritisch ist, was bei Überschreiten einer Wartezeit zu tun ist. 3) Personalisierte Checkliste, gegliedert in 'vor dem ersten Arbeitstag', 'erster Monat', 'laufend': jede Aufgabe mit Stelle/Portal, Unterlagen, Kosten (falls bekannt) und konkreter Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen (z. B. 'keine Beschäftigungsbewilligung nötig, da EU-Bürgerin'; 'KJBG nicht relevant, da über 18'). Arbeitnehmerschutz ausdrücklich aufnehmen: Evaluierung und Dokument, Unterweisung, AUVAsicher angefordert, Ersthelfer, Feuerlöscher, Arbeitszeitaufzeichnung, Lohnunterlagen, Aushänge/KV, DSGVO-Information. 4) Noch offen: alles, worauf gewartet wird, mit erwartetem Eingang und nächstem Schritt. 5) Wiederkehrende Termine im Jahresverlauf (monatlich, jährlich, Begehungsintervall). 6) Getroffene Annahmen (jede fehlende Angabe und was angenommen wurde). 7) Unsicherheiten: nicht verifizierte Beträge (z. B. Strafrahmen, Geringfügigkeitsgrenze und Beitragssätze 2027, DZ je Bundesland), geschätzte Wartezeiten, jährlich zu prüfende Werte; Empfehlung, wann Steuerberatung bzw. Personalverrechnung, WKO (Arbeitsrecht, Lehrlingsstelle) oder AUVA beigezogen werden sollten. 8) Quellen-Links (offizielle Seiten, z. B. usp.gv.at, gesundheitskasse.at, auva.at, arbeitsinspektion.gv.at, wko.at, ris.bka.gv.at, ams.at, migration.gv.at). Schließe mit dem Hinweis, dass dies keine Rechts-, Steuer- oder Lohnverrechnungsberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

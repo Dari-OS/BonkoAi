@@ -122,6 +122,30 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
   Firmenbuch), researched against official sources as of December 2026. The guiding agent
   states its assumptions when facts are missing and ends with a personal checklist.
+- Follow-up workflows for a running sole proprietorship, same structure (sections `s0`… ending
+  in a `…_zeitplan` and `…_fertig` step). Their research rests mostly on statute texts (RIS)
+  and a few official pages; unverified values are marked "prüfen" or "Schätzung" in the step
+  text so the guiding agent checks them at run time:
+  - `erster_mitarbeiter.json`: hiring the first employee
+  - `jahrespflichten_steuer_svs.json`: yearly tax, VAT and SVS duties
+  - `eu_geschaefte_umsatzsteuer.json`: selling to or buying from other EU countries
+  - `firmenbucheintragung_eu.json`: entering (or leaving) the Firmenbuch as e.U.
+  - `gewerbe_erweitern_standort.json`: adding a trade, moving or opening a branch
+  - `foerderungen_gruendung.json`: start-up funding (aws, AMS, regional programmes)
+  - `auszeit_krankheit_karenz.json`: illness, maternity, care or a planned break
+  - `aenderung_name_adresse.json`: name, address, bank or delivery address changes
+  - `gewerbe_ruhend_melden.json`: suspending the trade and resuming it
+  - `einbringung_in_gmbh.json`: converting into a GmbH or FlexCo
+  - `partneraufnahme_og_kg.json`: taking in a partner (OG or KG)
+  - `betriebsschliessung.json`: closing the business for good
+- Further workflows researched with the full parallel web search (sections and search agents):
+  - `vorpruefung_taetigkeit_besteuerung.json`: before founding, which activity type, tax regime
+    and legal form fits (entry point that hands over to the founding graph)
+  - `gruendung_aus_anstellung_oder_arbeitslosigkeit.json`: founding while employed or unemployed
+  - `kleinunternehmergrenze_ueberschritten.json`: crossing or giving up the small-business VAT limit
+  - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
+  - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
+  - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
 
 ```sh
 BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \

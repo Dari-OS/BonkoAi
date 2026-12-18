@@ -1,0 +1,721 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage erfassen und Art der Tätigkeit einordnen",
+      "instructions": "Lies aus der Aufgabe die bekannten Fakten der Person heraus und halte sie fest. Frage gezielt nach, was fehlt (höchstens eine gebündelte Rückfrage), und arbeite sonst mit den genannten Standardannahmen weiter (Annahmen sichtbar vermerken):\n1. Welche Berechtigung(en) bestehen? Gewerbewortlaut(e), frei oder reglementiert, GISA-Zahl(en), Standort(e) inkl. weiterer Betriebsstätten, Bundesland. Unbekannt → Person bitten, im öffentlichen GISA-Auszug (gisa.gv.at, Abfrage nach Name) nachzusehen; bis dahin ein Gewerbe annehmen.\n2. Art der Tätigkeit: (a) gewerblich mit Gewerbeberechtigung (WKO-Mitglied), (b) Neue Selbständige ohne Gewerbeschein (z. B. Vortragende, Kunstschaffende, Autorinnen und Autoren), (c) Freiberuf mit eigener Kammer (z. B. Ärztin/Arzt, Wirtschaftstreuhänderin/Wirtschaftstreuhänder, Ziviltechniker). Unklar → (a) annehmen.\n3. Seit wann ist die Tätigkeit eingestellt bzw. ab wann soll sie ruhen (Datum)? Geplante Dauer der Pause? Grund (Karenz/Mutterschaft, Krankheit, Anstellung, Arbeitslosigkeit/AMS, Saisonbetrieb, Studium/Ausbildung, Pflege, Auslandsaufenthalt)?\n4. Dienstnehmerinnen/Dienstnehmer ja/nein (auch geringfügig), Lehrlinge; gewerberechtliche Geschäftsführerin/gewerberechtlicher Geschäftsführer bestellt ja/nein.\n5. Offene Aufträge, Forderungen, Lagerbestand, Betriebsräume (Miete), Betriebsanlagengenehmigung.\n6. Steuerlich: umsatzsteuerlicher Kleinunternehmer ja/nein, UVA-Rhythmus, ESt-Vorauszahlungen vorhanden; e.U. im Firmenbuch ja/nein.\n7. Andere Einkünfte/Versicherungen: Anstellung (ASVG), Mitversicherung, Arbeitslosenversicherung bei der SVS optiert ja/nein.\n8. ID Austria vorhanden und mit welcher Funktion.\n\nSonderfall Gewerbe mit Vorab-Meldepflicht (§ 93 Abs. 2 bis 5 GewO, Fassung laut RIS, Stand 22.07.2020): Versicherungsvermittlung (§ 137 Abs. 2), Immobilientreuhänder (§ 117), Baumeister und verwandte Teilgewerbe (§ 99 Abs. 7) sowie gewerbliche Vermögensberatung (§ 136a). Hier muss das Ruhen und die Wiederaufnahme VORHER der Gewerbebehörde angezeigt werden; eine Anzeige im Nachhinein ist laut Gesetz \"unzulässig und unwirksam\". Das Ruhen wird im GISA eingetragen, die Pflicht-Haftpflichtversicherung darf ruhen, und während des Ruhens ist die Ausübung verboten. Bei der Wiederaufnahme wird die Eintragung gelöscht, sobald die Person eine gültige Versicherung nachweist; ein neuer Befähigungsnachweis ist nicht nötig. Liegt einer dieser Fälle vor, vermerke es deutlich für Abschnitt 1 (dort andere Stelle und andere Frist). Quelle: ris.bka.gv.at, § 93 GewO.\n\nWartezeit: keine (nur Rückfragen an die Person). Parallel möglich: GISA-Auszug abrufen, ID Austria prüfen.",
+      "next": [
+        {
+          "to": "s0_abbruch_kein_gewerbe",
+          "when": "Die Person hat keine Gewerbeberechtigung (Neue Selbständige oder Freiberuf mit eigener Kammer)"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Mindestens ein Gewerbe liegt vor oder ist anzunehmen"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6
+    },
+    "s0_abbruch_kein_gewerbe": {
+      "title": "Abbruch: keine Gewerbeberechtigung, daher keine Ruhendmeldung bei der WKO",
+      "instructions": "Erkläre der Person auf Deutsch, warum dieser Ablauf nicht passt: Die Ruhendmeldung nach § 93 GewO gibt es nur für Gewerbeberechtigungen. Wer keinen Gewerbeschein hat, meldet nichts bei der Wirtschaftskammer.\n\nWas stattdessen gilt (vor der Antwort per Websuche auf svs.at verifizieren):\n- Neue Selbständige: Die Einstellung der Tätigkeit innerhalb eines Monats der SVS melden (Formulare unter svs.at, Formulare & Anträge). Die Pflichtversicherung endet mit dem Letzten des Kalendermonats, in dem die Tätigkeit eingestellt wurde. Bei späterer Meldung endet sie erst mit dem Monat, in dem die Meldung einlangt. Wer nur unter der Versicherungsgrenze bleibt (2026 laut svs.at 6.613,20 € jährlich; Wert für 2027 prüfen), kann alternativ die Überschreitungserklärung widerrufen. Die Versicherung endet dann mit dem Monat, in dem der Widerruf einlangt. Quelle: svs.at, Seite \"Neue Selbständige – Beginn & Ende\".\n- Manche Berufe können laut SVS selbst ruhend melden, etwa Wirtschaftstreuhänder, Tierärzte und Künstler. Die Meldung geht dann an die jeweilige Kammer bzw. Stelle; die Versicherung endet mit dem Letzten des Kalendermonats, in dem das Ruhen beginnt oder wirksam wird.\n- Freiberufe mit eigener Kammer und eigenem Versorgungswerk (z. B. Ärztekammer, Rechtsanwaltskammer): Ruhen oder Verzicht bei der eigenen Kammer klären; Versicherung je nach Beruf bei SVS oder Kammer-Versorgungseinrichtung.\n- Steuerlich gelten auch hier: ESt-Vorauszahlungen herabsetzen lassen (FinanzOnline), Jahreserklärungen weiter abgeben.\n\nGib eine kurze Checkliste aus (Meldung an SVS bzw. Kammer mit Datum, Krankenversicherung lückenlos klären: Mitversicherung, Anstellung oder Selbstversicherung, Vorauszahlungen) und nenne die Quellen. Behaupte nicht, dass etwas erledigt ist.",
+      "next": [],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 3
+    },
+    "s0_id_austria": {
+      "title": "Digitalen Zugang (ID Austria) und Meldeweg klären",
+      "instructions": "Kläre, wie die Person die Meldungen später abgeben kann. Eine ID Austria ist hilfreich, aber KEINE Voraussetzung: Die Ruhendmeldung geht laut SVS an das Mitgliederservice der Wirtschaftskammer (Landeskammer) und kann auch per E-Mail, Post oder persönlich erfolgen. Den aktuellen Online-Weg und das Formular in Abschnitt 1 per Websuche auf wko.at prüfen. Ist unbekannt, ob eine ID Austria besteht, nimm an, dass keine vorhanden ist, und beschreibe beide Wege.\n\nFall A: ID Austria mit Vollfunktion. Damit gehen WKO-Online-Services, FinanzOnline (Herabsetzung der Vorauszahlungen), USP und SVS-Portal (meineSV). Gültigkeit des Signaturzertifikats prüfen. Keine Wartezeit.\nFall B: nur Basisfunktion oder Altbestand der Handy-Signatur. Upgrade zur Vollfunktion online auf oesterreich.gv.at, wenn seinerzeit behördlich registriert und ein gültiges österreichisches Reisedokument vorliegt (wenige Minuten, Schätzung). Sonst wie Fall C. Hinweis: Die frühere App \"Digitales Amt\" heißt laut Referenzgraph seit Juni 2025 \"ID Austria\"; per Websuche bestätigen.\nFall C: keine ID Austria. Registrierung bei einer Registrierungsbehörde (Bezirkshauptmannschaft, Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste: id-austria.gv.at). Mitnehmen: amtlicher Lichtbildausweis, Handy. Wartezeit auf einen Termin: wenige Tage bis etwa 2 Wochen (Schätzung). Das soll die Ruhendmeldung NICHT verzögern: Die 3-Wochen-Frist nach § 93 Abs. 1 GewO läuft ab der Einstellung. Dann die Ruhendmeldung schriftlich (E-Mail/Post) oder persönlich bei der Landeskammer abgeben und die ID Austria parallel für FinanzOnline und SVS besorgen.\n\nHalte für den Zeitplan fest: Wartezeit für die ID Austria (falls nötig), und dass sie parallel zur Ruhendmeldung läuft.",
+      "next": [
+        {
+          "to": "s0_grund",
+          "when": "Meldeweg geklärt (mit oder ohne ID Austria)"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3
+    },
+    "s0_grund": {
+      "title": "Grund der Pause prüfen: Karenz, Krankheit, Anstellung, AMS",
+      "instructions": "Prüfe, ob der Grund der Pause die Entscheidung oder den Zeitpunkt der Ruhendmeldung beeinflusst. Die genauen Leistungen behandelt Abschnitt 2 (SVS); hier geht es nur um die Weichenstellung. Alle Beträge und Grenzen für 2027 per Websuche auf svs.at, oesterreich.gv.at bzw. ams.at verifizieren.\n\n1. Mutterschaft/Karenz: Für selbständige Mütter gibt es eine Sonderregel (§ 7 Abs. 1 Z 7 und Abs. 2 Z 6 GSVG, RIS). Wird die Ruhendmeldung frühestens ab Eintritt des Versicherungsfalls der Mutterschaft wirksam, endet die Pflichtversicherung schon mit dem letzten Tag des Vormonats. Beginn nach der Wiederaufnahme (§ 6 GSVG): mit dem Ersten des Kalendermonats der Wiederaufnahme, wenn die Wiederaufnahmemeldung spätestens mit Ende des Wochengeldbezugs wirksam wird. Bei Wochengeldbezug beginnt die Versicherung frühestens 4 Kalendermonate nach ihrem Ende. Die SVS-Seite \"Unterbrechung der Selbständigkeit bei Mutterschutz\" (svs.at, contentid 10007.849615) per Websuche lesen: Ob und wann Wochengeld bzw. Betriebshilfe trotz Ruhen zusteht, ist NICHT verifiziert. Zeitpunkt daher nicht vor dem Mutterschutz festlegen, bevor das geklärt ist. Kinderbetreuungsgeld: Die Zuverdienstgrenze (aktuellen Wert prüfen) zählt Einkünfte. Ein Ruhen ist dafür nicht zwingend, senkt aber die SVS-Beiträge (unverifiziert, prüfen).\n2. Längere Krankheit: Endet die Pflichtversicherung durch das Ruhen, kann das Ansprüche aus der SVS-Krankenversicherung berühren (Krankengeld, Unterstützungsleistung bei lang andauernder Krankheit). Das ist nicht verifiziert; vor der Meldung die SVS-Seiten \"Krankengeld\" und \"Unterstützungsleistung\" prüfen bzw. die SVS anrufen (050 808 808). Krankenversicherung ohne Lücke sicherstellen.\n3. Anstellung: Das Gewerbe kann neben einer Anstellung weiterlaufen (Mehrfachversicherung ASVG und GSVG, Beitragsgrundlagen-Höchstgrenze beachten). Ruhen lohnt sich, wenn im Gewerbe gar nichts mehr läuft: Dann entfallen GSVG-Beiträge und Mindestbeiträge.\n4. Arbeitslosigkeit/AMS: Nach AMS-Praxis muss die selbständige Tätigkeit eingestellt sein; meist wird ein Nachweis über Ruhen oder Zurücklegung des Gewerbes bzw. das Ende der GSVG-Pflichtversicherung verlangt (§ 12 AlVG; Details nicht verifiziert, auf ams.at prüfen). Ruhendmeldung VOR bzw. mit der AMS-Antragstellung einplanen.\n5. Saisonbetrieb, Studium, Auslandsaufenthalt: klassische Fälle für das Ruhen. Die SVS nennt Saisonbetriebe ausdrücklich.\n\nWartezeit: keine; offene Klärungen (Telefonat mit SVS bzw. AMS, Schätzung 1 bis 5 Werktage) für den Zeitplan festhalten. Parallel möglich: Vergleich im nächsten Schritt.",
+      "next": [
+        {
+          "to": "s0_vergleich",
+          "when": "Grund geklärt bzw. offene Punkte vermerkt"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s0_vergleich": {
+      "title": "Ruhendmeldung, Zurücklegung oder Weiterlaufen: Entscheidung treffen",
+      "instructions": "Vergleiche die drei Optionen für die konkrete Person und gib eine Empfehlung mit Begründung:\n\nA) Ruhendmeldung (§ 93 Abs. 1 GewO): Die Gewerbeberechtigung bleibt bestehen. Die Wiederaufnahme ist ohne neue Anmeldung und ohne neuen Befähigungsnachweis möglich (bei reglementierten Gewerben ein wesentlicher Vorteil). Meldung von Ruhen und Wiederaufnahme jeweils binnen 3 Wochen an die Landeskammer (Sonderfälle mit Vorab-Anzeige an die Gewerbebehörde siehe s0_start). Folge: Ausnahme von der GSVG-Pflichtversicherung für die Dauer des Ruhens (§ 4 Abs. 1 Z 1 GSVG). Die Versicherung endet mit dem Letzten des Kalendermonats, in dem das Ruhen eintritt (§ 7 GSVG; svs.at). Sie beginnt wieder mit dem Tag der Wiederaufnahme (§ 6 Abs. 1 Z 5 GSVG; svs.at, \"Unterbrechung der Selbständigkeit für Gewerbetreibende\"). Laut svs.at leitet die WKO die Meldung in der Regel an die SVS weiter; da das nicht verbindlich zugesagt ist, meldet die Person das Ruhen (und später die Wiederaufnahme) zusätzlich selbst binnen 1 Monat an die SVS (§ 18 GSVG, svsGO). Kosten: grundsätzlich gebührenfrei (Schätzung; auf wko.at prüfen). Während des Ruhens darf das Gewerbe nicht ausgeübt werden.\nB) Zurücklegung (§ 86 GewO, bei der Gewerbebehörde bzw. über GISA): endgültig. Ein späterer Neustart braucht eine neue Gewerbeanmeldung, bei reglementierten Gewerben einen neuen Befähigungsnachweis. Sinnvoll nur, wenn kein Neustart geplant ist; dafür gibt es den eigenen Ablauf zur Betriebsschließung.\nC) Weiterlaufen lassen: keine Meldung. Die GSVG-Pflichtversicherung samt Mindestbeitragsgrundlage läuft weiter (Krankenversicherung und Pensionszeiten bleiben). Sinnvoll, wenn noch Umsätze kommen, die Pause kurz ist oder Leistungsansprüche (Krankengeld, Wochengeld) an der laufenden Versicherung hängen. Ab einem Jahresumsatz bis zur SVS-Kleinunternehmergrenze kann die Kleinunternehmer-Ausnahme eine Alternative sein (Grenzen 2027 auf svs.at prüfen; NICHT mit der USt-Kleinunternehmergrenze verwechseln).\n\nKurze Pausen: Weil die Versicherung erst mit dem Monatsende endet und am Tag der Wiederaufnahme wieder beginnt, bringt eine Pause innerhalb desselben Kalendermonats sozialversicherungsrechtlich nichts. Eine Ersparnis gibt es nur für volle Kalendermonate dazwischen. Rechne bei Bedarf mit run_js: Anzahl voller beitragsfreier Monate × monatlicher SVS-Beitrag (aktueller Mindestbeitrag laut svs.at) gegen Aufwand und Nachteile (z. B. Krankenversicherungs-Lücke, Selbstversicherung kostet ebenfalls). Faustregel (Schätzung): unter etwa 2 Monaten selten lohnend.\n\nMehrere Gewerbe: Jede Berechtigung wird einzeln ruhend gemeldet. Die GSVG-Pflichtversicherung entfällt nur, wenn KEINE Berechtigung mehr ausgeübt wird; ruht nur eines von mehreren, bleibt die Versicherung (Schätzung nach § 2 GSVG; bei der SVS bestätigen).\n\nZu späte Meldung: Die 3-Wochen-Frist ist eine Ordnungsvorschrift; Verstöße sind Verwaltungsübertretungen nach § 368 GewO (Strafhöhe per Websuche prüfen). SV-rechtlich kann die SVS die Ausnahme bis zu 18 Monate rückwirkend anerkennen, aber nicht für Zeiten, in denen bereits Leistungen der Kranken- oder Pensionsversicherung in Anspruch genommen wurden (z. B. Arztbesuch auf e-card) (svs.at). Bei verspäteter Meldung ist das ein wichtiger Hinweis.\n\nWartezeit: keine. Für den Zeitplan festhalten: geplantes Ruhensdatum, Ende der Versicherung (Monatsletzter), geplantes Wiederaufnahmedatum.",
+      "next": [
+        {
+          "to": "s0_unterlagen",
+          "when": "Die Person entscheidet sich für die Ruhendmeldung (oder sie wird empfohlen und angenommen)"
+        },
+        {
+          "to": "s0_abbruch_zuruecklegung",
+          "when": "Die Person will das Gewerbe endgültig beenden (Zurücklegung)"
+        },
+        {
+          "to": "s0_abbruch_weiterlaufen",
+          "when": "Die Person lässt das Gewerbe weiterlaufen, weil das Ruhen sich nicht lohnt oder Nachteile bringt"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 5
+    },
+    "s0_abbruch_zuruecklegung": {
+      "title": "Abbruch: endgültige Zurücklegung statt Ruhendmeldung",
+      "instructions": "Erkläre auf Deutsch, dass dieser Ablauf für eine vorübergehende Pause gedacht ist. Wer endgültig aufhören will, legt das Gewerbe nach § 86 GewO bei der Gewerbebehörde (Bezirkshauptmannschaft/Magistrat bzw. online über das USP/GISA) zurück. Ein Neustart wäre dann eine Neuanmeldung, bei reglementierten Gewerben mit Befähigungsnachweis. Nenne die wichtigsten Folgeschritte als Checkliste (Verifikation per Websuche auf usp.gv.at): Zurücklegung (Wirkung ab Einlangen bzw. späterem Datum prüfen), Ende der SVS-Pflichtversicherung zum Monatsende, Dienstnehmer abmelden, Betriebsaufgabe beim Finanzamt (Aufgabegewinn, Schlussbilanz bzw. Einnahmen-Ausgaben-Rechnung, Entnahme ins Privatvermögen, ggf. Freibetrag und Hälftesteuersatz), Löschung des e.U. im Firmenbuch, Aufbewahrungspflicht 7 Jahre. Verweise auf den Ablauf \"Betriebsschließung\", falls verfügbar. Nenne die Quellen; behaupte nicht, dass etwas erledigt ist.",
+      "next": [],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 2
+    },
+    "s0_abbruch_weiterlaufen": {
+      "title": "Abbruch: Gewerbe läuft weiter, keine Ruhendmeldung",
+      "instructions": "Fasse auf Deutsch zusammen, warum das Weiterlaufen hier sinnvoller ist (z. B. Pause innerhalb eines Kalendermonats, Leistungsansprüche hängen an der laufenden Versicherung, weiterhin Umsätze, mehrere Gewerbe und nur eines pausiert). Gib Hinweise, wie die Kosten trotzdem sinken können (Verifikation per Websuche auf svs.at und bmf.gv.at): Herabsetzung der SVS-Beitragsgrundlage beantragen, wenn die Einkünfte sinken (Achtung: Nachbemessung); Herabsetzung der ESt-Vorauszahlungen über FinanzOnline; SVS-Kleinunternehmer-Ausnahme prüfen (Grenzen 2027 prüfen); Hinweis, dass ein späteres Ruhen jederzeit möglich ist (3-Wochen-Frist ab Einstellung, SV bis 18 Monate rückwirkend, wenn keine Leistungen bezogen wurden). Nenne die Quellen; behaupte nicht, dass etwas erledigt ist.",
+      "next": [],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 2
+    },
+    "s0_unterlagen": {
+      "title": "Unterlagen und Daten für die Ruhendmeldung bereitlegen",
+      "instructions": "Stelle mit der Person zusammen, was für die folgenden Abschnitte gebraucht wird:\n- Je Gewerbe: GISA-Zahl, genauer Wortlaut, Standort; WKO-Mitgliedsnummer (Kammerschreiben, Grundumlagenvorschreibung oder WKO-Mitgliederservice). Bei mehreren Gewerben festlegen, welche ruhen sollen und welche weiterlaufen.\n- Datum der Einstellung der Ausübung (= Beginn des Ruhens; ab hier laufen 3 Wochen) und geplantes Wiederaufnahmedatum (kann offen bleiben).\n- SVS-Versicherungsnummer, Zugang zu meineSV (SVS-Portal).\n- FinanzOnline-Zugang, Steuernummer, letzte Vorauszahlungsbescheide.\n- Liste der Dienstverhältnisse samt Kündigungsfristen, offene Aufträge und Forderungen, Mietverträge, betriebliche Versicherungen.\n- Bei Vorab-Meldepflicht (§ 93 Abs. 2 bis 5 GewO): Ruhen VOR dem gewünschten Datum bei der Gewerbebehörde anzeigen; für die spätere Wiederaufnahme den Nachweis der Haftpflichtversicherung einplanen.\n\nFrist für den Zeitplan: Ruhendmeldung spätestens 3 Wochen nach der Einstellung (§ 93 Abs. 1 GewO). Rechne mit run_js das konkrete Fristende aus dem Einstellungsdatum aus und nenne es. Ist das Einstellungsdatum schon länger als 3 Wochen her, trotzdem sofort melden (Hinweis zu § 368 GewO und zur SV-Rückwirkung bis 18 Monate aus s0_vergleich).\nWartezeit: keine; Unterlagen sammeln dauert etwa 1 Tag (Schätzung) und läuft parallel zur ID-Austria-Beschaffung.",
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Unterlagen beisammen bzw. fehlende Punkte vermerkt; weiter zur Ruhendmeldung"
+        }
+      ],
+      "tools": [
+        "run_js"
+      ],
+      "max_turns": 3
+    },
+    "s1_start": {
+      "title": "Ruhendmeldung: Rechtsgrundlage, betroffene Gewerbe und Sonderfälle klären",
+      "instructions": "Erkläre der Person die Ruhendmeldung und sammle die Daten, die du für die Meldung brauchst.\n\n1. Rechtsgrundlage (§ 93 Abs. 1 GewO 1994, Fassung BGBl. I Nr. 65/2020): Wer ein Gewerbe vorübergehend nicht ausübt, muss das Ruhen der Gewerbeausübung binnen 3 Wochen der Landeskammer der gewerblichen Wirtschaft (WKO des Bundeslandes des Standorts) anzeigen. Dasselbe gilt später für die Wiederaufnahme (Abschnitt 5). Die Gewerbeberechtigung bleibt aufrecht. Für eine Wiederaufnahme braucht es keine neue Gewerbeanmeldung und keinen neuen Befähigungsnachweis. Ein bloßes Ruhen ist kein Endigungsgrund nach § 85 GewO. Eine gesetzliche Höchstdauer des Ruhens ist in GewO und GSVG nicht geregelt (laut § 85 GewO; Verwaltungspraxis bei sehr langem Ruhen bei der Landeskammer erfragen).\n\n2. Daten pro Gewerbe erfassen (aus s0 übernehmen, sonst fragen):\n- Wortlaut jedes Gewerbes, GISA-Zahl, Standort und weitere Betriebsstätten. Die GISA-Zahl steht im GISA-Auszug; Abfrage unter gisa.gv.at/abfrage. Die WKO-Mitgliedsnummer ist hilfreich, aber nicht zwingend.\n- Tag, an dem die Ausübung tatsächlich eingestellt wurde oder wird (Stichtag des Ruhens).\n- Soll jedes Gewerbe ruhen oder nur einzelne? Ruhen wird pro Gewerbeberechtigung gemeldet. Ruht nur ein Teil, bleibt die Kammermitgliedschaft für die anderen Gewerbe aktiv, und auch die GSVG-Pflichtversicherung läuft weiter (Details in Abschnitt 2).\n- Gibt es eine gewerberechtliche Geschäftsführung (§ 39 GewO)?\n- Ist eines der Gewerbe ein Sondergewerbe nach § 93 Abs. 2 bis 5 GewO: Versicherungsvermittlung (§ 137 Abs. 2), Immobilientreuhänder (§ 117), Baumeister oder Baumeister-Teilgewerbe (§ 94 Z 5), Gewerbliche Vermögensberatung (§ 136a)?\n- Hat die Person eine ID Austria (für die Online-Meldung)? Annahme, wenn unbekannt: nein, also Formular.\n\n3. Die Person darf das Gewerbe ab dem Stichtag des Ruhens nicht mehr ausüben, also keine neuen Aufträge annehmen. Abwicklungshandlungen wie das Eintreiben offener Forderungen sind in Abschnitt 4 geregelt.\n\nWartezeiten für den Zeitplan: keine in diesem Schritt. Frist: 3 Wochen ab Einstellung (§ 93 Abs. 1 GewO).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_sondergewerbe",
+          "when": "Mindestens ein Gewerbe ist Versicherungsvermittlung, Immobilientreuhänder, Baumeister bzw. Baumeister-Teilgewerbe oder Gewerbliche Vermögensberatung"
+        },
+        {
+          "to": "s1_frist",
+          "when": "Kein Sondergewerbe nach § 93 Abs. 2 bis 5 GewO betroffen (Normalfall)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_sondergewerbe": {
+      "title": "Sondergewerbe: Ruhen VORHER bei der Gewerbebehörde anzeigen",
+      "instructions": "Für bestimmte Gewerbe gilt eine strengere Regel als die 3-Wochen-Frist (§ 93 Abs. 2 bis 5 GewO, Fassung BGBl. I Nr. 65/2020):\n- Versicherungsvermittlung (§ 137 Abs. 2, außer in den Fällen § 137 Abs. 6 bzw. § 137a), Immobilientreuhänder (§ 117), Baumeister und Baumeister-Teilgewerbe (§ 94 Z 5) sowie Gewerbliche Vermögensberatung (§ 136a).\n- Das Ruhen und die Wiederaufnahme sind der Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat, in Wien das Magistratische Bezirksamt) IM VORAUS anzuzeigen. Eine nachträgliche Anzeige ist laut Gesetz „unzulässig und unwirksam“.\n- Die Behörde trägt Ruhen und Wiederaufnahme ins GISA ein (§ 365a Abs. 1 Z 18 GewO). Eine Ausübung während des eingetragenen Ruhens ist verboten und nach § 366 Abs. 1 Z 1 GewO strafbar (unbefugte Gewerbeausübung).\n- Während des Ruhens entfällt die Pflicht zur Berufshaftpflicht- bzw. Vermögensschadenhaftpflichtversicherung (§ 137c, § 117 Abs. 7, § 99 Abs. 7, § 136a Abs. 12). Die Versicherung darf die Person aber erst ab dem eingetragenen Ruhen kündigen. Bei der Wiederaufnahme muss die Versicherung vorher wieder nachgewiesen werden. Bei Vermögensberatung ruhen auch die Weiterbildungsfristen (§ 136a Abs. 6).\n\nVorgehen:\n1. Die Anzeige vor dem Stichtag bei der Gewerbebehörde einbringen, online über das GISA (gisa.gv.at, Login mit ID Austria bzw. USP) oder schriftlich. Den aktuellen Weg auf gisa.gv.at bzw. usp.gv.at mit web_search prüfen.\n2. Ist der Stichtag schon vorbei, kann das Ruhen nur für die Zukunft angezeigt werden. Ab sofort nicht mehr ausüben und die Anzeige sofort einbringen.\n3. Zusätzlich die Landeskammer nach § 93 Abs. 1 informieren (ob die Behörde die Daten automatisch weitergibt, ist nicht gesichert). Das läuft über den normalen Meldeweg in s1_einreichen. Hat die Person noch andere, normale Gewerbe, diese ebenfalls dort melden.\n\nWartezeiten für den Zeitplan: GISA-Eintragung durch die Behörde, Dauer laut Schätzung wenige Tage bis 2 Wochen (keine offizielle Angabe). Die Anzeige muss VOR dem Stichtag eingebracht sein.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_geschaeftsfuehrer",
+          "when": "Anzeige bei der Gewerbebehörde ist erledigt oder geplant"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_frist": {
+      "title": "Frist der Ruhendmeldung prüfen (3 Wochen, § 93 Abs. 1 GewO)",
+      "instructions": "Berechne mit run_js das Fristende: Stichtag der Einstellung + 21 Tage. Gib das Datum und die verbleibenden Tage aus heutiger Sicht an. Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, die Meldung trotzdem vorher einbringen (Fristverlängerungen nicht annehmen).\n\nFall A, Frist läuft noch: Meldung jetzt einbringen. Eine Meldung im Voraus mit einem künftigen Stichtag ist üblich und zulässig (z. B. Ruhen ab dem 1. des Folgemonats). Tipp: Ruhen mit Monatsende oder Monatsanfang abstimmen, weil die SVS monatsweise rechnet (Details in Abschnitt 2).\n\nFall B, Frist bereits versäumt:\n- Gewerberechtlich: Die verspätete Anzeige ist eine Verwaltungsübertretung nach § 368 GewO, Geldstrafe bis 1.090 Euro (Fassung BGBl. I Nr. 42/2008). In der Praxis wird bei Nachholung oft nicht gestraft (Schätzung, keine offizielle Angabe). Trotzdem sofort nachholen.\n- Rückwirkender Stichtag: Bei der Landeskammer den tatsächlichen Einstellungstag angeben. Ob die WKO ein Datum in der Vergangenheit einträgt, bei der Landeskammer bestätigen lassen.\n- Sozialversicherung: Die Ausnahme von der GSVG-Pflichtversicherung wirkt laut § 4 Abs. 1 Z 1 GSVG auch für die Zeit des Ruhens vor der Anzeige, längstens 18 Monate vor der Anzeige, aber nur, wenn in dieser Zeit keine Leistungen aus dem jeweiligen Versicherungszweig bezogen wurden (z. B. kein Krankengeld, keine Arztbesuche auf e-card über die SVS). Wurden Leistungen bezogen, gilt die Ausnahme für diesen Zweig erst ab der Anzeige. Genaues Ende der Versicherung: Abschnitt 2.\n- Die Werte auf ris.bka.gv.at (§ 368 GewO, § 4 GSVG) auf Änderungen für 2027 prüfen.\n\nWartezeiten für den Zeitplan: Frist 3 Wochen ab Stichtag (Fristende-Datum notieren).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_geschaeftsfuehrer",
+          "when": "Frist ist berechnet und die Folgen einer Verspätung sind erklärt"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_geschaeftsfuehrer": {
+      "title": "Gewerberechtliche Geschäftsführung während des Ruhens",
+      "instructions": "Frage, ob für eines der Gewerbe eine gewerberechtliche Geschäftsführung (§ 39 GewO) bestellt ist. Wenn nein oder unbekannt, weiter ohne Änderung.\n\nWenn ja:\n- Die Geschäftsführung kann während des Ruhens bestellt bleiben. Ein Ruhen ist kein Grund für ein Ausscheiden.\n- Scheidet die Person aus (z. B. weil ihr Dienstverhältnis endet), muss die Gewerbeinhaberin bzw. der Gewerbeinhaber das Ausscheiden der Gewerbebehörde anzeigen (§ 39 Abs. 4 GewO, über GISA bzw. USP oder schriftlich). Bei einem reglementierten Gewerbe, das die Person nicht selbst erfüllt, muss vor der Wiederaufnahme wieder eine Geschäftsführung bestellt und angezeigt sein. Sonst darf nicht wieder ausgeübt werden.\n- Eine Geschäftsführung nach § 39 GewO muss im Betrieb mindestens zur Hälfte der wöchentlichen Normalarbeitszeit beschäftigt und ASVG-versichert sein. Endet dieses Dienstverhältnis wegen des Ruhens, die Abmeldung bei der ÖGK und die Endabrechnung in Abschnitt 4 einplanen. Die genauen aktuellen Voraussetzungen und Fristen der Wiederbestellung mit web_search auf usp.gv.at bzw. wko.at prüfen.\n\nWartezeiten für den Zeitplan: Anzeige des Ausscheidens ohne gesetzliche Frist in § 39 GewO, aber zeitnah erledigen. Wiederbestellung VOR der Wiederaufnahme.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_einreichen",
+          "when": "Geschäftsführungsfrage geklärt oder nicht relevant"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_einreichen": {
+      "title": "Ruhendmeldung bei der Landeskammer einbringen",
+      "instructions": "Bringe die Ruhendmeldung bei der WKO-Landeskammer des Standort-Bundeslandes ein (Mitgliederservice bzw. Mitgliederverwaltung). Prüfe den aktuellen Meldeweg mit web_search auf wko.at (Suchbegriffe: „Ruhendmeldung“, „Ruhend- und Wiederaufnahmemeldung“ + Bundesland) und nenne der Person den konkreten Link.\n\nWege (laut WKO-Praxis, im Einzelfall auf wko.at prüfen):\n1. Online: über das WKO-Mitgliederservice bzw. den Online-Service „Ruhend-/Wiederaufnahmemeldung“ mit Login (ID Austria bzw. WKO-Benutzerkonto). Teilweise ist er auch über das USP erreichbar.\n2. Formular „Ruhendmeldung“ bzw. „Ruhend- und Wiederaufnahmemeldung“ der Landeskammer: ausfüllen, unterschreiben und per E-Mail (Scan), Post oder persönlich an das Mitgliederservice der Landeskammer schicken.\n3. Formlos schriftlich mit allen Pflichtangaben, falls das Formular nicht greifbar ist.\n\nPflichtangaben: Name, Geburtsdatum, Standortadresse, GISA-Zahl und genauer Wortlaut JEDES ruhend zu meldenden Gewerbes (jede Berechtigung bzw. jeder Standort einzeln), Stichtag des Ruhens, Unterschrift. Optional: WKO-Mitgliedsnummer, voraussichtliches Ende.\n\nKosten: Die Meldung ist laut WKO-Praxis gebührenfrei. Das auf wko.at prüfen.\n\nHilf beim Ausfüllen bzw. formuliere eine kurze E-Mail. Die Person soll einen Nachweis aufbewahren: Sendebestätigung, Kopie und Datum der E-Mail.\n\nHinweis: Neue Selbständige und Freiberufler ohne Gewerbe sind nicht WKO-Mitglied und melden keine Ruhendmeldung nach § 93 GewO. Das wurde in Abschnitt 0 abgefangen. Kommt das Thema hier dennoch auf, direkt zu Abschnitt 2 (SVS) wechseln.\n\nWartezeiten für den Zeitplan: Bearbeitung durch die Landeskammer, Schätzung wenige Tage bis 2 Wochen. Frist: Eingang binnen 3 Wochen ab Stichtag.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_bestaetigung",
+          "when": "Ruhendmeldung ist eingebracht"
+        },
+        {
+          "to": "s2_start",
+          "when": "Person ist doch kein Kammermitglied (kein Gewerbe), daher direkt zur SVS-Meldung"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_bestaetigung": {
+      "title": "Bestätigung abwarten, Weiterleitung an die SVS",
+      "instructions": "Erkläre, was nach der Meldung passiert und was die Person kontrollieren soll.\n\n1. Die Landeskammer erfasst das Ruhen im Mitgliederregister und schickt in der Regel eine schriftliche Bestätigung. Wartezeit: Schätzung 1 bis 2 Wochen, keine offizielle Angabe. Kommt nach 3 Wochen nichts, beim Mitgliederservice der Landeskammer telefonisch oder per E-Mail nachfragen.\n2. Weiterleitung an die SVS: Die WKO meldet das Ruhen laut WKO-Praxis an die SVS weiter. Eine eigene Meldung der Person ist im Normalfall nicht nötig. Trotzdem empfehlen: nach etwa 4 Wochen im SVS-Kundenportal („meineSV“) bzw. telefonisch prüfen, ob das Ruhen erfasst ist. Ruht nur ein Teil der Gewerbe, bleibt die Pflichtversicherung bestehen (Abschnitt 2).\n3. GISA: Für normale Gewerbe wird das Ruhen nicht ins GISA eingetragen. GISA-Eintragungen gibt es nur für die Sondergewerbe nach § 93 Abs. 2 bis 5 GewO (§ 365a Abs. 1 Z 18 GewO). Der GISA-Auszug zeigt das Gewerbe also weiterhin als aufrecht. Das ist korrekt.\n4. Ab dem Stichtag gilt: kein Ausüben des Gewerbes. Auftreten am Markt (Werbung, Website mit Buchungsmöglichkeit) möglichst deaktivieren oder mit „derzeit ruhend“ kennzeichnen (Empfehlung).\n\nWartezeiten für den Zeitplan: Bestätigung der WKO in 1 bis 2 Wochen (Schätzung). Kontrolle der SVS-Erfassung nach etwa 4 Wochen (Schätzung). Parallel kann sofort mit Abschnitt 2 (SVS: Krankenversicherung ohne Lücke) und Abschnitt 3 (Finanzamt) begonnen werden. Auf die Bestätigung muss man dafür nicht warten.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Meldung ist eingebracht; Bestätigung ist da oder wird parallel abgewartet"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_start": {
+      "title": "Sozialversicherung: Ausgangslage für das Ruhen klären",
+      "instructions": "Ziel dieses Abschnitts: klären, ob und ab wann die GSVG-Pflichtversicherung bei der SVS wegen des Ruhens endet, was beitragsmäßig noch kommt und wie Lücken in Kranken- und Pensionsversicherung vermieden werden. Erfasse (soweit nicht schon in Abschnitt 0/1 erhoben): (1) Hat die Person NOCH andere aktive Gewerbeberechtigungen oder eine andere GSVG-pflichtige Tätigkeit (weiteres Gewerbe, Gesellschafter-Geschäftsführer einer GmbH, persönlich haftende Gesellschafterin einer OG/KG, Neue Selbständige über der Versicherungsgrenze)? (2) Datum, ab dem das Ruhen wirkt (= Tag der tatsächlichen Einstellung laut Ruhendmeldung aus Abschnitt 1, NICHT das Datum, an dem die Meldung einlangt). (3) Andere Krankenversicherung: Dienstverhältnis über der Geringfügigkeitsgrenze (ASVG), Pensionsbezug, AMS-Bezug, Mitversicherung möglich (Ehe/eingetragene Partnerschaft, Eltern bei Kindern in Ausbildung)? (4) Grund des Ruhens: Mutterschaft/Karenz/Kinderbetreuungsgeld, längere Krankheit, Anstellung, Saison, Studium, Sonstiges. (5) Ist bereits die Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG) aktiv? (6) Hat die Person in die Arbeitslosenversicherung für Selbständige optiert (§ 3 AlVG)? (7) Ist sie noch in den ersten 3 Kalenderjahren nach der Gründung (Neugründer-Regel)? (8) Werden gerade Leistungen aus der SVS-Krankenversicherung bezogen (Krankengeld, Unterstützungsleistung, Wochengeld)? Default-Annahmen, falls unbekannt: alle Gewerbe ruhen, kein anderer KV-Schutz, keine ALV-Option, keine laufenden Leistungen – Annahmen für die Schlussantwort vermerken. Wartezeiten in diesem Schritt: keine.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s2_teilweise_aktiv",
+          "when": "Es bleibt mindestens eine andere Gewerbeberechtigung oder GSVG-pflichtige Tätigkeit aktiv"
+        },
+        {
+          "to": "s2_krankheit",
+          "when": "Alle Gewerbe sollen ruhen und Grund ist eine (längere) Krankheit oder es werden gerade Krankengeld/Unterstützungsleistung bezogen"
+        },
+        {
+          "to": "s2_ende_pflichtversicherung",
+          "when": "Alle GSVG-pflichtigen Tätigkeiten sollen ruhen (sonstige Gründe inkl. Mutterschaft) oder unbekannt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_teilweise_aktiv": {
+      "title": "Nur ein Teil ruht: Pflichtversicherung bleibt",
+      "instructions": "Erkläre: Die Ausnahme von der Pflichtversicherung nach § 4 Abs. 1 Z 1 GSVG greift nur, wenn die Person das Ruhen ihres Gewerbebetriebes bzw. ihrer Befugnis angezeigt hat; solange eine andere Gewerbeberechtigung aktiv ist (oder eine andere GSVG-Pflichtversicherung, z. B. als GmbH-Gesellschafter-Geschäftsführer oder als Neue Selbständige über der Versicherungsgrenze 6.613,20 EUR/Jahr 2026), bleibt die GSVG-Pflichtversicherung (KV, PV, UV, Selbständigenvorsorge) bestehen. Die Beiträge richten sich weiter nach den gesamten Einkünften aus den GSVG-pflichtigen Tätigkeiten (Mindestbeitragsgrundlage 551,10 EUR/Monat 2026; 2027-Wert per web_search auf svs.at prüfen). Das Ruhen eines einzelnen Gewerbes spart daher keine SV-Beiträge (Kammerumlagen: Abschnitt 3). Hinweis: Dass bei mehreren Berechtigungen alle ruhen müssen, folgt aus dem Wortlaut 'Ruhen ihres Gewerbebetriebes' und der Praxis; bei Unklarheit bei der SVS (050 808 808) nachfragen. Wenn die Person stattdessen doch alle Gewerbe ruhend melden will, zurück zu Abschnitt 1 verweisen (Ruhendmeldung je Gewerbe). Wartezeiten: keine neuen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer (erklärt, dass die Pflichtversicherung weiterläuft)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_ende_pflichtversicherung": {
+      "title": "Ende der GSVG-Pflichtversicherung berechnen und SVS informieren",
+      "instructions": "Rechtslage (RIS, GSVG Fassung 18.12.2026): Wer das Ruhen seines Gewerbebetriebes angezeigt hat, ist für die Dauer des Ruhens von der Pflichtversicherung ausgenommen (§ 4 Abs. 1 Z 1 GSVG). Die Kranken- (und Pensions-)Pflichtversicherung endet 'bei Eintritt eines Ausnahmegrundes mit dem Letzten des Kalendermonates, in dem der Ausnahmegrund eintritt' (§ 7 Abs. 1 Z 7 GSVG, für die PV § 7 Abs. 2 GSVG analog). Maßgeblich ist der Beginn des Ruhens (Einstellungsdatum), nicht das Einlangen der Meldung. Beispiel: Ruhen ab 10. März -> versichert und beitragspflichtig bis 31. März. Konsequenz: Ruhen mitten im Monat spart für diesen Monat nichts; ein Ruhen von unter einem Monat bringt sozialversicherungsrechtlich praktisch keinen Vorteil. Rückwirkung: Die Ausnahme wirkt auch in die Zeit des Ruhens vor der Anzeige zurück, längstens 18 Monate vor der Anzeige, aber nur, wenn in dieser Zeit keine Leistungen aus dem betreffenden Versicherungszweig bezogen wurden (§ 4 Abs. 1 Z 1 GSVG). Eine verspätete Ruhendmeldung (Gewerberecht: 3 Wochen, Abschnitt 1) kann SV-rechtlich also noch rückwirken – gewerberechtlich bleibt die Verspätung aber eine Verwaltungsübertretung. Sonderfall Mutterschaft: Wird das Ruhen frühestens ab Eintritt des Versicherungsfalls der Mutterschaft (Beginn Schutzfrist, 8 Wochen vor Geburt) wirksam gemeldet, endet die Pflichtversicherung schon mit dem letzten Tag des VORANGEHENDEN Monats (§ 7 Abs. 1 Z 7 GSVG) – Details im Schritt Karenz. Berechne mit run_js das Ende der Pflichtversicherung (Monatsletzter des Ruhensbeginns bzw. Monatsletzter davor bei Mutterschaft) und die Zahl der noch beitragspflichtigen Monate im laufenden Jahr. Meldung an die SVS: Nach Praxis/WKO-Angaben übermittelt die Kammer bzw. das GISA die Ruhendmeldung elektronisch an die SVS (offiziell für das Ruhen nicht wörtlich bestätigt gefunden – per web_search auf svs.at/wko.at prüfen). Empfehlung (sicher): Die Person informiert die SVS zusätzlich selbst binnen einem Monat (allgemeine Meldepflicht § 18 GSVG) per svsGO-Nachricht (Login ID Austria, https://svs.at/app) oder E-Mail/Post mit Kopie der WKO-Bestätigung der Ruhendmeldung; Sendenachweis aufbewahren. WARTEN (für den Zeitplan): Die SVS muss das Ende der Pflichtversicherung mitteilen und dabei auf die Möglichkeit der Weiterversicherung hinweisen (§ 8 Abs. 2 GSVG); Dauer nicht veröffentlicht – Schätzung 2 bis 6 Wochen ab Eingang der Ruhendmeldung bei der SVS. Auslöser für Aktion: Kommt bis ca. 6 Wochen (Schätzung) keine Verständigung, bei der SVS (050 808 808) nachfragen. Achtung: Die 6-Monats-Frist für die KV-Weiterversicherung läuft ab Zustellung dieser Verständigung (Schritt Krankenversicherung). Parallel möglich: Abschnitte 3 und 4 laufen unabhängig weiter.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_beitraege_nachbemessung",
+          "when": "Immer (Ende berechnet, Meldung an SVS geklärt)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_beitraege_nachbemessung": {
+      "title": "Beiträge bis zum Ende, Nachbemessung und Nachzahlungen",
+      "instructions": "Erkläre: (1) Bis zum Ende der Pflichtversicherung (Monatsletzter, siehe vorher) bleiben die Beiträge geschuldet; die SVS schreibt quartalsweise vor, Fälligkeiten 28./29. Februar, 31. Mai, 31. August, 30. November (§ 35 Abs. 2 GSVG). Werte 2026 (2027 per web_search auf svs.at prüfen): KV 6,8 %, PV 18,5 %, Selbständigenvorsorge 1,53 % der Beitragsgrundlage, Unfallversicherung 12,95 EUR/Monat; Mindestbeitragsgrundlage 551,10 EUR/Monat, Höchstbeitragsgrundlage 8.085 EUR/Monat (2027 vorläufig 8.645 EUR – als vorläufig kennzeichnen). (2) Ruhen beendet die Nachbemessung NICHT: Für Vorjahre und das Ruhensjahr ermittelt die SVS die endgültige Beitragsgrundlage nach Vorliegen des Einkommensteuerbescheids und schreibt Differenzen nach (bzw. schreibt gut) – auch Jahre nach dem Ruhen. (3) Wichtig für das Ruhensjahr: Die Beitragsgrundlage sind die im Kalenderjahr 'auf einen Kalendermonat der Erwerbstätigkeit im Durchschnitt entfallenden Einkünfte' (§ 25 Abs. 1 GSVG), also Gewinn geteilt durch die versicherten Monate, nicht durch 12 (gedeckelt mit der monatlichen Höchstbeitragsgrundlage, mindestens die Mindestbeitragsgrundlage je Beitragsmonat, § 25 Abs. 4). Beispiel mit run_js rechnen: Gewinn 30.000 EUR in einem Jahr mit 6 versicherten Monaten -> 5.000 EUR/Monat Beitragsgrundlage -> Nachzahlung gegenüber vorläufiger Vorschreibung. Offen (nicht verifiziert): wie Einkünfte aus Abwicklungshandlungen während der Ruhensmonate (Forderungseingänge, Restverkäufe) zugeordnet werden – bei der SVS bzw. Steuerberatung nachfragen und als Unsicherheit vermerken. (4) Neugründer-Regel (KV in den ersten 2 Kalenderjahren fix auf Mindestbeitragsgrundlage, PV vorläufig): Wie ein Ruhen in dieser Phase und eine spätere Wiederaufnahme wirken, ist nicht verifiziert – per web_search auf svs.at prüfen bzw. SVS fragen. (5) Kleinunternehmer-Ausnahme bereits aktiv: Dann werden ohnehin nur 12,95 EUR/Monat Unfallversicherung vorgeschrieben (2026); das Ruhen spart nur diesen Betrag ab dem Folgemonat; Achtung: Werden die Grenzen (55.000 EUR Umsatz, 6.613,20 EUR Einkünfte 2026) im Ausnahmejahr doch überschritten, fällt die Ausnahme rückwirkend weg und KV/PV werden nachverrechnet. (6) Liquidität: Rücklage für Nachbemessung empfehlen; bei Zahlungsschwierigkeiten Ratenzahlung/Stundung bei der SVS beantragen (svsGO oder 050 808 808); bei Zahlungsverzug fallen Verzugszinsen an (Satz 2026/2027 per web_search auf svs.at prüfen). Ein Antrag auf Herabsetzung der vorläufigen Beitragsgrundlage für den Rest des Jahres kann sinnvoll sein, wenn der Gewinn bis zum Ruhen gering ist. Für den Zeitplan: nächste Quartalsfälligkeit(en) bis zum Ende der Pflichtversicherung mit run_js berechnen; Nachbemessung Ruhensjahr = nach Einkommensteuerbescheid (Schätzung: 1 bis 2 Jahre später, abhängig von der Abgabe der Erklärung, Abschnitt 3).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_krankenversicherung",
+          "when": "Immer (Beiträge und Nachbemessung erklärt)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_krankenversicherung": {
+      "title": "Krankenversicherungslücke vermeiden",
+      "instructions": "Mit dem Ende der GSVG-Pflichtversicherung endet der SVS-Krankenversicherungsschutz. Prüfe der Reihe nach: (A) Bereits anderweitig versichert (Dienstverhältnis über der Geringfügigkeitsgrenze 551,10 EUR/Monat 2026, Pension, AMS-Bezug, Kinderbetreuungsgeld – siehe Schritt Karenz): nichts zu tun, nur vermerken. (B) Mitversicherung als Angehörige:r bei Ehegatt:in/eingetragener Partner:in (bei ÖGK, SVS oder BVAEB des Partners): beitragsfrei u. a. bei Kindererziehung bzw. bei Pflege, sonst Zusatzbeitrag (3,4 % der Beitragsgrundlage des Versicherten – per web_search auf gesundheitskasse.at/svs.at prüfen); Kinder bis 18 bzw. in Ausbildung bis 27 bei den Eltern. Antrag beim Versicherungsträger des Partners/Elternteils. (C) Weiterversicherung in der Krankenversicherung bei der SVS (§ 8 GSVG, RIS geprüft): Voraussetzungen Wohnsitz im Inland, keine andere Pflichtversicherung, und in den letzten 12 Monaten mindestens 26 Wochen ODER unmittelbar vorher mindestens 6 Wochen krankenversichert. Frist: binnen 6 Monaten nach Zustellung der SVS-Verständigung über das Ende der Pflichtversicherung (§ 8 Abs. 2). Beginn: schließt nahtlos an das Ende der Pflichtversicherung an (§ 8 Abs. 6), auch bei späterem Antrag innerhalb der Frist – Beiträge dann rückwirkend. Beitragsgrundlage: grundsätzlich die Höchstbeitragsgrundlage; auf Antrag bei entsprechenden wirtschaftlichen Verhältnissen herabsetzbar bis zur Mindestbeitragsgrundlage; wird der Herabsetzungsantrag mit dem Weiterversicherungsantrag bzw. in der 6-Monats-Frist gestellt, gilt er ab Beginn (§ 30 Abs. 1 und 2 GSVG). Mit run_js grob rechnen (Beitragssatz laut § 30 Abs. 4 wie bei Pflichtversicherten, 2026 voraussichtlich 6,8 % – per web_search auf svs.at prüfen): Minimum ca. 37,48 EUR/Monat (6,8 % x 551,10), ohne Herabsetzung ca. 549,78 EUR/Monat (6,8 % x 8.085). Empfehlung: Weiterversicherung UND Herabsetzung in einem Antrag. Ende: mit Monatsende der Austrittserklärung, bei Wiederaufnahme des Gewerbes durch Wegfall der Voraussetzungen (§ 8 Abs. 7). Formular: 'Antrag auf Weiterversicherung in der Krankenversicherung' auf svs.at bzw. als E-Formular (per web_search/browser auf svs.at suchen), mit ID Austria signieren oder per Post. (D) Selbstversicherung bei der ÖGK (§ 16 ASVG, RIS geprüft): Antrag bei der ÖGK; Beginn nahtlos, wenn binnen 6 Wochen nach Ende der Versicherung beantragt, sonst ab dem Tag nach Antrag (§ 16 Abs. 3); Beitrag 2026/2027 und Ermäßigungsmöglichkeiten per web_search auf gesundheitskasse.at prüfen (deutlich teurer als die herabgesetzte SVS-Weiterversicherung); Wartezeit-Regel für Leistungen bei fehlender Vorversicherung prüfen (nicht verifiziert). Studierende: begünstigte Studierenden-Selbstversicherung der ÖGK. (E) Leistungsanspruch kurz nach Ende ('Schutzfrist', im ASVG 6 Wochen, § 122 ASVG): für die SVS/GSVG nicht verifiziert – nicht darauf verlassen. Fehlen Angaben, empfiehl (C) mit Herabsetzung. Für den Zeitplan: Frist KV-Weiterversicherung = Zustellung der SVS-Verständigung + 6 Monate (sicherer: Antrag sofort nach Erhalt); Frist ÖGK-Selbstversicherung nahtlos = Ende + 6 Wochen; Bearbeitungsdauer SVS/ÖGK nicht veröffentlicht (Schätzung 2 bis 6 Wochen; der Schutz wirkt trotzdem ab Beginn).",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_pension_vorsorge_alv",
+          "when": "Immer (KV-Lösung gewählt oder vermerkt)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_pension_vorsorge_alv": {
+      "title": "Pension, Unfallversicherung, Selbständigenvorsorge und Arbeitslosenversicherung",
+      "instructions": "(1) Pensionsversicherung: Ruhensmonate sind keine Versicherungsmonate (Lücke am Pensionskonto, außer z. B. Kindererziehungszeiten oder andere Versicherung). Option freiwillige Weiterversicherung in der PV bei der SVS (§ 12 GSVG, RIS geprüft): Voraussetzung mindestens 12 Versicherungsmonate in den letzten 24 Monaten vor dem Ausscheiden ODER in den letzten 5 Jahren mindestens je 3 Monate pro Jahr; mit 60 Versicherungsmonaten jederzeit möglich (§ 12 Abs. 5). Frist: bis zum Ende des 6. Monats nach dem Ausscheiden aus der Pflichtversicherung (§ 12 Abs. 3). Beginn: am gewählten Monatsersten, spätestens am Monatsersten nach dem Antrag (§ 12 Abs. 6). Beitrag: 22,8 % der Beitragsgrundlage = 1/12 der Beitragsgrundlagen des letzten vollen Kalenderjahres vor dem Ausscheiden (§ 33 Abs. 1 und 6 GSVG), auf Antrag bei entsprechenden wirtschaftlichen Verhältnissen herabsetzbar bis zur Mindestbeitragsgrundlage (§ 33 Abs. 3, gilt bis Ende des Folgejahres); fällig zu Beginn jedes Kalendermonats (§ 33 Abs. 8). Mit run_js: Minimum 2026 ca. 125,65 EUR/Monat (22,8 % x 551,10). Sinnvoll v. a. bei längerer Pause und knapp fehlenden Versicherungsjahren; sonst bewusst darauf verzichten und vermerken. Bei Pflege naher Angehöriger kann der Bund die Beiträge tragen (§ 33 Abs. 9) – nur erwähnen, wenn zutreffend. (2) Unfallversicherung: Nach Praxis endet mit dem Ruhen auch die UV (keine 12,95 EUR/Monat mehr) – nicht auf svs.at verifiziert, per web_search prüfen; kein UV-Schutz für Tätigkeiten während des Ruhens. (3) Selbständigenvorsorge (1,53 %): endet mit der KV-Pflichtversicherung; das angesparte Kapital bleibt in der gewählten Vorsorgekasse und wird weiter veranlagt (Auszahlung nur unter den Voraussetzungen des BMSVG, z. B. nach 2 Jahren ohne Pflichtversicherung auf Antrag – Voraussetzungen per web_search prüfen, nicht verifiziert). (4) Arbeitslosenversicherung: Wer selbständig erwerbstätig ist, gilt nicht als arbeitslos (§ 12 Abs. 3 lit. b AlVG); nach Ruhendmeldung (oder Zurücklegung) kann ein AMS-Anspruch bestehen, entweder aus der freiwilligen ALV für Selbständige (§ 3 AlVG, nur wenn rechtzeitig optiert; Beiträge laufen ab dem Ruhen nicht weiter, weil die GSVG-PV-Pflichtversicherung als Voraussetzung wegfällt) oder aus früheren unselbständigen Zeiten (Rahmenfristerstreckung um Zeiten der Selbständigkeit, § 15 AlVG – Details nicht verifiziert, per web_search auf ams.at prüfen). Vorgehen: sofort nach Ende der Tätigkeit beim AMS arbeitslos melden (eAMS-Konto oder persönlich), Nachweise: WKO-Bestätigung der Ruhendmeldung, SVS-Verständigung über das Ende der Pflichtversicherung. Eine geringfügige selbständige Tätigkeit neben dem Bezug ist seit 1.1.2026 nur noch in den Ausnahmen des § 12 Abs. 2 AlVG erlaubt (z. B. lief sie schon mindestens 26 Wochen neben der letzten vollversicherten Beschäftigung; laut AMS) und auch dann nur unter der Geringfügigkeitsgrenze (§ 12 Abs. 6 lit. c AlVG: Einkommen bzw. 11,1 % des Umsatzes). Achtung: Für § 3 AlVG ist eine Neufassung ab 01.01.2027 im RIS gelistet – aktuelle Regeln per web_search auf ams.at/svs.at prüfen. Für den Zeitplan: Frist PV-Weiterversicherung = Ende des 6. Monats nach Ende der Pflichtversicherung (mit run_js Datum berechnen); AMS-Meldung sofort am ersten Tag ohne Erwerb (Leistung frühestens ab Meldung).",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_karenz",
+          "when": "Grund des Ruhens ist Schwangerschaft, Mutterschaft, Karenz oder Kinderbetreuungsgeld"
+        },
+        {
+          "to": "s3_start",
+          "when": "Kein Karenz-Fall (alle übrigen Fälle)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_karenz": {
+      "title": "Mutterschaft, Wochengeld und Kinderbetreuungsgeld",
+      "instructions": "Erkläre die Sonderregeln (GSVG, RIS geprüft): (1) Ruhen ab Mutterschaft: Wird das Ruhen frühestens ab Eintritt des Versicherungsfalls der Mutterschaft (Beginn des Wochengeldzeitraums, 8 Wochen vor dem voraussichtlichen Geburtstermin) wirksam gemeldet, endet die Pflichtversicherung bereits mit dem letzten Tag des Vormonats (§ 7 Abs. 1 Z 7 GSVG); bei Wiederaufnahme beginnt sie erst mit dem Ersten des Monats der Wiederaufnahme (§ 6 Abs. 1 Z 5), und wurde Wochengeld für den vollen Zeitraum bezogen, frühestens 4 Kalendermonate nach dem Ende der Pflichtversicherung. (2) Wochengeld (§ 102a GSVG): 8 Wochen vor bis 8 Wochen nach der Geburt (12 Wochen bei Früh-, Mehrlings-, Kaiserschnittgeburt); 72,18 EUR/Tag (2026; 2027 per web_search auf svs.at prüfen). Grundsätzlich nur bei Einsatz einer Ersatzkraft bzw. als Alternative zur Betriebshilfe; diese Voraussetzung entfällt, wenn das Ruhen frühestens ab Eintritt der Mutterschaft angezeigt wurde (§ 102a Abs. 4 Z 3). Empfehlung: Ruhensbeginn auf den Beginn des Wochengeldzeitraums legen (nicht früher – sonst Risiko, dass mangels Pflichtversicherung kein Wochengeld zusteht; vor der Meldung per web_search/SVS bestätigen lassen). Antrag Wochengeld bei der SVS mit ärztlicher Bestätigung des Geburtstermins. (3) Kinderbetreuungsgeld: Während des KBG-Bezugs besteht eine eigene Krankenversicherung (§ 3 Abs. 1 Z 3 GSVG bzw. ÖGK, je nach letzter Versicherung – Zuständigkeit per web_search prüfen), daher in dieser Zeit meist keine KV-Weiterversicherung nötig. Zuverdienstgrenze beachten (Werte 2026/2027 per web_search auf oesterreich.gv.at bzw. frauen-familien-jugend.bka.gv.at prüfen); eine Ruhendmeldung ist dafür nicht vorgeschrieben, hilft aber, Einkünfte und SV-Pflicht klar auf null zu setzen. Alternative ohne Ruhen: KBG-Ausnahme von der GSVG-Pflichtversicherung mit Monatsgrenzen (Einkünfte 551,10 EUR, Umsatz 4.583,33 EUR pro Monat, 2026; eigenes E-Formular auf svs.at). (4) Kindererziehungszeiten (bis 48 Monate) werden unabhängig vom Ruhen am Pensionskonto gutgeschrieben (nicht im Detail verifiziert). Für den Zeitplan: Beginn Wochengeldzeitraum (Geburtstermin minus 8 Wochen) = empfohlener Ruhensbeginn; Ende Pflichtversicherung = Monatsletzter davor; KBG-Antrag nach der Geburt (Frist per web_search prüfen).",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer (Karenzregeln erklärt)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_krankheit": {
+      "title": "Krankheit: Leistungen sichern, bevor ruhend gemeldet wird",
+      "instructions": "Warnung zuerst: Das Ruhen ist eine Ausnahme von der Pflichtversicherung (§ 4 Abs. 1 Z 1 GSVG). Ab dem Folgemonat des Ruhensbeginns besteht kein SVS-Leistungsanspruch aus der Pflichtversicherung für neue Versicherungsfälle mehr, und eine rückwirkende Ruhendmeldung wirkt nur, soweit keine Leistungen bezogen wurden. Erkläre die Leistungen bei Krankheit (Werte 2026, 2027 per web_search auf svs.at prüfen): (1) Unterstützungsleistung bei lang andauernder Krankheit (§ 104a GSVG, RIS geprüft): ab dem 43. Tag der Arbeitsunfähigkeit, rückwirkend ab dem 4. Tag, 40,04 EUR/Tag (2026), höchstens 20 Wochen für dieselbe Krankheit; Voraussetzung: Betrieb hängt von der persönlichen Arbeitsleistung ab und regelmäßig weniger als 25 Dienstnehmer; Arbeitsunfähigkeit melden, ärztliche Bestätigung alle 2 Wochen. Hinweis: Die geprüfte Fassung des § 104a ist bis 30.06.2027 befristet – Verlängerung per web_search prüfen. (2) Krankengeld aus der freiwilligen Zusatzversicherung bei der SVS (falls abgeschlossen) – Höhe/Voraussetzungen per web_search prüfen. Empfehlung: Bei absehbar langer Krankheit zuerst prüfen, ob die Leistungen den laufenden Mindestbeitrag (ca. 160,81 EUR/Monat 2026 bei Mindestbeitragsgrundlage) übersteigen; meist ist es sinnvoller, während des Leistungsbezugs NICHT ruhend zu melden und erst danach (bzw. bei absehbarer Dauer ohne Leistungsanspruch) zu ruhen. Ob das Ruhen einen laufenden Bezug sofort beendet, ist nicht ausdrücklich verifiziert – vor der Ruhendmeldung bei der SVS (050 808 808) klären und als offene Frage vermerken. Danach: Entscheidung der Person festhalten. Für den Zeitplan: Tag 4/Tag 43 der Arbeitsunfähigkeit, Ende 20 Wochen, ggf. verschobener Ruhensbeginn.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_ende_pflichtversicherung",
+          "when": "Die Person meldet trotzdem (jetzt oder nach Leistungsende) ruhend"
+        },
+        {
+          "to": "s3_start",
+          "when": "Die Person verschiebt das Ruhen wegen des Leistungsbezugs (Abschnitt 3 trotzdem durchgehen)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_start": {
+      "title": "Finanzamt: Ausgangslage – Ruhen ist keine Abmeldung",
+      "instructions": "Ziel von Schritt 3: Die steuerlichen Folgen des Ruhens klären, ohne versehentlich eine Betriebsaufgabe auszulösen, und die WKO-Umlagen einordnen. Grundsatz: Die Ruhendmeldung bei der WKO (§ 93 GewO) ist eine gewerberechtliche Meldung. Steuerrechtlich bleibt die Person Unternehmer:in, Steuernummer und UID-Nummer bleiben bestehen. Es gibt KEIN eigenes Formular 'Ruhendmeldung' beim Finanzamt Österreich, und die Person darf sich dort NICHT 'abmelden' bzw. die Betriebseinstellung anzeigen: Die Anzeigepflicht nach § 120 BAO (binnen 1 Monat) betrifft Beginn und endgültige Einstellung einer Tätigkeit, nicht eine vorübergehende Unterbrechung. Eine Anzeige als 'Einstellung' würde vom Finanzamt als Betriebsaufgabe gelesen (Folgen siehe nächster Schritt). Ein automatischer Datenfluss WKO/GISA -> Finanzamt für Ruhendmeldungen ist nicht offiziell dokumentiert (unbestätigt; per web_search auf wko.at/bmf.gv.at prüfen). Die WKO-Infoseite zur Ruhendmeldung (wko.at, Stand 19.06.2024) erwähnt keine Meldung an das Finanzamt. Optional, aber bei längerer Pause sinnvoll: eine kurze formlose Mitteilung über FinanzOnline ('Eingaben' -> 'Anbringen/Sonstige Anbringen'), z. B. 'Gewerbe seit TT.MM.JJJJ vorübergehend ruhend gemeldet, Wiederaufnahme geplant ca. MM/JJJJ, wesentliche Betriebsgrundlagen bleiben im Betriebsvermögen'. Das dokumentiert die Fortführungsabsicht. Frage die Person (falls aus Schritt 0 nicht bekannt): (1) Geplante Dauer und ob die Wiederaufnahme wirklich beabsichtigt ist; (2) Werden Betriebsmittel (Fahrzeug, Maschinen, Warenlager, Geschäftslokal, Kundenstock, Website/Domain) behalten, verkauft, privat genutzt oder vermietet?; (3) Hat sie einen Steuerberater; (4) ESt-Vorauszahlungen laut letztem Bescheid (Betrag pro Quartal); (5) Kleinunternehmer:in oder regelbesteuert, Vorjahresumsatz; (6) Bargeld-/Kartenzahlungen mit Registrierkasse. Default bei 'weiß nicht': Kleinunternehmer:in ohne Registrierkasse, Wiederaufnahme beabsichtigt, Betriebsmittel bleiben. Keine eigene Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_aufgaberisiko",
+          "when": "Die Pause ist lang (über ca. 1 Jahr) oder unbestimmt, wesentliche Betriebsmittel werden verkauft, privat genutzt, vermietet oder verschenkt, oder die Person ist unsicher, ob sie überhaupt wieder anfängt"
+        },
+        {
+          "to": "s3_vorauszahlungen",
+          "when": "Kurze bis mittlere Pause mit klarer Wiederaufnahmeabsicht und die Betriebsmittel bleiben im Betrieb"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_aufgaberisiko": {
+      "title": "Abgrenzung Betriebsunterbrechung vs. Betriebsaufgabe (§ 24 EStG)",
+      "instructions": "Erkläre die Abgrenzung (Einkommensteuerrichtlinien EStR 2000, Abschnitt Betriebsaufgabe/Betriebsunterbrechung; genaue Randzahlen per web_search auf findok.bmf.gv.at prüfen): Eine bloße Betriebsunterbrechung (ruhender Betrieb) liegt vor, wenn die wesentlichen Betriebsgrundlagen erhalten bleiben und nach den objektiven Umständen die Absicht und Möglichkeit besteht, den Betrieb in absehbarer Zeit in gleicher oder ähnlicher Art wieder aufzunehmen. Eine Gewerbe-Ruhendmeldung allein entscheidet das NICHT – maßgeblich ist das steuerliche Gesamtbild. Eine Betriebsaufgabe liegt vor, wenn die wesentlichen Betriebsgrundlagen in einem einheitlichen Vorgang veräußert oder ins Privatvermögen überführt werden bzw. die Tätigkeit endgültig eingestellt wird. Folge der Aufgabe: Aufgabegewinn (§ 24 Abs 1 und 3 EStG) = gemeiner Wert/Erlös der Wirtschaftsgüter minus Buchwert (stille Reserven, z. B. abgeschriebenes Fahrzeug, Firmenwert/Kundenstock) – voll einkommensteuerpflichtig, auch wenn kein Geld fließt. Begünstigungen (per web_search auf usp.gv.at/bmf.gv.at prüfen): Freibetrag 7.300 EUR (§ 24 Abs 4 EStG, anteilig bei Teilbetrieb); Verteilung auf 3 Jahre (§ 37 Abs 2 Z 1 EStG, wenn Betrieb mind. 7 Jahre bestand) oder Hälftesteuersatz (§ 37 Abs 5 EStG, nur bei Tod, Erwerbsunfähigkeit oder Alter ab 60 und Einstellung der Erwerbstätigkeit, Betrieb mind. 7 Jahre). Umsatzsteuerlich wäre die Aufgabe eine Entnahme (Eigenverbrauch § 3 Abs 2 UStG) für Gegenstände mit Vorsteuerabzug, ggf. Vorsteuerberichtigung (§ 12 Abs 10 UStG) – nur bei regelbesteuerten Unternehmen relevant. Mit run_js grob rechnen, wenn die Person Buchwerte und Marktwerte nennen kann: Aufgabegewinn = Summe(Marktwert - Buchwert) - 7.300 EUR; Ergebnis als Richtwert kennzeichnen. Praxis-Tipps zur Vermeidung einer ungewollten Aufgabe: wesentliche Betriebsmittel im Betriebsvermögen lassen und nicht privat verwenden/verkaufen; Fortführungsabsicht dokumentieren (formlose Mitteilung an das Finanzamt, siehe vorheriger Schritt; Website/Domain, Gewerbeberechtigung behalten); bei Vermietung/Verpachtung des Betriebs: Verpachtung ist keine Aufgabe, solange die Wiederaufnahme möglich bleibt (per web_search prüfen). Je länger die Pause (Mehrjahreszeitraum), desto eher sieht das Finanzamt eine Aufgabe; eine feste gesetzliche Höchstdauer gibt es nicht (Schätzung/Praxis: mehrere Jahre problematisch – als Einschätzung kennzeichnen). Bei relevanten stillen Reserven (über ca. 10.000 EUR) Steuerberatung dringend empfehlen. Liebhaberei: Hohe Verluste in Jahren ohne Umsatz können bei dauerhaft fehlender Gewinnerzielungsabsicht als Liebhaberei (LVO) gewertet werden; bei klar zeitlich begrenzter Unterbrechung eines bisher gewinnbringenden Betriebs meist kein Thema. Wenn die Person nun erkennt, dass sie endgültig aufhören will: Ruhendmeldung ist dann der falsche Weg (Zurücklegung der Gewerbeberechtigung + Anzeige der Betriebsaufgabe binnen 1 Monat nach § 120 BAO). Keine Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_abbruch_betriebsaufgabe",
+          "when": "Die Person will nach dieser Erklärung den Betrieb endgültig beenden bzw. die wesentlichen Betriebsmittel verkaufen oder privat übernehmen (keine Wiederaufnahme)"
+        },
+        {
+          "to": "s3_vorauszahlungen",
+          "when": "Die Person will den Betrieb nur unterbrechen und behält die wesentlichen Betriebsgrundlagen (oder ist weiter unsicher – dann wie Unterbrechung behandeln und Steuerberatung empfehlen)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_abbruch_betriebsaufgabe": {
+      "title": "Abbruch: Es ist eine Betriebsaufgabe, kein Ruhen",
+      "instructions": "Erkläre auf Deutsch, warum dieser Leitfaden hier endet: Wer den Betrieb endgültig beenden oder die wesentlichen Betriebsgrundlagen verkaufen/privat übernehmen will, gibt steuerlich den Betrieb auf; eine Ruhendmeldung würde die Steuerfolgen nicht verhindern, sondern nur die WKO-Mitgliedschaft (Grundumlage, höchstens halb bei ganzjährigem Ruhen) unnötig verlängern. Richtiger Weg (Kurzüberblick, Details per web_search auf usp.gv.at/oesterreich.gv.at): (1) Zurücklegung der Gewerbeberechtigung bei der Gewerbebehörde (Magistrat/BH, online über GISA/USP mit ID Austria) – endgültig; bei reglementierten Gewerben ist für einen späteren Neustart wieder ein Befähigungsnachweis nötig; (2) Anzeige der Betriebsaufgabe beim Finanzamt binnen 1 Monat (§ 120 BAO) über FinanzOnline; (3) Aufgabebilanz bzw. Aufgabegewinn ermitteln (§ 24 EStG, Freibetrag 7.300 EUR, ggf. § 37 EStG), in der E1 für das Aufgabejahr erklären; (4) Umsatzsteuer: Entnahme-Eigenverbrauch, Vorsteuerberichtigung, letzte UVA/U1; (5) SVS: Pflichtversicherung endet mit Ende des Monats der Zurücklegung, Nachbemessung folgt; (6) Dienstnehmer abmelden (ÖGK/ELDA), Registrierkasse außer Betrieb nehmen und in FinanzOnline melden, Aufbewahrungspflicht 7 Jahre. Alternative falls doch Unsicherheit besteht: Ruhendmeldung mit Steuerberatung und dokumentierter Fortführungsabsicht (zurück an den Anfang dieses Leitfadens). Steuerberatung bei stillen Reserven empfehlen. Quellen nennen (usp.gv.at, bmf.gv.at, ris.bka.gv.at EStG §§ 24, 37; BAO § 120).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 4
+    },
+    "s3_vorauszahlungen": {
+      "title": "ESt-Vorauszahlungen herabsetzen (§ 45 Abs 4 EStG)",
+      "instructions": "Wenn ein Vorauszahlungsbescheid besteht (Betrag > 0): Die Vorauszahlungen beruhen auf dem letzten Einkommensteuerbescheid und laufen trotz Ruhen weiter (fällig 15.2., 15.5., 15.8., 15.11.; § 45 Abs 2 EStG). Antrag auf Herabsetzung (§ 45 Abs 4 EStG): über FinanzOnline ('Eingaben' -> 'Anträge' -> 'Herabsetzung der Einkommensteuervorauszahlungen' – Menüpfad per browser/web_search prüfen) oder formlos schriftlich an das Finanzamt Österreich; mit einer kurzen Prognoserechnung des voraussichtlichen Einkommens im laufenden Jahr (Gewinn bis zur Einstellung + andere Einkünfte, z. B. Gehalt, Kinderbetreuungsgeld ist steuerfrei) und Begründung ('Gewerbe seit … ruhend'). Mit run_js die voraussichtliche ESt des Jahres grob schätzen (Tarif 2026: bis 13.539 EUR 0 %, bis 21.992 20 %, bis 36.458 30 %, bis 70.365 40 %, bis 104.859 48 %, bis 1 Mio 50 %, darüber 55 %; Lohnsteuer aus Anstellung abziehen; Tarifstufen 2027 per web_search auf bmf.gv.at prüfen) und die gewünschte Vorauszahlung ableiten. Frist: Herabsetzung für das laufende Jahr nur, wenn der Antrag bis 30. September eingebracht wird; danach erfolgt der Ausgleich erst mit der Veranlagung (Gutschrift nach dem Bescheid). Heute ist 18.12.2026: für 2026 ist die Frist abgelaufen – den Antrag für 2027 sofort stellen (der nächste Termin ist der 15.2.2027). Bereits fällige Raten bis zur Entscheidung zahlen, sonst Säumniszuschlag (2 %); bei Zahlungsschwierigkeit Zahlungserleichterung (Stundung/Raten, § 212 BAO) über FinanzOnline beantragen. Wartezeit: neuer Vorauszahlungsbescheid – keine amtliche Frist, Schätzung 2–6 Wochen; ASYNC, blockiert nichts anderes. Bei mehr als ca. 6 Wochen ohne Bescheid in FinanzOnline nachsehen bzw. beim Finanzamt nachfragen. Hinweis: Wird im Ruhejahr ein höherer ESt-Bescheid für ein Vorjahr erlassen, setzt das Finanzamt die Vorauszahlungen automatisch wieder hinauf – dann erneut Herabsetzung beantragen. Bei Wiederaufnahme (Schritt 5) die Vorauszahlungen an den neuen Gewinn anpassen (Hinaufsetzung beantragen, um Nachzahlungen zu vermeiden). Wenn keine Vorauszahlungen vorgeschrieben sind: kurz bestätigen und weiter. Für den Zeitplan: Antragsdatum, erwarteter Bescheid (Schätzung), nächste Fälligkeiten 15.2./15.5./15.8./15.11., Antragsfrist 30.9.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_ust_regel",
+          "when": "Die Person ist umsatzsteuerlich regelbesteuert (verrechnet USt, gibt UVAs ab)"
+        },
+        {
+          "to": "s3_ust_klein",
+          "when": "Die Person ist Kleinunternehmer:in (keine USt auf Rechnungen) oder hat nur unecht steuerbefreite Umsätze, oder es ist unklar (Default)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_ust_regel": {
+      "title": "Umsatzsteuer während des Ruhens (regelbesteuert)",
+      "instructions": "UID-Nummer und Unternehmereigenschaft bleiben; das Ruhen beendet die USt-Pflichten nicht. UVA (§ 21 UStG, UVA-Verordnung; Werte per web_search auf usp.gv.at/bmf.gv.at für 2027 prüfen): Voranmeldungszeitraum richtet sich nach dem Vorjahresumsatz – über 100.000 EUR monatlich, über 55.000 bis 100.000 EUR vierteljährlich; Abgabe und Zahlung bis zum 15. des zweitfolgenden Monats (Quartale: 15.2., 15.5., 15.8., 15.11.). Befreiung von der Einreichung: Bei Vorjahresumsatz bis 55.000 EUR entfällt die UVA, wenn die Zahllast pünktlich bezahlt wird oder sich keine Vorauszahlung ergibt – ohne Umsätze also keine UVA nötig. Liegt der Vorjahresumsatz über 55.000 EUR, ist die UVA auch ohne Umsätze abzugeben ('Nullmeldung' mit 0-Beträgen; im Ruhejahr selbst kann der Umsatz in den Folgejahren unter die Grenze fallen) – diese Auslegung per web_search auf bmf.gv.at bestätigen (unbestätigt). Achtung Vorsteuerüberhang: Kosten während des Ruhens (z. B. Miete, Steuerberatung, Leasing) mit Vorsteuer bleiben abzugsfähig, solange der Betrieb nur ruht; für eine Gutschrift muss eine UVA abgegeben werden. Restumsätze aus Abwicklung (Forderungen, Verkauf von Restbeständen – siehe Schritt 4) sind normal zu versteuern. USt-Jahreserklärung U1 für jedes Jahr über FinanzOnline bis 30.6. des Folgejahres (für 2026: 30.6.2027; mit Steuerberater später), auch bei 0 Umsatz. Zusammenfassende Meldung (ZM) nur für Monate/Quartale mit innergemeinschaftlichen Lieferungen/Dienstleistungen – keine Nullmeldung nötig. Prüfen: Fällt der Umsatz im Ruhejahr unter 55.000 EUR, gilt ab dem Folgejahr automatisch die Kleinunternehmerregelung, außer die Person hat mit U12 optiert (5 Jahre Bindung). Wichtig für Wiederaufnahme: Vorsteuerberichtigung (§ 12 Abs 10 UStG) beim Wechsel in die steuerfreie Kleinunternehmerregelung für Anlagegüter mit Vorsteuerabzug in den letzten Jahren möglich – darauf hinweisen und Steuerberatung empfehlen. Registrierkasse (falls vorhanden): bei vorübergehender Nichtbenutzung muss sie nicht abgemeldet werden; die Außerbetriebnahme einer Registrierkasse bzw. Signaturerstellungseinheit ist über FinanzOnline zu melden (Frist laut RKSV per web_search prüfen) und bei Wiederinbetriebnahme muss erneut gemeldet und ein Startbeleg erstellt werden – meist einfacher: Kasse behalten, Monats-/Jahresbelege weiter erstellen, falls Belegerstellungspflicht besteht (per web_search prüfen). Keine eigene Wartezeit; Fristen für den Zeitplan: UVA-Termine (nur wenn Pflicht), U1 30.6. des Folgejahres.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_jahreserklaerungen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s3_ust_klein": {
+      "title": "Umsatzsteuer während des Ruhens (Kleinunternehmer:in)",
+      "instructions": "Die Kleinunternehmerregelung (§ 6 Abs 1 Z 27 UStG; Bruttogrenze 55.000 EUR im Vorjahr und laufenden Jahr, Toleranz 10 % nur im laufenden Jahr; Wert 2027 per web_search auf usp.gv.at prüfen) gilt während des Ruhens unverändert, ohne Antrag. Ohne Umsätze: keine UVA, keine Nullmeldung. U1-Jahreserklärung: nicht nötig, wenn die Umsätze unter der Grenze bleiben und keine Steuer anfällt, außer das Finanzamt fordert sie an oder es fällt Steuer an (z. B. Reverse Charge für ausländische Werbe-/Software-Leistungen, die während des Ruhens weiter abgebucht werden – Abos kündigen oder pausieren!). Hat die Person eine UID (U15-Antrag): sie bleibt; Reverse-Charge-Bezüge führen weiter zur USt-Schuld und Erklärungspflicht. EU-Kleinunternehmerregelung (KU-Nummer mit Suffix EX): Quartalsmeldungen laufen weiter – Meldung mit 0 bzw. Pflicht laut usp.gv.at prüfen (unbestätigt). Restumsätze aus der Abwicklung (Schritt 4) zählen zur Umsatzgrenze. Registrierkasse (falls vorhanden): wie bei regelbesteuerten Unternehmen – muss bei bloßer Nichtbenutzung nicht abgemeldet werden; Außerbetriebnahme wäre über FinanzOnline zu melden (Frist laut RKSV per web_search prüfen), bei Wiederaufnahme neu melden und Startbeleg. Keine Wartezeit in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_jahreserklaerungen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_jahreserklaerungen": {
+      "title": "Jahreserklärungen und Kosten während des Ruhens",
+      "instructions": "Einkommensteuererklärung E1 mit Beilage E1a (bzw. E1a-K bei Kleinunternehmerpauschalierung) für jedes Jahr, in dem Einkünfte aus dem Betrieb (auch Verluste oder Restgewinne) anfallen – auch für das Jahr der Einstellung und für ganze Ruhejahre, wenn das Finanzamt zur Abgabe auffordert (Unternehmer:innen mit Steuernummer bekommen meist eine Aufforderung) oder das Einkommen über der Pflichtgrenze liegt (Grenze per web_search auf bmf.gv.at prüfen). Empfehlung: im Zweifel abgeben, Verluste können gegen andere Einkünfte (z. B. Gehalt) ausgeglichen werden. Fristen: für 2026 bis 30.4.2027 (Papier) bzw. 30.6.2027 (FinanzOnline); mit Steuerberater (Quotenregelung) später, Datum per web_search prüfen. Betriebsausgaben während des Ruhens bleiben abzugsfähig, soweit sie mit dem ruhenden Betrieb zusammenhängen: SVS-Beiträge/Nachzahlungen aus der Nachbemessung (Schritt 2), WKO-Grundumlage, Steuerberatung, Miete/Versicherung des Betriebs, Zinsen, AfA für Betriebsmittel, die im Betriebsvermögen bleiben (die AfA läuft auch bei Nichtnutzung weiter – per web_search prüfen). Liebhaberei: Verluste nur in den Ruhejahren eines grundsätzlich gewinnbringenden Betriebs sind normal; das Liebhaberei-Risiko steigt bei mehrjährigen Verlusten ohne Wiederaufnahme (LVO). Aufbewahrungspflicht für Belege 7 Jahre (§ 132 BAO), läuft weiter. Achtung SVS-Nachbemessung: Die SVS übernimmt die Einkünfte aus dem ESt-Bescheid; eine schnelle Abgabe für das letzte aktive Jahr verkürzt die Unsicherheit über Nachzahlungen. Wartezeit: Einkommensteuerbescheid nach Abgabe – keine amtliche Frist, Schätzung 2–8 Wochen bei elektronischer Abgabe; ASYNC. Für den Zeitplan: E1/E1a-Frist 30.6.2027 (FinanzOnline), U1-Frist (falls nötig), erwarteter Bescheid (Schätzung).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_wko_umlagen",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_wko_umlagen": {
+      "title": "WKO: Mitgliedschaft, Grundumlage, Kammerumlagen",
+      "instructions": "Mitgliedschaft: Die WKO-Mitgliedschaft (Fachgruppe/Innung) bleibt während des Ruhens bestehen, da die Gewerbeberechtigung weiter besteht; sie endet nur mit der Zurücklegung der Berechtigung. Grundumlage (§ 123 WKG): Sie ist auch bei vorübergehender Nichtausübung (Ruhen) zu zahlen. Nur wenn die Berechtigung das GESAMTE Kalenderjahr ruht (also schon am 1.1. ruhend gemeldet und nicht während des Jahres wieder aufgenommen), ist sie höchstens in halber Höhe zu zahlen ('Ruhendsatz', § 123 Abs 9 WKG; Quellen: wko.at 'Ruhendmeldung/Wiederaufnahme', Stand 19.06.2024; WK Wien 'Grundumlagen', Stand 12.12.2025). Sie fällt also NICHT ganz weg. Ruht das Gewerbe nur einen Teil des Jahres (z. B. Ruhendmeldung im März), ist für dieses Jahr die volle Grundumlage fällig. Die Regel 'Mitgliedschaft höchstens 31 Tage im Jahr -> keine Grundumlage, höchstens ein halbes Jahr -> halbe Grundumlage' betrifft die Dauer der Mitgliedschaft (Beginn/Ende), nicht das Ruhen. Ein eigener Antrag ist nicht vorgesehen: Die WKO berücksichtigt die Ruhendmeldung bei der Vorschreibung; die Person soll die Vorschreibung (eService gu.wko.at, e-Zustellung) prüfen und bei fehlender Halbierung bei der Landeskammer reklamieren. Betrag: je Fachorganisation und Bundesland verschieden (meist rund 100–500 EUR/Jahr, Schätzung), Ruhendsatz laut der Grundumlagen-Kundmachung der Landeskammer für 2027 per web_search auf wko.at prüfen (Beispiel Burgenland 2021: 124,50 EUR). Mehrere Berechtigungen in verschiedenen Fachgruppen: je Fachgruppe eigene Grundumlage. Tipp zum Zeitpunkt: Wer ohnehin über den Jahreswechsel pausiert, spart nur dann, wenn das Ruhen ab 1.1. bis 31.12. dauert; eine Wiederaufnahme im Lauf des Jahres macht die volle Umlage fällig. Kammerumlage 1 (KU1, § 122 Abs 1 WKG): wird mit der UVA/U1 auf Basis der Vorsteuern berechnet und entfällt bei Jahresumsatz bis 150.000 EUR; während des Ruhens praktisch nicht relevant (Satz 2026/2027 per web_search prüfen). Kammerumlage 2 (KU2, § 122 Abs 7 WKG): Zuschlag zum Dienstgeberbeitrag, fällt nur an, solange Dienstnehmer:innen beschäftigt werden (endet mit deren Abmeldung, Schritt 4; Satz je Bundesland per web_search prüfen). Wahlrecht bei der Wirtschaftskammerwahl während des Ruhens: in den Quellen nicht gefunden, in der Wahlordnung prüfen (unbestätigt; nächste Wahl voraussichtlich 2030, daher meist nicht relevant). Leistungen der WKO (Beratung, Gründerservice) bleiben nutzbar. Wartezeit: keine; Grundumlagen-Vorschreibung kommt üblicherweise im ersten Halbjahr (Zahlungsfrist laut Vorschreibung; genauer Termin je Landeskammer, Schätzung). Für den Zeitplan: Stichtag 1.1. für den Ruhendsatz, Grundumlage-Vorschreibung (Schätzung), Ende KU2 mit Abmeldung der Dienstnehmer.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer, nachdem Finanzamt- und WKO-Umlagenfolgen erklärt sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_start": {
+      "title": "Abwicklung während der Ruhezeit: Ausgangslage klären",
+      "instructions": "Erfasse für diesen Abschnitt, was nach der Ruhendmeldung (Abschnitte 1–3) im Betrieb noch offen ist. Frag die Person, was davon nicht schon bekannt ist: (1) Gibt es Dienstnehmer:innen, also echte Dienstnehmer, geringfügig Beschäftigte, Lehrlinge, freie Dienstnehmer oder entgeltlich mitarbeitende Familienangehörige? Wenn ja: wie viele, Arbeiter oder Angestellte, Eintrittsdatum, Kollektivvertrag, besonderer Kündigungsschutz (Schwangerschaft/Karenz, Präsenz-/Zivildienst, begünstigte Behinderte, Betriebsrat)? (2) Offene Aufträge, offene Forderungen, Gewährleistungs- oder Garantiefälle, Lagerbestand? (3) Betriebsräume (gemietet oder Eigentum), genehmigte Betriebsanlage, betriebliche Versicherungen, Leasing-, Telefon- und Softwareverträge? (4) Registrierkasse im Einsatz? (5) Im Firmenbuch eingetragen (e.U.)? (6) Website, Webshop, Einträge auf Plattformen oder Werbung, die laufen? Fehlt eine Angabe, gilt als Annahme: keine Dienstnehmer, keine Betriebsanlagengenehmigung, keine Registrierkasse, kein e.U. Halte jede Annahme für die Schlussantwort fest.\n\nGrundsatz, den die Person verstehen muss: Die Ruhendmeldung nach § 93 Abs. 1 GewO setzt voraus, dass die Gewerbeausübung TATSÄCHLICH eingestellt ist. Wer weiter tätig ist, hat in Wahrheit nicht 'geruht'. Dann ist die Meldung inhaltlich falsch, und die SVS-Pflichtversicherung samt Beiträgen kann rückwirkend wieder aufleben. Dienstnehmer weiterzubeschäftigen passt nicht zu einem ruhenden Betrieb. Die WKO-Merkblätter verlangen deshalb, dass keine Dienstnehmer mehr beschäftigt sind; das per web_search auf wko.at ('Ruhen der Gewerbeberechtigung') prüfen.\n\nWartezeiten in diesem Schritt: keine.",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_abwicklung_erlaubt",
+          "when": "Immer (zuerst klären, was während der Ruhezeit noch erlaubt ist)"
+        }
+      ]
+    },
+    "s4_abwicklung_erlaubt": {
+      "title": "Was während der Ruhezeit erlaubt ist und was als Ausübung zählt",
+      "instructions": "Erkläre die Grenze zwischen erlaubter Abwicklung und verbotener Ausübung. Verifiziere per web_search auf wko.at und ris.bka.gv.at.\n\nERLAUBT (reine Abwicklung, keine neue Gewerbeausübung; die Abgrenzung ist nicht im Gesetz geregelt, sondern Verwaltungspraxis, daher im Zweifel bei der Landeskammer nachfragen):\n- Offene Forderungen eintreiben, mahnen, Inkasso oder Mahnklage beauftragen.\n- Rechnungen für Leistungen ausstellen, die VOR dem Ruhen erbracht wurden.\n- Gewährleistungs- und Garantiepflichten aus alten Aufträgen erfüllen (gesetzliche Pflicht; sie endet nicht mit dem Ruhen).\n- Buchhaltung, Steuererklärungen, Behördenkorrespondenz.\n- Einzelne Restbestände oder Betriebsmittel einmalig verkaufen, z. B. das Lager an eine Händlerin oder einen Händler oder gebrauchte Geräte. Ein laufender Abverkauf an Endkund:innen (Ladenöffnung, Webshop) ist dagegen Ausübung.\n\nNICHT ERLAUBT (gilt als Ausübung):\n- Neue Aufträge annehmen oder Leistungen erbringen.\n- Auch schon das ANBIETEN: Nach § 1 Abs. 4 GewO wird das Anbieten einer gewerblichen Tätigkeit an einen größeren Kreis von Personen (Website mit Leistungsangebot, Webshop, Plattformprofil, Inserate, Ausschreibungen) der Ausübung gleichgehalten.\n- Angefangene Aufträge, die über das Ruhensdatum hinaus laufen: Empfiehl, sie VOR dem Ruhensdatum abzuschließen oder das Ruhensdatum entsprechend später zu legen. Sonst mit den Kund:innen eine Übergabe an einen anderen Betrieb oder eine Vertragsauflösung vereinbaren.\n\nPraktisch: Webshop schließen; die Website auf 'Betrieb ruht derzeit' umstellen, ohne Angebot und ohne Kontaktformular für Anfragen. Plattformprofile (Google Unternehmensprofil, Branchenverzeichnisse) als vorübergehend geschlossen markieren. Laufende Werbeverträge kündigen. Solange die Website online ist, bleibt das Impressum nach § 5 ECG bzw. die Offenlegung nach § 25 MedienG nötig (Name, Anschrift, E-Mail, ggf. UID, Firmenbuchdaten, Gewerbebehörde, Kammer).\n\nRISIKO bei Ausübung trotz Ruhens (laut Gesetzestext, RIS, abgefragt 18.12.2026): Korrigiere die verbreitete Aussage 'unbefugte Gewerbeausübung nach § 366 GewO'. Beim normalen Ruhen nach § 93 Abs. 1 GewO bleibt die Gewerbeberechtigung BESTEHEN. § 366 Abs. 1 Z 1 GewO (Geldstrafe bis 3.600 €) betrifft dagegen nur, wer ein Gewerbe ausübt, 'ohne die erforderliche Gewerbeberechtigung erlangt zu haben'. Wer trotz Ruhens arbeitet, verletzt die Pflicht, die Wiederaufnahme binnen 3 Wochen bei der Landeskammer anzuzeigen (§ 93 Abs. 1 GewO). Das ist eine Verwaltungsübertretung nach § 368 GewO (Geldstrafe bis 1.090 €). Wichtiger sind die Folgen bei SVS und Finanz: Ausübung gilt als Wiederaufnahme, die GSVG-Pflichtversicherung lebt ab diesem Zeitpunkt wieder auf (Nachzahlung samt möglichen Zuschlägen), und Einkünfte sind steuerpflichtig. Ausnahme mit strengeren Regeln: Für Versicherungsvermittlung, Immobilientreuhänder, Baumeister (samt Teilgewerben) und gewerbliche Vermögensberatung wird das Ruhen im Voraus bei der Gewerbebehörde angezeigt und im GISA eingetragen (§ 93 Abs. 2–5 GewO). Während dieser Eintragung ist die Ausübung VERBOTEN und nach § 366 Abs. 1 Z 1 GewO strafbar; die Wiederaufnahme ist erst nach Nachweis der Haftpflichtversicherung zulässig. Hat die Person ein solches Gewerbe, das ausdrücklich betonen.\n\nWenn die Person die Tätigkeit doch kurz wieder ausüben will: zuerst Wiederaufnahme melden (Abschnitt 5), danach erneut ruhend melden. Das SV-rechtlich nur bei Pausen von mindestens einem vollen Kalendermonat empfehlen (Details Abschnitt 2).\n\nWartezeiten: keine. Für den Zeitplan festhalten: Datum 'Webshop/Website/Inserate umgestellt' (spätestens am Ruhensdatum) und Ablauf offener Gewährleistungsfristen (in der Regel 2 Jahre ab Übergabe bei beweglichen Sachen, 3 Jahre bei unbeweglichen, § 933 ABGB; per web_search prüfen).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_dienstnehmer_beenden",
+          "when": "Die Person beschäftigt mindestens eine bei der ÖGK angemeldete Person"
+        },
+        {
+          "to": "s4_betriebsraeume",
+          "when": "Keine Dienstnehmer (oder keine Angabe; Annahme: keine)"
+        }
+      ]
+    },
+    "s4_dienstnehmer_beenden": {
+      "title": "Dienstverhältnisse vor dem Ruhen beenden",
+      "instructions": "Erkläre, dass Dienstnehmer:innen nicht in einem ruhenden Betrieb weiterbeschäftigt werden können. Die Dienstverhältnisse sind spätestens zum Ruhensdatum zu beenden; das Ruhensdatum richtet sich realistisch nach dem Ende der Kündigungsfristen. Die Ruhendmeldung ist KEIN Beendigungsgrund: Die Dienstverhältnisse enden nicht automatisch. Verifiziere Fristen per web_search (wko.at 'Kündigungsfristen Angestellte/Arbeiter', oesterreich.gv.at, RIS § 20 AngG, § 1159 ABGB) und im anwendbaren Kollektivvertrag (kollektivvertrag.at).\n\nBeendigungsarten:\n1) Einvernehmliche Auflösung: jederzeit, ohne Fristen und Termine, schriftlich empfohlen. Meist der schnellste Weg; die Person kann z. B. Urlaubsverbrauch oder eine freiwillige Abgangsentschädigung anbieten.\n2) Dienstgeberkündigung: Fristen nach § 20 AngG, seit 1.10.2021 grundsätzlich auch für Arbeiter:innen (§ 1159 ABGB). Je nach Dienstjahren 6 Wochen (im 1. und 2. Dienstjahr), 2 Monate (ab dem 3.), 3 Monate (ab dem 6.), 4 Monate (ab dem 16.), 5 Monate (ab dem 26. Dienstjahr). Kündigungstermin ist das Quartalsende, sofern im Dienstvertrag nicht der 15. oder Letzte eines Monats vereinbart ist. Kollektivverträge in Saisonbranchen (z. B. Bau, Tourismus) dürfen kürzere Fristen vorsehen; im KV nachsehen. Die Kündigung muss VOR Beginn der Frist zugehen. Wenn die Person die Frist nicht abwarten will: Kündigungsentschädigung (Entgelt bis zum fiktiven Ende) einplanen, mit run_js berechnen.\n3) Befristete Dienstverhältnisse enden mit Fristablauf; eine vorzeitige Kündigung ist nur möglich, wenn sie vereinbart ist. Probezeit (max. 1 Monat): jederzeitige Lösung.\n4) Lehrlinge: Eine Kündigung ist nur in engen Ausnahmefällen möglich, etwa eine einvernehmliche Auflösung mit Bescheinigung der Arbeiterkammer bzw. vor Gericht oder ein Ausbildungsübertritt. Hier unbedingt die Lehrlingsstelle der WKO kontaktieren.\n5) Besonderer Kündigungs- bzw. Entlassungsschutz: Schwangerschaft, Mutterschutz oder Karenz (MSchG/VKG), Präsenz- und Zivildienst (APSG), begünstigte Behinderte (BEinstG), Betriebsratsmitglieder. Dort ist eine Kündigung nur mit Zustimmung des Arbeits- und Sozialgerichts bzw. des Behindertenausschusses möglich. Eine Stilllegung des Betriebs kann ein Zustimmungsgrund sein, braucht aber Zeit (SCHÄTZUNG: mehrere Wochen bis Monate). Bei Karenz endet der Schutz erst 4 Wochen nach Karenzende; ggf. muss die Ruhendmeldung warten oder eine einvernehmliche Lösung gefunden werden (ebenfalls schriftlich, bei Schwangeren/Karenz mit Bescheinigung von Gericht oder AK).\n6) Gibt es einen Betriebsrat, ist dieser vor jeder Kündigung zu verständigen (§ 105 ArbVG, 1 Woche Stellungnahmefrist). In Kleinbetrieben ist das selten. Das AMS-Frühwarnsystem (§ 45a AMFG) greift erst bei größeren Kündigungswellen (ab 5 Kündigungen in Betrieben mit mehr als 20 Beschäftigten); für ein typisches Einzelunternehmen nicht relevant.\n\nFehlt die Angabe zu Dienstjahren oder Vertrag: frag nach. Ohne Antwort mit der gesetzlichen Mindestfrist rechnen (Annahme vermerken) und KV-Prüfung als offenen Punkt notieren.\n\nWartezeiten für den Zeitplan: Kündigungsfrist pro Person (Ende = frühester möglicher Ruhensbeginn, sofern nicht einvernehmlich); bei geschützten Personen die Dauer des Zustimmungsverfahrens (Schätzung). Die Ruhendmeldung (Frist 3 Wochen ab tatsächlicher Einstellung, § 93 GewO) erst einplanen, wenn die letzte Person ausgeschieden ist. Parallel möglich: Abwicklung offener Aufträge, Kündigung von Verträgen (nächster Schritt).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_dienstnehmer_abrechnung",
+          "when": "Beendigungsart und Enddatum je Dienstnehmer:in sind festgelegt (oder als Annahme festgehalten)"
+        }
+      ]
+    },
+    "s4_dienstnehmer_abrechnung": {
+      "title": "Endabrechnung, ÖGK-Abmeldung und letzte Lohnabgaben",
+      "instructions": "Erkläre, was zum Ende jedes Dienstverhältnisses zu tun ist. Verifiziere aktuelle Werte und Fristen per web_search (gesundheitskasse.at, usp.gv.at, bmf.gv.at, wko.at 'Beendigung Dienstverhältnis Checkliste').\n\n1) Abmeldung bei der ÖGK über ELDA (bzw. Dienstgeber-Dashboard im USP oder über die Lohnverrechnung) binnen 7 Tagen nach dem Ende der Pflichtversicherung (§ 33 Abs. 1 ASVG, RIS, abgefragt 18.12.2026). Anzugeben sind Ende des Beschäftigungsverhältnisses, Ende des Entgeltanspruchs und Abmeldegrund. Wird Urlaubsersatzleistung oder Kündigungsentschädigung bezahlt, verlängert sich die Pflichtversicherung um diesen Zeitraum; das Ende der Pflichtversicherung liegt dann später als das Ende des Dienstverhältnisses. Verspätete Meldung: Säumniszuschlag bzw. Beitragszuschlag möglich; aktuelle Höhe auf gesundheitskasse.at prüfen.\n2) Endabrechnung (letzte Lohn-/Gehaltsabrechnung): laufendes Entgelt bis zum Ende, aliquote Sonderzahlungen (13./14.) laut KV, Urlaubsersatzleistung für nicht verbrauchten Urlaub (§ 10 UrlG; aliquot für das laufende Urlaubsjahr), ggf. Kündigungsentschädigung, Überstunden und Zeitausgleich. Mit run_js nachrechnen, wenn Daten vorliegen. Bei Abfertigung ALT (Dienstverhältnisse, die vor 2003 begonnen haben und nicht übertragen wurden) ist bei Dienstgeberkündigung oder einvernehmlicher Auflösung eine Abfertigung von 2 bis 12 Monatsentgelten zu zahlen; das prüfen.\n3) Betriebliche Vorsorgekasse ('Abfertigung neu'): Letzter Beitrag 1,53 % auch auf Urlaubsersatzleistung und Kündigungsentschädigung; er wird mit der mBGM über die ÖGK abgeführt. Die Auszahlung macht die BV-Kasse auf Antrag der Dienstnehmerin oder des Dienstnehmers, nicht der Betrieb. Bei Dienstgeberkündigung oder einvernehmlicher Auflösung ist eine Auszahlung möglich, wenn mindestens 3 Einzahlungsjahre vorliegen. Der BV-Kassen-Beitrittsvertrag des Betriebs bleibt bestehen; ihn nach dem Ausscheiden aller Dienstnehmer:innen kündigen oder ruhen lassen (bei der BV-Kasse anfragen).\n4) Letzte mBGM für den letzten Beschäftigungsmonat bis 15. des Folgemonats an die ÖGK; die SV-Beiträge sind am selben Termin fällig.\n5) Letzte Lohnabgaben ans Finanzamt (Lohnsteuer, DB, DZ) bis 15. des Folgemonats; Kommunalsteuer (3 %) an die Gemeinde bis 15. des Folgemonats. Die Kommunalsteuer-Jahreserklärung gibt man regulär bis Ende März des Folgejahres ab. Wird die einzige Betriebsstätte in einer Gemeinde aufgelassen, ist laut KommStG eine (vorgezogene) Erklärung binnen eines Monats fällig. Das ist NICHT verifiziert und per web_search im RIS (§ 11 KommStG) zu prüfen.\n6) Lohnzettel L16 elektronisch bis Ende Februar des Folgejahres (§ 84 Abs. 1 EStG, RIS, abgefragt 18.12.2026; für die Beendigung gibt es keine eigene frühere Frist, außer bei Insolvenz). Den Dienstnehmer:innen auf Verlangen einen Lohnzettel aushändigen.\n7) Unterlagen für die Dienstnehmer:innen: Arbeitsbescheinigung für das AMS (elektronisch über ELDA bzw. auf Anforderung), Dienstzeugnis auf Verlangen (§ 39 AngG bzw. § 1163 ABGB), Abrechnung.\n8) Beitragskonto bei der ÖGK: Es bleibt bestehen und muss nicht gelöscht werden. Ohne Dienstnehmer fallen keine mBGM an; bei der ÖGK erfragen, ob eine 'Ruhendstellung' des Beitragskontos sinnvoll ist (nicht verifiziert). Bei späterer Wiedereinstellung wird dieselbe Nummer weiterverwendet (Abschnitt 5).\n9) Die Auflösungsabgabe wurde abgeschafft (bei Beendigungen ab 1.1.2020); sie fällt nicht mehr an. Per web_search bestätigen.\n\nWartezeiten bzw. Fristen für den Zeitplan: ÖGK-Abmeldung bis Ende + 7 Tage; letzte mBGM, Beiträge und Lohnabgaben bis 15. des Folgemonats; L16 bis Ende Februar des Folgejahres; Kommunalsteuer-Jahreserklärung bis Ende März (oder früher, siehe oben); Auszahlung durch die BV-Kasse ist Sache der Dienstnehmer:innen (keine Wartezeit für die Person).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_betriebsraeume",
+          "when": "Immer (danach Betriebsräume, Verträge und Betriebsanlage)"
+        }
+      ]
+    },
+    "s4_betriebsraeume": {
+      "title": "Betriebsräume, Verträge, Versicherungen und Betriebsanlage",
+      "instructions": "Kläre alle laufenden Verpflichtungen, die das Ruhen NICHT automatisch beendet. Verifiziere per web_search auf ris.bka.gv.at und wko.at.\n\n1) Geschäftsraummiete: Das Ruhen beendet den Mietvertrag nicht; die Miete läuft weiter. RISIKO: Nach § 30 Abs. 2 Z 7 MRG kann der Vermieter kündigen, wenn die Räume nicht regelmäßig zu der vertraglich vereinbarten oder einer gleichwertigen geschäftlichen Tätigkeit verwendet werden, es sei denn, der Mieter ist nur vorübergehend wegen Urlaubs, Krankheit oder Kuraufenthalts abwesend (RIS, abgefragt 18.12.2026). Eine monatelange Ruhendstellung kann diesen Kündigungsgrund erfüllen; manche Verträge haben zudem eine Betriebspflicht. Empfiehl, das Ruhen VORHER mit dem Vermieter zu besprechen und schriftlich zu vereinbaren, oder bei langer Pause eine Kündigung bzw. Untervermietung zu prüfen (Untervermietung nur, wenn der Vertrag sie erlaubt). Kündigungsfristen stehen im Mietvertrag; ohne Vereinbarung gilt bei Geschäftsräumen laut § 560 ZPO eine gesetzliche Frist, die per web_search zu prüfen ist.\n2) Betriebsanlagengenehmigung (§ 80 GewO, RIS, abgefragt 18.12.2026). Korrigiere die Annahme '5 Jahre': Die Genehmigung erlischt, wenn der Betrieb in ALLEN für die Erfüllung des Anlagenzwecks wesentlichen Teilen länger als SIEBEN Jahre unterbrochen ist. Bei einer Unterbrechung eines wesentlichen Teils, die voraussichtlich länger als ein Jahr dauert, muss die Inhaberin bzw. der Inhaber das binnen EINES MONATS nach Eintritt der Unterbrechung der Gewerbebehörde (BH/Magistrat) anzeigen (§ 80 Abs. 1 GewO). Außerdem sind die nötigen Vorkehrungen gegen Gefährdungen, Belästigungen und Beeinträchtigungen zu treffen (z. B. Gefahrstoffe entfernen, Anlagen sichern); reichen sie nicht, kann die Behörde sie mit Bescheid vorschreiben. Auf rechtzeitigen Antrag (vor Fristablauf) verlängert die Behörde die Frist, wenn es dafür Gründe gibt (§ 80 Abs. 3 und 4 GewO); per web_search die Höchstgrenze bei Unterbrechung prüfen. Bei Unterbrechung durch Elementarereignisse ist die Anzeige unverzüglich zu machen (§ 80 Abs. 2). Die Gewerbeberechtigung selbst erlischt durch das Ruhen NICHT; § 93 GewO kennt keine Höchstdauer.\n3) Versicherungen (Betriebshaftpflicht, Inhalt/Betriebsunterbrechung, Kfz): Die Versicherung über das Ruhen informieren. Oft ist eine Prämienreduktion oder Ruheversicherung möglich (z. B. bei Kfz: Kennzeichen hinterlegen). Nicht einfach kündigen: Für Gewährleistungsfälle aus alten Aufträgen kann eine Nachhaftung nötig sein. Versicherungspflichtige Gewerbe (Versicherungsvermittlung u. a.) siehe § 93 Abs. 2–5 GewO. Dazu gibt es keine amtliche Quelle; nur als Empfehlung formulieren.\n4) Sonstige Verträge: Leasing, Telefon/Internet, Software-Abos, Kassensystem, Zahlungsterminal, Mitgliedschaften (außer WKO, siehe Abschnitt 3), Fahrzeuge. Liste mit Kündigungsfristen erstellen.\n\nFehlt die Angabe zu Räumen oder Anlage: Annahme 'keine eigenen Betriebsräume, keine genehmigte Betriebsanlage'; vermerken.\n\nFristen bzw. Wartezeiten für den Zeitplan: Anzeige der Betriebsunterbrechung bei der Gewerbebehörde binnen 1 Monat ab Unterbrechung, wenn eine Betriebsanlagengenehmigung besteht und die Pause voraussichtlich länger als 1 Jahr dauert; Erlöschen der Genehmigung nach mehr als 7 Jahren Unterbrechung (Datum ausrechnen, vor Ablauf Verlängerung beantragen); Kündigungsfristen von Miet- und sonstigen Verträgen; Antwort des Vermieters (Schätzung: 1–3 Wochen). Alles läuft parallel zur Ruhendmeldung.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_kasse_firmenbuch_aufbewahrung",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_kasse_firmenbuch_aufbewahrung": {
+      "title": "Registrierkasse, Firmenbuch und Aufbewahrungspflichten",
+      "instructions": "Kläre die restlichen Formalitäten. Verifiziere per web_search (bmf.gv.at 'Registrierkassen', Registrierkassen-Erlass; usp.gv.at; justiz.gv.at; ris.bka.gv.at).\n\n1) Registrierkasse (nur falls vorhanden; RKSV, RIS, Fassung 18.12.2026):\n- Wird die Kasse für die Ruhezeit planmäßig außer Betrieb genommen, dann: Schlussbeleg mit Betrag 0 erstellen, ausdrucken und 7 Jahre aufbewahren (§ 17 Abs. 8 RKSV). Die Außerbetriebnahme 'ohne unnötigen Aufschub' über FinanzOnline melden (§ 17 Abs. 1 und 2 RKSV: betroffene Komponenten, Grund, Beginn). Die Wiederinbetriebnahme bzw. das Ende der Außerbetriebnahme ist später über FinanzOnline bekanntzugeben (§ 17 Abs. 6 RKSV), dazu siehe Abschnitt 5 und Registrierkassen-Erlass.\n- Bleibt die Kasse registriert und wird nur nicht benutzt (z. B. kurze oder saisonale Pause), muss sie nicht abgemeldet werden. Die Monatsbelege (§ 8 Abs. 2 RKSV) und der Jahresbeleg zum Jahresende (§ 8 Abs. 3 RKSV: ausdrucken, prüfen, aufbewahren) sind aber weiter zu erstellen bzw. nachzuholen. Prüfe per web_search im Registrierkassen-Erlass des BMF, ob Monatsbelege bei Nichtnutzung beim nächsten Einschalten nachgeholt werden dürfen und bis wann der Jahresbeleg zu prüfen ist (laut Erlass vermutlich bis 15. Februar; NICHT verifiziert).\n- Empfehlung: Bei voraussichtlich mehr als einigen Monaten Pause oder wenn ein Cloud-Kassenabo gekündigt wird, die planmäßige Außerbetriebnahme samt Meldung machen. Bei kurzer Pause die Kasse registriert lassen und die Monats- und Jahresbelege erstellen.\n- Das Datenerfassungsprotokoll muss vor der Außerbetriebnahme vollständig gesichert werden (§ 7 Abs. 3 RKSV: mindestens vierteljährlich auf externem Medium) und 7 Jahre lesbar bleiben.\n2) Firmenbuch (nur bei e.U.): Das Ruhen der Gewerbeberechtigung hat keinen Einfluss auf die Eintragung. Keine Löschung und keine Meldung ans Firmenbuchgericht nötig; die Eintragung bleibt kostenlos bestehen. Die Angaben nach § 14 UGB (Firma, Rechtsform, Sitz, FN, Firmenbuchgericht) bleiben auf Geschäftspapieren, E-Mails und der Website Pflicht, solange diese verwendet werden. Löschung erst bei endgültiger Betriebsaufgabe. Achtung: Fällt die Rechnungslegungspflicht weg, ist auch eine Löschung auf Antrag möglich; das nur erwähnen, nicht empfehlen. Für diesen Punkt gibt es keine amtliche Quelle; als Annahme kennzeichnen und per web_search auf justiz.gv.at oder usp.gv.at bestätigen.\n3) Aufbewahrungspflicht (§ 132 Abs. 1 BAO, RIS, abgefragt 18.12.2026; § 212 UGB für Rechnungslegungspflichtige): Bücher, Aufzeichnungen und Belege 7 Jahre aufbewahren, gerechnet ab dem Schluss des Kalenderjahres der Eintragung bzw. des Jahres, auf das sich der Beleg bezieht. Bei laufenden Abgabenverfahren gilt die Pflicht länger, solange die Unterlagen dort von Bedeutung sind. Bei Grundstücken bzw. Vorsteuerberichtigung nach § 18 Abs. 10 UStG gelten längere Fristen (bis zu 22 Jahre); per web_search prüfen. Die Pflicht gilt unverändert während der Ruhezeit. Auch Lohnunterlagen, Registrierkassen-Daten und Gewährleistungsunterlagen aufbewahren.\n4) Umsatzsteuer: Bei bloß vorübergehender Unterbrechung bleibt die Unternehmereigenschaft bestehen (keine Betriebsaufgabe, Details in Abschnitt 3). Ein Verkauf von Restbeständen oder Betriebsmitteln während der Ruhezeit ist daher normal umsatzsteuer- und einkommensteuerpflichtig (bei Kleinunternehmerregelung ohne USt). Dafür eine ordnungsgemäße Rechnung ausstellen.\n\nFehlende Angaben: Annahme 'keine Registrierkasse, kein e.U.'; vermerken.\n\nFristen bzw. Wartezeiten für den Zeitplan: Schlussbeleg und FinanzOnline-Meldung der Außerbetriebnahme zum Ruhensdatum ('ohne unnötigen Aufschub', keine Wartezeit auf eine Bestätigung); bei registrierter Kasse Jahresbeleg zum 31.12.; Ende der Aufbewahrungsfrist = 31.12. des Jahres der letzten Belege + 7 Jahre (mit run_js ausrechnen).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s5_start",
+          "when": "Immer (weiter mit der Wiederaufnahme)"
+        }
+      ]
+    },
+    "s5_start": {
+      "title": "Wiederaufnahme: jetzt, später oder gar nicht?",
+      "instructions": "Abschnitt 5 behandelt das Ende des Ruhens. Frage die Person (falls nicht schon bekannt):\n1. Will sie das Gewerbe JETZT bzw. zu einem konkreten Datum wieder ausüben? Wenn ja: Datum der Wiederaufnahme (= Tag, an dem sie wieder Aufträge annimmt, anbietet oder bewirbt). Annahme, wenn unbekannt: Wiederaufnahme später, Datum offen.\n2. Welche Gewerbe sollen wieder aufgenommen werden (alle oder nur einzelne; GISA-Zahl und Wortlaut je Gewerbe aus Abschnitt 1)?\n3. Ist eines davon ein Sondergewerbe nach § 93 Abs. 2 bis 5 GewO (Versicherungsvermittlung, Immobilientreuhänder, Baumeister bzw. Baumeister-Teilgewerbe, Gewerbliche Vermögensberatung)? Dann gilt eine Anzeige IM VORAUS an die Gewerbebehörde (nächster Schritt).\n4. Braucht ein reglementiertes Gewerbe eine gewerberechtliche Geschäftsführung (§ 39 GewO), weil die Person den Befähigungsnachweis nicht selbst erfüllt, und ist diese während des Ruhens ausgeschieden (Abschnitt 1)?\n5. Will sie wieder Dienstnehmer:innen beschäftigen? Hat sie eine genehmigte Betriebsanlage (Werkstatt, Lokal)?\n6. Erwarteter Jahresumsatz und Gewinn nach der Wiederaufnahme (für SVS und Finanzamt). Annahme, wenn unbekannt: wie vor dem Ruhen.\n7. Will sie gar nicht mehr anfangen? Dann ist das Ruhen in Wahrheit eine dauerhafte Einstellung.\n\nGrundsatz (§ 93 Abs. 1 GewO, Fassung BGBl. I Nr. 65/2020; wko.at „Ruhendmeldung und Wiederaufnahme der Gewerbeausübung“, Stand 19.06.2024): Die Gewerbeberechtigung blieb während des Ruhens aufrecht. Für die Wiederaufnahme braucht es KEINE neue Gewerbeanmeldung und keinen neuen Befähigungsnachweis, nur die Wiederaufnahmemeldung an die Landeskammer binnen 3 Wochen.\n\nWartezeiten für den Zeitplan: keine in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_sondergewerbe",
+          "when": "Die Person nimmt jetzt bzw. zu einem konkreten Datum wieder auf UND mindestens ein Sondergewerbe nach § 93 Abs. 2 bis 5 GewO ist betroffen oder eine gewerberechtliche Geschäftsführung muss neu bestellt werden"
+        },
+        {
+          "to": "s5_meldung",
+          "when": "Die Person nimmt jetzt bzw. zu einem konkreten Datum wieder auf, kein Sondergewerbe und keine Neubestellung einer Geschäftsführung nötig"
+        },
+        {
+          "to": "s5_spaeter",
+          "when": "Die Person will später wieder aufnehmen, Datum offen oder noch nicht entschieden"
+        },
+        {
+          "to": "s5_dauerhaft",
+          "when": "Die Person will das Gewerbe nicht mehr ausüben, das Ruhen soll dauerhaft werden"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_sondergewerbe": {
+      "title": "Vor der Wiederaufnahme: Sondergewerbe und Geschäftsführung",
+      "instructions": "Dieser Schritt muss VOR dem ersten Tag der Wiederaufnahme erledigt sein.\n\nA) Sondergewerbe (§ 93 Abs. 2 bis 5 GewO, ris.bka.gv.at, Fassung BGBl. I Nr. 65/2020): Versicherungsvermittlung (§ 137 Abs. 2), Immobilientreuhänder (§ 117), Baumeister und Baumeister-Teilgewerbe (§ 94 Z 5), Gewerbliche Vermögensberatung (§ 136a).\n- Die Wiederaufnahme ist der Gewerbebehörde (Bezirkshauptmannschaft bzw. Magistrat, in Wien das Magistratische Bezirksamt) IM VORAUS anzuzeigen. Eine nachträgliche Anzeige ist „unzulässig und unwirksam“.\n- Zusammen mit der Anzeige muss die vorgeschriebene Versicherung wieder nachgewiesen werden: Berufshaftpflicht bzw. Vermögensschadenhaftpflicht (§ 137c, § 117 Abs. 7, § 99 Abs. 7, § 136a Abs. 12 GewO). Die Person soll beim Versicherer rechtzeitig eine Deckungsbestätigung ab dem geplanten Wiederaufnahmedatum anfordern (Dauer: Schätzung wenige Tage bis 2 Wochen, je Versicherer).\n- Laut § 93 GewO wird die Eintragung des Ruhens im GISA ab Einlangen der Wiederaufnahmemeldung (mit den nötigen Nachweisen) gelöscht. Erst dann wieder ausüben. Ausübung während des eingetragenen Ruhens gilt als unbefugte Gewerbeausübung (§ 366 Abs. 1 Z 1 GewO).\n- Weg: online über GISA (gisa.gv.at, Login mit ID Austria bzw. über USP) oder schriftlich an die Behörde. Den aktuellen Weg per web_search auf gisa.gv.at bzw. usp.gv.at prüfen.\n- Vermögensberatung: Die während des Ruhens gehemmten Weiterbildungsfristen (§ 136a Abs. 6) laufen ab der Wiederaufnahme weiter.\n- Zusätzlich die Landeskammer nach § 93 Abs. 1 informieren (nächster Schritt), da eine automatische Weitergabe nicht gesichert ist.\n\nB) Gewerberechtliche Geschäftsführung (§ 39 GewO): Erfüllt die Person den Befähigungsnachweis eines reglementierten Gewerbes nicht selbst und ist die Geschäftsführung während des Ruhens ausgeschieden, muss VOR der Wiederaufnahme wieder eine Geschäftsführung bestellt und der Gewerbebehörde angezeigt werden (über GISA/USP). Die Geschäftsführung muss mindestens zur Hälfte der wöchentlichen Normalarbeitszeit im Betrieb beschäftigt und nach ASVG versichert sein; dann ist sie auch vor ihrem ersten Arbeitstag bei der ÖGK anzumelden (Schritt Dienstnehmer). Aktuelle Voraussetzungen per web_search auf usp.gv.at prüfen.\n\nWartezeiten für den Zeitplan: Deckungsbestätigung der Versicherung (Schätzung wenige Tage bis 2 Wochen), Löschung des Ruhens im GISA durch die Behörde (Schätzung wenige Tage bis 2 Wochen, keine offizielle Angabe). Beides liegt auf dem kritischen Pfad: Wiederaufnahme erst danach. Kommt nach 2 Wochen keine Rückmeldung, bei der Gewerbebehörde nachfragen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s5_meldung",
+          "when": "Anzeige an die Gewerbebehörde bzw. Bestellung der Geschäftsführung ist erledigt oder fest geplant"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s5_meldung": {
+      "title": "Wiederaufnahmemeldung an die Landeskammer (§ 93 Abs. 1 GewO)",
+      "instructions": "Bringe die Wiederaufnahme bei der WKO-Landeskammer des Standort-Bundeslandes ein (gleiche Stelle wie die Ruhendmeldung in Abschnitt 1).\n\nFrist: binnen 3 Wochen ab der Wiederaufnahme (§ 93 Abs. 1 GewO; wko.at, Stand 19.06.2024). Ob die Meldung schon vorab mit künftigem Datum möglich ist, regeln weder Gesetz noch WKO-Seite ausdrücklich (unbestätigt; per web_search bzw. Anruf beim Mitgliederservice der Landeskammer prüfen). Empfehlung: am Tag der Wiederaufnahme oder in den Tagen danach melden. Verspätete oder unterlassene Meldung: Verwaltungsübertretung, Geldstrafe bis 1.090 EUR (§ 368 GewO).\n\nWege (laut wko.at; den konkreten Link per web_search mit „Wiederaufnahme Gewerbe“ + Bundesland ermitteln und der Person nennen):\n1. Online über die WKO-eServices (mitgliedschaft.wko.at, Login mit ID Austria bzw. WKO-Benutzerkonto).\n2. Mustervorlage „Ruhend- und Wiederaufnahmemeldung“ der WKO ausfüllen und per E-Mail (Scan), Fax oder Post an das Mitgliederservice der Landeskammer schicken oder persönlich abgeben.\n3. Formlos schriftlich, z. B. E-Mail an das Mitgliederservice.\nPflichtangaben: Name, Standort, GISA-Zahl und Wortlaut JEDES wieder aufgenommenen Gewerbes, Datum der Wiederaufnahme, Unterschrift. Optional WKO-Mitgliedsnummer. Gebührenfrei (laut WKO-Praxis).\nHilf beim Formulieren der E-Mail. Die Person soll Sendebestätigung bzw. Kopie aufbewahren.\n\nDarf arbeiten ab: Die Meldung ist laut WKO „rein deklarativ“. Bei normalen Gewerben darf die Person daher ab dem gewählten Wiederaufnahmedatum wieder arbeiten, auch bevor eine Bestätigung der WKO kommt (Auslegung; ausdrückliche Bestätigung in den Quellen nicht gefunden, per web_search auf wko.at prüfen). Ausnahme: Sondergewerbe erst nach Anzeige im Voraus und Löschung des Ruhens im GISA (voriger Schritt).\n\nWeiterleitung an die SVS: Ob die WKO die Wiederaufnahme automatisch an die SVS weiterleitet, ist nicht offiziell bestätigt. Daher meldet die Person die Wiederaufnahme zusätzlich selbst der SVS (nächster Schritt).\n\nWartezeiten für den Zeitplan: Frist 3 Wochen ab Wiederaufnahme (Fristende mit run_js berechnen). Bestätigung der Landeskammer: Schätzung wenige Tage bis 2 Wochen, keine offizielle Angabe; nicht auf dem kritischen Pfad. Nach 3 Wochen ohne Rückmeldung beim Mitgliederservice nachfragen.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_svs",
+          "when": "Meldung ist eingebracht oder ein Termin dafür ist fixiert"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s5_svs": {
+      "title": "SVS: Pflichtversicherung beginnt wieder",
+      "instructions": "Mit der Wiederaufnahme endet die Ausnahme von der GSVG-Pflichtversicherung wegen Ruhens (§ 4 Abs. 1 Z 1 GSVG), sobald wieder mindestens ein Gewerbe ausgeübt wird.\n\nBeginn der Pflichtversicherung (§ 6 Abs. 1 Z 5 GSVG für die KV, § 6 Abs. 3 Z 6 GSVG für die PV; RIS, Fassung vom 18.12.2026 geprüft): Im Normalfall beginnt die Versicherung mit dem Tag nach Wegfall des Ausnahmegrundes, also mit dem Tag der Wiederaufnahme. Beispiel: Wiederaufnahme am 20. März, Beiträge ab 20. März (anteilig für März). Nur im Sonderfall Mutterschaft (Ruhen ab Eintritt der Mutterschaft gemeldet und Wiederaufnahmemeldung spätestens ab Ende des Wochengeldbezugs wirksam) beginnt die Versicherung mit dem 1. des Kalendermonats der Wiederaufnahme. Sonderfall nach Wochengeldbezug für den vollen Zeitraum: Beginn frühestens 4 Kalendermonate nach dem Ende der Pflichtversicherung (Abschnitt 2, Schritt Karenz).\n\nMeldung an die SVS: selbst melden, binnen 1 Monat (Meldepflicht § 18 GSVG, per web_search prüfen), über svsGO (svs.at/app, Login ID Austria), per E-Mail oder Post, mit Kopie der Wiederaufnahmemeldung an die WKO; Sendenachweis aufbewahren. Telefon SVS: 050 808 808.\n\nBeiträge:\n- Vorläufige Beitragsgrundlage: Die SVS schreibt vorläufig auf Basis eines früheren Einkommensteuerbescheids (in der Regel von vor 3 Jahren, aufgewertet) vor, mindestens aber auf Basis der Mindestbeitragsgrundlage (2026: 551,10 EUR/Monat laut WKO Vorarlberg „Sozialversicherungswerte 2026“; Wert 2027 per web_search auf svs.at prüfen). Wie die vorläufige Grundlage nach einem Ruhen genau gebildet wird, war nicht zu verifizieren (per web_search auf svs.at prüfen bzw. SVS fragen). Die endgültige Abrechnung kommt nach dem ESt-Bescheid (Nachzahlung möglich, Geld zurücklegen). Herabsetzung oder freiwillige Erhöhung der vorläufigen Beitragsgrundlage kann beantragt werden (svs.at).\n- Keine Neugründer-Begünstigung: Der fixe KV-Beitrag in den ersten 2 Kalenderjahren (2026 laut WKO 37,48 EUR/Monat) gilt nur, wenn in den letzten 120 Monaten keine GSVG-Pflichtversicherung als WKO-Mitglied bestand (wko.at „Gewerbliche Sozialversicherungsbeiträge Neuzugang“). Wer vor dem Ruhen versichert war, erfüllt das in der Regel nicht. Anwendung auf die Wiederaufnahme ist nicht ausdrücklich bestätigt.\n- Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG): Umsatz höchstens 55.000 EUR im Kalenderjahr (Grenze § 6 Abs. 1 Z 27 UStG) und Einkünfte höchstens das 12-Fache des Betrags nach § 25 Abs. 4 GSVG (2026 laut WKO 6.613,20 EUR/Jahr; 2027-Wert prüfen). ZUSÄTZLICH muss eine der Voraussetzungen erfüllt sein: in den letzten 60 Monaten höchstens 12 Monate GSVG-pflichtversichert, ODER Regelpensionsalter erreicht, ODER ab 57 Jahren mit Einkommensgrenzen in den letzten 5 Jahren. Wer vor dem Ruhen länger versichert war, scheitert meist an der 12-von-60-Monaten-Regel. Antrag bei der SVS; Wirkung frühestens ab Beginn des Kalenderjahres der Antragstellung, wurden in diesem Jahr schon Leistungen bezogen, ab dem Folgemonat des Antrags. Genau per web_search auf svs.at („Ausnahme Kleinunternehmer“) und ris.bka.gv.at prüfen. Die Unfallversicherung (2026: 12,95 EUR/Monat) bleibt auch dann.\n- Fälligkeiten: quartalsweise am Ende des 2. Quartalsmonats (28./29.2., 31.5., 31.8., 30.11.; § 35 Abs. 2 GSVG). Verzugszinsen ab dem 16. Tag nach Fälligkeit.\n- Weiterversicherung in der KV (Abschnitt 2) endet mit der Wiederaufnahme durch Wegfall der Voraussetzungen (§ 8 Abs. 7 GSVG); Selbstversicherung bei der ÖGK selbst beenden (per web_search auf gesundheitskasse.at prüfen). Leistungen wie Kinderbetreuungsgeld: Zuverdienstgrenzen prüfen, bevor wieder gearbeitet wird.\n\nMit run_js berechnen: Versicherungsbeginn (Tag der Wiederaufnahme; Sonderfall Mutterschaft: 1. des Monats), erste Fälligkeit danach, Richtbetrag der Mindestbeiträge bis dahin (als Richtwert kennzeichnen).\n\nWartezeiten für den Zeitplan: SVS-Bestätigung bzw. neue Beitragsvorschreibung, Schätzung 2 bis 6 Wochen (keine offizielle Angabe); erste Fälligkeit am Ende des 2. Quartalsmonats. Kommt bis ca. 2 Wochen vor der berechneten Fälligkeit nichts, in svsGO nachsehen oder SVS anrufen. Läuft parallel zu WKO, Finanzamt und Dienstnehmern, blockiert die Arbeit nicht.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_finanzamt",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s5_finanzamt": {
+      "title": "Finanzamt und WKO-Umlagen nach der Wiederaufnahme",
+      "instructions": "Steuerlich war die Person während des Ruhens weiter Unternehmer:in (Abschnitt 3). Daher:\n- KEINE neue Betriebseröffnung: Steuernummer und UID bestehen weiter, kein neuer Fragebogen Verf24 nötig, sofern in Abschnitt 3 keine Betriebsaufgabe erklärt wurde (Auslegung, per web_search auf bmf.gv.at prüfen). Hat die Person dem Finanzamt das Ruhen formlos mitgeteilt (Abschnitt 3), jetzt ebenso formlos über FinanzOnline („Eingaben“ -> „Anbringen“) die Wiederaufnahme mitteilen. Änderungen (Adresse, Bankkonto, Art der Tätigkeit) melden.\n- ESt-Vorauszahlungen (§ 45 EStG): Wurden sie in Abschnitt 3 herabgesetzt (oft auf 0), droht bei gutem Gewinn im Wiederaufnahmejahr eine Nachzahlung mit dem Bescheid. Empfehlung: über FinanzOnline eine Anpassung (Hinaufsetzung) beantragen oder Geld zurücklegen. Für Nachzahlungen fallen ab 1.10. des Folgejahres Anspruchszinsen an (§ 205 BAO; per web_search auf bmf.gv.at prüfen). Mit run_js eine grobe Rücklage schätzen (ESt-Tarif 2027 per web_search prüfen; als Richtwert kennzeichnen). Wartezeit Bescheid: Schätzung 2 bis 6 Wochen.\n- Umsatzsteuer: Kleinunternehmergrenze 55.000 EUR (seit 1.1.2025, usp.gv.at); sie darf im Vorjahr und im laufenden Jahr nicht überschritten werden, Toleranz 10 % im laufenden Jahr. Bei Regelbesteuerung: UVA quartalsweise bei Vorjahresumsatz bis 100.000 EUR, monatlich darüber (usp.gv.at, Stand 01.01.2026), fällig am 15. des zweitfolgenden Monats. Befreiung von der UVA-Abgabe bei Vorjahresumsatz bis 55.000 EUR, wenn die Zahllast pünktlich bezahlt wird oder keine Vorauszahlung entsteht (gleiche Regel wie Abschnitt 3; Werte 2027 per web_search auf bmf.gv.at prüfen). Nach einem Ruhejahr ist der Vorjahresumsatz oft klein: Dann gilt meist die Kleinunternehmerregelung, außer die Person hat mit U12 optiert (5 Jahre Bindung). Rechnungsvorlagen anpassen (Hinweis „umsatzsteuerbefreit – Kleinunternehmer“ bzw. USt-Ausweis). Vorsteuerberichtigung beim Wechsel (§ 12 Abs. 10 UStG) mit Steuerberatung klären.\n- Registrierkasse: Wurde sie außer Betrieb genommen (Abschnitt 3/4), vor der ersten Barzahlung wieder in Betrieb nehmen, in FinanzOnline melden und Startbeleg erstellen (Fristen laut RKSV und Grenzen 2027 per web_search auf bmf.gv.at prüfen).\n- WKO-Grundumlage: Für das Jahr der Wiederaufnahme ist die VOLLE Grundumlage fällig. Der Ruhendsatz (höchstens halbe Grundumlage, § 123 Abs. 9 WKG) gilt nur, wenn die Berechtigung das GESAMTE Kalenderjahr ruht (Abschnitt 3). Beispiel: Wiederaufnahme im Dezember macht die volle Grundumlage dieses Jahres fällig; ein Start am 2. Jänner des Folgejahres nicht. Kammerumlage 2 entsteht wieder mit dem ersten Dienstverhältnis (Zuschlag zum Dienstgeberbeitrag).\n\nWartezeiten für den Zeitplan: Vorauszahlungsbescheid (Schätzung 2 bis 6 Wochen, ASYNC); UVA-Termine je nach Regelung; Grundumlage-Vorschreibung laut Landeskammer (Schätzung: erstes Halbjahr). Blockiert die Arbeit nicht.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_dienstnehmer",
+          "when": "Die Person will Dienstnehmer:innen (wieder) beschäftigen, eine gewerberechtliche Geschäftsführung anstellen oder hat eine genehmigte Betriebsanlage"
+        },
+        {
+          "to": "s5_zeitplan",
+          "when": "Keine Dienstnehmer:innen und keine genehmigte Betriebsanlage"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s5_dienstnehmer": {
+      "title": "Dienstnehmer:innen und Betriebsanlage",
+      "instructions": "A) Dienstnehmer:innen wieder einstellen:\n- ÖGK-Anmeldung VOR Arbeitsantritt (§ 33 ASVG). Sie gilt grundsätzlich nur elektronisch über ELDA (elda.at, ELDA-Software, ELDA-Online bzw. App) als erstattet; Papier, E-Mail oder Telefon „gelten grundsätzlich als nicht erstattet“. Bei einer Vor-Ort-Anmeldung muss die elektronische Meldung binnen 7 Tagen ab Beginn der Pflichtversicherung folgen (usp.gv.at „Anmeldung von Dienstnehmern“, Stand 27.01.2026). Ohne rechtzeitige Anmeldung drohen Beitragszuschläge (Höhe per web_search auf gesundheitskasse.at prüfen).\n- Beitragskontonummer (Dienstgeberkontonummer): Sie wird einmalig und kostenlos beantragt (usp.gv.at, Online-Formular). Ob die alte Nummer nach dem Ruhen noch aktiv ist oder von der ÖGK stillgelegt wurde, beschreiben die offiziellen Quellen nicht (unbestätigt). Die Person soll VOR der ersten Anmeldung beim Dienstgeberservice der ÖGK bzw. beim ELDA-Support (elda@oegk.at) nachfragen, ob die Nummer aktiv ist, und sie sonst reaktivieren bzw. neu beantragen. Dauer: Schätzung wenige Tage bis 1 Woche (keine offizielle Angabe).\n- Lohnverrechnung: mBGM an die ÖGK sowie Lohnsteuer, DB, DZ (inkl. Kammerumlage 2) an das Finanzamt und Kommunalsteuer an die Gemeinde jeweils bis 15. des Folgemonats (per web_search auf usp.gv.at prüfen). Wurde die Kommunalsteuer bei der Gemeinde abgemeldet, wieder anmelden. BV-Kasse: bestehenden Beitrittsvertrag prüfen. Kollektivvertrag beachten. Lohnverrechnung durch Steuerberatung empfehlen.\n- Kritischer Pfad: aktives Beitragskonto -> ELDA-Anmeldung -> erster Arbeitstag.\n\nB) Betriebsanlage (§ 80 GewO, laut RIS in der Fassung BGBl. I Nr. 100/2026, gültig ab 30.10.2026; Wortlaut per web_search auf ris.bka.gv.at prüfen): Die Genehmigung erlischt, wenn der Betrieb der Anlage in allen wesentlichen Teilen länger als 7 Jahre unterbrochen war; auf rechtzeitigen Antrag kann die Behörde die Frist verlängern (§ 80 Abs. 3 und 4). Eine Unterbrechung von voraussichtlich mehr als 1 Jahr war binnen 1 Monat der Gewerbebehörde anzuzeigen (§ 80 Abs. 1; Abschnitt 4). Prüfen, ob das geschehen ist; wenn nicht, jetzt mit der Behörde klären. War die Unterbrechung kürzer als die Frist, darf die Anlage im genehmigten Umfang wieder betrieben werden. Bei Änderungen (andere Maschinen, andere Nutzung) Änderungsgenehmigung bzw. Anzeige nach § 81 GewO. Fällige wiederkehrende Prüfungen (§ 82b GewO) nachholen. Versicherungen (Betriebshaftpflicht, Inhalt) und Mietvertrag wieder aktivieren.\n\nWartezeiten für den Zeitplan: Beitragskonto-Klärung (Schätzung wenige Tage bis 1 Woche), ELDA-Anmeldung vor Arbeitsantritt; mBGM und Lohnabgaben monatlich bis 15. des Folgemonats. Ist die Betriebsanlagengenehmigung erloschen, ist ein neues Genehmigungsverfahren nötig (Dauer Schätzung mehrere Monate; Entscheidungsfristen per web_search auf usp.gv.at prüfen) – dann liegt es auf dem kritischen Pfad.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s5_spaeter": {
+      "title": "Wiederaufnahme später: was dann zu tun ist",
+      "instructions": "Die Person nimmt jetzt noch nicht wieder auf. Gib ihr eine kurze Anleitung für später mit, damit sie es ohne Hilfe schafft:\n1. Vorher (nur falls zutreffend): Sondergewerbe: Wiederaufnahme IM VORAUS bei der Gewerbebehörde anzeigen und Versicherung nachweisen (§ 93 Abs. 2 bis 5 GewO). Gewerberechtliche Geschäftsführung vorher bestellen und anzeigen (§ 39 GewO). Beitragskontonummer bei der ÖGK prüfen und Dienstnehmer:innen VOR Arbeitsantritt über ELDA anmelden.\n2. Wiederaufnahmemeldung an die Landeskammer binnen 3 Wochen ab Wiederaufnahme (§ 93 Abs. 1 GewO; online über WKO-eServices, Mustervorlage oder E-Mail; Strafe bei Versäumnis bis 1.090 EUR, § 368 GewO).\n3. SVS selbst informieren (binnen 1 Monat): Pflichtversicherung KV/PV beginnt mit dem Tag der Wiederaufnahme (§ 6 Abs. 1 Z 5 und Abs. 3 Z 6 GSVG: Tag nach Wegfall des Ausnahmegrundes; nur im Sonderfall nach Mutterschaft/Wochengeld mit dem 1. des Monats der Wiederaufnahme bzw. frühestens 4 Kalendermonate nach Ende der Pflichtversicherung). Keine Neugründer-Begünstigung; Kleinunternehmer-Ausnahme nur bei höchstens 12 Monaten Pflichtversicherung in den letzten 60 Monaten (oder Pensionsalter bzw. 57+).\n4. Finanzamt: keine Neuanmeldung, Vorauszahlungen anpassen, Kleinunternehmergrenze 55.000 EUR und UVA-Regel prüfen.\n5. Grundumlage: Eine Wiederaufnahme irgendwann im Jahr macht die volle Grundumlage für dieses Jahr fällig. Wer über den Jahreswechsel ruht, spart nur, wenn das GANZE Kalenderjahr ruhend bleibt.\n\nWichtig während der weiteren Pause:\n- Das Ruhen hat in GewO und GSVG keine gesetzliche Höchstdauer. Steuerlich wird eine sehr lange Pause aber eher als Betriebsaufgabe gesehen (Abschnitt 3). Eine Betriebsanlagengenehmigung erlischt nach mehr als 7 Jahren Unterbrechung (§ 80 GewO in der Fassung ab 30.10.2026; per web_search prüfen).\n- Laufende Pflichten im Ruhen (Abschnitte 2 bis 4): Jahreserklärungen E1/U1 bis 30.6. des Folgejahres über FinanzOnline, Grundumlage (Ruhendsatz nur bei ganzjährigem Ruhen), eigene Krankenversicherung sicherstellen, keine Aufträge annehmen.\n- Frage, ob die Person einen ungefähren Zeitraum nennen kann, und trage ihn als „geplant, nicht fix“ in den Zeitplan ein.\n\nWartezeiten für den Zeitplan: keine neuen; geplante Wiederaufnahme als offener Punkt mit Frist „3 Wochen ab Wiederaufnahme“.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_dauerhaft": {
+      "title": "Ruhen wird dauerhaft: Zurücklegung statt Wiederaufnahme",
+      "instructions": "Die Person will nicht mehr anfangen. Dann passt das Ruhen nicht mehr:\n- Gewerberecht: Die Berechtigung durch Zurücklegung beenden (§ 86 GewO): Anzeige an die Gewerbebehörde, online über GISA/USP mit ID Austria oder schriftlich; wirksam mit Einlangen bzw. einem angegebenen späteren Datum (per web_search auf usp.gv.at „Zurücklegung Gewerbeberechtigung“ prüfen). Erst mit der Zurücklegung endet die WKO-Mitgliedschaft und damit die Grundumlage. Achtung: Bei einem reglementierten Gewerbe braucht ein späterer Neustart wieder den Befähigungsnachweis; bei freien Gewerben reicht später eine neue Anmeldung.\n- SVS: Während des Ruhens besteht ohnehin keine GSVG-Pflichtversicherung (Abschnitt 2); die Zurücklegung ändert daran nichts Wesentliches, die SVS trotzdem informieren. Unfallversicherung und Kammermitgliedschaft enden mit der Zurücklegung (per web_search auf svs.at prüfen). Krankenversicherung weiter sicherstellen (Abschnitt 2).\n- Finanzamt: Jetzt liegt eine Betriebsaufgabe vor: Aufgabegewinn (§ 24 EStG, Freibetrag 7.300 EUR), Anzeige der Einstellung binnen 1 Monat (§ 120 BAO), USt-Folgen (Abschnitt 3, Schritte Betriebsunterbrechung und Betriebsaufgabe).\n- Firmenbuch: Ein eingetragenes e.U. muss die Löschung beim Firmenbuchgericht beantragen (beglaubigte Unterschrift, außer bei persönlicher Online-Anmeldung mit ID Austria nach § 11 Abs. 3 UGB; Kosten per web_search auf justiz.gv.at prüfen).\n- Mietvertrag, Versicherungen, Registrierkasse (Außerbetriebnahme in FinanzOnline melden), Aufbewahrung der Unterlagen 7 Jahre (§ 132 BAO).\nEmpfiehl dafür einen eigenen Ablauf (Zurücklegung bzw. Schließung des Einzelunternehmens) und Steuerberatung. Die Ruhendmeldung war für den Zeitraum bis zur Entscheidung trotzdem richtig.\n\nWartezeiten für den Zeitplan: Zurücklegung wirkt mit Einlangen bzw. Wunschdatum; Anzeige an das Finanzamt binnen 1 Monat; Abrechnungen von SVS und WKO (Schätzung 2 bis 6 Wochen). Als offene Punkte eintragen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0 bis 5 festgehaltenen Wartezeiten, Fristen und „darf arbeiten / darf nicht arbeiten“-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Tag 0 = Tag, an dem die Person die Ausübung eingestellt hat (Stichtag des Ruhens). Ist das Datum bekannt, mit run_js echte Kalenderdaten rechnen (Fristen, die auf Wochenende oder Feiertag fallen, enden am nächsten Werktag); sonst relative Angaben („Tag 0“, „bis Tag 21“).\n\nMindestens diese Einträge (nur zutreffende):\n(a) Vor Tag 0: Sondergewerbe: Ruhen IM VORAUS bei der Gewerbebehörde anzeigen (§ 93 Abs. 2 bis 5 GewO); Haftpflichtversicherung erst ab eingetragenem Ruhen kündigen. Dienstverhältnisse unter Einhaltung der Kündigungsfristen beenden (Abschnitt 4). Bei Krankheit oder Mutterschaft: Leistungen sichern, bevor ruhend gemeldet wird (Abschnitt 2).\n(b) Tag 0: Ende der Ausübung; ab hier keine neuen Aufträge (nur Abwicklung laut Abschnitt 4).\n(c) Bis Tag 21: Ruhendmeldung bei der Landeskammer (§ 93 Abs. 1 GewO; Strafe bis 1.090 EUR, § 368 GewO). Bestätigung der WKO: Schätzung wenige Tage bis 2 Wochen. Sondergewerbe: GISA-Eintragung (Schätzung wenige Tage bis 2 Wochen).\n(d) SVS: Pflichtversicherung endet mit dem Letzten des Monats von Tag 0 (§ 7 Abs. 1 Z 7 GSVG; Sonderfall Mutterschaft: Vormonat); Ausnahme nach § 4 Abs. 1 Z 1 GSVG wirkt bis 18 Monate zurück, wenn keine Leistungen bezogen wurden. SVS selbst informieren binnen 1 Monat; SVS-Verständigung Schätzung 2 bis 6 Wochen; Krankenversicherung lückenlos (Weiter- bzw. Selbstversicherung, Antragsfristen aus Abschnitt 2).\n(e) Dienstnehmer: ÖGK-Abmeldung binnen 7 Tagen nach Ende des Dienstverhältnisses, Endabrechnung, letzte mBGM und Lohnabgaben bis 15. des Folgemonats (Abschnitt 4).\n(f) Betriebsanlage: Unterbrechung von voraussichtlich mehr als 1 Jahr binnen 1 Monat der Gewerbebehörde anzeigen (§ 80 Abs. 1 GewO); Genehmigung erlischt nach mehr als 7 Jahren Unterbrechung.\n(g) Finanzamt: Antrag auf Herabsetzung der Vorauszahlungen bis 30.9. des Jahres; Bescheid Schätzung 2 bis 6 Wochen; UVA nur, wenn Pflicht (Vorjahresumsatz über 55.000 EUR); E1/U1 bis 30.6. des Folgejahres (FinanzOnline); Registrierkasse laut Abschnitt 3/4.\n(h) WKO: Grundumlage weiter; Ruhendsatz (höchstens die Hälfte) nur, wenn das ganze Kalenderjahr (1.1. bis 31.12.) ruhend ist.\n(i) Wiederaufnahme (falls bekannt bzw. geplant; Tag W): Sondergewerbe: Versicherungsnachweis und Anzeige VOR W, Freigabe erst nach GISA-Löschung; Geschäftsführung vor W bestellt; bis W + 21 Tage Wiederaufnahmemeldung an die Landeskammer; SVS-Pflichtversicherung ab dem Tag W (Sonderfall Mutterschaft: ab dem 1. des Monats von W), SVS-Meldung binnen 1 Monat, neue Vorschreibung Schätzung 2 bis 6 Wochen, erste Fälligkeit am Ende des 2. Quartalsmonats; Vorauszahlungen anpassen; volle Grundumlage für das Jahr von W; Beitragskontonummer klären und ÖGK-Anmeldung über ELDA vor Arbeitsantritt.\n\nFür jeden Eintrag: Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Stelle, Dauer mit Quelle oder „Schätzung“, Status (erledigt / jetzt zu tun / wartet auf Behörde – offen / wiederkehrend / nur falls zutreffend / geplant).\n\nKritischer Pfad: Beim Ruhen die 3-Wochen-Frist der Ruhendmeldung (bei Sondergewerben die Anzeige VOR Tag 0). Bei der Wiederaufnahme: normale Gewerbe ab W; Sondergewerbe erst nach Versicherungsnachweis, Anzeige im Voraus und GISA-Löschung; mit Dienstnehmer:innen aktive Beitragskontonummer, dann ELDA-Anmeldung vor dem ersten Arbeitstag; mit erloschener Betriebsanlagengenehmigung das neue Verfahren.\nParallel: Ruhendmeldung, SVS-Klärung, Finanzamt und Dienstnehmer-Abmeldung laufen unabhängig voneinander; keiner wartet auf die Bestätigung eines anderen. Gleiches gilt bei der Wiederaufnahme für WKO, SVS und Finanzamt.\nFür jede Wartezeit: was sie auslöst und ab wann nachfragen (Faustregel: wenn die obere Spanne überschritten ist).\nOffene Punkte gesondert sammeln (z. B. WKO-Bestätigung, SVS-Verständigung, Vorauszahlungsbescheid, Wiederaufnahmedatum, Grundumlage-Vorschreibung).",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s5_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s5_fertig": {
+      "title": "Abschluss: Ergebnis, Zeitplan und Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten (0 bis 5) zusammengeführt. Behaupte NICHT „alles erledigt“, solange Bestätigungen oder Bescheide ausständig sind (z. B. Bestätigung der Landeskammer, SVS-Verständigung bzw. Abrechnung, Vorauszahlungsbescheid, GISA-Eintragung oder -Löschung bei Sondergewerben, neue SVS-Vorschreibung nach Wiederaufnahme). Formuliere z. B.: „Das Gewerbe ruht ab [Datum]; die Ruhendmeldung ist eingebracht bzw. bis [Fristende] einzubringen. Offen sind noch: …“.\n\nAufbau:\n1) Kurzfazit: welche Gewerbe ruhen seit wann; Stand der Ruhendmeldung; SVS-Status (Ende der Pflichtversicherung, wie die Krankenversicherung während des Ruhens gesichert ist); Finanzamt (keine Abmeldung, Vorauszahlungen, USt-Status); Grundumlage (voll oder Ruhendsatz); Dienstnehmer:innen; Wiederaufnahme (Datum bzw. „offen“ bzw. „dauerhaft, daher Zurücklegung“). Bei Sondergewerben ausdrücklich: Anzeige im Voraus bei der Gewerbebehörde.\n2) ZEITPLAN als Tabelle aus dem vorigen Schritt, chronologisch ab Tag 0 (echte Daten, wenn bekannt). Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Quelle bzw. „Schätzung“, Status. Danach zwei bis drei Sätze: was parallel läuft, was kritisch ist, was bei Verzögerung zu tun ist.\n3) Checkliste: jede Aufgabe mit Stelle (WKO-Landeskammer, Gewerbebehörde/GISA, SVS/svsGO, FinanzOnline, ÖGK/ELDA, Gemeinde, Firmenbuchgericht), Unterlagen, Kosten, Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen.\n4) Wiederaufnahme-Anleitung (Kurzfassung aus Abschnitt 5), auch wenn sie erst später kommt: Wiederaufnahmemeldung binnen 3 Wochen, SVS ab dem Tag der Wiederaufnahme (Sonderfall Mutterschaft: ab dem 1. des Monats), Sondergewerbe im Voraus, ÖGK über ELDA vor Arbeitsantritt, volle Grundumlage im Jahr der Wiederaufnahme.\n5) Noch offen: alle ausstehenden Bestätigungen, Bescheide und Entscheidungen mit erwartetem Eingang und nächstem Schritt.\n6) Laufende Termine während des Ruhens: E1/U1 bis 30.6. des Folgejahres, ggf. UVA, Grundumlage, SVS-Nachbemessung für Jahre vor dem Ruhen, Krankenversicherung.\n7) Annahmen: jede fehlende Angabe und was angenommen wurde.\n8) Unsicherheiten: Werte, die für 2027 nicht bestätigt werden konnten (Mindestbeitragsgrundlage, Geringfügigkeitsgrenze, Ruhendsatz der Grundumlage, UVA-Grenzen), nur geschätzte Wartezeiten, offene Auslegungsfragen (Wiederaufnahmemeldung vorab, automatische Weiterleitung WKO an SVS, alte Beitragskontonummer). Empfehlung, wann Steuerberatung, SVS-Beratung oder das WKO-Mitgliederservice hinzugezogen werden sollte (z. B. lange Pause mit Betriebsaufgabe-Risiko, Kleinunternehmer-Ausnahme, Vorsteuerberichtigung).\n9) Quellen: wko.at „Ruhendmeldung und Wiederaufnahme der Gewerbeausübung“; ris.bka.gv.at (GewO §§ 39, 80, 86, 93, 368; GSVG §§ 4, 6, 7, 35; EStG §§ 24, 45; WKG § 123); svs.at; usp.gv.at; bmf.gv.at; gesundheitskasse.at; elda.at.\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}
