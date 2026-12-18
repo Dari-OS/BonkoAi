@@ -118,7 +118,7 @@ export function UnifiedTranscriptFeed({
   }, []);
 
   React.useEffect(() => {
-    if (isAtBottomRef.current) {
+    if ((orderedIds.length > 0 || factProposals.length > 0) && isAtBottomRef.current) {
       scrollToBottom('auto');
     }
   }, [orderedIds.length, factProposals.length, scrollToBottom]);

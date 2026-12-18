@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "brand": "Bonko",
+    "overview": "Overview",
+    "startSetup": "Start setup",
+    "localeDe": "DE",
+    "localeEn": "EN",
+    "toggleLocaleAria": "Switch language",
+    "toggleThemeAria": "Switch color mode"
+  },
+  "hero": {
+    "headline": "Found your Austrian Einzelunternehmen, step by step.",
+    "subtitle": "Answer five calm setup questions first. Then work through USP, GISA, SVS, and FinanzOnline inside one clear workspace using text, voice, or shared documents.",
+    "primaryCta": "Start setup",
+    "secondaryCta": "Open overview"
+  },
+  "route": {
+    "ariaLabel": "Austrian Einzelunternehmen founding route",
+    "nodes": {
+      "prep": {
+        "index": "00",
+        "title": "Preparation",
+        "anchor": "ID Austria & NeuFö 2"
+      },
+      "trade": {
+        "index": "01",
+        "title": "Trade filing",
+        "anchor": "§ 340 GewO & GISA"
+      },
+      "svs": {
+        "index": "02",
+        "title": "SVS",
+        "anchor": "€55,000 & €6,613.20"
+      },
+      "tax": {
+        "index": "03",
+        "title": "Finanzamt",
+        "anchor": "Verf 24 & Databox"
+      },
+      "optional": {
+        "index": "04",
+        "title": "Optional",
+        "anchor": "ELDA & Firmenbuch"
+      }
+    }
+  },
+  "editorial": {
+    "sectionAria": "How Bonko guides your founding workflow",
+    "leadTitle": "Orient once, execute calmly.",
+    "leadBody": "Instead of scattered portals and generic checklists, your plan adapts directly to your trade category, ID Austria status, and expected revenue under 2026 Austrian law.",
+    "pillars": {
+      "setup": {
+        "title": "Five focused setup questions",
+        "body": "Set trade classification, citizenship venue for ID Austria, NeuFö 2 eligibility, and VAT regime upfront so irrelevant filings drop away automatically."
+      },
+      "multimodal": {
+        "title": "Text, voice, and live document view",
+        "body": "Move freely between typing, speaking, and sharing official notices from GISA, SVS, or FinanzOnline Databox in the same session."
+      },
+      "waits": {
+        "title": "Authority waits without confusion",
+        "body": "Non-blocking waits run in parallel while statutory 30-day deadlines and your real work and invoicing rights stay visible at all times."
+      }
+    }
+  },
+  "footer": {
+    "disclaimer": "Orientation guide based on official Austrian sources (USP, WKO, SVS, BMF), verified 2026. Not binding legal or tax advice."
+  },
+  "setup": {
+    "backToLanding": "Back to start",
+    "skipToWorkspace": "Skip to overview",
+    "stepCounter": "Step {{current}} of {{total}}",
+    "next": "Continue",
+    "back": "Back",
+    "finishToOverview": "Open overview",
+    "finishWithVoice": "Open overview with voice assistant",
+    "steps": {
+      "activity": {
+        "title": "What kind of business are you founding?",
+        "subtitle": "Your activity decides whether a trade filing (Gewerbeanmeldung) and proof of qualification apply.",
+        "descriptionLabel": "Short activity description (optional)",
+        "descriptionPlaceholder": "e.g. Software engineering, graphic design, consulting",
+        "options": {
+          "freies_gewerbe": {
+            "title": "Freies Gewerbe (free trade)",
+            "hint": "No qualification proof required. Active upon filing under § 340 Abs. 1 GewO."
+          },
+          "reglementiertes_gewerbe_standard": {
+            "title": "Reglementiertes Gewerbe (regulated trade)",
+            "hint": "Qualification proof required (master exam, degree, or verified practice)."
+          },
+          "zuverlaessigkeitsgewerbe_95": {
+            "title": "§ 95 Zuverlässigkeitsgewerbe",
+            "hint": "Blocked until final authority clearance (e.g. construction master, security)."
+          },
+          "neuer_selbststaendiger": {
+            "title": "Neuer Selbstständiger / Freier Beruf",
+            "hint": "No trade license needed (e.g. author, lecturer, consultant, physician)."
+          }
+        }
+      },
+      "idAustria": {
+        "title": "What is your ID Austria status?",
+        "subtitle": "Full ID Austria unlocks online USP eGründung and FinanzOnline filings directly.",
+        "statusLabel": "ID Austria status",
+        "citizenshipLabel": "Citizenship (determines registration office)",
+        "options": {
+          "full": {
+            "title": "ID Austria full function active",
+            "hint": "Direct digital login to usp.gv.at and FinanzOnline."
+          },
+          "basic": {
+            "title": "Basic function only",
+            "hint": "Upgrade to full function required before legally signing filings."
+          },
+          "none": {
+            "title": "No ID Austria yet",
+            "hint": "Requires an in-person registration appointment or offline authority filing."
+          }
+        },
+        "citizenship": {
+          "at": {
+            "title": "Austrian citizen",
+            "hint": "Activate via Gemeinde, Magistrat, BH, or online upgrade."
+          },
+          "non_at": {
+            "title": "EU / EEA or third-country citizen",
+            "hint": "First-time registration runs through LPD police authority or Finanzamt."
+          }
+        }
+      },
+      "founderStart": {
+        "title": "First-time founder and start date",
+        "subtitle": "First-time founders can use NeuFö 2 to waive specific stamp fees and payroll levies.",
+        "firstTimeLabel": "Is this your first business in this sector?",
+        "firstTimeYes": "Yes, first-time founder (check NeuFö 2)",
+        "firstTimeNo": "No, previously self-employed in this sector",
+        "startDateLabel": "Planned start date (optional, starts 30-day clocks)",
+        "startDateHint": "Automatically calculates your 1-month deadlines for SVS and Verf 24."
+      },
+      "revenueTax": {
+        "title": "Expected revenue and VAT choice",
+        "subtitle": "Determines 2026 Kleinunternehmerregelung eligibility up to €55,000 gross and your SVS bracket.",
+        "revenueOptions": {
+          "kleinunternehmer": {
+            "title": "Up to €55,000 gross annual turnover",
+            "hint": "VAT-exempt Kleinunternehmerregelung (10% tolerance up to €60,500)."
+          },
+          "regelbesteuerung": {
+            "title": "Above €55,000 or voluntary VAT option",
+            "hint": "Standard VAT regime with input-tax deduction, UID number, and USP e-Zustellung."
+          }
+        },
+        "employedAsvg": {
+          "title": "Also employed under ASVG (side business)",
+          "hint": "Adjusts SVS dual-insurance guidance and contribution ceiling rules."
+        },
+        "euCrossBorder": {
+          "title": "EU cross-border B2B services (Reverse Charge)",
+          "hint": "Requires a UID via form U 15 even when exempt under Kleinunternehmerregelung."
+        }
+      },
+      "summary": {
+        "title": "Your founding overview is ready",
+        "subtitle": "Everything in the workspace now reflects your situation. You can refine any detail anytime.",
+        "workLabel": "Work permission under current facts",
+        "invoicesLabel": "Invoicing capability",
+        "activeStepsLabel": "Relevant steps",
+        "skippedStepsLabel": "Skipped by branch",
+        "stepsCount": "{{count}} steps",
+        "readyNote": "Inside the overview you can speak, type, or share forms with the assistant immediately."
+      }
+    }
+  }
+}

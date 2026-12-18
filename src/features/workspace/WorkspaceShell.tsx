@@ -99,6 +99,7 @@ export interface WorkspaceShellProps {
   readonly profileDrawerSlot?: React.ReactNode;
   readonly devDrawerSlot?: React.ReactNode;
   readonly viewportOverride?: WorkspaceViewport;
+  readonly onNavigateHome?: () => void;
   readonly onStartSession?: () => void;
   readonly onEndSession?: () => void;
   readonly onOpenCaseProfile?: () => void;
@@ -118,6 +119,7 @@ export function WorkspaceShell({
   profileDrawerSlot,
   devDrawerSlot,
   viewportOverride,
+  onNavigateHome,
   onStartSession,
   onEndSession,
   onOpenCaseProfile,
@@ -233,6 +235,7 @@ export function WorkspaceShell({
         tabletTrackerOpen={tabletTrackerOpen}
         onOpenTabletTracker={() => setTabletTrackerOpen(true)}
         tabletTrackerTriggerRef={tabletTrackerTriggerRef}
+        onNavigateHome={onNavigateHome}
         onStartSession={onStartSession}
         onEndSession={onEndSession}
         onOpenCaseProfile={onOpenCaseProfile}
@@ -249,7 +252,7 @@ export function WorkspaceShell({
           <aside
             data-testid="desktop-tracker-rail"
             aria-label={tWorkflow('tracker.title')}
-            className="w-[360px] shrink-0 overflow-y-auto border-r border-border-subtle bg-surface-rail"
+            className="w-[336px] shrink-0 overflow-y-auto border-r border-border-subtle bg-surface-rail"
           >
             {trackerSlot}
           </aside>
@@ -334,10 +337,10 @@ export function WorkspaceShell({
                 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-150',
                 mobileActiveTab === 'assistant'
                   ? 'border-accent-primary bg-accent-primary text-accent-cta-fg'
-                  : 'border-border-control/50 bg-surface-card text-text-primary hover:bg-surface-canvas',
+                  : 'border-transparent bg-transparent text-text-secondary hover:bg-surface-canvas hover:text-text-primary',
               )}
             >
-              <ChatText size={18} weight="bold" aria-hidden="true" />
+              <ChatText size={18} weight="regular" aria-hidden="true" />
               <span className="truncate">{tWorkspace('mobileTabs.assistantTab')}</span>
             </button>
 
@@ -350,10 +353,10 @@ export function WorkspaceShell({
                 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-150',
                 mobileActiveTab === 'workflow'
                   ? 'border-accent-primary bg-accent-primary text-accent-cta-fg'
-                  : 'border-border-control/50 bg-surface-card text-text-primary hover:bg-surface-canvas',
+                  : 'border-transparent bg-transparent text-text-secondary hover:bg-surface-canvas hover:text-text-primary',
               )}
             >
-              <ListChecks size={18} weight="bold" aria-hidden="true" />
+              <ListChecks size={18} weight="regular" aria-hidden="true" />
               <span className="truncate tabular-nums">
                 {tWorkspace('mobileTabs.planTab', { count: openItemsCount })}
               </span>

@@ -7,7 +7,9 @@ import {
   type WorkflowStepId,
 } from '@/domain/einzelunternehmen';
 import { SessionModalsHost, type SessionSummaryReason } from '@/features/session-modals';
+import { LandingPage } from '@/features/landing';
 import { SettingsSheet } from '@/features/settings';
+import { SetupWizard } from '@/features/setup';
 import { TextComposerInput, UnifiedTranscriptFeed } from '@/features/transcript';
 import { VideoStage, VisionTriggerControl } from '@/features/video';
 import { MultimodalComposerBar } from '@/features/voice';
@@ -129,6 +131,19 @@ function resolveSummaryReason(
   return 'user_ended';
 }
 
+type AppView = 'landing' | 'setup' | 'workspace';
+
+function readInitialAppView(): AppView {
+  if (typeof window === 'undefined') {
+    return 'landing';
+  }
+  const viewParam = new URLSearchParams(window.location.search).get('view');
+  if (viewParam === 'setup' || viewParam === 'workspace') {
+    return viewParam;
+  }
+  return 'landing';
+}
+
 function WorkspaceController() {
   const { t, i18n } = useTranslation(['workflow', 'workspace']);
   const {
@@ -209,10 +224,35 @@ function WorkspaceController() {
     })),
   );
 
+  const [view, setView] = React.useState<AppView>(readInitialAppView);
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
 
+  const navigateTo = React.useCallback((nextView: AppView) => {
+    setView(nextView);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (nextView === 'landing') {
+        url.searchParams.delete('view');
+      } else {
+        url.searchParams.set('view', nextView);
+      }
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }, []);
+
   const activeLocale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
+
+  const handleFinishSetupWithVoice = React.useCallback(() => {
+    navigateTo('workspace');
+    if (connectionStatus === 'disconnected' || connectionStatus === 'error') {
+      sessionActor.send({
+        type: 'START_SESSION',
+        requestedModalities: ['text', 'voice'],
+        locale: activeLocale,
+      });
+    }
+  }, [activeLocale, connectionStatus, navigateTo, sessionActor]);
 
   const handleLocaleChanged = React.useCallback(
     (nextLocale: AppLocale, syncVoiceLanguage: boolean) => {
@@ -562,14 +602,36 @@ function WorkspaceController() {
     devDrawerOpen ||
     sessionBlockingModalOpen;
 
+  if (view === 'landing') {
+    return (
+      <LandingPage
+        onStartSetup={() => navigateTo('setup')}
+        onOpenWorkspace={() => navigateTo('workspace')}
+        onLocaleChanged={handleLocaleChanged}
+      />
+    );
+  }
+
+  if (view === 'setup') {
+    return (
+      <SetupWizard
+        onBackToLanding={() => navigateTo('landing')}
+        onFinishToWorkspace={() => navigateTo('workspace')}
+        onFinishWithVoice={handleFinishSetupWithVoice}
+      />
+    );
+  }
+
   return (
     <WorkspaceShell
+      onNavigateHome={() => navigateTo('landing')}
       onLocaleChanged={handleLocaleChanged}
       onOpenCaseProfile={() => setCaseProfileOpen(true)}
       onOpenSettings={() => setSettingsOpen(true)}
       trackerSlot={
         <ProcessTrackerRail
           onOpenCaseProfile={() => setCaseProfileOpen(true)}
+          onReopenSetup={() => navigateTo('setup')}
           onMarkStepReceived={handleMarkStepReceived}
           onRequestDocumentVerify={handleRequestDocumentVerify}
         />

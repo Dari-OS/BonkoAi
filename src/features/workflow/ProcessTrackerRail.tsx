@@ -25,6 +25,7 @@ export interface ProcessTrackerRailProps {
   ) => void;
   readonly onMarkStepReceived?: (stepId: WorkflowStepId, referenceNumber?: string) => void;
   readonly onOpenCaseProfile?: () => void;
+  readonly onReopenSetup?: () => void;
   readonly onIcsExported?: (icsContent: string) => void;
   readonly useSessionContext?: boolean;
   readonly nowMs?: number;
@@ -35,6 +36,7 @@ function ConnectedSessionTrackerRail({
   onRequestDocumentVerify,
   onMarkStepReceived,
   onOpenCaseProfile,
+  onReopenSetup,
   onIcsExported,
   nowMs,
   className,
@@ -99,6 +101,7 @@ function ConnectedSessionTrackerRail({
       onMarkStepReceived={handleMarkReceived}
       onRequestDocumentVerify={handleVerifyDoc}
       onOpenCaseProfile={onOpenCaseProfile}
+      onReopenSetup={onReopenSetup}
       onIcsExported={onIcsExported}
       nowMs={nowMs}
       className={className}
@@ -110,11 +113,12 @@ function BaseProcessTrackerRail({
   onRequestDocumentVerify,
   onMarkStepReceived,
   onOpenCaseProfile,
+  onReopenSetup,
   onIcsExported,
   nowMs,
   className,
 }: ProcessTrackerRailProps) {
-  const { t, i18n } = useTranslation(['workflow', 'workspace', 'common']);
+  const { t, i18n } = useTranslation(['workflow', 'workspace', 'common', 'landing']);
   const locale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
 
   const steps = useWorkflowStore((state) => state.steps);
@@ -184,12 +188,12 @@ function BaseProcessTrackerRail({
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
+      <div className="flex flex-col gap-2.5 border-b border-border-subtle pb-3">
+        <div className="flex items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold leading-snug text-text-primary de-compound-wrap">
             {t('workflow:tracker.title')}
           </h2>
-          <p className="font-mono text-xs tabular-nums text-text-secondary">
+          <p className="shrink-0 font-mono text-xs tabular-nums text-text-secondary">
             {t('workflow:tracker.phaseProgress', {
               completed: completedSteps,
               total: totalSteps,
@@ -197,16 +201,29 @@ function BaseProcessTrackerRail({
           </p>
         </div>
 
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={handleOpenProfile}
-          data-testid="tracker-case-profile-btn"
-          className="bg-surface-card"
-        >
-          <SlidersHorizontal size={14} weight="bold" aria-hidden="true" />
-          {t('workspace:topBar.caseProfileButton')}
-        </Button>
+        <div className={cn('grid gap-2', onReopenSetup ? 'grid-cols-2' : 'grid-cols-1')}>
+          {onReopenSetup ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={onReopenSetup}
+              data-testid="tracker-reopen-setup-btn"
+              className="justify-center border border-border-subtle bg-surface-canvas/70 text-text-secondary hover:text-text-primary"
+            >
+              {t('landing:nav.startSetup')}
+            </Button>
+          ) : null}
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleOpenProfile}
+            data-testid="tracker-case-profile-btn"
+            className="justify-center border-border-subtle bg-surface-canvas"
+          >
+            <SlidersHorizontal size={14} weight="regular" aria-hidden="true" />
+            {t('workspace:topBar.caseProfileButton')}
+          </Button>
+        </div>
       </div>
 
       <PendingAuthoritiesTray
@@ -221,7 +238,7 @@ function BaseProcessTrackerRail({
         nowMs={nowMs}
       />
 
-      <div className="flex flex-col gap-2 rounded-[10px] border border-border-subtle bg-surface-card p-3">
+      <div className="flex flex-col gap-2 rounded-xl border border-border-subtle/85 bg-surface-canvas p-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-text-primary de-compound-wrap">
             {t('workspace:caseProfile.exportCalendarIcs')}
@@ -238,7 +255,7 @@ function BaseProcessTrackerRail({
           variant="outline"
           onClick={handleExportIcs}
           data-testid="ics-export-btn"
-          className="justify-center"
+          className="justify-center border-border-subtle bg-surface-canvas"
         >
           <CalendarPlus size={15} weight="bold" aria-hidden="true" />
           {t('workspace:caseProfile.exportCalendarIcs')}

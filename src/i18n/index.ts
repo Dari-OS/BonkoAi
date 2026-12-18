@@ -4,6 +4,7 @@ import { SUPPORTED_LOCALES, type AppLocale } from '@/contracts/protocol';
 import { I18N_NAMESPACES } from './keys';
 
 import commonDe from './resources/de-AT/common.json';
+import landingDe from './resources/de-AT/landing.json';
 import workspaceDe from './resources/de-AT/workspace.json';
 import workflowDe from './resources/de-AT/workflow.json';
 import glossaryDe from './resources/de-AT/glossary.json';
@@ -15,6 +16,7 @@ import errorsDe from './resources/de-AT/errors.json';
 import settingsDe from './resources/de-AT/settings.json';
 
 import commonEn from './resources/en/common.json';
+import landingEn from './resources/en/landing.json';
 import workspaceEn from './resources/en/workspace.json';
 import workflowEn from './resources/en/workflow.json';
 import glossaryEn from './resources/en/glossary.json';
@@ -33,6 +35,7 @@ export * from './formatters';
 export const resources = {
   'de-AT': {
     common: commonDe,
+    landing: landingDe,
     workspace: workspaceDe,
     workflow: workflowDe,
     glossary: glossaryDe,
@@ -45,6 +48,7 @@ export const resources = {
   },
   en: {
     common: commonEn,
+    landing: landingEn,
     workspace: workspaceEn,
     workflow: workflowEn,
     glossary: glossaryEn,

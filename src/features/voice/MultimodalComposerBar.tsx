@@ -72,12 +72,12 @@ export function MultimodalComposerBar({
     <div
       data-testid="multimodal-composer-bar"
       className={cn(
-        'w-full max-w-full border-t border-border-subtle bg-surface-rail px-3 py-2.5 sm:px-4',
-        'pb-[max(0.625rem,env(safe-area-inset-bottom))]',
+        'w-full max-w-full bg-surface-canvas px-3 pt-2 sm:px-4',
+        'pb-[max(0.75rem,env(safe-area-inset-bottom))]',
         className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2">
+      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2.5 rounded-2xl border border-border-subtle bg-surface-card p-2.5 shadow-[var(--shadow-composer)] sm:p-3">
         {hardwareWarningText ? (
           <Alert variant="async" className="py-1.5 px-2.5 text-xs">
             <WarningCircle size={15} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />

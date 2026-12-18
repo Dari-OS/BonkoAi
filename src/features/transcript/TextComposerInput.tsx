@@ -125,7 +125,7 @@ export function TextComposerInput({
       <div className="flex items-end gap-2">
         <Textarea
           ref={textareaRef}
-          rows={2}
+          rows={1}
           value={composerDraft}
           disabled={!isConnected}
           aria-disabled={!isConnected}
@@ -134,7 +134,7 @@ export function TextComposerInput({
           data-testid="text-composer-input"
           onChange={(event) => setComposerDraft(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-h-11 max-h-36 resize-y leading-relaxed"
+          className="min-h-11 max-h-36 resize-y py-2.5 leading-snug"
         />
 
         <Button

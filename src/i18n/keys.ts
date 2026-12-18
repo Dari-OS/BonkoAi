@@ -2,6 +2,7 @@ import type { ParseKeys } from 'i18next';
 
 export const I18N_NAMESPACES = [
   'common',
+  'landing',
   'workspace',
   'workflow',
   'glossary',
@@ -16,6 +17,7 @@ export const I18N_NAMESPACES = [
 export type I18nNamespace = (typeof I18N_NAMESPACES)[number];
 
 export type CommonI18nKey = ParseKeys<'common'>;
+export type LandingI18nKey = ParseKeys<'landing'>;
 export type WorkspaceI18nKey = ParseKeys<'workspace'>;
 export type WorkflowI18nKey = ParseKeys<'workflow'>;
 export type GlossaryI18nKey = ParseKeys<'glossary'>;

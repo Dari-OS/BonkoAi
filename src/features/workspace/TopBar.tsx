@@ -51,6 +51,7 @@ export interface TopBarProps {
   readonly tabletTrackerOpen?: boolean;
   readonly onOpenTabletTracker?: () => void;
   readonly tabletTrackerTriggerRef?: React.RefObject<HTMLButtonElement | null>;
+  readonly onNavigateHome?: () => void;
   readonly onStartSession?: () => void;
   readonly onEndSession?: () => void;
   readonly onOpenCaseProfile?: () => void;
@@ -65,6 +66,7 @@ export function TopBar({
   tabletTrackerOpen = false,
   onOpenTabletTracker,
   tabletTrackerTriggerRef,
+  onNavigateHome,
   onStartSession,
   onEndSession,
   onOpenCaseProfile,
@@ -211,18 +213,18 @@ export function TopBar({
     <header
       data-testid="workspace-top-bar"
       className={cn(
-        'shrink-0 border-b border-border-subtle bg-surface-rail px-3 py-1.5 min-[1100px]:px-4 min-[1100px]:py-1.5',
+        'shrink-0 border-b border-border-subtle bg-surface-canvas px-3 py-1.5 min-[1100px]:px-4 min-[1100px]:py-1.5',
         isMobile ? 'min-h-[52px]' : 'min-h-[56px]',
         className,
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {isDesktop ? (
             <Button
               type="button"
               data-testid="desktop-tracker-toggle"
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={toggleWorkflowPanel}
               aria-expanded={workflowPanelOpen}
@@ -231,18 +233,35 @@ export function TopBar({
                   ? `${tWorkflow('tracker.title')}: ${tCommon('actions.collapse')}`
                   : `${tWorkflow('tracker.title')}: ${tCommon('actions.expand')}`
               }
-              className="min-h-11 min-[700px]:min-h-8 px-2.5"
+              className="min-h-11 min-[700px]:min-h-8 px-2.5 text-text-secondary hover:text-text-primary"
             >
               <SidebarSimple size={16} weight="regular" aria-hidden="true" />
-              <span className="hidden min-[1280px]:inline">{tWorkflow('tracker.title')}</span>
+              <span className="hidden min-[1520px]:inline">{tWorkflow('tracker.title')}</span>
             </Button>
           ) : null}
 
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-bold tracking-tight text-text-primary">
-              {tWorkspace('topBar.brandTitle')}
-            </span>
-            <span className="hidden min-[1280px]:inline text-xs font-medium text-text-secondary">
+          <div className="flex items-center gap-2">
+            {onNavigateHome ? (
+              <button
+                type="button"
+                data-testid="topbar-brand-home-btn"
+                onClick={onNavigateHome}
+                className="inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-2 rounded-lg px-1.5 text-left transition-colors duration-150 hover:bg-surface-rail"
+              >
+                <span
+                  className="inline-block h-2 w-2 shrink-0 rounded-full bg-accent-primary"
+                  aria-hidden="true"
+                />
+                <span className="text-base font-semibold tracking-tight text-text-primary">
+                  {tWorkspace('topBar.brandTitle')}
+                </span>
+              </button>
+            ) : (
+              <span className="text-base font-semibold tracking-tight text-text-primary">
+                {tWorkspace('topBar.brandTitle')}
+              </span>
+            )}
+            <span className="hidden min-[1600px]:inline text-xs font-medium text-text-secondary">
               {tWorkspace('topBar.brandContext')}
             </span>
           </div>
@@ -252,11 +271,11 @@ export function TopBar({
               ref={tabletTrackerTriggerRef}
               type="button"
               data-testid="tablet-tracker-trigger"
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={onOpenTabletTracker}
               aria-expanded={tabletTrackerOpen}
-              className="min-h-11 min-[700px]:min-h-8 max-w-full"
+              className="min-h-11 min-[700px]:min-h-8 max-w-full text-text-secondary hover:text-text-primary"
             >
               <ListChecks size={16} weight="bold" className="shrink-0" aria-hidden="true" />
               <span className="truncate font-mono text-xs tabular-nums">
@@ -303,9 +322,9 @@ export function TopBar({
               variant="outline"
               size="sm"
               onClick={handleEndSession}
-              className="min-h-11 min-[700px]:min-h-8"
+              className="min-h-11 min-[700px]:min-h-8 border-border-subtle bg-surface-canvas"
             >
-              <Power size={15} weight="bold" aria-hidden="true" />
+              <Power size={15} weight="regular" aria-hidden="true" />
               <span>{tModals('idleWarning.endNow')}</span>
             </Button>
           )}
@@ -313,11 +332,11 @@ export function TopBar({
           <Button
             type="button"
             data-testid="case-profile-trigger"
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={handleOpenCaseProfile}
             aria-label={tWorkspace('topBar.caseProfileButton')}
-            className="min-h-11 min-[700px]:min-h-8"
+            className="min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary"
           >
             <IdentificationCard size={16} weight="regular" aria-hidden="true" />
             <span>{tWorkspace('topBar.caseProfileButton')}</span>
@@ -326,11 +345,11 @@ export function TopBar({
           <Button
             type="button"
             data-testid="locale-toggle"
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={handleToggleLocale}
             aria-pressed={currentLocale === 'en'}
-            className="min-h-11 min-[700px]:min-h-8 px-2.5"
+            className="min-h-11 min-[700px]:min-h-8 px-2.5 text-text-secondary hover:text-text-primary"
           >
             <Translate size={15} weight="regular" aria-hidden="true" />
             <span className="sr-only">{tWorkspace('topBar.localeSwitchAria')}: </span>
@@ -362,16 +381,16 @@ export function TopBar({
           <Button
             type="button"
             data-testid="theme-toggle"
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={handleToggleTheme}
             aria-pressed={resolvedTheme === 'dark'}
-            className="min-h-11 min-[700px]:min-h-8"
+            className="min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary"
           >
             {resolvedTheme === 'dark' ? (
-              <Sun size={16} weight="bold" aria-hidden="true" />
+              <Sun size={16} weight="regular" aria-hidden="true" />
             ) : (
-              <Moon size={16} weight="bold" aria-hidden="true" />
+              <Moon size={16} weight="regular" aria-hidden="true" />
             )}
             <span>
               {resolvedTheme === 'dark'
@@ -387,14 +406,14 @@ export function TopBar({
           <Button
             type="button"
             data-testid="settings-trigger"
-            variant="outline"
+            variant="ghost"
             size="sm"
             onClick={handleOpenSettings}
             aria-label={tWorkspace('topBar.settingsButton')}
-            className="min-h-11 min-w-11 min-[700px]:min-h-8 min-[700px]:min-w-0"
+            className="min-h-11 min-w-11 min-[700px]:min-h-8 min-[700px]:min-w-8 text-text-secondary hover:text-text-primary"
           >
             <GearSix size={16} weight="regular" aria-hidden="true" />
-            <span className="hidden min-[700px]:inline">
+            <span className="hidden min-[1520px]:inline">
               {tWorkspace('topBar.settingsButton')}
             </span>
           </Button>

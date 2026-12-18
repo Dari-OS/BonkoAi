@@ -88,7 +88,7 @@ export function PhaseAccordionList({
   };
 
   return (
-    <div className={cn('flex flex-col gap-2.5', className)} data-testid="phase-accordion-list">
+    <div className={cn('flex flex-col gap-2', className)} data-testid="phase-accordion-list">
       {WORKFLOW_PHASES.map((phase) => {
         const isOpen = openPhases.has(phase.id);
         let completed = 0;
@@ -112,7 +112,7 @@ export function PhaseAccordionList({
           <section
             key={phase.id}
             data-testid={`workflow-phase-${phase.id}`}
-            className="rounded-[10px] border border-border-subtle bg-surface-card"
+            className="rounded-xl border border-border-subtle/85 bg-surface-canvas"
           >
             <button
               type="button"
@@ -120,10 +120,10 @@ export function PhaseAccordionList({
               aria-controls={`phase-panel-${phase.id}`}
               onClick={() => togglePhase(phase.id)}
               data-testid={`workflow-phase-toggle-${phase.id}`}
-              className="flex min-h-11 w-full items-start justify-between gap-2.5 rounded-[10px] px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface-rail/70"
+              className="flex min-h-11 w-full items-start justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-surface-rail/55"
             >
               <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                <span className="mt-0.5 inline-flex shrink-0 items-center rounded-[6px] border border-border-subtle bg-surface-rail px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-text-primary">
+                <span className="mt-0.5 inline-flex shrink-0 items-center rounded-md bg-surface-rail px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-text-secondary">
                   {t(`workflow:${phase.indexKey}`)}
                 </span>
                 <div className="min-w-0 flex-1">
