@@ -221,13 +221,13 @@
         "nextStep": "Advancing workflow…",
         "reenterStep": "Re-evaluating earlier step…",
         "other": "Running {{name}}…"
-      }
+      },
+      "opening": "Opening workflow…"
     },
     "panel": {
       "sessionLabel": "Live advisor session",
       "defaultGraphTitle": "Austrian sole proprietorship guide",
       "defaultStepSubtitle": "Your advisor leads step by step and asks when input or files are needed.",
-      "selectWorkflow": "Select workflow",
       "signInPrompt": "Sign in so your advisor can open a persisted session.",
       "signIn": "Sign in",
       "emailDraftTitle": "Email draft · Not sent",
@@ -244,7 +244,7 @@
       "sendWithFiles_one": "Send with {{count}} file",
       "sendWithFiles_other": "Send with {{count}} files",
       "confirmHint": "Bonko needs your approval before it goes ahead. Approve, or type what should change instead.",
-      "approve": "Approve",
+      "approve": "Approve action",
       "followUpLabel": "Ask a follow-up question",
       "followUpPlaceholder": "Ask a follow-up or adjust a detail…",
       "sendFollowUp": "Send follow-up",
@@ -258,7 +258,6 @@
       "readyTitle": "Ready when you are",
       "readyTitleUser": "Ready when you are, @{{username}}",
       "readyBody": "Bonko walks you through the Austrian requirements step by step and asks for documents when needed.",
-      "topic": "Topic",
       "starting": "Starting…",
       "startAdvisor": "Start guided advisor",
       "signInTitle": "Sign in to start",
@@ -266,10 +265,12 @@
       "signInButton": "Sign in / Create account",
       "offlineHint": "Start the session to connect with the voice assistant.",
       "offlineSignIn": "Sign in to the Bonko backend",
-      "switchFailed": "Could not switch workflow.",
       "sendFailed": "Could not send message.",
       "startFailed": "Could not start guided session.",
-      "approveMessage": "Approved."
+      "approveMessage": "Approved.",
+      "autoGraphTitle": "Austrian business advisor",
+      "decline": "Decline / change",
+      "confirmPlaceholder": "Explain what to change (declines action)…"
     },
     "fields": {
       "name": "Business name",

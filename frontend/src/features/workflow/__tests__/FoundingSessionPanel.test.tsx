@@ -1,5 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import i18n from '@/i18n';
+import { useBonkoStore } from '@/stores/bonkoStore';
 import { FoundingSessionSchema, useFoundingStore } from '@/stores/foundingStore';
 import { FoundingPathRail, FoundingSessionPanel } from '../FoundingSessionPanel';
 
@@ -21,6 +23,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   useFoundingStore.setState({ session: null, sendCommand: null });
+  useBonkoStore.getState().reset();
 });
 
 it('shows a proposed answer immediately and saves once after five seconds', () => {
@@ -69,4 +72,59 @@ it('stops countdown as soon as the founder goes back', () => {
   fireEvent.click(screen.getByText('Return to this step'));
   advance(6000);
   expect(sendCommand).toHaveBeenCalledExactlyOnceWith({ type: 'back', node_id: 'previous' });
+});
+
+it('renders Protocol v4 confirm approval bar and hides workflow selector so auto routing stays internal', async () => {
+  const bonkoSession = FoundingSessionSchema.parse({
+    session_id: 'bonko-auto',
+    engine: 'bonko',
+    graph_id: 'auto',
+    done: false,
+    facts: {},
+    active_phase: 1,
+    active_step_title: 'Gewerbe anmelden',
+    running: false,
+    awaiting_auth: false,
+    current: {
+      node_id: 'phase-1',
+      title: 'Gewerbe anmelden',
+      say: 'Soll ich diese Daten in das GISA-Formular eintragen?',
+      fact: 'response',
+      value_type: 'text',
+      options: null,
+      confirm: true,
+      requested_documents: [],
+    },
+    nodes: [
+      { id: 'phase-0', title: 'Preparation & ID Austria', status: 'answered' },
+      { id: 'phase-1', title: 'Activity & Trade Licence', status: 'current' },
+    ],
+    dormant: [],
+    documents: [],
+  });
+  useBonkoStore.setState({
+    graphs: [
+      {
+        id: 'gruendung_einzelunternehmen',
+        start: 's0_start',
+        title: 'Einzelunternehmen gründen',
+        steps: 44,
+        creates_company: true,
+      },
+    ],
+    selectedGraphId: 'auto',
+  });
+  useFoundingStore.setState({ session: bonkoSession, sendCommand });
+
+  render(<FoundingSessionPanel />);
+  expect(screen.getByTestId('bonko-confirm-bar')).toBeInTheDocument();
+  expect(screen.queryByTestId('bonko-workflow-select')).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByTestId('bonko-approve-btn'));
+  await Promise.resolve();
+  expect(sendCommand).toHaveBeenCalledExactlyOnceWith({
+    type: 'message',
+    text: i18n.t('workflow:advisor.panel.approveMessage'),
+    approve: true,
+  });
 });

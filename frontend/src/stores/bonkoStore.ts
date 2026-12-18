@@ -55,8 +55,6 @@ export interface BonkoState {
   readonly streamingText: string;
   /** Sections of the open graph, for the phase rail. */
   readonly graphSections: readonly GraphSection[];
-  /** The paused question asks the user to approve an action. */
-  readonly awaitingConfirm: boolean;
   readonly sessionError: string | null;
   readonly turns: readonly BonkoConversationTurn[];
   readonly pendingUploads: readonly UploadedDocument[];
@@ -159,8 +157,8 @@ export function buildOpeningPrompt(
 
   const base =
     locale === 'en'
-      ? 'Please start the workflow and ask me your first question.'
-      : 'Bitte starte den Ablauf und stelle mir deine erste Frage.';
+      ? 'Please start the workflow and ask me only your first short question (one question at a time).'
+      : 'Bitte starte den Ablauf und stelle mir zuerst nur deine erste kurze Frage (immer nur eine Frage nach der anderen).';
 
   if (extras.length === 0) {
     return base;
@@ -216,6 +214,7 @@ function buildProjectedFoundingSession(params: {
   readonly activeStepId: string | null;
   readonly activeStepTitle: string;
   readonly question: string | null;
+  readonly confirm: boolean;
   readonly requestedDocuments: readonly string[];
   readonly done: boolean;
   readonly running: boolean;
@@ -260,6 +259,7 @@ function buildProjectedFoundingSession(params: {
           fact: 'response',
           value_type: 'text',
           options: null,
+          confirm: params.confirm,
           requested_documents: [...params.requestedDocuments],
         },
     nodes: nodes.map((node) => ({
@@ -294,7 +294,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   company: null,
   graphs: [],
   creationGraph: null,
-  selectedGraphId: 'gruendung_einzelunternehmen',
+  selectedGraphId: 'auto',
 
   directWsConnected: false,
   running: false,
@@ -304,7 +304,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   path: [],
   streamingText: '',
   graphSections: graphSectionsFromSpec(null),
-  awaitingConfirm: false,
   sessionError: null,
   turns: [],
   pendingUploads: [],
@@ -347,11 +346,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
 
     if (meResult.status === 'fulfilled') {
       const me = meResult.value;
-      const defaultGraph =
-        me.creation_graph ??
-        graphs.find((g) => g.creates_company)?.id ??
-        graphs[0]?.id ??
-        get().selectedGraphId;
+      const defaultGraph = get().selectedGraphId || 'auto';
       set({
         serverReachable: true,
         authStatus: 'authenticated',
@@ -376,10 +371,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
         token: null,
         company: null,
         graphs,
-        selectedGraphId:
-          graphs.find((g) => g.creates_company)?.id ??
-          graphs[0]?.id ??
-          get().selectedGraphId,
+        selectedGraphId: get().selectedGraphId || 'auto',
       });
       return;
     }
@@ -423,7 +415,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
         await founding.sendCommand({
           type: 'auth',
           token: resp.token,
-          graph: get().selectedGraphId,
           initial_prompt: opening,
         });
       }
@@ -464,7 +455,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
         await founding.sendCommand({
           type: 'auth',
           token: resp.token,
-          graph: get().selectedGraphId,
           initial_prompt: opening,
         });
       }
@@ -542,7 +532,8 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   clearPendingUploads: () => set({ pendingUploads: [], uploadError: null }),
 
   startDirectSession: async (graphId, initialPrompt) => {
-    const targetGraph = graphId ?? get().selectedGraphId ?? 'gruendung_einzelunternehmen';
+    const rawGraph = (graphId ?? 'auto').trim();
+    const targetGraph = rawGraph || 'auto';
     get().disconnectDirectSession();
     set({
       selectedGraphId: targetGraph,
@@ -553,7 +544,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       activeStepTitle: '',
       path: [],
       streamingText: '',
-      awaitingConfirm: false,
       turns: [],
     });
 
@@ -562,7 +552,9 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       const client = new BonkoWsClient(apiClient.baseUrl, {
         onOpen: () => {
           try {
-            client.send({ type: 'start', graph: targetGraph });
+            client.send(
+              targetGraph !== 'auto' ? { type: 'start', graph: targetGraph } : { type: 'start' },
+            );
           } catch (err) {
             if (!opened) {
               opened = true;
@@ -575,9 +567,10 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
           switch (frame.type) {
             case 'ready': {
               opened = true;
+              const resolvedGraph = frame.graph ?? 'auto';
               set({
                 directWsConnected: true,
-                selectedGraphId: frame.graph,
+                selectedGraphId: resolvedGraph,
                 company: frame.company,
                 graphSections: graphSectionsFromSpec(frame.spec),
                 path: [],
@@ -589,12 +582,13 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               useFoundingStore.setState({
                 status: statusText('connected'),
                 session: buildProjectedFoundingSession({
-                  graphId: frame.graph,
+                  graphId: resolvedGraph,
                   company: frame.company,
                   path: [],
                   activeStepId: null,
                   activeStepTitle: '',
                   question: null,
+                  confirm: false,
                   requestedDocuments: [],
                   done: false,
                   running: true,
@@ -603,13 +597,15 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                 }),
                 sendCommand: async (command) => {
                   if (command.type === 'message') {
-                    await get().sendDirectMessage(command.text, command.documents);
+                    await get().sendDirectMessage(command.text, command.documents, {
+                      approve: command.approve,
+                    });
                   } else if (command.type === 'answer') {
                     await get().sendDirectMessage(command.value);
                   } else if (command.type === 'cancel') {
                     get().cancelDirectRun();
                   } else if (command.type === 'start_graph') {
-                    await get().startDirectSession(command.graph, command.initial_prompt);
+                    await get().startDirectSession(command.graph ?? 'auto', command.initial_prompt);
                   }
                 },
               });
@@ -619,10 +615,38 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               resolve();
               break;
             }
+            case 'graph_chosen': {
+              set({
+                selectedGraphId: frame.graph,
+                graphSections: graphSectionsFromSpec(frame.spec),
+                activeStepId: null,
+                activeStepTitle: frame.title,
+                path: [],
+              });
+              const prev = useFoundingStore.getState().session;
+              useFoundingStore.setState({
+                status: frame.reason || frame.title || statusText('opening'),
+                session: buildProjectedFoundingSession({
+                  graphId: frame.graph,
+                  company: get().company,
+                  path: [],
+                  activeStepId: null,
+                  activeStepTitle: frame.title,
+                  question: prev?.current?.say ?? null,
+                  confirm: false,
+                  requestedDocuments: prev?.current?.requested_documents ?? [],
+                  done: false,
+                  running: true,
+                  activeTool: get().activeTool,
+                  lastAnswer: null,
+                }),
+              });
+              break;
+            }
             case 'run_started': {
               turnTextStart = 0;
               turnBoundaryPending = false;
-              set({ running: true, streamingText: '', awaitingConfirm: false, sessionError: null });
+              set({ running: true, streamingText: '', sessionError: null });
               const currentSession = useFoundingStore.getState().session;
               if (currentSession) {
                 useFoundingStore.setState({
@@ -649,6 +673,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   activeStepId: frame.id,
                   activeStepTitle: frame.title,
                   question: prev?.current?.say ?? null,
+                  confirm: false,
                   requestedDocuments: prev?.current?.requested_documents ?? [],
                   done: false,
                   running: true,
@@ -716,6 +741,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                 frame.question,
                 frame.requested_documents,
               );
+              const needsConfirm = Boolean(frame.confirm);
               const nextTurns: BonkoConversationTurn[] = [
                 ...state.turns,
                 {
@@ -729,12 +755,11 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                 running: false,
                 activeTool: null,
                 streamingText: '',
-                awaitingConfirm: Boolean(frame.confirm),
                 path: [...frame.path],
                 turns: nextTurns,
               });
               useFoundingStore.setState({
-                status: frame.confirm
+                status: needsConfirm
                   ? statusText('waitingConfirm')
                   : requestedDocs.length > 0
                     ? statusText('waitingDocuments')
@@ -746,6 +771,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   activeStepId: state.activeStepId,
                   activeStepTitle: state.activeStepTitle,
                   question: frame.question,
+                  confirm: needsConfirm,
                   requestedDocuments: requestedDocs,
                   done: false,
                   running: false,
@@ -781,6 +807,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   activeStepId: state.activeStepId,
                   activeStepTitle: state.activeStepTitle,
                   question: null,
+                  confirm: false,
                   requestedDocuments: [],
                   done: true,
                   running: false,
@@ -858,7 +885,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
     }
     const effectiveText = cleaned || 'Hier sind die angeforderten Unterlagen.';
     if (!activeWsClient || !activeWsClient.isOpen()) {
-      await get().startDirectSession(get().selectedGraphId, effectiveText);
+      await get().startDirectSession('auto', effectiveText);
       return;
     }
     const uploadNames = get()
@@ -867,7 +894,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
 
     set((state) => ({
       running: true,
-      awaitingConfirm: false,
       sessionError: null,
       pendingUploads: [],
       turns: options?.silent
@@ -926,7 +952,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       company: null,
       graphs: [],
       creationGraph: null,
-      selectedGraphId: 'gruendung_einzelunternehmen',
+      selectedGraphId: 'auto',
       directWsConnected: false,
       running: false,
       activeTool: null,
@@ -935,7 +961,6 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       path: [],
       streamingText: '',
       graphSections: graphSectionsFromSpec(null),
-      awaitingConfirm: false,
       sessionError: null,
       turns: [],
       pendingUploads: [],

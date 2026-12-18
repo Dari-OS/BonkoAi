@@ -221,13 +221,13 @@
         "nextStep": "Geht zum nächsten Schritt…",
         "reenterStep": "Prüft einen früheren Schritt erneut…",
         "other": "Führt {{name}} aus…"
-      }
+      },
+      "opening": "Ablauf wird geöffnet…"
     },
     "panel": {
       "sessionLabel": "Laufende Beratung",
       "defaultGraphTitle": "Leitfaden Einzelunternehmen Österreich",
       "defaultStepSubtitle": "Der Assistent führt Schritt für Schritt und fragt, wenn Angaben oder Dateien fehlen.",
-      "selectWorkflow": "Ablauf wählen",
       "signInPrompt": "Melden Sie sich an, damit der Assistent eine gespeicherte Sitzung öffnen kann.",
       "signIn": "Anmelden",
       "emailDraftTitle": "E-Mail-Entwurf · Nicht gesendet",
@@ -244,7 +244,7 @@
       "sendWithFiles_one": "Mit {{count}} Datei senden",
       "sendWithFiles_other": "Mit {{count}} Dateien senden",
       "confirmHint": "Bonko braucht Ihre Freigabe, bevor es weitergeht. Geben Sie frei oder schreiben Sie, was sich ändern soll.",
-      "approve": "Freigeben",
+      "approve": "Aktion freigeben",
       "followUpLabel": "Rückfrage stellen",
       "followUpPlaceholder": "Rückfrage stellen oder Angabe anpassen…",
       "sendFollowUp": "Rückfrage senden",
@@ -258,7 +258,6 @@
       "readyTitle": "Bereit, wenn Sie es sind",
       "readyTitleUser": "Bereit, wenn Sie es sind, @{{username}}",
       "readyBody": "Bonko führt Sie Schritt für Schritt durch die österreichischen Vorgaben und fragt bei Bedarf nach Unterlagen.",
-      "topic": "Thema",
       "starting": "Wird gestartet…",
       "startAdvisor": "Beratung starten",
       "signInTitle": "Zum Starten anmelden",
@@ -266,10 +265,12 @@
       "signInButton": "Anmelden / Konto erstellen",
       "offlineHint": "Starten Sie die Sitzung, um den Sprachassistenten zu verbinden.",
       "offlineSignIn": "Beim Bonko-Backend anmelden",
-      "switchFailed": "Ablauf konnte nicht gewechselt werden.",
       "sendFailed": "Nachricht konnte nicht gesendet werden.",
       "startFailed": "Beratung konnte nicht gestartet werden.",
-      "approveMessage": "Freigegeben."
+      "approveMessage": "Freigegeben.",
+      "autoGraphTitle": "Österreichischer Unternehmensassistent",
+      "decline": "Ablehnen / ändern",
+      "confirmPlaceholder": "Beschreiben Sie, was sich ändern soll (lehnt die Aktion ab)…"
     },
     "fields": {
       "name": "Firmenname",

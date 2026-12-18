@@ -4,6 +4,7 @@ import {
   CircleNotch,
   Paperclip,
   Play,
+  ShieldCheck,
   SignIn,
   StopCircle,
 } from '@phosphor-icons/react';
@@ -160,21 +161,22 @@ function BonkoGuidedSessionPanel() {
   const clearPendingUploads = useBonkoStore((s) => s.clearPendingUploads);
   const sendDirectMessage = useBonkoStore((s) => s.sendDirectMessage);
   const cancelDirectRun = useBonkoStore((s) => s.cancelDirectRun);
-  const startDirectSession = useBonkoStore((s) => s.startDirectSession);
   const setAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
   const bonkoCompany = useBonkoStore((s) => s.company);
-  const awaitingConfirm = useBonkoStore((s) => s.awaitingConfirm);
 
   const [answer, setAnswer] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attachOpen, setAttachOpen] = useState(false);
+  const answerInputRef = useRef<HTMLInputElement | null>(null);
 
   const current = session.current;
   const isRunning = Boolean(session.running || bonkoRunning);
-  const currentGraphId = session.graph_id ?? selectedGraphId;
+  const currentGraphId = session.graph_id ?? selectedGraphId ?? 'auto';
   const activeGraphTitle =
-    graphs.find((g) => g.id === currentGraphId)?.title ?? t('advisor.panel.defaultGraphTitle');
+    currentGraphId === 'auto'
+      ? t('advisor.panel.autoGraphTitle')
+      : graphs.find((g) => g.id === currentGraphId)?.title ?? t('advisor.panel.defaultGraphTitle');
 
   const requestedDocuments = current
     ? detectDocumentRequestFromQuestion(current.say, current.requested_documents)
@@ -193,27 +195,11 @@ function BonkoGuidedSessionPanel() {
     }
   };
 
-  const handleSwitchWorkflow = async (nextGraphId: string) => {
-    if (isRunning) return;
-    setError(null);
-    try {
-      if (directWsConnected) {
-        await startDirectSession(nextGraphId);
-      } else if (sendCommand) {
-        await sendCommand({ type: 'start_graph', graph: nextGraphId });
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('advisor.panel.switchFailed'));
-    }
-  };
-
-  const submitAnswer = async (approve: boolean) => {
-    const trimmed = answer.trim();
+  const submitAdvisorMessage = async (rawText: string, approve = false) => {
+    const trimmed = rawText.trim();
     const docIds = pendingUploads.map((d) => d.id);
-    if (!approve && !trimmed && docIds.length === 0) return;
-    const effectiveText =
-      trimmed ||
-      (approve ? t('advisor.panel.approveMessage') : 'Hier sind die angeforderten Unterlagen.');
+    if (!trimmed && docIds.length === 0) return;
+    const effectiveText = trimmed || 'Hier sind die angeforderten Unterlagen.';
 
     setBusy(true);
     setError(null);
@@ -225,6 +211,7 @@ function BonkoGuidedSessionPanel() {
           type: 'message',
           text: effectiveText,
           ...(docIds.length > 0 ? { documents: docIds } : {}),
+          ...(approve ? { approve: true } : {}),
         });
         clearPendingUploads();
       }
@@ -237,9 +224,13 @@ function BonkoGuidedSessionPanel() {
     }
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    void submitAnswer(false);
+    await submitAdvisorMessage(answer, false);
+  };
+
+  const handleApprove = async () => {
+    await submitAdvisorMessage(answer.trim() || t('advisor.panel.approveMessage'), true);
   };
 
   const visibleCompanyFacts = COMPANY_FIELD_KEYS.filter((key) => {
@@ -260,23 +251,6 @@ function BonkoGuidedSessionPanel() {
             {session.active_step_title || t('advisor.panel.defaultStepSubtitle')}
           </p>
         </div>
-
-        {graphs.length > 1 ? (
-          <select
-            aria-label={t('advisor.panel.selectWorkflow')}
-            data-testid="bonko-workflow-select"
-            disabled={isRunning || busy}
-            value={currentGraphId}
-            onChange={(e) => void handleSwitchWorkflow(e.target.value)}
-            className="max-w-64 rounded-lg border border-border-control bg-surface-card px-2.5 py-1.5 text-xs text-text-primary"
-          >
-            {graphs.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.title}
-              </option>
-            ))}
-          </select>
-        ) : null}
       </header>
 
       {session.awaiting_auth ? (
@@ -375,41 +349,59 @@ function BonkoGuidedSessionPanel() {
             />
           ) : null}
 
-          {awaitingConfirm && !isRunning ? (
-            <p className="text-sm text-text-secondary" data-testid="bonko-confirm-hint">
-              {t('advisor.panel.confirmHint')}
-            </p>
+          {current.confirm ? (
+            <div
+              data-testid="bonko-confirm-bar"
+              className="rounded-xl border border-accent-primary/40 bg-surface-rail px-4 py-3 space-y-2.5"
+            >
+              <div className="flex items-start gap-2 text-xs text-text-primary">
+                <ShieldCheck size={16} weight="duotone" className="text-accent-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{t('advisor.panel.confirmHint')}</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="primary"
+                  disabled={isRunning || busy}
+                  data-testid="bonko-approve-btn"
+                  onClick={() => void handleApprove()}
+                >
+                  {t('advisor.panel.approve')}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={isRunning || busy}
+                  data-testid="bonko-decline-btn"
+                  onClick={() => answerInputRef.current?.focus()}
+                >
+                  {t('advisor.panel.decline')}
+                </Button>
+              </div>
+            </div>
           ) : null}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
+          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-2 sm:flex-row">
             <Input
+              ref={answerInputRef}
               aria-label={session.active_step_title || current.title}
               data-testid="bonko-answer-input"
               placeholder={
-                pendingUploads.length > 0
-                  ? t('advisor.panel.notePlaceholder')
-                  : t('advisor.panel.answerPlaceholder')
+                current.confirm
+                  ? t('advisor.panel.confirmPlaceholder')
+                  : pendingUploads.length > 0
+                    ? t('advisor.panel.notePlaceholder')
+                    : t('advisor.panel.answerPlaceholder')
               }
               value={answer}
               disabled={isRunning || busy}
               onChange={(e) => setAnswer(e.target.value)}
             />
-            {awaitingConfirm ? (
-              <Button
-                type="button"
-                variant="primary"
-                data-testid="bonko-approve-btn"
-                disabled={isRunning || busy}
-                className="shrink-0"
-                onClick={() => void submitAnswer(true)}
-              >
-                <CheckCircle size={16} weight="bold" aria-hidden="true" />
-                {t('advisor.panel.approve')}
-              </Button>
-            ) : null}
             <Button
               type="submit"
-              variant={awaitingConfirm ? 'outline' : 'primary'}
+              variant="primary"
               data-testid="bonko-answer-submit"
               disabled={isRunning || busy || (!answer.trim() && pendingUploads.length === 0)}
               className="shrink-0"
@@ -455,7 +447,7 @@ function BonkoGuidedSessionPanel() {
             <DocumentUploadCard disabled={isRunning || busy} />
           ) : null}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-2 pt-2 border-t border-border-subtle sm:flex-row">
+          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-2 pt-2 border-t border-border-subtle sm:flex-row">
             <Input
               aria-label={t('advisor.panel.followUpLabel')}
               data-testid="bonko-followup-input"
@@ -564,9 +556,6 @@ export function FoundingSessionPanel() {
   const serverReachable = useBonkoStore((s) => s.serverReachable);
   const authStatus = useBonkoStore((s) => s.authStatus);
   const user = useBonkoStore((s) => s.user);
-  const graphs = useBonkoStore((s) => s.graphs);
-  const selectedGraphId = useBonkoStore((s) => s.selectedGraphId);
-  const setSelectedGraphId = useBonkoStore((s) => s.setSelectedGraphId);
   const setAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
   const startDirectSession = useBonkoStore((s) => s.startDirectSession);
   const sessionError = useBonkoStore((s) => s.sessionError);
@@ -592,7 +581,7 @@ export function FoundingSessionPanel() {
     setBusy(true);
     setError(null);
     try {
-      await startDirectSession(selectedGraphId);
+      await startDirectSession('auto');
     } catch (err) {
       setError(err instanceof Error ? err.message : t('advisor.panel.startFailed'));
     } finally {
@@ -628,27 +617,6 @@ export function FoundingSessionPanel() {
               {t('advisor.panel.readyBody')}
             </p>
           </div>
-          {graphs.length > 0 && (
-            <div className="space-y-1.5">
-              <label htmlFor="bonko-start-graph" className="block text-xs font-semibold text-text-primary">
-                {t('advisor.panel.topic')}
-              </label>
-              <select
-                id="bonko-start-graph"
-                data-testid="bonko-start-graph-select"
-                value={selectedGraphId}
-                onChange={(e) => setSelectedGraphId(e.target.value)}
-                disabled={busy}
-                className="w-full rounded-lg border border-border-control bg-surface-card px-3 py-2 text-sm text-text-primary"
-              >
-                {graphs.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
           <div className="flex flex-wrap gap-2">
             <Button
               type="button"

@@ -29,6 +29,7 @@ export const FoundingSessionSchema = z.object({
       options: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
       help: z.string().optional(),
       previous_value: z.unknown().optional(),
+      confirm: z.boolean().optional(),
       requested_documents: z.array(z.string()).optional(),
     })
     .nullable(),
@@ -43,8 +44,8 @@ export type FoundingCommand =
   | { type: 'back'; node_id: string }
   | { type: 'documents' }
   | { type: 'auth'; token: string; graph?: string; initial_prompt?: string; speak?: boolean }
-  | { type: 'message'; text: string; documents?: string[]; speak?: boolean }
-  | { type: 'start_graph'; graph: string; initial_prompt?: string; speak?: boolean }
+  | { type: 'message'; text: string; documents?: string[]; approve?: boolean; speak?: boolean }
+  | { type: 'start_graph'; graph?: string; initial_prompt?: string; speak?: boolean }
   | { type: 'cancel' };
 export const EmailEvent = z.discriminatedUnion('type', [
   z.object({ type: z.literal('draft'), draft_id: z.string(), to: z.string(), subject: z.string(), body: z.string() }),

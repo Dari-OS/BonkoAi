@@ -14,12 +14,17 @@ which step you are at and what to do there, and lists the steps that may follow 
 condition for taking each one. Do the current step's work with the tools available, then move \
 on by calling the `next_step` tool as soon as one condition is met. Only the tools for the \
 current step are available. When a step cannot go on without something only the user knows \
-(a fact about them, a decision, a document), call `ask_user` with one clear question: the task \
-pauses and continues at the same step with their answer. Before you change anything outside \
-the conversation for the user (enter values into a website's form, upload a file, submit), \
-show them exactly what you will do and call `ask_user` with `confirm: true`; go ahead only \
-once they approved it. When you reach a final step, finish its work and give your final answer \
-as plain text.";
+(a fact about them, a decision, a document), call `ask_user`: the task pauses and continues \
+at the same step with their answer. By default, guide the user with simple question-by-question \
+pacing — ask one clear, short question at a time rather than dumping a full questionnaire in \
+one message (even if a step instruction lists several facts to gather), and ask the next \
+missing item after they reply. However, if the user asks for or needs more detailed advice or \
+explanations, it is completely fine to give a longer, thorough response or group closely \
+related questions when helpful. Before you change anything outside the conversation for the \
+user (enter values into a website's form, upload a file, submit), show them exactly what you \
+will do with every value and call `ask_user` with `confirm: true`; go ahead only once they \
+approved it. When you reach a final step, finish its work and give your final answer as plain \
+text.";
 
 /// The per-turn section describing where the run is in the graph.
 pub fn render_step(walk: &Walk) -> String {
@@ -37,6 +42,14 @@ pub fn render_step(walk: &Walk) -> String {
              your final answer as plain text.\n",
         );
     } else {
+        out.push_str(
+            "\nDefault pacing: If this step lists several facts to gather, skip anything already \
+             known from the task, company profile, or conversation, and by default ask one simple \
+             question at a time with `ask_user` rather than sending the whole checklist at once. \
+             (You may still combine related points or write longer detailed advice if the user asks \
+             for detail or needs a thorough explanation, and `confirm: true` should still list \
+             all values to approve.)\n",
+        );
         out.push_str("\n## Next steps\n\n");
         for t in &step.next {
             let title = walk
@@ -69,8 +82,10 @@ pub fn render_answer(answer: &Answering) -> String {
     if !answer.question.confirm {
         return format!(
             "## The user's answer\n\nAt this step you asked the user (with `{ASK_USER}`):\n\n\
-             > {quoted}\n\nTheir latest message is the answer. Use it and continue this step. If \
-             it does not answer the question, work with what it does say, or ask again.\n"
+             > {quoted}\n\nTheir latest message is the answer. Use it, save any settled company \
+             facts if available, and continue this step: if another fact is still needed, ask the \
+             next simple question (or give a longer detailed explanation/follow-up if helpful or \
+             requested); once you have enough to proceed, move on with `{NEXT_STEP}`.\n"
         );
     }
     if answer.approved {

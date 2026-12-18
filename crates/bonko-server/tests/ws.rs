@@ -1089,6 +1089,75 @@ async fn auto_mode_with_a_company_routes_the_first_message_without_founding() {
 }
 
 #[tokio::test]
+async fn cors_preflight_and_requested_documents_on_run_paused() {
+    let addr = serve(
+        vec![
+            call(
+                "1",
+                "ask_user",
+                json!({
+                    "question": "Bitte Gewerbeschein hochladen.",
+                    "documents": ["Gewerbeschein (PDF oder Foto)"]
+                }),
+            ),
+            call("2", "ask_user", json!({ "question": "Noch eine Frage?" })),
+        ],
+        Vec::new(),
+    )
+    .await;
+
+    let ok_preflight = http(
+        &addr,
+        "OPTIONS",
+        "/me/company",
+        "Origin: http://localhost:5173\r\n",
+        b"",
+    )
+    .await;
+    assert_eq!(status(&ok_preflight), 204, "{ok_preflight}");
+    assert!(
+        ok_preflight
+            .to_ascii_lowercase()
+            .contains("access-control-allow-origin: http://localhost:5173\r\n"),
+        "{ok_preflight}"
+    );
+    assert!(
+        ok_preflight
+            .to_ascii_lowercase()
+            .contains("access-control-allow-credentials: true\r\n"),
+        "{ok_preflight}"
+    );
+
+    let bad_preflight = http(
+        &addr,
+        "OPTIONS",
+        "/me/company",
+        "Origin: https://evil.example\r\n",
+        b"",
+    )
+    .await;
+    assert_eq!(status(&bad_preflight), 403, "{bad_preflight}");
+
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.until("ready").await;
+
+    c.send(json!({ "type": "message", "text": "Start" })).await;
+    let frames = c.until("run_paused").await;
+    let paused = frames.last().unwrap();
+    assert_eq!(
+        paused["requested_documents"],
+        json!(["Gewerbeschein (PDF oder Foto)"])
+    );
+
+    c.send(json!({ "type": "message", "text": "Done" })).await;
+    let frames = c.until("run_paused").await;
+    let paused_plain = frames.last().unwrap();
+    assert!(paused_plain.get("requested_documents").is_none());
+}
+
+#[tokio::test]
 async fn a_run_out_of_budget_is_resumed() {
     let script = Scripted::new(vec![
         call("1", "update_company_profile", json!({ "name": "Gamma" })),
