@@ -293,29 +293,91 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     }
   }
 
+  // Keep the physical input open for the PTT session. Only a released
+  // recording is published, never this stream. Reopening it on every press
+  // forces Bluetooth headsets to renegotiate their call profile.
+  private input?: MediaStream;
+  private inputRequest?: Promise<MediaStream>;
+  private inputEpoch = 0;
+  private holdContext?: AudioContext;
+
+  private closeInput() {
+    this.inputEpoch++;
+    this.held?.cancel();
+    this.held = undefined;
+    this.inputRequest = undefined;
+    this.input?.getTracks().forEach(track => track.stop());
+    this.input = undefined;
+    void this.holdContext?.close();
+    this.holdContext = undefined;
+  }
+
+  private prepareInput(room: Room, deviceId?: string): Promise<MediaStream> {
+    if (this.input?.getAudioTracks()[0]?.readyState === 'live') return Promise.resolve(this.input);
+    if (this.inputRequest) return this.inputRequest;
+    const epoch = this.inputEpoch;
+    const previous = this.localAudioTrack;
+    const capture = async () => {
+      let stream: MediaStream;
+      if (previous && previous.mediaStreamTrack.readyState === 'live') {
+        const clone = previous.mediaStreamTrack.clone();
+        clone.enabled = true;
+        stream = new MediaStream([clone]);
+        this.clearLocalAudioState();
+        previous.stop();
+        void room.localParticipant.unpublishTrack(previous).catch(() => {});
+      } else {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: {
+          echoCancellation: true, noiseSuppression: true, autoGainControl: false,
+          ...(deviceId ? { deviceId: { ideal: deviceId } } : {}),
+        } });
+      }
+      if (epoch !== this.inputEpoch || this.room !== room || this.expectedDisconnect) {
+        stream.getTracks().forEach(track => track.stop());
+        throw new DOMException('Session ended', 'AbortError');
+      }
+      this.input = stream;
+      return stream;
+    };
+    this.inputRequest = capture().finally(() => {
+      if (epoch === this.inputEpoch) this.inputRequest = undefined;
+    });
+    return this.inputRequest;
+  }
+
   async holdSpeech(pressed: boolean, deviceId?: string): Promise<void> {
-    if (!pressed) { this.held?.release(); return; }
+    if (!pressed) {
+      this.held?.release();
+      this.emit('localAudioTrackChanged', { stream: this.input ?? null, muted: true });
+      return;
+    }
     const room = this.requireRoom();
     this.held?.cancel();
-    const held = this.held = new HeldSpeech();
+    const context = this.holdContext ??= new AudioContext();
+    const held = this.held = new HeldSpeech(context);
     void room.localParticipant.sendText('{"type":"interrupt"}', { topic: 'bonkoai.command' }).catch(() => {});
-    // A second muted microphone publication can steal the agent subscription.
-    const previous = this.localAudioTrack;
-    if (previous) {
-      this.clearLocalAudioState();
-      previous.stop();
-      void room.localParticipant.unpublishTrack(previous).catch(() => {});
+    try {
+      const stream = await this.prepareInput(room, deviceId);
+      if (this.held !== held || held.isReleased) return;
+      this.emit('localAudioTrackChanged', { stream, muted: false });
+      await held.run(room, stream);
+    } finally {
+      if (this.held === held) {
+        this.held = undefined;
+        this.emit('localAudioTrackChanged', { stream: this.input ?? null, muted: true });
+      }
     }
-    try { await held.run(room, deviceId); }
-    finally { if (this.held === held) this.held = undefined; }
   }
 
   async setMicEnabled(enabled: boolean, deviceId?: string): Promise<void> {
     const room = this.requireRoom();
-    if (enabled) this.held?.cancel();
+    if (enabled) this.closeInput();
     const operation = this.micOperation.then(async () => {
       if (this.room !== room || this.expectedDisconnect) return;
       await this.applyMicEnabled(room, enabled, deviceId);
+      if (!enabled && this.deps.initiallyEnableMic?.() === false && typeof navigator.mediaDevices?.getUserMedia === 'function') {
+        await this.prepareInput(room, deviceId);
+      }
     });
     this.micOperation = operation.catch(() => undefined);
     return operation;
@@ -349,7 +411,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       const track = await audioFactory({
         echoCancellation: true,
         noiseSuppression: true,
-        autoGainControl: true,
+        autoGainControl: false,
         ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
       });
       capturedTrack = track;
@@ -569,6 +631,11 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     deviceId: string,
   ): Promise<void> {
     const room = this.requireRoom();
+    if (kind === 'audioinput' && (this.input || this.inputRequest)) {
+      this.closeInput();
+      await this.prepareInput(room, deviceId);
+      return;
+    }
     await room.switchActiveDevice(kind, deviceId);
 
     if (kind === 'audioinput' && this.localAudioTrack) {
@@ -1070,7 +1137,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
   }
 
   private async teardownLocalMedia(): Promise<void> {
-    this.held?.cancel();
+    this.closeInput();
     this.programmaticVideoStop = true;
     try {
       const audioTrack = this.localAudioTrack;

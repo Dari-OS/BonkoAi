@@ -5,9 +5,11 @@ export class HeldSpeech {
   private recorder?: MediaRecorder;
   private released = false;
   private cancelled = false;
-  private context = new AudioContext();
+  constructor(private readonly context: AudioContext) {}
   private source?: AudioBufferSourceNode;
   private finish?: () => void;
+
+  get isReleased() { return this.released; }
 
   release() {
     this.released = true;
@@ -17,20 +19,14 @@ export class HeldSpeech {
   cancel() {
     this.cancelled = true;
     this.release();
-    this.source?.stop();
+    if (this.finish) this.source?.stop();
     this.finish?.();
   }
 
-  async run(room: Room, deviceId?: string) {
-    let stream: MediaStream | undefined;
+  async run(room: Room, stream: MediaStream) {
     let output: MediaStreamTrack | undefined;
     try {
       await this.context.resume();
-      if (this.released) return;
-      stream = await navigator.mediaDevices.getUserMedia({ audio: {
-        echoCancellation: true, noiseSuppression: true,
-        ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
-      } });
       if (this.released) return;
       const recorder = this.recorder = new MediaRecorder(stream);
       const chunks: Blob[] = [];
@@ -40,7 +36,6 @@ export class HeldSpeech {
         recorder.onerror = () => reject(new Error('Microphone recording failed'));
         recorder.start();
       });
-      stream.getTracks().forEach(t => t.stop());
       if (this.cancelled || !chunks.length) return;
       const buffer = await this.context.decodeAudioData(await new Blob(chunks).arrayBuffer());
       if (this.cancelled || buffer.duration < 0.18) return;
@@ -58,12 +53,10 @@ export class HeldSpeech {
       });
       await new Promise(resolve => setTimeout(resolve, 650));
     } finally {
-      stream?.getTracks().forEach(t => t.stop());
       if (output) {
         output.stop();
         await room.localParticipant.unpublishTrack(output).catch(() => undefined);
       }
-      await this.context.close();
     }
   }
 }
