@@ -1,0 +1,798 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage erheben: Vorhaben, Person, Planzahlen",
+      "instructions": "Ziel dieser Vorprüfung: VOR der Gründung klären, (1) welche Art von Tätigkeit es ist (freies oder reglementiertes Gewerbe, Neue Selbständige, Freiberuf mit Kammer, Land- und Forstwirtschaft), (2) welches Steuerregime passt (Kleinunternehmerregelung oder Regelbesteuerung, Pauschalierungen, E-A-Rechnung oder Bilanzierung), (3) wie hoch SVS-Beiträge und Einkommensteuer voraussichtlich sind und (4) ob ein Einzelunternehmen überhaupt passt (oder eher GmbH/FlexCo/OG). Am Ende steht eine Empfehlung und, wenn ein Einzelunternehmen passt, der Verweis auf graphs/gruendung_einzelunternehmen.json.\n\nLies aus der Aufgabe alle bekannten Fakten heraus und frag die fehlenden in EINER kompakten Liste ab (nicht einzeln nachfragen). Halte jede Antwort fest; alle späteren Abschnitte bauen darauf auf:\n1. Tätigkeit: Was genau wird angeboten (Produkte/Dienstleistungen, für wen, wo)? Gibt es mehrere Tätigkeiten? Wird ein Tätigkeitsbereich bereits ausgeübt?\n2. Erwerbsform: Haupt- oder Nebenberuf? Daneben angestellt (ASVG), mit welchem Bruttogehalt ca.? Bezug einer Pension (welche Art: Alterspension, Korridor-, Schwerarbeits-, Invaliditäts-/Berufsunfähigkeitspension) und Alter? Derzeit arbeitslos bzw. AMS-Bezug? Kinderbetreuungsgeld?\n3. Planzahlen für Jahr 1, 2 und 3: Umsatz (brutto), laufende Kosten, daraus Gewinn; geplante Investitionen (Betrag, wofür); Wareneinsatz ja/nein.\n4. Kundschaft: überwiegend Privatpersonen (B2C) oder Unternehmen mit Vorsteuerabzug (B2B)? Kunden in anderen EU-Staaten oder Drittstaaten? Online-Verkauf an Private im EU-Ausland?\n5. Mitarbeiter geplant (wann, wie viele)?\n6. Haftungsrisiko: Kann ein Fehler hohe Schäden verursachen (Bau, Planung, Beratung mit Vermögensfolgen, Produkthaftung, große Verträge)? Hohe Fremdfinanzierung?\n7. Mitgründer:innen, stille Beteiligte oder Investor:innen geplant?\n8. Ausbildung, Zeugnisse, Praxiszeiten (wichtig für reglementierte Gewerbe und Kammerberufe).\n9. Wohnsitz (Österreich, anderes EU/EWR-Land/Schweiz, Drittstaat), Staatsbürgerschaft, ggf. Aufenthaltstitel.\n10. Frühere oder bestehende Selbständigkeit: Hat die Person schon ein Gewerbe, eine Steuernummer als Unternehmer:in oder eine SVS-Versicherung (GSVG), jetzt oder in den letzten 5 Jahren? In welcher Branche, beherrschend (Inhaber:in, Mehrheitsgesellschafter:in) oder nicht?\n\nStandardannahmen, wenn die Person etwas nicht weiß (jede Annahme ausdrücklich als Annahme vermerken und im Endergebnis wiederholen): Hauptberuf, keine Anstellung, keine Pension, Kundschaft überwiegend B2C in Österreich, Jahresumsatz unter 55.000 EUR brutto, keine Mitarbeiter, keine Mitgründer:innen, geringes Haftungsrisiko, keine größeren Investitionen, Wohnsitz in Österreich mit EU-Staatsbürgerschaft, keine frühere Selbständigkeit (Neugründung). Fehlen Planzahlen ganz, bitte um eine grobe Spanne (vorsichtig/realistisch/optimistisch) statt sie zu erfinden; ohne jede Zahl rechnet Abschnitt 4 mit Beispielwerten und kennzeichnet sie so.\n\nWartezeiten in diesem Schritt: keine.",
+      "next": [
+        {
+          "to": "s0_person",
+          "when": "Die Fakten sind erfasst oder fehlende Angaben sind durch Standardannahmen ersetzt und vermerkt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_person": {
+      "title": "Wohnsitz, Staatsbürgerschaft und persönliche Voraussetzungen",
+      "instructions": "Prüfe die persönlichen Voraussetzungen, die die Wahl der Tätigkeitsform und Besteuerung beeinflussen. Genau geprüft werden sie im Gründungsgraph (graphs/gruendung_einzelunternehmen.json, Schritte s0_start und s0_aufenthalt); hier nur, was für die Vorprüfung entscheidend ist.\n\n1. Staatsbürgerschaft (§ 14 GewO; RIS, Fassung 04.12.2024): EU-, EWR- und Schweizer Staatsangehörige sind gleichgestellt (Niederlassungsfreiheit), ebenso deren aufenthaltsberechtigte Familienangehörige (§ 14 Abs. 3). Drittstaatsangehörige brauchen einen Aufenthaltstitel, der selbständige Erwerbstätigkeit erlaubt. Fehlt dieser: Vorprüfung trotzdem fertigstellen, aber deutlich vermerken, dass vor der Gründung ein Titel nötig ist (mehrere Wochen bis Monate, Schätzung) und auf s0_aufenthalt im Gründungsgraph verweisen. Einige Gewerbe sind EWR-Bürger:innen mit Inlandswohnsitz vorbehalten (Arbeitskräfteüberlassung, Arbeitsvermittlung, Rauchfangkehrer; Waffengewerbe; wko.at FAQ „Gewerbeausübung durch Ausländer“, Stand 21.09.2026).\n2. Wohnsitz: Für ein Gewerbe ist kein Inlandswohnsitz allgemein vorgeschrieben. Hat die Person KEINEN Wohnsitz im Inland, muss nach § 39 Abs. 1 GewO grundsätzlich ein gewerberechtlicher Geschäftsführer mit Inlandswohnsitz bestellt werden; das entfällt für EWR- und Schweizer Staatsangehörige mit Wohnsitz in diesen Staaten (bzw. wenn Zustellung und Vollstreckung durch Staatsvertrag gesichert sind). Exakten Wortlaut von § 39 Abs. 1 und 2a GewO auf ris.bka.gv.at prüfen und als Kostenpunkt (Geschäftsführer-Vergütung) für Abschnitt 5 vermerken.\n3. Steuerpflicht: Ohne Wohnsitz und gewöhnlichen Aufenthalt in Österreich besteht nur beschränkte Steuerpflicht (§ 1 Abs. 3 EStG) für inländische Einkünfte; bei der Veranlagung wird ein Betrag zur Bemessungsgrundlage hinzugerechnet (usp.gv.at, Stand 1.1.2026: 11.077 EUR; 2025: 10.888 EUR; Jahr und Wert 2027 prüfen). Ob Absetzbeträge zustehen, ist nicht verifiziert; im Zweifel ohne rechnen. EU/EWR-Bürger:innen mit überwiegend österreichischen Einkünften können eventuell die Behandlung als unbeschränkt steuerpflichtig beantragen (§ 1 Abs. 4 EStG; prüfen). Vermerke das für die Belastungsrechnung in Abschnitt 4; Doppelbesteuerungsabkommen mit dem Wohnsitzstaat beachten (Hinweis auf Steuerberatung).\n4. Eigenberechtigung (volljährig) und Gewerbeausschlussgründe (§ 13 GewO, z. B. bestimmte Verurteilungen, mangels Masse abgewiesener Insolvenzantrag): nur kurz abfragen. Ein Ausschlussgrund ist kein Abbruch, sondern bedeutet Nachsichtsverfahren nach § 26 GewO (verzögert den Start; siehe Gründungsgraph). Ohne Angabe: kein Ausschlussgrund annehmen und vermerken.\n\nWartezeiten für den Zeitplan: Aufenthaltstitel (falls nötig) mehrere Wochen bis Monate (Schätzung), läuft parallel zur restlichen Vorprüfung, blockiert aber die Gründung; Suche nach einem gewerberechtlichen Geschäftsführer (Schätzung: Wochen).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_erwerbsstatus",
+          "when": "Wohnsitz, Staatsbürgerschaft und persönliche Voraussetzungen sind geklärt oder als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_erwerbsstatus": {
+      "title": "Haupt- oder Nebenberuf, Anstellung, Pension, Arbeitslosigkeit",
+      "instructions": "Halte die Erwerbssituation fest, denn sie verändert SVS-Pflicht, Beitragshöhe und Steuerprogression (Abschnitt 4). Werte 2026 stammen von wko.at (Stand 01.01.2026) und svs.at; 2027-Werte per web_search auf svs.at bzw. wko.at prüfen (bisher nur Prognosen, z. B. KPMG 10/2026).\n\nA) Nebenberuf neben einer Anstellung (ASVG): Es entsteht Mehrfachversicherung (ASVG und GSVG). Liegt das ASVG-Einkommen schon über der GSVG-Mindestbeitragsgrundlage (2026: 551,10 EUR/Monat), zählt im GSVG nur der tatsächliche Gewinn, also kein Beitrag auf eine fiktive Mindestgrundlage. Alle Einkünfte zusammen sind mit der Höchstbeitragsgrundlage gedeckelt (GSVG 2026: 8.085 EUR/Monat bzw. 97.020 EUR/Jahr); darüber schreibt die SVS ohne Antrag eine Differenzbeitragsvorschreibung bzw. Rückerstattung vor (wko.at „Mehrfachversicherung“). Vermerke das ASVG-Bruttogehalt: Es erhöht den ESt-Grenzsteuersatz für den Gewinn (Abschnitt 4 rechnet Gesamteinkommen). Den Arbeitsvertrag auf Konkurrenz- oder Nebenbeschäftigungsverbote prüfen lassen.\nB) Pension: Nach Erreichen des Regelpensionsalters (Männer 65; Frauen schrittweise auf 65, je nach Geburtsdatum) ist Zuverdienst ohne Kürzung der Alterspension erlaubt; die selbständige Tätigkeit bleibt pflichtversichert. NEU ab 1.1.2027 (Aktivpension, sozialministerium.gv.at, Seite vom 24.09.2026): Für Personen ab Regelpensionsalter, die weiterarbeiten, sinkt der PV-Beitrag für Gewerbetreibende von 18,5 % auf 10,18 % (Bauern 17 % → 9,36 %, FSVG 20 % → 11,01 %); zusätzlich ein Steuerfreibetrag. Ob das Gesetz beschlossen und kundgemacht ist und wie hoch der Freibetrag ist, per web_search auf ris.bka.gv.at, parlament.gv.at, bmf.gv.at prüfen und für Abschnitt 4 vermerken. Bei Pensionen VOR dem Regelpensionsalter (Korridor-, Schwerarbeits-, Langzeitversichertenpension) führt ein Erwerbseinkommen über der Geringfügigkeitsgrenze (2026: 551,10 EUR/Monat) zum Wegfall der Pension für diese Monate; das ist ein KO-Kriterium für eine nennenswerte Selbständigkeit, Details auf svs.at bzw. pensionsversicherung.at prüfen. Die Teilpension (seit 2026) gilt laut SVS nur bei unselbständiger Beschäftigung (nicht verifiziert). Invaliditäts-/Berufsunfähigkeitspension: Hinweis, dass Zuverdienst die Pension mindern kann (Teilpensionsregeln); auf svs.at bzw. pensionsversicherung.at prüfen.\nC) Arbeitslos bzw. AMS-Bezug: Das AMS-Unternehmensgründungsprogramm (UGP; Bundesrichtlinie gültig ab 1.8.2025) setzt voraus, dass die Person bei Beginn der Vorbereitungsphase arbeitslos ist; es läuft nur bis zur Aufnahme der Selbständigkeit. Deshalb VOR jeder Gewerbeanmeldung bzw. Tätigkeitsaufnahme mit der AMS-Beratung sprechen, sonst entfallen UGP und Gründungsbeihilfe möglicherweise (genauer Zusammenhang unverifiziert; beim regionalen AMS bestätigen). Weiter mit graphs/foerderungen_gruendung.json, Abschnitt 2, nachdem diese Vorprüfung fertig ist. Das UGP dauert in der Regel bis zu etwa 6 Monate (Tirol max. 6 Monate; in OÖ laut AMS derzeit nicht angeboten, prüfen).\nD) Kinderbetreuungsgeld: Zuverdienstgrenze beachten; während des Bezugs ist eine Ausnahme von der GSVG-Pflichtversicherung möglich (svs.at/kleinunternehmer). In Abschnitt 4 berücksichtigen.\n\nVermerke außerdem für Abschnitt 4 die Kleinunternehmer-Ausnahme von der GSVG-Kranken- und Pensionsversicherung (nur Gewerbetreibende): Jahresumsatz aller unternehmerischen Tätigkeiten höchstens 55.000 EUR und Jahreseinkünfte höchstens 6.613,20 EUR (2026; svs.at/kleinunternehmer). Unter 57 Jahren nur, wenn die Person in den letzten 60 Kalendermonaten höchstens 12 Monate GSVG/FSVG-pflichtversichert war; ab 57 bzw. ab Regelpensionsalter gelten eigene Regeln (svs.at). Die Unfallversicherung (12,95 EUR/Monat 2026) bleibt.\n\nWartezeiten für den Zeitplan: AMS-Termin vor der Gründung (Schätzung 1 bis 2 Wochen; das UGP selbst bis ca. 6 Monate); Klärung beim Arbeitgeber zur Nebenbeschäftigung (Schätzung wenige Tage); Pensionsfragen bei der PVA/SVS (Schätzung 1 bis 3 Wochen). Alles läuft parallel zur Vorprüfung.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_vorgeschichte",
+          "when": "Erwerbssituation (Haupt/Nebenberuf, Anstellung, Pension, AMS, Kinderbetreuungsgeld) ist festgehalten"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_vorgeschichte": {
+      "title": "Frühere oder bestehende Selbständigkeit: Neugründung, Umsatzaddition, SVS-Vorversicherung",
+      "instructions": "Kläre, ob die Person schon unternehmerisch tätig ist oder war. Das wirkt sich auf drei getrennte Punkte aus; verwechsle sie nicht:\n\n1. NeuFöG-Befreiung (Neugründungs-Förderungsgesetz): Nach § 2 Z 2 NeuFöG darf sich die Person, die den Betrieb in den ersten zwei Jahren beherrscht, „bisher nicht in vergleichbarer Art beherrschend betrieblich betätigt“ haben. Laut WKO-Praxis gilt dafür ein Rückblick von 5 Jahren, verglichen nach ÖNACE-Klasse (im Gesetzestext selbst steht keine Frist; auf wko.at prüfen, Stichwort „Neugründungs-Förderungsgesetz“). Es zählt also nicht, ob es die allererste Gründung ist: Eine frühere Tätigkeit in einer ANDEREN Branche schadet nicht. Kein bloßer Rechtsformwechsel und kein Inhaberwechsel (Betriebsübertragung hat eigene Regeln) (§ 2 Z 3, 4). Die Befreiung bringt vor allem Gebühren- und Abgabenersparnisse (Gewerbeanmeldung, Firmenbuch, Lohnnebenkosten für erste Mitarbeiter). Sie wird mit dem Formular NeuFö 2 nach Beratung durch die gesetzliche Berufsvertretung bzw. über das USP geltend gemacht. Details und Ablauf stehen im Gründungsgraph (graphs/gruendung_einzelunternehmen.json, s0_neufoe); hier nur das Ergebnis festhalten: „NeuFöG voraussichtlich ja / nein / unklar“. Unklar → Neugründung annehmen und vermerken.\n2. SVS-Vorteile für Neuzugänge: Fixer KV-Beitrag in den ersten 2 Kalenderjahren auf Basis der Mindestbeitragsgrundlage (2026: ca. 37,47 EUR/Monat = 6,8 % von 551,10 EUR; WKO nennt 37,48 EUR, Rundung; keine Nachbemessung), PV vorläufig auf Mindestbasis (101,95 EUR/Monat) in den ersten 3 Jahren (wko.at „Gewerbliche Sozialversicherung für Neugründer“, Stand 01.01.2026). Diese Vorteile hängen an der ERSTMALIGEN GSVG-Pflichtversicherung, NICHT am NeuFöG-Status; war die Person früher schon GSVG-versichert, prüfe auf svs.at, ob sie wieder als Neuzugang gilt (Vermerk für Abschnitt 4). Ebenso wichtig für die Kleinunternehmer-Ausnahme (siehe s0_erwerbsstatus): höchstens 12 Monate GSVG-Versicherung in den letzten 60 Kalendermonaten.\n3. Umsatzsteuer: Die Kleinunternehmergrenze (55.000 EUR, seit 1.1.2025; im Laufe des Jahres max. 10 % Überschreitung) gilt für das UNTERNEHMEN als Ganzes. Alle in Österreich steuerbaren Umsätze aller Tätigkeiten der Person werden addiert (usp.gv.at „Kleinunternehmen“, Stand 1.1.2026; bloße Hilfsgeschäfte wie der Verkauf von Anlagevermögen und bestimmte steuerfreie Umsätze zählen nicht). Geprüft werden das laufende und das vorangegangene Kalenderjahr. Bestehende Umsätze (auch aus Vermietung oder einer schon angemeldeten Tätigkeit) für Abschnitt 2 festhalten. Hat die Person schon eine Steuernummer, wird die neue Tätigkeit beim Finanzamt nur ergänzend gemeldet (keine neue Steuernummer nötig; im Gründungsgraph berücksichtigen). Ein bestehendes Gewerbe kann eventuell erweitert werden statt neu angemeldet: dann auf graphs/gewerbe_erweitern_standort.json hinweisen. Ruhendes Gewerbe: graphs/gewerbe_ruhend_melden.json.\n\nOhne Angabe: keine frühere Selbständigkeit annehmen (NeuFöG ja, SVS-Neuzugang, keine weiteren Umsätze) und das vermerken.\n\nWartezeiten: keine eigenen; Klärung „vergleichbare Tätigkeit“ im WKO-Gespräch (s0_beratung).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_zahlen",
+          "when": "Status für NeuFöG, SVS-Neuzugang und bestehende Umsätze ist festgehalten"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_zahlen": {
+      "title": "Planzahlen Jahr 1 bis 3 strukturieren und plausibilisieren",
+      "instructions": "Bring die Planzahlen in eine Tabelle, die die Abschnitte 2 bis 5 direkt verwenden: je Jahr 1, 2, 3 Umsatz brutto und netto (bei 20 % USt bzw. 10 %/13 % falls zutreffend), Anteil B2B/B2C/EU-Ausland, laufende Kosten (Wareneinsatz, Miete, Fahrzeug, Versicherungen, Software, Steuerberatung), Investitionen (Betrag, Jahr, Nutzungsdauer grob), geplante Personalkosten, Gewinn vor Steuern und SV, plus bestehende Umsätze aus s0_vorgeschichte und das ASVG-Einkommen aus s0_erwerbsstatus.\n\nNutze run_js, um die Tabelle zu rechnen (Netto aus Brutto, Gewinn = Netto-Umsatz minus Kosten minus Abschreibung grob linear) und um zu markieren:\n- Umsatz brutto inkl. bestehender Umsätze über 55.000 EUR in einem Jahr? (Kleinunternehmergrenze; Abschnitt 2)\n- Umsatz netto über 700.000 EUR? (Rechnungslegungspflicht § 189 UGB prüfen; Abschnitt 3)\n- Gewinn unter 6.613,20 EUR/Jahr (2026)? (Versicherungsgrenze Neue Selbständige bzw. Kleinunternehmer-Ausnahme; Abschnitt 4)\n- Gewinn dauerhaft negativ ohne Aussicht auf Gesamtgewinn? (Liebhaberei-Verdacht; Abschnitt 1)\n- Gewinn deutlich über ca. 70.000 bis 100.000 EUR oder hohe Investitionen/Fremdkapital? (Rechtsformvergleich; Abschnitt 5)\n\nPlausibilität: Rechne den Mindestumsatz grob gegen (Lebenshaltung + Kosten + SV + Steuer). Für eine genaue Rechnung auf den kostenlosen WKO-Mindestumsatzrechner (mub.wko.at) und den Businessplan-Assistenten bzw. Plan4You der WKO hinweisen. Wirken die Zahlen unrealistisch (z. B. Vollzeit-Hauptberuf mit 8.000 EUR Umsatz), frag einmal nach; sonst übernimm die Angaben. Fehlen Zahlen, nutze die Spanne (vorsichtig/realistisch/optimistisch) oder kennzeichne Beispielwerte deutlich.\n\nWartezeiten: keine.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_beratung",
+          "when": "Die Planzahlen-Tabelle steht (mit Markierungen und vermerkten Annahmen)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_beratung": {
+      "title": "Beratung anstoßen: WKO-Gründerservice, Steuerberatung, Kammer",
+      "instructions": "Empfiehl eine kostenlose Gründungsberatung parallel zur weiteren Vorprüfung. Diese Vorprüfung ersetzt keine Beratung; sie bereitet sie vor.\n\n1. WKO-Gründerservice (Gewerbe und alle, die eine Gründung planen): Die Gründungsberatung ist laut wko.at/gruendung/beratung kostenlos (Stand 12/2026); regional teils persönlich, telefonisch oder per Video, Dauer ca. 1 bis 1,5 Stunden (z. B. Kärnten, Vorarlberg). Buchung über das Gründerservice des Bundeslands (Liste auf wko.at; teils Online-Terminbuchung, in Wien telefonisch 01 51450-1050). Ob in einem Bundesland ein Entgelt anfällt (für OÖ gab es einen unbestätigten Hinweis auf 125 EUR), vor der Buchung auf der Landesseite prüfen. Die Beratung bestätigt zugleich das NeuFö 2 für die NeuFöG-Befreiung (siehe Gründungsgraph). Neue Selbständige ohne Gewerbe: Bestätigung über die SVS; Kammerberufe: die eigene Kammer (Ärztekammer, Rechtsanwaltskammer, Kammer der Ziviltechniker:innen, KSW usw.).\n2. Vorbereitung laut WKO-Checkliste (wko.at/gruendung/checkliste-vorbereitung-gruendungsberatung, Stand 03.09.2026): Gründungsidee, Gründungsform (allein oder mit Partner:in), Praxiszeiten und Ausbildung, Haupt- oder Nebenerwerb, Standort, Kundschaft, Mitbewerb, Planungsrechnung (Gewinn/Verlust, Mindestumsatz, Stundensatz), Finanzierung. Gib der Person die in s0_zahlen erstellte Tabelle und die offenen Fragen aus dieser Vorprüfung als Mitnahmeliste.\n3. Steuerberatung: Eine allgemeine kostenlose Gründer-Erstberatung der Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen wurde nicht gefunden. Manche Kanzleien bieten ein kostenloses Erstgespräch an; vorher nach Kosten fragen. Empfehlenswert vor allem bei Regelbesteuerungsverzicht, Auslandsbezug, hohen Gewinnen oder Rechtsformfrage. Förderungen für Beratung (Landes- oder WKO-Beratungsförderung) siehe graphs/foerderungen_gruendung.json.\n4. Unklare Einstufung (Gewerbe oder nicht, reglementiert oder frei): Die WKO bzw. die Gewerbebehörde (BH/Magistrat) beantwortet das; das wird in Abschnitt 1 vertieft.\n\nWartezeiten für den Zeitplan: WKO-Beratungstermin, offizielle Wartezeit nicht veröffentlicht, Schätzung einige Tage bis 2 Wochen; Steuerberatung Erstgespräch, Schätzung 1 bis 3 Wochen. Beides läuft parallel; die Vorprüfung geht sofort weiter (darf parallel weiterarbeiten). Auslöser: Termin gebucht oder bewusst verzichtet. Verzögert sich der Termin: online-/telefonische Beratung bzw. ein anderer Bezirksstandort.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Beratungsempfehlung gegeben (Termin gebucht, geplant oder bewusst verzichtet); weiter mit der Einordnung der Tätigkeit"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s1_start": {
+      "title": "Tätigkeit einordnen: Art der Selbständigkeit bestimmen",
+      "instructions": "Ordne JEDE geplante Tätigkeit aus Schritt 0 einzeln ein. Ausnahmen von der Gewerbeordnung gelten pro Tätigkeit, nicht pro Person. Diese Einordnung bestimmt später Sozialversicherung (SVS-Bereich), Kammer, Pauschalierungsmöglichkeiten und ob ein Einzelunternehmen nach graphs/gruendung_einzelunternehmen.json überhaupt der richtige Weg ist.\n\nKategorien:\n(A) Land- und Forstwirtschaft (LuF): Urproduktion (Pflanzenbau, Tierhaltung, Forst, Jagd, Fischerei, Einstellen von bis zu 25 Pferden) und land- und forstwirtschaftliche Nebengewerbe (§ 2 Abs. 1 Z 1 und 2, Abs. 2 bis 4 GewO). Keine Gewerbeanmeldung, zuständig sind Landwirtschaftskammer und SVS (Bereich Bauern, BSVG). Weiter in s1_luf.\n(B) Freier Beruf mit eigenem Berufsrecht und Kammer bzw. Berufsregister: Ärzt:innen, Zahnärzt:innen, Tierärzt:innen, Apotheker:innen, Rechtsanwält:innen, Notar:innen, Patentanwält:innen, Ziviltechniker:innen, Steuerberater:innen/Wirtschaftsprüfer:innen, außerdem Gesundheitsberufe mit Berufsliste bzw. Gesundheitsberuferegister (Psychotherapie, Klinische/Gesundheitspsychologie, Hebammen, Physio-, Ergotherapie, Logopädie, Diätologie, freiberufliche Pflege). Keine Gewerbeanmeldung, aber Ausübung erst NACH Eintragung. Weiter in s1_kammerberuf.\n(C) Neue Selbständige ohne Gewerbe und ohne Kammer (§ 2 Abs. 1 Z 4 GSVG): z. B. Vortragende, Trainer:innen in Unterricht und Seminaren, Künstler:innen, Schriftsteller:innen, Journalist:innen, gerichtlich beeidete Sachverständige und Dolmetscher:innen (nach Eintragung in die Gerichtsliste). Weiter in s1_neue_selbstaendige.\n(D) Gewerbe (alles andere): Handel, IT-Dienstleistungen, Webdesign, Grafik, Werbeagentur, Fotografie (frei) sowie Unternehmensberatung, Lebens- und Sozialberatung, Massage, Kosmetik, Friseur, Bau, Elektrotechnik (reglementiert). Weiter in s1_gewerbe.\n\nGraubereiche (wie in graphs/gruendung_einzelunternehmen.json): Coaching (persönlich meist Lebens- und Sozialberatung, betrieblich Unternehmensberatung, reiner Seminarvortrag kein Gewerbe), Influencer:innen (bezahlte Werbung gewerblich, eigene künstlerische Inhalte Kunst), Fotografie und Grafik (künstlerisch vs. Auftrag). Gesundheitsberufe sind berufsrechtlich Kategorie B (Register zuerst), sozialversicherungsrechtlich aber meist Neue Selbständige (SVS-Gewerbe-Bereich, GSVG); halte beides fest.\n\nRecherche: Prüfe mit web_search die WKO-Seite „Tätigkeiten ohne Gewerbeberechtigung“, § 2 und § 94 GewO auf ris.bka.gv.at sowie die „Bundeseinheitliche Liste der freien Gewerbe“ (aktuelle Fassung auf bmwet.gv.at; zuletzt gefunden: Stand 09.09.2026 – neuere Fassung suchen).\n\nGemischte Tätigkeiten: Wer eine Ausnahme-Tätigkeit UND eine gewerbliche Tätigkeit ausübt (z. B. Künstlerin verkauft Merchandise, Trainer macht zusätzlich Unternehmensberatung, Landwirt handelt mit zugekauften Produkten), braucht für den gewerblichen Teil eine Gewerbeberechtigung. Besuche dann nacheinander alle zutreffenden Schritte; jeder Schritt verweist auf den nächsten.\n\nFragen an die Person, falls unklar: Was genau wird verkauft bzw. geleistet? Für wen (Privat/Unternehmen)? Mit welcher Ausbildung? Mit eigenem Grund und Boden? Weiß die Person es nicht, nimm den sichereren Fall (Gewerbe nötig) an und vermerke die Annahme. Halte das Ergebnis pro Tätigkeit als Liste fest (Tätigkeit → Kategorie → Begründung bzw. Quelle).\n\nWartezeiten in diesem Schritt: keine (reine Einordnung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_luf",
+          "when": "Mindestens eine Tätigkeit ist Land- und Forstwirtschaft bzw. ein land- und forstwirtschaftliches Nebengewerbe (Kategorie A)"
+        },
+        {
+          "to": "s1_kammerberuf",
+          "when": "Keine LuF, aber mindestens eine Tätigkeit ist ein Kammer- oder registrierter Gesundheitsberuf (Kategorie B)"
+        },
+        {
+          "to": "s1_neue_selbstaendige",
+          "when": "Keine LuF und kein Kammerberuf, aber mindestens eine Tätigkeit ist eindeutig Neue Selbständige (Kategorie C)"
+        },
+        {
+          "to": "s1_gewerbe",
+          "when": "Alle Tätigkeiten sind eindeutig gewerblich (Kategorie D)"
+        },
+        {
+          "to": "s1_unklar",
+          "when": "Für mindestens eine Tätigkeit bleibt auch nach Recherche unklar, ob sie gewerblich ist oder in welche Kategorie sie fällt"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_luf": {
+      "title": "Land- und Forstwirtschaft: Abgrenzung zum Gewerbe",
+      "instructions": "Erkläre die Sonderstellung der Land- und Forstwirtschaft und prüfe die Grenzen.\n\n1. Urproduktion ist von der GewO ausgenommen (§ 2 Abs. 1 Z 1, Abs. 2 und 3 GewO; WKO „Land- und Forstwirtschaft: Ausnahmen Gewerbeordnung“, wko.at, Stand 21.09.2026). Dazu zählt auch das Einstellen von bis zu 25 Pferden.\n\n2. Land- und forstwirtschaftliche Nebengewerbe (§ 2 Abs. 1 Z 2, Abs. 4 GewO) sind nur in diesen Grenzen gewerbefrei:\n- Be- und Verarbeitung überwiegend eigener Urprodukte; zugekaufte Zutaten nur von untergeordnetem Wert (qualitative Grenze, kein Eurobetrag in der GewO).\n- Maschinen- und Fuhrwerksdienste nur mit eigenen Geräten und nur für land- und forstwirtschaftliche Betriebe im selben oder angrenzenden Verwaltungsbezirk.\n- Schneeräumung und Streuung von Wegen, die überwiegend land- und forstwirtschaftlichen Flächen dienen.\n- Buschenschank: eigener Wein, Obstwein, Most, Säfte, selbst gebrannte Spirituosen plus kalte Speisen; keine warmen Speisen.\n- Handel mit zugekauften Produkten anderer Landwirt:innen ist Handel und braucht ein Gewerbe.\nWird eine Grenze überschritten, braucht dieser Teil eine Gewerbeberechtigung (dann zusätzlich s1_gewerbe).\n\n3. Steuerliche Grenze (für Schritt 3 vormerken): Nebentätigkeiten bleiben nur bis zu einer Einnahmengrenze bei den Einkünften aus LuF; darüber wird der gesamte Topf gewerblich. Laut LK Kärnten (22.01.2025) wurde die Grenze ab 2025 von 45.000 € auf 55.000 € inkl. USt angehoben. Diesen Wert in der LuF-Pauschalierungsverordnung bzw. auf bmf.gv.at verifizieren, auch für 2027.\n\n4. Privatzimmervermietung: bis 10 Gästebetten als häusliche Nebenbeschäftigung gewerbefrei (§ 2 Abs. 1 Z 9 GewO, Landesrecht beachten). Landwirt:innen haben bei der Beherbergung keine darüber hinausgehende Ausnahme (WKO, Stand 05.10.2025). Ab 11 Betten: Gastgewerbe (reglementiert).\n\n5. Sozialversicherung (für Schritt 4 vormerken): SVS Bereich Bauern (BSVG). Pflichtversicherung in Kranken- und Pensionsversicherung ab einem Einheitswert von 1.500 €, Unfallversicherung ab 150 € (Werte 2026 laut LK/SVS; auf svs.at für 2027 prüfen). Beitragsgrundlagenoption und Meldung der Nebentätigkeits-Einnahmen jeweils bis 30. April des Folgejahres (bei verspäteter Meldung Zuschlag; auf svs.at prüfen).\n\n6. Anlaufstellen: Bezirksbauernkammer bzw. Landwirtschaftskammer (Beratung, oft kostenlos für Mitglieder) und SVS. Hat der Betrieb noch keine Betriebsnummer (LFBIS/AMA) bzw. keinen Einheitswertbescheid, frage nach und recherchiere den Ablauf beim zuständigen Finanzamt bzw. der AMA. Wartezeit: Beratungstermin LK einige Tage bis 2 Wochen (Schätzung), läuft parallel zu allen weiteren Schritten.\n\nHinweis: Eine reine LuF passt NICHT in den Gewerbe-Gründungsgraphen graphs/gruendung_einzelunternehmen.json (keine Gewerbeanmeldung); halte das für die Empfehlung in Schritt 5 fest. Fragen: Eigene bzw. gepachtete Flächen? Einheitswert? Art und Umfang der Nebentätigkeiten? Unbekannt: Annahme Einheitswert unter 1.500 €, Nebentätigkeit im Rahmen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_gewerbe",
+          "when": "Ein Teil der Tätigkeit überschreitet die Grenzen von Urproduktion bzw. Nebengewerbe (z. B. Zukauf-Handel, Lohnarbeit für Nicht-Landwirte, warme Speisen, mehr als 10 Betten)"
+        },
+        {
+          "to": "s1_kammerberuf",
+          "when": "Zusätzlich gibt es eine Tätigkeit als Kammer- oder registrierter Gesundheitsberuf"
+        },
+        {
+          "to": "s1_neue_selbstaendige",
+          "when": "Zusätzlich gibt es eine Tätigkeit als Neue Selbständige (z. B. Vorträge, Kunst)"
+        },
+        {
+          "to": "s1_abgrenzung",
+          "when": "Alle Tätigkeiten bleiben im Rahmen der Land- und Forstwirtschaft"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_kammerberuf": {
+      "title": "Kammer- und Gesundheitsberufe: Eintragung und eigene Versorgung",
+      "instructions": "Für diese Berufe gibt es keinen Gewerbeschein, aber eine eigene Berufszulassung. Die Tätigkeit darf erst ab Eintragung in die Berufsliste bzw. das Register ausgeübt werden.\n\n1. Zuständige Stelle (wie in graphs/gruendung_einzelunternehmen.json, s1_kammerberuf):\n- Ärzt:innen: Ärzteliste über die Landesärztekammer (§ 27 ÄrzteG).\n- Zahnärzt:innen: Landeszahnärztekammer.\n- Tierärzt:innen: Österreichische Tierärztekammer.\n- Rechtsanwält:innen: Rechtsanwaltskammer.\n- Notar:innen: Notariatskammer (Planstellen).\n- Patentanwält:innen: Patentanwaltskammer.\n- Ziviltechniker:innen: Kammer der Ziviltechniker:innen.\n- Steuerberater:innen/Wirtschaftsprüfer:innen: Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen (KSW).\n- Psychotherapie, Klinische/Gesundheitspsychologie: Berufsliste beim Gesundheitsministerium.\n- Physio-, Ergotherapie, Pflege u. a.: Gesundheitsberuferegister (Antrag bei der Arbeiterkammer bzw. laut gesundheitsberuferegister.at; aktuelles Verfahren nach MTDG 2024 prüfen).\n\n2. Sozialversicherung und Altersvorsorge (für Schritt 4 vormerken; Quelle USP „Opting-in-Modell“, usp.gv.at, und § 5 GSVG; konkrete Opting-out-Verordnungen auf ris.bka.gv.at prüfen):\n- Pensionsversicherung nach FSVG: Ärzt:innen, Apotheker:innen, Patentanwält:innen. Dazu Wohlfahrtsfonds bzw. Versorgungseinrichtung der Kammer.\n- Notar:innen: eigenes Notarversicherungsgesetz (NVG).\n- Rechtsanwält:innen: Pension über die Versorgungseinrichtung der Rechtsanwaltskammer (Ausnahme nach § 5 GSVG; laut Sekundärquellen auch Krankenversicherung über Kammerlösung, prüfen).\n- Tierärzt:innen, Wirtschaftstreuhänder:innen (Steuerberatung), Dentist:innen: Pensionsversicherung nach GSVG (SVS).\n- Ziviltechniker:innen: Regelung unklar (Sekundärquellen widersprüchlich) – mit web_search auf svs.at bzw. arching.at klären.\n- Krankenversicherung: bei vielen Kammern Opting-out zugunsten einer Gruppenversicherung bzw. Selbstversicherung; im Einzelfall bei der Kammer erfragen.\n- Gesundheitsberufe ohne Kammer (Physio, Psychotherapie, Hebammen usw.): Neue Selbständige nach GSVG (SVS), Versicherungsgrenze wie in s1_neue_selbstaendige.\n\n3. Steuer (für Schritt 2 vormerken): Heilberufe sind meist unecht umsatzsteuerbefreit (§ 6 Abs. 1 Z 19 UStG); die Kleinunternehmer-Frage verschiebt sich dann.\n\n4. Wartezeit: Offizielle Bearbeitungsdauern sind nicht veröffentlicht. SCHÄTZUNG: einige Wochen bis wenige Monate ab vollständigen Unterlagen; bei Anerkennung ausländischer Qualifikationen bis ca. 4 Monate. Empfiehl, die Eintragung als Erstes zu beantragen. Parallel möglich: Steuer- und Rechtsformprüfung (Schritte 2 bis 5), Praxisräume, Versicherung. Auslöser: Eintragungsbestätigung bzw. Berufsausweis. Dauert es länger: bei der Stelle nach fehlenden Unterlagen fragen.\n\n5. Fehlt die Berufsqualifikation, ist keine Ausübung möglich. Frage dann, ob es eine andere (gewerbliche oder Neue-Selbständige-)Tätigkeit gibt.\n\nHinweis für Schritt 5: Kammerberufe gründen kein Gewerbe; der Gewerbe-Gründungsgraph passt nur für deren gewerbliche Zusatztätigkeiten. Für Kammerberufe gibt es teils eigene Gesellschaftsformen (z. B. Gruppenpraxis, Rechtsanwalts-GmbH) mit berufsrechtlichen Vorgaben.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_gewerbe",
+          "when": "Die Person übt zusätzlich eine gewerbliche Tätigkeit aus (z. B. Verkauf von Produkten, Kosmetik)"
+        },
+        {
+          "to": "s1_neue_selbstaendige",
+          "when": "Zusätzlich gibt es eine Tätigkeit als Neue Selbständige (z. B. Vorträge, Fachbuch) oder es ist ein Gesundheitsberuf ohne Kammer"
+        },
+        {
+          "to": "s1_abgrenzung",
+          "when": "Die Berufsqualifikation liegt vor (oder wird erworben) und es gibt keine weitere Tätigkeit zu prüfen"
+        },
+        {
+          "to": "s1_abbruch_keine_berechtigung",
+          "when": "Die Berufsqualifikation fehlt und ist nicht erreichbar, und es gibt keine andere ausübbare Tätigkeit"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_neue_selbstaendige": {
+      "title": "Neue Selbständige: Voraussetzungen und Scheinselbständigkeit",
+      "instructions": "Erkläre die Einordnung als Neue Selbständige (§ 2 Abs. 1 Z 4 GSVG): betriebliche Einkünfte (§§ 22, 23 EStG) ohne Gewerbeberechtigung und ohne Kammerzugehörigkeit. Beispiele laut SVS, USP und WKO: Vortragende, Künstler:innen, Autor:innen, Journalist:innen, Psychotherapeut:innen, Physiotherapeut:innen, Hebammen.\n\n1. Keine Gewerbeanmeldung, keine WKO-Mitgliedschaft, kein Behördenverfahren: Die Person darf sofort beginnen (Ausnahme: Gesundheitsberufe erst nach Registereintragung, siehe s1_kammerberuf; Sachverständige und Dolmetscher:innen in dieser Funktion erst nach Eintragung in die Gerichtsliste).\n\n2. Sozialversicherung (Details in Schritt 4): Pflichtversicherung bei der SVS, wenn die jährlichen Einkünfte die Versicherungsgrenze übersteigen: 2026 6.613,20 € pro Jahr (usp.gv.at, wko.at; Wert 2027 auf svs.at prüfen). Meldung binnen 1 Monat ab Beginn der Pflichtversicherung (Versicherungserklärung). Wird die Grenze erst im Nachhinein laut Steuerbescheid überschritten, fällt ein Beitragszuschlag von 9,3 % an; laut WKO nicht, wenn die Überschreitung binnen 8 Wochen ab dem Steuerbescheid gemeldet wird. Empfiehl daher die Meldung schon bei voraussichtlicher Überschreitung. Freiwillig möglich: Überschreitungserklärung (Opting-in, nur Krankenversicherung) bei Einkünften unter der Grenze.\n\n3. Künstler:innen: Zuschüsse zu SVS-Beiträgen beim Künstler-Sozialversicherungsfonds (KSVF) prüfen.\n\n4. Scheinselbständigkeit: Arbeitet die Person überwiegend für EINE Auftraggeberin, nach deren Weisungen, zu vorgegebenen Zeiten und Orten und mit deren Betriebsmitteln, liegt eventuell ein Dienstvertrag oder ein freier Dienstvertrag (§ 4 Abs. 4 ASVG, dann ÖGK statt SVS, Anmeldung durch die Auftraggeberin) vor. Beim Werkvertrag zählt das Ergebnis, ohne Weisungsbindung. Nach dem Sozialversicherungs-Zuordnungsgesetz (seit 1.7.2017) prüfen SVS und ÖGK bei Anmeldung als Neue Selbständige (und bei bestimmten freien Gewerben) die Zuordnung vorab (Vorabprüfung, § 412d ASVG); das Ergebnis bindet die Versicherungsträger und das Finanzamt, solange sich der Sachverhalt nicht ändert. Wartezeit Vorabprüfung: keine veröffentlichte Frist, Schätzung einige Wochen; die Tätigkeit darf während der Prüfung laufen. WKO-Fragebogen „Sozialversicherungszuordnung“ (wko.at/einstellen/sozialversicherungszuordnung) zur Selbsteinschätzung nutzen.\n\n5. Für Schritt 5 vormerken: Neue Selbständige gründen kein Gewerbe; der Gewerbe-Gründungsgraph graphs/gruendung_einzelunternehmen.json enthält aber den passenden Pfad für SVS- und Finanzamtsmeldung (Abschnitt 2 und 3 dort).\n\nFragen: Wie viele Auftraggeber:innen? Weisungen, fixe Zeiten, eigenes Werkzeug? Unbekannt: Annahme mehrere Auftraggeber:innen, keine Weisungsbindung, Hinweis auf Vorabprüfung vermerken. Wartezeiten für den Zeitplan: Arbeitsbeginn sofort; SVS-Meldung binnen 1 Monat; Vorabprüfung einige Wochen (Schätzung, parallel).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_gewerbe",
+          "when": "Zusätzlich gibt es eine gewerbliche Tätigkeit (z. B. Warenverkauf, Beratung im Sinne eines Gewerbes)"
+        },
+        {
+          "to": "s1_abgrenzung",
+          "when": "Keine weitere Tätigkeit zu prüfen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_gewerbe": {
+      "title": "Gewerbe: Wortlaut, freies oder reglementiertes Gewerbe",
+      "instructions": "Lege für jede gewerbliche Tätigkeit den Gewerbewortlaut und die Gewerbeart fest.\n\n1. Gewerbsmäßigkeit (§ 1 Abs. 2 GewO): selbständig, regelmäßig und in Ertragsabsicht. Einmalige Gelegenheitsverkäufe (z. B. privater Flohmarkt) sind kein Gewerbe.\n\n2. Freie Gewerbe: Wortlaut exakt aus der „Bundeseinheitlichen Liste der freien Gewerbe“ (BMWET, letzte gefundene Fassung 09.09.2026 auf bmwet.gv.at; aktuelle Fassung suchen). Kursive bzw. eingeklammerte Erläuterungen gehören nicht zum Wortlaut. Nicht gelistete Tätigkeiten können trotzdem als freies Gewerbe mit genau beschriebenem Wortlaut angemeldet werden. Zur Kontrolle: im öffentlichen GISA-Abfrageportal (gisa.gv.at, kostenlos, ohne Registrierung) nachsehen, welche Wortlaute vergleichbare Betriebe haben.\n\n3. Reglementierte Gewerbe (§ 94 GewO): derzeit 75 aktive Nummern (Z 2 bis 82, sechs aufgehoben; Stand laut jusline 12/2026, auf ris.bka.gv.at prüfen). Einige davon zusätzlich mit Zuverlässigkeitsprüfung nach § 95 GewO (u. a. Baumeister, Elektrotechnik, Gas- und Sanitärtechnik, Sicherheitsgewerbe, Vermögensberatung, Waffengewerbe; Liste auf ris.bka.gv.at prüfen). Bei Versicherungs-, Wertpapier- und Kreditvermittlung darf die Tätigkeit erst nach GISA-Eintragung beginnen. Teilgewerbe gibt es seit der GewO-Novelle 2017 praktisch nicht mehr (meist freie Gewerbe geworden). Beachte die GewO-Novelle 2026 (BGBl. I Nr. 100/2026; Infos auf wko.at/gewerberecht/gewerbeordnungsnovelle) und prüfe, ob sie die Einordnung betrifft.\n\n4. Wortlaut so wählen, dass er nicht in ein reglementiertes Gewerbe hineinreicht (z. B. „Werbeagentur“ statt „Unternehmensberatung“). Mehrere Tätigkeiten können mehrere Gewerbe erfordern.\n\n5. Kosten und Beginn (für den Zeitplan): Die Gewerbeanmeldung ist gebührenfrei (wko.at, bmwet.gv.at). Bei freien Gewerben und reglementierten Gewerben mit vollständigem Befähigungsnachweis darf ab vollständiger Anmeldung gearbeitet werden (usp.gv.at); bei § 95-Gewerben erst nach Prüfung bzw. Bescheid. Die eigentliche Anmeldung erfolgt erst später über graphs/gruendung_einzelunternehmen.json; hier wird nur geprüft.\n\n6. Hilfe: Kostenlose Gewerbeauskunft beim WKO-Gründerservice. Wartezeit: Schätzung wenige Tage bis 1 bis 2 Wochen, parallel zu Schritt 2 bis 4.\n\nHalte pro Tätigkeit fest: Wortlaut, frei oder reglementiert (Z-Nummer in § 94), § 95 ja/nein, Quelle.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_befaehigung",
+          "when": "Mindestens ein benötigtes Gewerbe ist reglementiert (§ 94 GewO)"
+        },
+        {
+          "to": "s1_abgrenzung",
+          "when": "Alle benötigten Gewerbe sind freie Gewerbe"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_befaehigung": {
+      "title": "Befähigungsnachweis und Alternativen",
+      "instructions": "Kläre für jedes reglementierte Gewerbe, ob und wie die Befähigung nachgewiesen werden kann (konsistent mit graphs/gruendung_einzelunternehmen.json, s1_befaehigung).\n\n1. Regulärer Nachweis (§§ 16 bis 18 GewO): Die Nachweise stehen in der Zugangsvoraussetzungen-Verordnung des jeweiligen Gewerbes (ris.bka.gv.at bzw. wko.at): Meister- oder Befähigungsprüfung, Lehrabschluss bzw. Schul- oder Studienabschluss plus fachliche Tätigkeit (Praxisjahre), Unternehmerprüfung, wo gefordert. Liegt er vollständig vor: keine eigene Prüfwartezeit (außer § 95-Gewerbe).\n\n2. Individuelle Befähigung (§ 19 GewO): Antrag bei der Gewerbebehörde (BH bzw. Magistrat, in Wien Magistratisches Bezirksamt) mit Belegen über Ausbildung und Praxis. Die Behörde entscheidet mit Bescheid, ggf. eingeschränkt auf Teiltätigkeiten. Gebührenfrei, keine besondere gesetzliche Frist (usp.gv.at). Wartezeit: SCHÄTZUNG einige Wochen bis ca. 3 Monate; Ausübung erst ab Rechtskraft des Bescheids.\n\n3. Qualifikation aus EU/EWR/Schweiz: Anerkennung bzw. Gleichhaltung (§§ 373c ff GewO) beim Landeshauptmann, laut usp.gv.at ca. 4 Monate, gebührenfrei. Danach (oder gleichzeitig) Gewerbe anmelden. Drittstaaten-Abschlüsse über § 19.\n\n4. Gewerberechtliche:r Geschäftsführer:in (§ 39 GewO): Person mit Befähigungsnachweis, die im Betrieb mindestens zur Hälfte der wöchentlichen Normalarbeitszeit beschäftigt und voll sozialversicherungspflichtig ist (aktuellen Wortlaut auf ris.bka.gv.at prüfen). Kosten: Gehalt plus Lohnnebenkosten, für die Belastungsrechnung in Schritt 4 vormerken; dann ist die Person Arbeitgeber:in (graphs/erster_mitarbeiter.json). Bei einer GmbH genügt ein:e entsprechend angestellte:r Geschäftsführer:in ebenfalls; für Schritt 5 vormerken.\n\n5. Übergangsweg: Vorerst nur ein freies Gewerbe anmelden (z. B. ein verwandtes freies Gewerbe) und die Befähigung parallel erwerben.\n\nFragen: Welche Ausbildung, wie viele Praxisjahre, in welchem Land? Unbekannt: Annahme KEIN Nachweis vorhanden, alle Wege nennen. Halte für den Zeitplan fest: gewählter Weg, Antragsdatum, Dauer (Quelle bzw. Schätzung), „darf arbeiten ab“ = Rechtskraft des Bescheids bzw. vollständige Anmeldung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_abgrenzung",
+          "when": "Für jedes reglementierte Gewerbe gibt es einen Weg (eigener Nachweis, § 19, Anerkennung, Geschäftsführer:in) oder die Person startet vorerst mit einem freien Gewerbe"
+        },
+        {
+          "to": "s1_abbruch_keine_berechtigung",
+          "when": "Kein Befähigungsweg ist möglich, kein Geschäftsführer verfügbar und es bleibt keine andere ausübbare Tätigkeit"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_unklar": {
+      "title": "Unklare Einordnung: Auskunft einholen",
+      "instructions": "Für mindestens eine Tätigkeit ist unklar, ob sie gewerblich ist oder in welche Kategorie sie fällt.\n\n1. Formlose Auskunft: WKO-Gründerservice (kostenlose Gewerbeauskunft) oder Gewerbebehörde (BH bzw. Magistrat). Wartezeit: keine offizielle Frist, SCHÄTZUNG wenige Tage bis ca. 1 bis 2 Wochen. Darf parallel weiterarbeiten: ja, Schritte 2 bis 5 laufen mit der Annahme weiter.\n\n2. Verbindliche Klärung: Feststellungsverfahren nach § 348 GewO (ob die GewO auf eine Tätigkeit anwendbar ist). Die Landeskammer und berührte Berufsvertretungen werden gehört (Stellungnahmefrist 6 Wochen). Laut VwGH (24.06.2015, 2013/04/0113) wird dort nur abstrakt über die Anwendbarkeit der GewO entschieden, nicht über die Gewerbsmäßigkeit im Einzelfall. Zuständige Behörde und Fassung ab 2026 auf ris.bka.gv.at prüfen. Dauer: SCHÄTZUNG mehrere Monate; nur bei echten Grenzfällen mit großer Tragweite sinnvoll.\n\n3. Annahme für den weiteren Ablauf: der sicherere Fall (Gewerbe nötig) bzw. die Kategorie mit den strengeren Pflichten. Vermerke die Annahme und die offene Auskunft für den Zeitplan (Anfragedatum, erwartete Antwort, Auslöser: Antwort liegt vor; bei Verzögerung nach 2 Wochen telefonisch nachfragen oder andere Bezirksstelle nutzen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_gewerbe",
+          "when": "Annahme bzw. Auskunft: Die Tätigkeit ist gewerblich"
+        },
+        {
+          "to": "s1_neue_selbstaendige",
+          "when": "Auskunft: Die Tätigkeit ist kein Gewerbe, sondern Neue Selbständige"
+        },
+        {
+          "to": "s1_kammerberuf",
+          "when": "Auskunft: Die Tätigkeit ist ein Kammer- oder registrierter Gesundheitsberuf"
+        },
+        {
+          "to": "s1_luf",
+          "when": "Auskunft: Die Tätigkeit gehört zur Land- und Forstwirtschaft"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_abgrenzung": {
+      "title": "Liebhaberei-Risiko und Zusammenfassung der Einordnung",
+      "instructions": "1. Liebhaberei (Liebhabereiverordnung LVO, BGBl. 33/1993, zuletzt geändert BGBl. II 89/2024): Prüfe, ob die Tätigkeit dauerhaft Verluste erwarten lässt oder hobbyähnlich ist (z. B. Kunst, Pferdezucht, Sammeln, kleine Vermietung).\n- Tätigkeiten mit Einkunftsquellenvermutung (§ 1 Abs. 1 LVO, typische Betriebe): Anlaufzeitraum der ersten 3 Kalenderjahre ab Beginn (höchstens 5 Jahre ab den ersten Ausgaben), in dem Verluste grundsätzlich anerkannt werden; danach Prüfung nach Kriterien (§ 2 Abs. 1 LVO: Verlustursachen, Preisgestaltung, marktgerechtes Verhalten, Strukturverbesserungen).\n- Tätigkeiten mit Liebhabereivermutung (§ 1 Abs. 2 LVO, z. B. Hobby-nahe Tätigkeiten, kleine Vermietung): Eine Prognoserechnung muss einen Gesamtüberschuss in absehbarer Zeit zeigen; die Beweislast liegt bei der Person.\n- Folgen: Verluste aus Liebhaberei sind nicht mit anderen Einkünften (z. B. Gehalt) ausgleichbar, Gewinne nicht steuerpflichtig. Umsatzsteuerlich ist nur bei § 1 Abs. 2-Tätigkeiten Liebhaberei möglich (dann keine USt, kein Vorsteuerabzug).\n- Absicherung: Das Finanzamt kann vorläufig veranlagen (§ 200 BAO); empfiehl einen realistischen Businessplan mit Gewinnprognose (Basis für Schritt 4).\nAktuelle Liebhabereirichtlinien (LRL 2012) auf findok.bmf.gv.at prüfen.\n\n2. Fasse die Einordnung zusammen (wird in allen weiteren Schritten benutzt):\n- pro Tätigkeit: Kategorie (LuF, Kammerberuf, Neue Selbständige, freies Gewerbe, reglementiertes Gewerbe mit Befähigungsweg), Wortlaut bzw. Berufsliste, Quelle;\n- zuständige SV (SVS Gewerbe/GSVG, SVS Bauern/BSVG, FSVG bzw. Kammer-Versorgung, Risiko ÖGK bei Scheinselbständigkeit);\n- „darf arbeiten ab“ pro Tätigkeit und alle Wartezeiten dieses Abschnitts (Kammer- bzw. Registereintragung, § 19-Bescheid, Anerkennung, WKO-Auskunft, Vorabprüfung, LK-Beratung) mit Quelle oder „Schätzung“;\n- Liebhaberei-Risiko (niedrig, mittel, hoch) und alle getroffenen Annahmen.\nWartezeiten in diesem Schritt: keine.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer, nachdem die Einordnung zusammengefasst ist"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_abbruch_keine_berechtigung": {
+      "title": "Abbruch: Tätigkeit derzeit nicht ausübbar",
+      "instructions": "Gib eine abschließende Antwort auf Deutsch. Erkläre, dass die geplante Tätigkeit derzeit nicht ausgeübt werden darf:\n- bei reglementierten Gewerben ohne Befähigungsnachweis, ohne § 19-Weg und ohne gewerberechtliche:n Geschäftsführer:in (Ausübung ohne Berechtigung ist eine Verwaltungsübertretung nach § 366 GewO);\n- bei Kammer- und Gesundheitsberufen ohne Berufsberechtigung.\nEine Steuer- und Rechtsformprüfung ist erst sinnvoll, wenn die Berechtigung feststeht.\n\nAlternativen: Befähigung erwerben (Meister- bzw. Befähigungsprüfung, Praxisjahre als Angestellte:r sammeln, Wartezeit je nach Gewerbe Monate bis Jahre), später § 19-Antrag stellen, eine Person mit Befähigung als Geschäftsführer:in anstellen oder als Partner:in gewinnen (dann Rechtsform OG/GmbH prüfen, siehe graphs/partneraufnahme_og_kg.json), mit einem verwandten freien Gewerbe beginnen, Beratung beim WKO-Gründerservice bzw. der zuständigen Kammer.\nNenne alle getroffenen Annahmen und die Quellen.",
+      "tools": [],
+      "next": [],
+      "max_turns": 2
+    },
+    "s2_start": {
+      "title": "Umsatzsteuer: Ausgangslage und Sonderfälle (unecht befreit, LuF)",
+      "instructions": "Ziel von Abschnitt 2: festlegen, ob die Person umsatzsteuerlich Kleinunternehmer (KU, § 6 Abs. 1 Z 27 UStG) bleibt, freiwillig zur Regelbesteuerung optiert (Verzicht, Formular U12) oder zwingend regelbesteuert ist – und was daraus für Preise, Rechnungen, UVA, UID und EU-Geschäfte folgt. Hier wird nur ENTSCHIEDEN und geplant; die Anmeldung selbst (Verf24 mit KU-Ankreuzung bzw. Option) läuft später in graphs/gruendung_einzelunternehmen.json (Abschnitt 3).\n\nÜbernimm aus Abschnitt 0/1 (nicht erneut fragen, nur Lücken schließen): Art der Tätigkeit (freies/reglementiertes Gewerbe, Neue Selbständige, Freiberuf mit Kammer, LuF), erwarteter Umsatz Jahr 1 und Jahr 2, Kundentyp (B2C / B2B vorsteuerabzugsberechtigt / gemischt), geplante Investitionen und laufende Kosten mit USt, EU-Bezug (Kund:innen oder Lieferanten in anderen EU-Staaten, Online-Werbung/Software aus der EU), schon bestehende Umsätze aus einer anderen selbständigen Tätigkeit (zählen zur KU-Grenze dazu – die Grenze gilt pro Unternehmer, nicht pro Betrieb).\n\nPrüfe ZUERST die Sonderfälle, bei denen die KU-Frage gar nicht oder nur teilweise relevant ist:\n(a) Unecht steuerbefreite Tätigkeit: z. B. Ärzt:innen und andere Gesundheitsberufe (§ 6 Abs. 1 Z 19 UStG; auch Heilmasseur:innen laut WKO), Versicherungsvertreter:innen und -makler:innen (Z 13), Tagesmütter/Pflegeeltern, Aufsichtsratsvergütungen (Z 28 bzw. laut USP-Beispielen), bestimmte Bank-/Finanzumsätze (Z 8). Ob Psychotherapie, Hebammen, Physiotherapie und Lebens- und Sozialberatung darunterfallen, per web_search auf usp.gv.at / ris.bka.gv.at (§ 6 Abs. 1 UStG) für den konkreten Beruf prüfen – nicht raten.\n(b) Land- und Forstwirtschaft: pauschalierte LuF-Betriebe unterliegen der USt-Pauschalierung nach § 22 UStG (Durchschnittssteuersatz, Vorsteuer gilt pauschal als gleich hoch) – die KU-Regelung ist daneben meist nicht das Thema.\n(c) Wohnungsvermietung als Nebentätigkeit: ist NICHT unecht befreit, sondern mit 10 % steuerpflichtig (§ 10 Abs. 2 UStG) und zählt zur KU-Grenze; Geschäftsraummiete ist unecht befreit mit Optionsmöglichkeit (§ 6 Abs. 1 Z 16 UStG). Nur erwähnen, wenn die Person vermietet.\n\nWenn eine Angabe fehlt, frage einmal nach; sonst Default: steuerpflichtige Tätigkeit (keine Sonderfälle), Umsatz Jahr 1 wie in Abschnitt 0 angenommen, Kund:innen überwiegend B2C, Investitionen unter 5.000 € netto. Vermerke Annahmen in der Liste „Annahmen“.\nKeine Wartezeiten in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_unecht_befreit",
+          "when": "Die Tätigkeit ist (überwiegend) unecht steuerbefreit, z. B. Ärzt:in, Heilberuf, Versicherungsvermittlung"
+        },
+        {
+          "to": "s2_luf_pauschal",
+          "when": "Land- und forstwirtschaftlicher Betrieb (Urproduktion), der pauschaliert werden soll"
+        },
+        {
+          "to": "s2_ku_grenze",
+          "when": "Alle anderen Fälle (steuerpflichtige Umsätze, ggf. neben unecht befreiten)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_unecht_befreit": {
+      "title": "Unecht steuerbefreite Umsätze: Folgen klären",
+      "instructions": "Erkläre der Person (Quelle: usp.gv.at „Kleinunternehmen (Regelung seit 1. Jänner 2025)“, Stand 1.1.2026; § 6 Abs. 1 UStG auf ris.bka.gv.at):\n- Unecht befreit heißt: keine USt auf die Rechnung, aber auch KEIN Vorsteuerabzug aus Einkäufen und Investitionen (Praxisgeräte, Auto, Miete usw. kosten brutto). Ein Verzicht mit U12 ändert daran nichts, denn er betrifft nur die Kleinunternehmerbefreiung.\n- Die unecht befreiten Umsätze nach § 6 Abs. 1 Z 8 lit. d und j, Z 9 lit. b und d, Z 10 bis 15, Z 17 bis 26 und Z 28 zählen NICHT zur 55.000-€-Grenze (USP). Eine Ärztin mit 200.000 € Kassenumsatz kann daher für steuerpflichtige Nebenumsätze (z. B. Gutachten, kosmetische Behandlungen, Vorträge, Buchverkauf) trotzdem Kleinunternehmerin sein.\n- Wer ausschließlich unecht befreite Umsätze hat, muss keine UVA einreichen, solange sich keine Vorauszahlung oder kein Überschuss ergibt (usp.gv.at „Umsatzsteuervoranmeldung“, Stand 1.1.2026). Eine Steuerschuld kann trotzdem entstehen, z. B. durch Reverse Charge bei Leistungen aus der EU (Online-Werbung, Software) oder durch Wareneinkäufe aus der EU über der Erwerbsschwelle von 11.000 € netto. Dann sind U1 und UID nötig (siehe s2_eu_uid).\n- Abgrenzung per web_search für den konkreten Beruf prüfen: Leistungen, die nicht der Heilbehandlung dienen (z. B. reine Schönheitsoperationen, Gutachten für Versicherungen), sind steuerpflichtig.\n\nFrage: Gibt es neben den unecht befreiten auch steuerpflichtige Umsätze, und wie hoch sind sie (Schätzung)? Default: keine.\nKeine Wartezeiten in diesem Schritt.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_ku_grenze",
+          "when": "Es gibt zusätzlich steuerpflichtige Umsätze (z. B. Gutachten, Vorträge, Verkauf von Produkten)"
+        },
+        {
+          "to": "s2_eu_uid",
+          "when": "Es gibt ausschließlich unecht befreite Umsätze"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_luf_pauschal": {
+      "title": "Land- und Forstwirtschaft: USt-Pauschalierung nach § 22 UStG",
+      "instructions": "Für land- und forstwirtschaftliche Betriebe (Urproduktion) gilt grundsätzlich die USt-Pauschalierung nach § 22 UStG. Erkläre die Eckpunkte und lass jeden Wert per web_search auf bmf.gv.at / usp.gv.at / ris.bka.gv.at (§ 22 UStG) bestätigen:\n- Lieferungen an Unternehmer: Durchschnittssteuersatz 13 % auf der Rechnung, an Private 10 % (bestimmte Produkte wie Getränke bzw. Alkohol abweichend). Die Vorsteuer gilt pauschal als gleich hoch, deshalb gibt es keine Zahllast und meist keine UVA.\n- Voraussetzung: Umsatz nicht über 600.000 € (Grenze seit 2023 erhöht, nicht verifiziert) bzw. kein buchführungspflichtiger Betrieb.\n- Option zur Regelbesteuerung (§ 22 Abs. 6 UStG) bindet 5 Jahre und lohnt sich nur bei großen Investitionen (Stall, Maschinen).\n- Nebentätigkeiten (Buschenschank, Urlaub am Bauernhof, Direktvermarktung verarbeiteter Produkte, Dienstleistungen) unterliegen teils nicht der Pauschalierung und können als Gewerbe bzw. KU-pflichtiger Umsatz gelten. Grenzen per web_search prüfen.\n- Gibt es neben der LuF auch Gewerbeumsätze, gilt für diese die KU-Prüfung (s2_ku_grenze). Ob pauschalierte LuF-Umsätze zur 55.000-€-Grenze zählen, per web_search (UStR) prüfen und andernfalls als offen vermerken.\nEmpfiehl bei LuF ausdrücklich die Landwirtschaftskammer (Beratung meist kostenlos für Mitglieder) oder eine Steuerberatung. Wartezeit: Termin bei der Bezirksbauernkammer ca. 1–2 Wochen (Schätzung), läuft parallel zu den anderen Abschnitten.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_ku_grenze",
+          "when": "Es gibt zusätzlich gewerbliche oder sonstige steuerpflichtige Umsätze außerhalb der Pauschalierung"
+        },
+        {
+          "to": "s2_eu_uid",
+          "when": "Nur pauschalierte LuF-Umsätze"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_ku_grenze": {
+      "title": "Kleinunternehmergrenze 55.000 € für Jahr 1 und 2 prüfen",
+      "instructions": "Rechtslage seit 1.1.2025 (§ 6 Abs. 1 Z 27 UStG idF BGBl. I Nr. 144/2024; usp.gv.at „Kleinunternehmen“, Stand 1.1.2026; RIS-Fassung Nov. 2026 unverändert). Für 2027 per web_search auf usp.gv.at bestätigen, ob Grenze und Toleranz unverändert sind (bis Dez. 2026 keine Änderung angekündigt):\n- Steuerfrei als KU, wenn der Umsatz im Vorjahr 55.000 € nicht überschritten hat UND im laufenden Jahr nicht überschreitet. Es gilt automatisch, ohne Antrag. Die Grenze ist seit 2025 eine Bruttogrenze, also das vereinbarte Entgelt, das der KU ohnehin ohne USt verrechnet (WKO). Die alte 35.000-€-Nettogrenze galt nur bis 31.12.2024.\n- Mitgezählt werden alle steuerbaren Umsätze an Private und Unternehmen, auch steuerfreie innergemeinschaftliche Lieferungen. Nicht mitgezählt werden Hilfsgeschäfte (z. B. Verkauf eines alten Betriebs-PCs oder -Autos), Geschäftsveräußerung im Ganzen, bestimmte unecht befreite Umsätze (s2_unecht_befreit) und Eingangsumsätze (ig. Erwerbe, Reverse-Charge-Bezüge) (USP).\n- Toleranz: Wird die Grenze im laufenden Jahr um höchstens 10 % überschritten (bis 60.500 €), bleibt die Befreiung bis Jahresende; im Folgejahr fällt sie weg, weil der Vorjahresumsatz dann über 55.000 € liegt. Über 60.500 € entfällt die Befreiung SOFORT ab dem Umsatz, mit dem die Grenze überschritten wird, ohne Rückwirkung auf frühere Umsätze. Eine Begrenzung auf „einmal in 5 Jahren“ gab es nur in der alten Rechtslage (15 %-Toleranz bis 2024); sie gilt nicht mehr.\n- Gründungsjahr: Es wird der tatsächliche Umsatz des Rumpfjahres genommen, nicht auf 12 Monate hochgerechnet. Das per web_search in den UStR (findok.bmf.gv.at, Rz 994 ff.) bestätigen; bei Unklarheit als Annahme vermerken.\n\nRechne mit run_js für Jahr 1 und Jahr 2 (Eingaben: erwarteter Umsatz je Jahr, ggf. bestehende andere Umsätze, ausgenommene Umsätze):\n  status(j) = Vorjahr > 55000 → „Regelbesteuerung Pflicht“; laufend ≤ 55000 → „KU“; ≤ 60500 → „KU (Toleranz), Folgejahr Regel“; > 60500 → „KU bis zum Überschreitungsumsatz, danach Regel“.\nGib die Monatsgrenze aus, ab der es knapp wird (z. B. Warnschwelle 50.000 €), und rate zu einem laufenden Umsatzjournal.\n\nGrenzfall Umsatz knapp unter der Grenze (45.000–60.500 €): Weise darauf hin, dass ein Überschreiten mitten im Jahr bedeutet, dass ab diesem Moment Rechnungen mit USt ausgestellt werden müssen, obwohl die Preise ohne USt kalkuliert waren. Prüfe deshalb im Vergleich (s2_vergleich) auch die Option von Anfang an.\nKeine Wartezeiten in diesem Schritt.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_regelbesteuerung",
+          "when": "Erwarteter Umsatz liegt schon im Jahr 1 über 60.500 € oder im Jahr 2 über 55.000 € (bzw. Vorjahr einer bestehenden Tätigkeit über 55.000 €): Regelbesteuerung Pflicht ab dem jeweiligen Zeitpunkt"
+        },
+        {
+          "to": "s2_vergleich",
+          "when": "Erwarteter Umsatz liegt in Jahr 1 und 2 im KU-Bereich (bis 55.000 € bzw. im Toleranzbereich)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_vergleich": {
+      "title": "Vergleich: Kleinunternehmer vs. freiwillige Regelbesteuerung (run_js)",
+      "instructions": "Rechne mit run_js über die Bindungsdauer der Option (5 Kalenderjahre) und je Jahr. Eingaben, nachfragen oder Default verwenden:\n- Umsatz je Jahr (Default aus Abschnitt 0), Anteil B2C bzw. nicht vorsteuerabzugsberechtigte Kund:innen (Default 100 % B2C), USt-Satz der Leistung (Default 20 %; 10 %/13 % bzw. seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel per web_search auf bmf.gv.at prüfen), Investitionen brutto im Jahr 1 inkl. Vorbereitungskosten vor der Gründung, laufende Kosten mit USt je Jahr (Default 10 % des Umsatzes), Mehrkosten der Regelbesteuerung für UVA/U1 und Buchhaltung (Schätzung 300–1.500 €/Jahr, abhängig von Steuerberatung).\n- Preisstrategie bei Regelbesteuerung: (A) Bruttopreis gleich lassen, die Person trägt die USt; (B) USt auf den bisherigen Preis aufschlagen, nur realistisch bei B2B oder wenig preissensiblen Kund:innen.\n\nFormeln:\n- KU: Erlös = Umsatz; Kosten brutto, kein Vorsteuerabzug.\n- Regel (A): Erlös_netto = B2C-Anteil × Umsatz / (1 + Satz) + B2B-Anteil × Umsatz (B2B-Kund:innen zahlen die USt zusätzlich und ziehen sie ab); Vorsteuer = Investitionen und Kosten × Satz/(1+Satz) (nur auf USt-pflichtige Einkäufe; Miete von Privaten, Versicherungen, SV, Löhne haben keine Vorsteuer).\n- Vorteil_Regel = Erlös_netto + Vorsteuer − Umsatz − Mehrkosten. Positiv heißt, die Option lohnt sich.\nGib je Jahr und kumuliert über 5 Jahre aus, dazu den Break-even-B2C-Anteil.\n\nFaustregeln für die Erklärung (WKO/USP-Praxis, nicht als Gesetz zitieren):\n- Fast nur B2B-Kund:innen mit Vorsteuerabzug: Die USt ist für die Kund:innen ein durchlaufender Posten. Die Option kostet kaum Umsatz und bringt den vollen Vorsteuerabzug. Außerdem wirkt eine Rechnung mit USt bei Firmenkund:innen professioneller.\n- Hohe Anfangsinvestitionen (Fahrzeug außer PKW/Kombi, denn PKW/Kombi sind vom Vorsteuerabzug ausgenommen außer E-Fahrzeuge mit Grenzen; Maschinen, Ladeneinrichtung, Umbau): Die Vorsteuer aus Vorbereitungshandlungen vor der ersten Rechnung ist abziehbar, wenn die Gründungsabsicht nach außen erkennbar ist und Rechnungen auf die Person lauten (WKO „Aufwendungen vor Unternehmensgründung“, Stand 1.1.2026). Das gilt aber nur bei Regelbesteuerung, also bei Option für das Gründungsjahr. Gegenstände, die privat gekauft und erst später eingelegt werden, berechtigen nicht zum Vorsteuerabzug.\n- Überwiegend Privatkund:innen und Dienstleistung mit wenig Einkauf (Coaching, Beratung, Kosmetik, Nachhilfe): KU ist fast immer günstiger. Die Option kostet bei gleichem Bruttopreis rund 16,7 % des Umsatzes (bei 20 % USt).\n- Umsatz knapp an der Grenze: Für die Option von Anfang an spricht, dass ein späterer Wechsel mitten im Jahr Umstellungen bei Preisen und Rechnungen erzwingt.\n\nZeige die Rechnung als kurze Tabelle und gib eine klare Empfehlung mit Begründung. Die Person entscheidet. Bei unsicheren Zahlen das Ergebnis als Schätzung kennzeichnen.\nKeine Wartezeiten in diesem Schritt.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_ku_empfehlung",
+          "when": "Die Person bleibt Kleinunternehmer (Vergleich spricht für KU oder Person entscheidet sich so)"
+        },
+        {
+          "to": "s2_option_u12",
+          "when": "Die Person will freiwillig zur Regelbesteuerung optieren (Vergleich spricht dafür, v. a. B2B oder hohe Investitionen)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_ku_empfehlung": {
+      "title": "Kleinunternehmer: Pflichten, Rechnungen, Fallen",
+      "instructions": "Erkläre, was als KU gilt (usp.gv.at „Kleinunternehmen“ und „Kleinbetragsrechnungen“, Stand 1.1.2026):\n- Kein Antrag nötig. Bei der Betriebseröffnung (Verf24 in graphs/gruendung_einzelunternehmen.json) wird die Kleinunternehmerbefreiung angegeben. Es gibt keine UVA und keine USt-Jahreserklärung (U1), solange der Umsatz nicht über 55.000 € liegt und keine Steuer geschuldet wird (§ 21 Abs. 6 UStG).\n- Rechnungen ohne USt-Ausweis, mit Hinweis auf die Befreiung, z. B. „Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung (§ 6 Abs. 1 Z 27 UStG)“. Die genaue Formulierung ist nicht vorgeschrieben (Formulierung laut WKO). Seit 2025 dürfen KU vereinfachte Rechnungen ausstellen; Kleinbetragsrechnungen sind bis 400 € brutto möglich.\n- FALLE § 11 Abs. 12 UStG: Wer als KU auf einer Rechnung USt ausweist, schuldet diese dem Finanzamt, bis die Rechnung berichtigt wird. Rechnungsvorlagen und Shopsysteme deshalb ohne USt einstellen.\n- FALLE Einkauf aus dem Ausland: Bei Dienstleistungen von EU-Unternehmen (Google/Meta-Werbung, viele Software-Abos) oder Drittland-Unternehmen schuldet die Person als Leistungsempfänger 20 % USt (Reverse Charge, § 19 UStG) OHNE Vorsteuerabzug. Dann sind eine UID (U15) und eine U1, ggf. auch UVAs nötig. Ob für reine Reverse-Charge-Beträge eine UVA einzureichen ist, per web_search (usp.gv.at/findok) prüfen bzw. mit Steuerberatung klären (offen). Die Kosten fließen in die Kalkulation ein: 20 % Aufschlag auf diese Ausgaben.\n- Wareneinkauf in der EU: Bis 11.000 € netto pro Jahr (Erwerbsschwelle) zahlt die Person die ausländische USt. Darüber oder bei Verwendung der UID gegenüber dem Lieferanten liegt ein innergemeinschaftlicher Erwerb mit österreichischer USt vor (Verzicht auf die Erwerbsschwelle bindet 2 Kalenderjahre).\n- Laufende Kontrolle: Umsatz monatlich mitrechnen, Warnschwelle ca. 50.000 €. Bei Überschreiten von 60.500 € sofort ab dem Überschreitungsumsatz USt verrechnen und Steuerberatung bzw. Finanzamt kontaktieren. Bei 55.000–60.500 € im Folgejahr Regelbesteuerung (Ablauf siehe graphs/jahrespflichten_steuer_svs.json).\n- Später doch optieren: Der Verzicht (U12) ist bis zur Rechtskraft des USt-Bescheids des betreffenden Jahres möglich, auch rückwirkend für das Gründungsjahr. Dann bindet er 5 Jahre.\n- Einkommensteuer: Für KU gibt es zusätzlich die Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG); das ist Thema von Abschnitt 3.\n\nFür den Zeitplan festhalten: keine USt-Fristen, solange KU ohne Steuerschuld. Bei Reverse Charge: U15-Antrag, dann UID nach Schätzung 1–4 Wochen (keine amtliche Frist), U1 bis 30.6. des Folgejahres über FinanzOnline (Papier 30.4.).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_eu_uid",
+          "when": "Immer, nachdem die KU-Pflichten erklärt sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_option_u12": {
+      "title": "Verzicht auf die Kleinunternehmerbefreiung (Formular U12)",
+      "instructions": "Ablauf (§ 6 Abs. 3 UStG; usp.gv.at „Kleinunternehmen“, Stand 1.1.2026; Formular U12 „Steuerbefreiung für Kleinunternehmer – Verzicht“ auf formulare.bmf.gv.at, aktuelle Version per web_search prüfen):\n- Wie: schriftliche Erklärung an das Finanzamt Österreich, entweder Formular U12 per FinanzOnline (Eingaben → Anträge bzw. formlose Eingabe mit U12 als Beilage) oder auf Papier. Bei der Gründung kann die Option direkt im Fragebogen Verf24 angekreuzt werden (graphs/gruendung_einzelunternehmen.json, Abschnitt 3).\n- Frist: bis zur Rechtskraft des USt-Bescheids für das erste Jahr, für das die Option gelten soll. Wirkung ab Beginn dieses Kalenderjahres. Für das Gründungsjahr sollte die Option aber vor der ersten Rechnung abgegeben werden, damit gleich richtig mit USt fakturiert wird.\n- Bindung: mindestens 5 Kalenderjahre. Ein Widerruf wirkt nur ab Beginn eines Kalenderjahres und ist spätestens bis Ende Jänner dieses Jahres zu erklären (so in graphs/jahrespflichten_steuer_svs.json; Frist per web_search auf usp.gv.at/findok bestätigen).\n- Folgen: USt auf allen Rechnungen, Vorsteuerabzug, UVA-Pflicht nach Zeitraum (s2_regelbesteuerung), U1 jährlich, UID.\n- Vorsteuer vor der Gründung: Mit der Option für das Gründungsjahr sind Vorsteuern aus Vorbereitungshandlungen in der ersten UVA abziehbar. Ein Überschuss wird gutgeschrieben bzw. erstattet. Rechnungen müssen auf die Person lauten und, wenn über 400 € brutto, den vollen Rechnungsinhalt haben.\n- Vorsteuerberichtigung (§ 12 Abs. 10 und 11 UStG): Wird erst in einem späteren Jahr optiert, kann für Anlagegüter aus der KU-Zeit anteilig Vorsteuer nachgeholt werden: bewegliche Anlagegüter über 5 Jahre (1/5 je Jahr), Grundstücke und Gebäude über 20 Jahre. Umgekehrt muss bei einer Rückkehr zur KU-Befreiung innerhalb dieser Zeit Vorsteuer zurückgezahlt werden. Fristen und eine mögliche Bagatellgrenze per web_search auf ris.bka.gv.at bzw. findok (UStR) prüfen – aus Recherche nicht verifiziert. Deshalb gilt: Bei großen Investitionen im Jahr 1 ist die Option ab dem Gründungsjahr meist günstiger als später.\n\nWartezeit für den Zeitplan: Die U12 hat keine Bearbeitungsfrist; sie wirkt mit Einlangen. Eine Bestätigung kommt meist mit der Steuernummer bzw. UID (Schätzung 2–4 Wochen nach Verf24).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_regelbesteuerung",
+          "when": "Immer, nachdem Ablauf und Bindung der Option geklärt sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_regelbesteuerung": {
+      "title": "Regelbesteuerung: UVA-Zeitraum, Soll/Ist, UID, Jahreserklärung",
+      "instructions": "Erkläre und lege mit der Person fest (§ 21 UStG; usp.gv.at „Umsatzsteuervoranmeldung“ und „Umsatzsteuervoranmeldung und Umsatzsteuererklärung“, Stand 1.1.2026; für 2027 per web_search auf usp.gv.at bestätigen, bis Dez. 2026 keine Änderung bekannt):\n- Voranmeldungszeitraum: Vorjahresumsatz bis 100.000 € → Kalendervierteljahr; über 100.000 € → monatlich (Pflicht); freiwillig monatlich durch fristgerechte UVA für Jänner, bindet für das Kalenderjahr. Im Gründungsjahr zählt der erwartete Umsatz. Ist er über 100.000 €, gilt von Anfang an monatlich.\n- Vorjahresumsatz bis 55.000 € (z. B. Option per U12): Die UVA muss nicht eingereicht werden, wenn die Zahllast rechtzeitig und vollständig bezahlt wird. Berechnet werden muss sie trotzdem. Bei Überschuss (z. B. Vorsteuer aus Gründungsinvestitionen) die UVA einreichen, sonst gibt es kein Geld zurück. (Die frühere 35.000-€-Grenze ist seit 2025 überholt.)\n- Fälligkeit: Abgabe und Zahlung bis zum 15. des zweitfolgenden Monats. Bei Quartalen: 15.5., 15.8., 15.11., 15.2.\n- U1-Jahreserklärung über FinanzOnline bis 30.6. des Folgejahres (Papier nur ausnahmsweise bis 30.4.). Mit Steuerberatung gelten längere Fristen (Quotenregelung).\n- Soll- oder Istbesteuerung: Freiberufler:innen (§ 22 EStG) sind automatisch Ist-Versteuerer. Nicht buchführungspflichtige Unternehmer:innen bis zu einer Vorjahresumsatzgrenze (110.000 €, nicht verifiziert) können die Istbesteuerung beantragen (§ 17 UStG). Bei Ist entsteht die USt erst bei Zahlungseingang, was die Liquidität verbessert. Wert per web_search prüfen.\n- UID: Bei Regelbesteuerung wird sie mit der Betriebseröffnung (Verf24) von Amts wegen vergeben (U15 nur, wenn sie nicht automatisch kommt). Wartezeit ohne amtliche Frist: Erfahrungswert 2–4 Wochen (Schätzung), bei Ergänzungsersuchen länger. Bis dahin B2C normal fakturieren. B2B-Rechnungen über 400 € brutto brauchen die eigene UID, deshalb nach Möglichkeit erst nach Erhalt ausstellen (Details graphs/gruendung_einzelunternehmen.json, s3_regelbesteuerung).\n- Steuersätze: 20 % Normalsatz, 10 % und 13 % ermäßigt, seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel (Anlage 3 UStG). Der 0-%-Satz für PV-Module ist ausgelaufen (Übergang bis Ende 2025). Den Satz für die konkrete Leistung per web_search auf bmf.gv.at/usp.gv.at bestimmen.\n- Preise: Gegenüber B2C Bruttopreise angeben (Preisauszeichnungsgesetz).\n\nFür den Zeitplan festhalten: Verf24 → UID/Steuernummer (Schätzung 2–4 Wochen), erste UVA-Fälligkeit (15. des zweitfolgenden Monats nach dem ersten Quartal bzw. Monat), U1 bis 30.6. des Folgejahres, ggf. Pflichtwechsel bei Überschreiten von 100.000 €.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_eu_uid",
+          "when": "Immer, nachdem UVA-Zeitraum, Soll/Ist und UID geklärt sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_eu_uid": {
+      "title": "EU-Bezug, UID und Übergabe an Abschnitt 3",
+      "instructions": "Frage, ob die Person (a) an Unternehmen in anderen EU-Staaten leistet oder liefert, (b) an Privatpersonen in anderen EU-Staaten verkauft (Onlineshop, digitale Leistungen), (c) Waren oder Dienstleistungen aus der EU bzw. aus Drittstaaten bezieht. Default: nur Einkauf von Online-Werbung/Software aus der EU.\nNur kurz einordnen. Die Details stehen in graphs/eu_geschaefte_umsatzsteuer.json (für die Gründung nur die Weichen stellen):\n- UID: Regelbesteuerte bekommen sie automatisch. KU bekommen sie nur auf Antrag mit Formular U15, wenn sie sie für Geschäfte mit Unternehmen in anderen EU-Staaten brauchen; der KU-Status bleibt (USP). Wartezeit: Schätzung 1–4 Wochen, keine amtliche Frist, kostenlos.\n- B2B-Dienstleistungen an EU-Unternehmen: Reverse Charge, Rechnung ohne österreichische USt mit Hinweis „Übergang der Steuerschuld“ und beiden UIDs; Zusammenfassende Meldung (auch für KU mit UID, laut Finanzverwaltung).\n- B2C-Verkäufe in andere EU-Staaten: Über 10.000 € EU-weit (Fernverkauf/digitale Leistungen) gilt die USt des Bestimmungslandes über OSS. Alternative für KU seit 1.1.2025: die EU-Kleinunternehmerregelung (Richtlinie (EU) 2020/285). Voraussetzung ist ein EU-weiter Umsatz von höchstens 100.000 € im Vorjahr und im laufenden Jahr sowie die Einhaltung der nationalen Grenze im Zielland. Dazu gehören eine Vorabmitteilung über FinanzOnline, eine Identifikationsnummer mit Suffix -EX (keine UID) und eine Quartalsmeldung bis zum Ende des Folgemonats. Wartezeit laut Richtlinie bis zu 35 Arbeitstage (vor Nennung per web_search prüfen).\n- Einkauf: Erwerbsschwelle 11.000 € netto für KU und unecht Befreite; Reverse Charge bei Dienstleistungen (siehe s2_ku_empfehlung).\nErgebnis von Abschnitt 2 als kurze Zusammenfassung festhalten: USt-Status (KU / Option U12 / Regelbesteuerung Pflicht / unecht befreit / LuF-pauschaliert), Begründung mit Zahlen aus run_js, UVA-Zeitraum, UID nötig ja/nein (U15?), EU-Themen, Annahmen. Dazu alle Wartezeiten für den Zeitplan: UID 1–4 bzw. 2–4 Wochen (Schätzung), EX-Nummer bis 35 Arbeitstage, erste UVA-Fälligkeit, U1-Frist 30.6. Folgejahr, Widerrufsmöglichkeit der Option frühestens nach 5 Jahren. Wichtig für Abschnitt 3: Der KU-Status nach UStG ist Voraussetzung für die Kleinunternehmerpauschalierung nach § 17 Abs. 3a EStG.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer, nachdem die Umsatzsteuer-Entscheidung und die EU-Themen festgehalten sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_start": {
+      "title": "Gewinnermittlung klären: Einnahmen-Ausgaben-Rechnung oder Bilanz (§ 189 UGB)?",
+      "instructions": "In diesem Abschnitt wird VOR der Gründung geklärt, wie der Gewinn ermittelt wird: Einnahmen-Ausgaben-Rechnung (EAR, § 4 Abs. 3 EStG), doppelte Buchhaltung mit Bilanz (§ 4 Abs. 1 bzw. § 5 EStG) oder eine Pauschalierung (§ 17 EStG bzw. Verordnungen). Das Ergebnis (Methode und geschätzter steuerlicher Gewinn) braucht Abschnitt 4 für die SVS- und ESt-Rechnung.\n\nNimm aus den Abschnitten 0 bis 2: Art der Tätigkeit (freies/reglementiertes Gewerbe, Neue Selbständige, Freiberuf mit Kammer, Land- und Forstwirtschaft), erwarteten Nettoumsatz Jahr 1 und Jahr 2, Umsatzsteuerstatus (Kleinunternehmer oder Regelbesteuerung), ob ein bestehender Betrieb übernommen wird.\n\nRechnungslegungspflicht nach § 189 UGB (geltende Fassung, RIS bzw. usp.gv.at „Buchführungspflicht und Buchführung“, Stand 1.1.2026):\n- Pflicht, wenn ein Einzelunternehmen mehr als 700.000 € Umsatzerlöse je Betrieb in ZWEI aufeinanderfolgenden Geschäftsjahren hat: ab dem zweitfolgenden Geschäftsjahr. Bei mindestens 1.000.000 € (Überschreitung um 300.000 €) in EINEM Jahr: schon ab dem folgenden Geschäftsjahr. Ein einmaliger Umsatz knapp über 700.000 € löst also noch nichts aus. Im Gründungsjahr gibt es daher praktisch nie eine Bilanzierungspflicht; Ausnahme: Übernahme eines Betriebs, der schon rechnungslegungspflichtig war.\n- Anhebung: Das Buchführungsgrenzen-Anpassungsgesetz (parlament.gv.at, Gegenstand XXVIII/I/745) wurde am 9.12.2026 vom Nationalrat beschlossen; der Bundesrat hat am 16.12.2026 keinen Einspruch erhoben. Laut WKO steigen die Grenzen in § 189 UGB auf 1.000.000 € bzw. 1.500.000 € (einmalige Überschreitung), in § 125 BAO (Land- und Forstwirte) auf 1.000.000 €, geplant ab 1.1.2027. Stand 18.12.2026 war die Kundmachung im BGBl noch nicht gefunden. Prüfe mit web_search auf ris.bka.gv.at (§ 189 UGB, BGBl. I 2026) bzw. parlament.gv.at, ob sie kundgemacht ist und ab wann sie gilt; wenn ja, mit den neuen Werten rechnen, sonst mit den alten und den Stand als offenen Punkt vermerken.\n- Ausgenommen (§ 189 Abs. 4 UGB), auch über der Grenze: Angehörige der freien Berufe (z. B. Ärztinnen/Ärzte, Rechtsanwältinnen/-anwälte, Ziviltechniker, Künstlerinnen/Künstler, Schriftstellerinnen/Schriftsteller) und Land- und Forstwirte. Diese dürfen immer bei EAR bleiben. Achtung, Korrektur zur Skizze: „Neue Selbständige“ sind NICHT automatisch ausgenommen. Viele (Vortragende, Künstler, Psychotherapeutinnen) üben freie Berufe aus; z. B. Coaches, Gutachter oder Vermittler ohne Gewerbe können aber unter die Grenze fallen. Bei Unklarheit und Umsatz über 700.000 € die Steuerberatung fragen; bei geringerem Umsatz ist es egal.\n- Land- und Forstwirte: Buchführungspflicht nach § 125 BAO (derzeit Umsatz über 700.000 € in zwei Folgejahren; ab 2027 voraussichtlich 1.000.000 €, siehe oben; Einheitswert-Grenze per web_search auf usp.gv.at prüfen).\n- Eine freiwillige Firmenbucheintragung als e.U. löst KEINE Bilanzierungspflicht aus (usp.gv.at). Freiwillig bilanzieren darf man immer; dann sind aber alle Pauschalierungen ausgeschlossen.\n\nRechne bei hohem Umsatz mit run_js aus, ab welchem Geschäftsjahr die Pflicht entstünde. Unbekannter Umsatz: Annahme „unter 700.000 €, EAR“ (vermerken).\n\nWartezeiten: keine. Für den Zeitplan: „Grenze § 189 UGB jedes Jahr nach Jahresende prüfen; Kundmachung der Anhebung ab 2027 offen“.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_luf",
+          "when": "Die Tätigkeit ist Land- und Forstwirtschaft (Urproduktion)"
+        },
+        {
+          "to": "s3_bilanz",
+          "when": "Die Person wird voraussichtlich in den ersten Jahren rechnungslegungspflichtig (Umsatz über der Grenze, kein freier Beruf), übernimmt einen bereits rechnungslegungspflichtigen Betrieb oder will freiwillig bilanzieren"
+        },
+        {
+          "to": "s3_pauschalierung_optionen",
+          "when": "Die Person darf (und will) mit Einnahmen-Ausgaben-Rechnung arbeiten; das ist der Normalfall, auch bei unbekanntem Umsatz"
+        }
+      ]
+    },
+    "s3_bilanz": {
+      "title": "Bilanzierung: Folgen für Kosten, Pauschalierung und Rechtsformwahl",
+      "instructions": "Die Person wird bilanzieren müssen oder will es freiwillig. Erkläre die Folgen:\n- Doppelte Buchhaltung, Jahresabschluss (Bilanz und Gewinn- und Verlustrechnung) nach UGB, Gewinnermittlung nach § 5 EStG (bei Rechnungslegungspflicht) bzw. § 4 Abs. 1 EStG.\n- Firmenbuch-Eintragungspflicht als e.U. (§ 8 UGB i. V. m. § 189 UGB); Ablauf im Gründungsgraph graphs/gruendung_einzelunternehmen.json (Schritt Firmenbuch).\n- Keine Pauschalierung möglich: Basis- und Kleinunternehmerpauschalierung setzen voraus, dass keine Buchführungspflicht besteht und nicht freiwillig Bücher geführt werden; auch die Gastgewerbepauschalierung ist dann ausgeschlossen.\n- Beim späteren Wechsel von EAR zur Bilanz: Eröffnungsbilanz und Übergangsgewinn/-verlust (§ 4 Abs. 10 EStG).\n- Kosten: Steuerberatung bzw. Bilanzbuchhaltung, grob einige tausend Euro pro Jahr (Schätzung, je nach Belegmenge; Angebote einholen).\n- Der investitionsbedingte Gewinnfreibetrag bleibt möglich (nächster Schritt).\n\nWichtig für Abschnitt 5: Wer ohnehin bilanzieren muss, verliert einen Kostenvorteil des Einzelunternehmens gegenüber GmbH/FlexCo (die immer bilanzieren). Vermerke „Bilanzierungspflicht absehbar ab Geschäftsjahr …“ als Argument für den Rechtsformvergleich.\n\nWartezeiten: Erstgespräch Steuerberatung ca. 1 bis 2 Wochen (Schätzung), parallel zu allem anderen möglich. Für den Zeitplan: „Bilanzierung ab Geschäftsjahr … ; Steuerberatung vor Gründung beauftragen“.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_gewinnfreibetrag",
+          "when": "Die Folgen der Bilanzierung sind erklärt und für Abschnitt 5 vermerkt"
+        }
+      ]
+    },
+    "s3_luf": {
+      "title": "Land- und Forstwirtschaft: Pauschalierungsverordnung und Buchführungsgrenze",
+      "instructions": "Für Land- und Forstwirtschaft gelten eigene Regeln; Basis- und Kleinunternehmerpauschalierung nach § 17 Abs. 1 bzw. 3a EStG sind für Einkünfte aus selbständiger Arbeit und Gewerbebetrieb gedacht, LuF hat die LuF-Pauschalierungsverordnung 2015 (LuF-PauschVO 2015). Werte per web_search im RIS und auf usp.gv.at bzw. lko.at prüfen:\n- Vollpauschalierung: Gewinn = 42 % des maßgebenden Einheitswerts, wenn der Einheitswert höchstens 75.000 € beträgt (§ 2 LuF-PauschVO 2015, RIS). Es braucht dafür einen Einheitswertbescheid des Finanzamts (bei Zupacht/Kauf den aktuellen Bescheid erfragen).\n- Teilpauschalierung bei höherem Einheitswert (laut Sekundärquellen bis 165.000 €) bzw. Umsatzgrenze (laut Sekundärquellen 600.000 €): Werte NICHT amtlich bestätigt, im RIS prüfen.\n- Sonderkulturen (Gartenbau, Weinbau, Obstbau), Nebentätigkeiten (z. B. Buschenschank, Direktvermarktung, Urlaub am Bauernhof) haben eigene Regeln; Nebentätigkeiten über den Grenzen werden gewerblich. Bei solchen Fällen die Landwirtschaftskammer (Beratung meist kostenlos für Mitglieder) einbeziehen.\n- Buchführungspflicht nach § 125 BAO derzeit ab 700.000 € Umsatz in zwei Folgejahren; laut BMLUK-Presseaussendung vom 10.12.2026 Anhebung auf 1.000.000 € ab 1.1.2027 (Kundmachung prüfen). Pauschalierungsgrenzen sind laut BMLUK davon unberührt.\n- Umsatzsteuer-Pauschalierung für LuF (§ 22 UStG) ist Thema von Abschnitt 2, hier nur erwähnen.\n- Sozialversicherung (BSVG, Beitragsgrundlage nach Einheitswert oder Option) folgt in Abschnitt 4.\n\nFrage nach Einheitswert und erwartetem Umsatz. Unbekannt: Annahme Vollpauschalierung (Einheitswert unter 75.000 €), vermerken.\n\nWartezeiten: Einheitswertbescheid bzw. Änderung (Fortschreibung) beim Finanzamt ca. 1 bis 3 Monate (Schätzung), parallel möglich. Für den Zeitplan festhalten.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_gewinnfreibetrag",
+          "when": "Pauschalierung bzw. Buchführung für die Land- und Forstwirtschaft ist geklärt und der Gewinn grob geschätzt"
+        }
+      ]
+    },
+    "s3_pauschalierung_optionen": {
+      "title": "Welche Pauschalierungen kommen in Frage? (Kleinunternehmer-, Basis-, Branchenpauschalierung)",
+      "instructions": "Prüfe, welche Pauschalierungen für die Person zulässig wären. Entschieden wird erst mit der Einkommensteuererklärung für das Gründungsjahr; jetzt geht es um die Planung. Werte für 2026 laut usp.gv.at und WKO (Stand 1.1.2026 bzw. 1.3.2026) und § 17 EStG (RIS, Fassung ab 30.7.2026); für 2027 per web_search auf usp.gv.at/bmf.gv.at bzw. ris.bka.gv.at prüfen. Zahlen identisch mit graphs/jahrespflichten_steuer_svs.json.\n\nA) Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG)\n- Nur für Einkünfte aus selbständiger Arbeit (§ 22) oder Gewerbebetrieb (§ 23) mit EAR; auch für Neue Selbständige und Kammerberufe.\n- Voraussetzung: Die umsatzsteuerliche Kleinunternehmerbefreiung (§ 6 Abs. 1 Z 27 UStG, 55.000 € Jahresumsatz brutto, 10 % Toleranz) wäre anwendbar; das gilt laut BMF/USP auch, wenn die Person auf die Befreiung verzichtet (Regelbesteuerung gewählt hat). Wie die Toleranzüberschreitung und unecht befreite Umsätze (z. B. Ärzte) wirken, im RIS bzw. auf usp.gv.at prüfen.\n- Ausgeschlossen u. a.: wesentlich beteiligte Gesellschafter-Geschäftsführer, Aufsichtsrats- und Stiftungsvorstandsmitglieder (im RIS § 17 Abs. 3a bestätigen).\n- Pauschale Betriebsausgaben: 45 % der Betriebseinnahmen, höchstens 24.750 €; bei Dienstleistungsbetrieben 20 %, höchstens 11.000 €. Dienstleistungsbetrieb laut Verordnung BGBl. II Nr. 615/2020 (ÖNACE-Kennzahlen der ersten 3 Stellen, z. B. 620 IT, 691/692 Rechts- und Steuerberatung, 702 Unternehmensberatung, 711/712 Architektur/Ingenieurbüros, 741 Design, 855/856 Unterricht, 862/869 Gesundheitswesen, 960 sonstige persönliche Dienstleistungen, 812 Reinigung; Kennzahl ist in der Erklärung anzugeben). Bei Mischbetrieben entscheidet die Tätigkeit mit den höheren Einnahmen. Mit web_search die aktuelle Liste prüfen.\n- Daneben nur absetzbar: SVS-Pflichtbeiträge und Reise-/Fahrtkosten, denen ein gleich hoher Kostenersatz gegenübersteht. Wareneinkauf, Miete, Personal usw. sind abgegolten. Daher meist ungünstig für Handel oder Personal.\n- Kein Wareneingangsbuch, keine Anlagenkartei nötig. Formular: Beilage E1a-K. Bindung nach freiwilligem Wechsel zurück: 3 Wirtschaftsjahre laut graphs/jahrespflichten_steuer_svs.json (im RIS § 17 Abs. 3a bestätigen).\n\nB) Basispauschalierung (§ 17 Abs. 1 bis 3 EStG)\n- Voraussetzungen: keine Buchführungspflicht, keine freiwilligen Bücher; Umsatz des VORJAHRES höchstens 420.000 € (ab Veranlagung 2026; 2025: 320.000 €; bis 2024: 220.000 €). Im Gründungsjahr gibt es keinen Vorjahresumsatz; die Voraussetzung gilt dann als erfüllt (keine amtliche Fundstelle gefunden, per web_search auf usp.gv.at bzw. in den EStR bestätigen).\n- Pauschale: 15 % des Umsatzes, höchstens 63.000 € (2025: 13,5 %, höchstens 43.200 €). 6 %, höchstens 25.200 €, für kaufmännische oder technische Beratung sowie schriftstellerische, vortragende, wissenschaftliche, unterrichtende oder erzieherische Tätigkeit und Einkünfte nach § 22 Z 2 EStG (so WKO, Deloitte, Gesetzestext; die USP-Seite ist hier missverständlich formuliert, im RIS § 17 Abs. 1 nachlesen). Geht die Leistung über reine Beratung hinaus (z. B. Pläne, statische Berechnungen, Bauaufsicht), gelten 15 %.\n- Daneben absetzbar: Waren, Roh- und Hilfsstoffe (Wareneingangsbuch), Löhne samt Lohnnebenkosten, Fremdlöhne (soweit direkt in die Leistung eingehend), SVS- und Kammer-Pflichtbeiträge, Reisekosten nur mit gleich hohem Kostenersatz, Arbeitsplatzpauschale, 50 % von Öffi-Jahres-/Monatskarten (usp.gv.at). Alles andere (AfA, Miete, Kfz, Telefon, Werbung, Versicherungen) ist abgegolten.\n- Bindung: Wer zur EAR mit tatsächlichen Ausgaben oder zur Bilanz wechselt, darf frühestens nach Ablauf von 5 Wirtschaftsjahren zurück (§ 17 Abs. 3 EStG).\n- Nur bei Regelbesteuerung: Vorsteuerpauschale (§ 14 UStG) 1,8 % des Nettoumsatzes, höchstens 7.560 € ab 2026, getrennt wählbar, eigene Bindung (mindestens 2 Jahre, Rückkehr nach 5 Jahren laut WKO).\n\nC) Branchenpauschalierungen (Verordnungen; Übersicht usp.gv.at „Spezielle Branchenpauschalierung im Überblick“, Stand 1.1.2026): Gastgewerbe, Lebensmitteleinzel- und Gemischtwarenhändler, Drogisten, Handelsvertreter, Künstler und Schriftsteller. Nur wenn die Branche passt, im nächsten Schritt vertiefen.\n\nFrage, falls nicht bekannt: Dienstleistung oder Handel/Produktion? Reine Beratung/Unterricht/Schreiben? Hoher Wareneinsatz oder Personal? Erwartete echte Betriebsausgaben (ohne SVS) im Jahr 1? Unbekannt: Annahme Dienstleistung ohne Wareneinsatz, Ausgaben 15 % des Umsatzes (vermerken).\n\nWartezeiten: keine. Für den Zeitplan: „Wahl der Pauschalierung mit der ESt-Erklärung für das Gründungsjahr (elektronisch bis 30.6. des Folgejahres; mit Steuerberatung später nach Quotenregelung)“.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_branchen",
+          "when": "Die Tätigkeit fällt in eine Branche mit eigener Pauschalierungsverordnung (Gastgewerbe, Lebensmitteleinzel-/Gemischtwarenhandel, Drogerie, Handelsvertretung, Künstler/Schriftsteller)"
+        },
+        {
+          "to": "s3_vergleich",
+          "when": "Keine Branchenpauschalierung passt; Kleinunternehmer- und/oder Basispauschalierung sind geprüft (zulässig oder nicht)"
+        }
+      ]
+    },
+    "s3_branchen": {
+      "title": "Branchenpauschalierung prüfen (Gastgewerbe, Handel, Drogisten, Handelsvertreter, Künstler/Schriftsteller)",
+      "instructions": "Prüfe die passende Verordnung (Texte im RIS, Übersicht auf usp.gv.at, Branchenseiten der WKO). Geltende Verordnungen laut USP (Stand 1.1.2026):\n- Gastgewerbe (BGBl. II Nr. 488/2012 i. d. F. II Nr. 355/2020): Vorjahresumsatz netto höchstens 400.000 €; Gastgewerbeberechtigung für das ganze Jahr; keine Buchführungspflicht und keine freiwilligen Bücher. Grundpauschale 15 % des Umsatzes (mindestens 6.000 €, höchstens 60.000 €), Pflicht, darf keinen Verlust erzeugen. Zusätzlich wählbar: Mobilitätspauschale 2 % bis 6 % je nach Gemeindegröße (höchstens 8.000 € bis 24.000 €) und Energie- und Raumpauschale 8 % (höchstens 32.000 €). Gewählte Variante bindet für das Jahr und die zwei folgenden; nach Wechsel zur Buchführung Rückkehr erst nach 3 Jahren (WKO, Stand 1.1.2026). Daneben Wareneinsatz, Löhne usw. tatsächlich.\n- Lebensmitteleinzel- und Gemischtwarenhändler (BGBl. II Nr. 228/1999 i. d. F. II Nr. 633/2003): Gewinn- und Vorsteuerpauschalierung; Werte im RIS prüfen.\n- Drogisten (BGBl. II Nr. 229/1999): Gewinn- und Vorsteuerpauschalierung; Werte im RIS prüfen.\n- Handelsvertreter (BGBl. II Nr. 95/2000 i. d. F. II Nr. 635/2003): pauschale Betriebsausgaben (laut Verordnung 12 %, höchstens 5.825 €, im RIS bestätigen) und Vorsteuerpauschale.\n- Künstler und Schriftsteller (BGBl. II Nr. 417/2000 i. d. F. II Nr. 433/2022): pauschale Betriebsausgaben (laut Verordnung 12 %, höchstens 8.725 €, im RIS bestätigen) und Vorsteuerpauschale.\nEine Sportlerpauschalierung oder Pflegeheim-Pauschalierung steht nicht auf der aktuellen USP-Liste; nicht empfehlen.\n\nDie Branchenpauschalierung ist eine Alternative zu Basis- bzw. Kleinunternehmerpauschalierung und EAR; man wählt eine Methode pro Jahr (usp.gv.at), Bindungsfristen beachten. Nimm die Branchenvariante als weitere Methode in den Vergleich im nächsten Schritt auf (Formel aus der Verordnung).\n\nWartezeiten: keine. Bei Gastgewerbe: Gewerbeberechtigung muss das ganze Jahr bestehen; im Gründungsjahr mit unterjährigem Beginn per web_search klären, ob die Pauschalierung schon gilt (offener Punkt, sonst Steuerberatung).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_vergleich",
+          "when": "Die Branchenpauschalierung ist geprüft und als Variante (oder als nicht anwendbar) notiert"
+        }
+      ]
+    },
+    "s3_vergleich": {
+      "title": "Rechenvergleich: tatsächliche Ausgaben gegen Pauschalierungen (run_js)",
+      "instructions": "Vergleiche mit run_js den erwarteten steuerlichen Gewinn im Jahr 1 und Jahr 2 nach jeder zulässigen Methode. Niedrigerer Gewinn heißt niedrigere ESt UND niedrigere SVS-Beiträge (Beitragsgrundlage ist der steuerliche Gewinn plus vorgeschriebene SVS-Beiträge), aber ab dem Gewinn unter der Mindestbeitragsgrundlage bringt eine Pauschale bei der SVS nichts mehr.\n\nVorlage (Werte 2026; 2027 prüfen; SVS nur grob, die genaue Rechnung macht Abschnitt 4):\nfunction gewinne(p){ // p: umsatz (netto), ausgaben (tatsächliche ohne SVS), waren, loehne, fremdloehne, dienstleistung, beratung6, ku_ok, basis_ok\n  // grobe SVS-Schätzung GSVG: Beitragsgrundlage = Gewinn + SVS = Gewinn vor SVS; PV 18,5 % + KV 6,8 % + SV 1,53 % + UV 12,95 €/Monat;\n  // ohne Mindest-/Höchstbeitragsgrundlage und ohne Anfangsjahr-Sonderregeln, genaue Rechnung in Abschnitt 4\n  const nachSv=vor=>vor-(Math.max(0,vor)*0.2683+12.95*12);\n  const r={};\n  r.EAR_tatsaechlich=nachSv(p.umsatz-p.ausgaben);\n  if(p.basis_ok){const q=p.beratung6?0.06:0.15,cap=p.beratung6?25200:63000;\n    r.Basispauschalierung=nachSv(p.umsatz-Math.min(p.umsatz*q,cap)-p.waren-p.loehne-p.fremdloehne);}\n  if(p.ku_ok){const q=p.dienstleistung?0.20:0.45,cap=p.dienstleistung?11000:24750;\n    r.KU_Pauschalierung=nachSv(p.umsatz-Math.min(p.umsatz*q,cap));}\n  for(const k in r){r[k]=Math.round(r[k]);}\n  return r;}\nAufruf z. B.: gewinne({umsatz:40000, ausgaben:6000, waren:0, loehne:0, fremdloehne:0, dienstleistung:true, beratung6:false, ku_ok:true, basis_ok:true})\nBei Branchenpauschalierung die Formel aus der Verordnung ergänzen (z. B. Gastgewerbe: 15 % Grundpauschale, mind. 6.000 €, max. 60.000 €, plus gewählte Module, plus tatsächlicher Wareneinsatz und Löhne).\n\nHinweise für die Bewertung:\n- Bei Kleinunternehmern ist der Umsatz brutto gleich netto (keine USt); bei Regelbesteuerung mit Nettowerten rechnen.\n- Wareneinsatz und Personal sind nur bei Basispauschalierung zusätzlich absetzbar, nicht bei der Kleinunternehmerpauschalierung.\n- Bei Pauschalierung gibt es nur den Grundfreibetrag des Gewinnfreibetrags, keinen investitionsbedingten. Bei großen Investitionen (z. B. über 10.000 € im Gründungsjahr) daher auch die AfA und den investitionsbedingten Gewinnfreibetrag gegenrechnen (nächster Schritt).\n- In den Anlaufjahren sind Verluste typisch; Verluste gibt es nur bei EAR mit tatsächlichen Ausgaben (Pauschalen erzeugen bei Basispauschalierung u. U. auch Verluste, Gastgewerbe-Grundpauschale nicht). Verluste aus Anlaufjahren können vorgetragen bzw. mit anderen Einkünften (z. B. Gehalt) ausgeglichen werden.\n- Faustregel: Pauschalierung lohnt sich, wenn die echten Ausgaben deutlich unter der Pauschale liegen. Belege, Einnahmenaufzeichnung, Umsatzsteuer- und Registrierkassenpflichten bleiben auch mit Pauschalierung.\n- Die Entscheidung fällt erst bei der Steuererklärung; im ersten Jahr trotzdem alle Ausgaben belegen, damit der Vergleich nachträglich möglich ist. Die 5-jährige Sperre der Basispauschalierung beim Verlassen nennen.\n\nErgebnis für Abschnitt 4 festhalten: empfohlene Methode je Jahr, Gewinn vor SVS und vor Gewinnfreibetrag, Formular (E1a bzw. E1a-K). Ergebnis als Richtwert kennzeichnen.\n\nWartezeiten: keine.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_gewinnfreibetrag",
+          "when": "Die günstigste zulässige Methode ist gewählt und der Gewinn für Jahr 1 und 2 geschätzt"
+        }
+      ]
+    },
+    "s3_gewinnfreibetrag": {
+      "title": "Gewinnfreibetrag einplanen (§ 10 EStG)",
+      "instructions": "Plane den Gewinnfreibetrag (§ 10 EStG) ein; er gilt für alle betrieblichen Einkünfte natürlicher Personen (Gewerbe, selbständige Arbeit, Land- und Forstwirtschaft), nicht für eine GmbH (wichtig für den Vergleich in Abschnitt 5). Werte laut RIS (Fassung bis 31.12.2026) und graphs/jahrespflichten_steuer_svs.json; für 2027 gibt es eine eigene Fassung ab 1.1.2027, die vor Planungen für 2027 auf ris.bka.gv.at gelesen werden muss (Sätze, Höchstbetrag, ob Wertpapiere begünstigt sind).\n\n1. Grundfreibetrag: 15 % der ersten 33.000 € Gewinn, also höchstens 4.950 €. Automatisch, ohne Investition, auch bei Basis-, Kleinunternehmer- und LuF-Pauschalierung.\n2. Investitionsbedingter Gewinnfreibetrag: nur für den Gewinn über 33.000 € und nur bei EAR mit tatsächlichen Ausgaben oder Bilanz, nicht bei Pauschalierung. Staffel 2026: 13 % für die nächsten 145.000 €, 7 % für die nächsten 175.000 €, 4,5 % für die nächsten 230.000 €; insgesamt höchstens 46.400 €. Gedeckelt mit den Anschaffungskosten begünstigter neuer, abnutzbarer körperlicher Anlagegüter (Nutzungsdauer mindestens 4 Jahre) im selben Jahr; PKW/Kombis, gebrauchte Güter und GWG sind nicht begünstigt; Behaltefrist 4 Jahre, sonst Nachversteuerung.\n\nRechne mit run_js für Jahr 1 und 2: Gewinn (nach SVS) minus Gewinnfreibetrag = Bemessungsgrundlage für die ESt in Abschnitt 4. Beispiel: Gewinn 50.000 €, Investition 1.500 € (EAR): 4.950 € + min(13 % von 17.000 € = 2.210 €; 1.500 €) = 6.450 €. Rate nicht zu Käufen nur aus Steuergründen.\n\nWartezeiten: keine. Für den Zeitplan: „Investitionen für den investitionsbedingten Gewinnfreibetrag bis 31.12. des jeweiligen Jahres; Behaltefrist 4 Jahre“.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_liebhaberei",
+          "when": "Der Gewinnfreibetrag ist für Jahr 1 und 2 geschätzt"
+        }
+      ]
+    },
+    "s3_liebhaberei": {
+      "title": "Liebhaberei-Risiko prüfen und Ergebnis an die Belastungsrechnung übergeben",
+      "instructions": "Prüfe zum Schluss, ob das Finanzamt die Tätigkeit als Liebhaberei werten könnte (Liebhabereiverordnung, BGBl. Nr. 33/1993 i. d. F. BGBl. II Nr. 358/1997; Text im RIS bzw. Liebhaberei-Richtlinien auf findok.bmf.gv.at prüfen). Folge von Liebhaberei: Verluste werden steuerlich nicht anerkannt, Gewinne aber auch nicht besteuert; umsatzsteuerlich kann ebenfalls Liebhaberei vorliegen.\n- Tätigkeiten mit Gewinnabsicht (§ 1 Abs. 1 LVO, typische Gründung): In einem Anlaufzeitraum (die ersten drei Kalenderjahre ab Beginn der Tätigkeit, § 2 Abs. 2 LVO; Höchstdauer ab Beginn der Aufwendungen im RIS prüfen) werden Verluste grundsätzlich anerkannt. Kein Anlaufzeitraum, wenn von vornherein absehbar ist, dass die Tätigkeit vor einem Gesamtgewinn beendet wird (VwGH 17.12.1998, 97/15/0081). Danach entscheidet eine Prüfung nach Kriterien (Ausmaß und Entwicklung der Verluste, Preisgestaltung, marktgerechtes Verhalten, Verbesserungsmaßnahmen).\n- Tätigkeiten mit typisch privater Neigung (§ 1 Abs. 2 LVO, z. B. Hobby-nahe Tätigkeiten wie Kunsthandwerk, Pferdezucht, Sammeln, kleine Vermietung): Liebhaberei wird bei Verlusten vermutet; die Person muss einen Gesamtgewinn in einem absehbaren Zeitraum nachweisen (Prognoserechnung).\n- Bei Nebenberuf mit Gehalt: Verluste aus der Selbständigkeit senken die Lohnsteuer; genau hier prüft das Finanzamt oft. Empfiehl einen schriftlichen Businessplan mit Gesamtgewinn-Prognose (z. B. aus dem WKO-Gründerservice) als Beleg.\nWenn ein Liebhaberei-Risiko besteht: offen sagen und in den Ergebnissen vermerken; keine Gründung verbieten.\n\nFasse danach das Ergebnis dieses Abschnitts für Abschnitt 4 zusammen: Gewinnermittlungsart (EAR, Pauschalierung welche, Bilanz), geschätzter Gewinn vor SVS und Gewinnfreibetrag für Jahr 1 und 2, Gewinnfreibetrag, offene Punkte (z. B. Kundmachung Buchführungsgrenzen 2027, Werte 2027, Dienstleistungsbetrieb ja/nein, Liebhaberei-Risiko).\n\nWartezeiten: keine. Für den Zeitplan: „Anlaufzeitraum Liebhaberei: Jahre 1 bis 3“.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Liebhaberei-Risiko ist bewertet und die Ergebnisse von Abschnitt 3 sind zusammengefasst"
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Belastungsrechnung vorbereiten: Eingaben sammeln und Werte 2026/2027 prüfen",
+      "instructions": "Ziel von Abschnitt 4: Die Person soll vor der Gründung wissen, wie viel von ihrem Gewinn nach Sozialversicherung (SVS) und Einkommensteuer übrig bleibt und wie viel sie monatlich für spätere Nachzahlungen zurücklegen muss. Das ist eine Planungsrechnung (Richtwert), keine Steuerberatung; das in der Schlussantwort so sagen.\n\n1. Eingaben aus den Abschnitten 0–3 übernehmen (nicht neu fragen, wenn schon bekannt):\n- art (freies_Gewerbe / reglementiertes_Gewerbe / Neue_Selbstaendige / Freiberuf_Kammer / LuF) aus Abschnitt 1,\n- erwarteter Umsatz und Gewinn für Jahr 1, 2 und 3 aus Abschnitt 3. Gemeint ist der steuerliche Gewinn VOR Abzug der SVS-Beiträge (G0): Umsatz netto minus Betriebsausgaben bzw. minus Pauschale, wenn in Abschnitt 3 eine Pauschalierung (Basis- oder KU-Pauschalierung) gewählt wurde. SVS-Beiträge sind daneben eigene Betriebsausgaben (§ 4 Abs. 4 Z 1 lit. a EStG); sie dürfen auch bei Pauschalierung zusätzlich abgezogen werden (per web_search auf usp.gv.at bestätigen),\n- Gründungsmonat (für Jahr 1 nur anteilige Monate SVS),\n- Erstgründung: War die Person in den letzten 120 Kalendermonaten (10 Jahren) schon GSVG-krankenversichert? (Für die fixe KV in den Jahren 1–2.) In den letzten 60 Monaten mehr als 12 Monate GSVG-versichert? (Für die Kleinunternehmer-Ausnahme.)\n- andere Einkünfte im selben Jahr: Gehalt (steuerpflichtige laufende Bezüge pro Jahr, ohne 13./14.), Pension, Vermietung; Alter; Kinder (für Familienbonus Plus, Alleinverdiener-/Alleinerzieherabsetzbetrag); Sonderausgaben (z. B. Kirchenbeitrag).\nFehlt eine Angabe: G0 = Gewinnschätzung aus Abschnitt 3, Gründung am 1. eines Monats im laufenden Plan, Erstgründer:in, keine anderen Einkünfte, keine Kinder – Annahmen für die Schlussantwort vermerken.\n\n2. Werte prüfen (web_search). Diese Werte sind für 2026 recherchiert; für 2027 vor der Rechnung auf den offiziellen Seiten bestätigen:\n- SVS (GSVG) 2026: Pensionsversicherung 18,5 %, Krankenversicherung 6,8 %, Selbständigenvorsorge 1,53 %, Unfallversicherung fix 12,95 €/Monat (manche SVS-Seiten nennen 12,96 €, Rundungsdifferenz). Mindestbeitragsgrundlage 551,10 €/Monat (6.613,20 €/Jahr), Höchstbeitragsgrundlage 8.085 €/Monat (97.020 €/Jahr). Mindestbeitrag gesamt ca. 160,81 €/Monat (KV 37,47 + PV 101,95 + Vorsorge 8,43 + UV 12,95). Quelle: svs.at „Beiträge Selbständige / Beitragstabelle 2026“ (https://www.svs.at/cdscontent/?contentid=10007.816638&portal=svsportal). 2027: Mindestbeitragsgrundlage voraussichtlich unverändert 551,10 € (Geringfügigkeitsgrenze 2027 unverändert), Höchstbeitragsgrundlage 2027 vorläufig 8.645 €/Monat (aus ASVG 7.410 € × 7/6 abgeleitet) – beides auf svs.at bestätigen.\n- Einkommensteuertarif § 33 Abs. 1 EStG 2026 (bmf.gv.at „Steuertarif und Steuerabsetzbeträge“): bis 13.539 € 0 %, bis 21.992 € 20 %, bis 36.458 € 30 %, bis 70.365 € 40 %, bis 104.859 € 48 %, bis 1 Mio. € 50 %, darüber 55 % (befristet bis 2029). Die Grenzen 2026 wurden nur um 2/3 der Inflation (1,733 %) angehoben. 2027 (laut Schwestergraph jahrespflichten_steuer_svs.json, BGBl. II Nr. 260/2026): 13.846 / 22.491 / 37.285 / 71.960 / 107.236 € – auf bmf.gv.at oder ris.bka.gv.at bestätigen.\n- Gewinnfreibetrag § 10 EStG: Grundfreibetrag 15 % des Gewinns bis 33.000 € (max. 4.950 €), automatisch, auch bei Pauschalierung. Investitionsbedingter Gewinnfreibetrag darüber (13 % / 7 % / 4,5 %, nur mit Investition, NICHT bei Pauschalierung); ab 2027 bis 2029 zählen laut WKO (Stand 25.11.2026, https://www.wko.at/steuern/neuerungen-gewinnfreibetrag-ab-2027) keine Wertpapiere mehr, nur neue abnutzbare körperliche Anlagegüter. Für die Vorprüfung nur den Grundfreibetrag rechnen und den investitionsbedingten als Option nennen.\nWartezeiten: keine (reine Recherche).\n\n3. Weiter nach Art der Tätigkeit.",
+      "next": [
+        {
+          "to": "s4_svs_gsvg",
+          "when": "art ist freies oder reglementiertes Gewerbe oder Neue Selbständige (oder Steuerberatung/Wirtschaftstreuhand, die GSVG-versichert ist)"
+        },
+        {
+          "to": "s4_svs_kammer",
+          "when": "art ist Freiberuf mit eigener Kammer (Ärztin/Arzt, Zahnärztin/Zahnarzt, Rechtsanwalt/-anwältin, Notariat, Ziviltechnik, Tierärztin/Tierarzt, Apotheke, Patentanwalt/-anwältin)"
+        },
+        {
+          "to": "s4_svs_bsvg",
+          "when": "art ist Land- und Forstwirtschaft (Urproduktion, ggf. mit Nebengewerbe)"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s4_svs_gsvg": {
+      "title": "SVS nach GSVG: Pflicht, Ausnahmen und Neugründungsregeln",
+      "instructions": "Bestimme, wie die SVS (GSVG) die Person in den ersten Jahren belastet. Werte aus s4_start; Fundstellen auf svs.at mit web_search prüfen.\n\nA) Gewerbe (freies oder reglementiertes): Pflichtversicherung in KV, PV, UV ab dem Tag der Gewerbeberechtigung, unabhängig vom Einkommen (§ 2 Abs. 1 Z 1 GSVG). Ausnahme Kleinunternehmer:innen (§ 4 Abs. 1 Z 7 GSVG, auf Antrag): Jahresumsatz aus allen unternehmerischen Tätigkeiten höchstens 55.000 € UND Einkünfte höchstens 6.613,20 € (2026, = 12 × 551,10 €) UND entweder in den letzten 60 Kalendermonaten höchstens 12 Monate GSVG-pflichtversichert ODER Alter 57+ (bzw. Regelpensionsalter erreicht) – Altersgrenze und Antragsfrist auf svs.at prüfen (nicht verifiziert; die SVS-Seite „Ausnahme von der Pflichtversicherung für Kleinunternehmer“, contentid=10007.816718). Dann zahlt die Person nur die Unfallversicherung (12,95 €/Monat 2026) und hat keinen KV-/PV-Schutz aus dieser Tätigkeit (KV-Schutz anders sicherstellen, z. B. Anstellung, Mitversicherung, Selbstversicherung). Wird eine Grenze überschritten, fällt die Ausnahme rückwirkend für das ganze Jahr weg und KV/PV werden nachverrechnet. Ist die Gewinnprognose über 6.613,20 €, ist die Ausnahme kein Thema.\n\nB) Neue Selbständige (keine Gewerbeberechtigung): pflichtversichert nur, wenn die Einkünfte aus allen neuen selbständigen Tätigkeiten die Versicherungsgrenze 6.613,20 €/Jahr (2026; Jahreswert, auch bei unterjährigem Beginn nicht anteilig) übersteigen (svs.at contentid=10007.816352). Liegt die Prognose darüber oder ist sie unsicher: Überschreitungserklärung bei der SVS gleich bei Beginn abgeben (sofortiger Versicherungsschutz, Beiträge laufend). Wird das Überschreiten erst nachträglich festgestellt und nicht binnen 8 Wochen ab Ausstellung des Einkommensteuerbescheids gemeldet, kommt ein Beitragszuschlag von 9,3 % auf KV- und PV-Beiträge dazu. Für Neue Selbständige gilt die KV-Fixierung der Jahre 1–2 (unten) nicht.\n\nC) Neugründungsregeln (svs.at contentid=10007.816635 „Endgültige Berechnung in den ersten drei Jahren“; § 25a GSVG):\n- Jahre 1–3: Die SVS schreibt vorläufig von der Mindestbeitragsgrundlage vor (2026: ca. 160,81 €/Monat gesamt).\n- Nur Gewerbetreibende ohne GSVG-KV in den letzten 120 Kalendermonaten: KV in den ersten 2 Kalenderjahren fix auf der Mindestbeitragsgrundlage (37,47 €/Monat 2026), keine KV-Nachbemessung (§ 25a Abs. 4 GSVG). Ab Jahr 3 KV nachbemessen.\n- PV wird immer nachbemessen, sobald der Einkommensteuerbescheid des Jahres bei der SVS ist. UV und Selbständigenvorsorge werden nicht nachbemessen.\n- Ab Jahr 4: vorläufige Beitragsgrundlage = Beitragsgrundlage des drittvorangegangenen Jahres × Aktualisierungsfaktor (2026: 1,181).\n- Die Person kann jederzeit im Beitragsjahr (bis 31.12.) beantragen, dass die vorläufige Beitragsgrundlage hinaufgesetzt wird (bis zur Höchstbeitragsgrundlage, Antrag über svsGO bzw. E-Formular). So wird die Nachzahlung kleiner und die Beiträge sind schon im Zahlungsjahr Betriebsausgabe. Das ist die sauberste „Rücklage“.\n- Nachbelastung: in 4 Teilbeträgen, fällig jeweils am Letzten des zweiten Quartalsmonats im Jahr nach der Nachbemessung (§ 35 Abs. 3 GSVG). In den ersten drei Jahren auf Antrag Verteilung auf bis zu 12 Quartale.\n\nD) Fälligkeit der laufenden Beiträge: quartalsweise am 28./29.2., 31.5., 31.8., 30.11. (§ 35 Abs. 2 GSVG); auf Antrag monatlicher Einzug.\n\nHalte für die Rechnung fest: gsvg_pflicht (ja / nein wegen Ausnahme / nein unter Versicherungsgrenze), kv_fix_jahre_1_2 (ja/nein), Gründungsmonat.\nWartezeiten für den Zeitplan: erste SVS-Vorschreibung nach der Anmeldung (Dauer nicht veröffentlicht, Schätzung 2–6 Wochen; siehe graphs/gruendung_einzelunternehmen.json); Nachbemessung erst nach dem ESt-Bescheid (Schätzung: für Gründungsjahr 2027 Bescheid frühestens Mitte 2028, Nachbelastung 2029 in vier Raten).",
+      "next": [
+        {
+          "to": "s4_mehrfach",
+          "when": "die Person hat daneben ein Dienstverhältnis (ASVG), bezieht eine Pension oder Kinderbetreuungsgeld, oder ist bei Eltern/Partner:in mitversichert"
+        },
+        {
+          "to": "s4_berechnung",
+          "when": "keine solchen Nebenumstände"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s4_svs_kammer": {
+      "title": "Freiberuf mit Kammer: welche Sozialversicherung gilt?",
+      "instructions": "Bei Kammerberufen hängt die Sozialversicherung vom Beruf (und teils vom Bundesland) ab. Grundsatz: § 5 GSVG erlaubt einer Kammer, ihre Mitglieder von der GSVG-Pflicht (PV und/oder KV) auszunehmen, wenn die Kammer gleichwertigen Schutz bietet (Opting-out). Ein individuelles Opting-out gibt es nicht; die Person kann nur zwischen Angeboten wählen, die ihre Kammer vorsieht. Ziel ist, die tatsächlichen Pflichtbeiträge zu kennen. Ordne den Beruf zu und prüfe ihn mit web_search auf der Kammerseite und auf svs.at (folgende Zuordnung ist Orientierung, nicht pro Beruf verifiziert):\n- Ärzt:innen und Zahnärzt:innen: Pension über den Wohlfahrtsfonds der Landes-Ärzte- bzw. Zahnärztekammer (Pflicht) und daneben PV nach FSVG über die SVS. KV: je nach Kammer Opting-out (Gruppenkrankenversicherung bzw. Selbstversicherung) oder GSVG-KV. UV über die SVS.\n- Apotheker:innen und Patentanwält:innen: PV nach FSVG (SVS), KV und Wohlfahrtseinrichtung laut Kammer.\n- Rechtsanwält:innen: PV/KV-Ausnahme von GSVG (seit 2000), Versorgungseinrichtung der Rechtsanwaltskammer, KV über die Gruppenversicherung der Kammer bzw. eigene Wahl.\n- Notar:innen: Notarversicherungsgesetz (NVG), KV über die Kammerlösung.\n- Ziviltechniker:innen: Pension über die Wohlfahrtseinrichtung der Kammer der Ziviltechniker:innen; KV GSVG oder Kammerlösung – prüfen. Der Schutz gilt nur, solange die Befugnis besteht.\n- Tierärzt:innen: Versorgungsfonds der Tierärztekammer; KV prüfen.\n- Steuerberatung/Wirtschaftsprüfung: kein Opting-out bekannt, GSVG-pflichtversichert wie Gewerbetreibende – auf svs.at/ksw.or.at prüfen. In diesem Fall die Regeln von s4_svs_gsvg anwenden (KV-Fixierung Jahre 1–2 nur für Gewerbetreibende, für WT prüfen).\n§ 14b GSVG: Kommt eine weitere krankenversicherungspflichtige Erwerbstätigkeit oder Pension dazu, kann die GSVG-Pflicht wieder aufleben – bei Nebentätigkeiten prüfen.\n\nFrage die Person nach den Kammerbeiträgen (Kammerumlage, Wohlfahrtsfondsbeitrag; meist einkommensabhängig, auf der Kammerseite als Prozentsatz oder Tabelle). Sind sie unbekannt, setze einen Platzhalter und rechne trotzdem mit den gesetzlichen Pflichtbeiträgen, die bekannt sind; vermerke die Annahme. Pflichtbeiträge an Versorgungs- und Unterstützungseinrichtungen der Kammern sind Betriebsausgaben (§ 4 Abs. 4 Z 1 lit. b EStG; Höchstgrenze laut EStG prüfen).\nFür die Rechnung festhalten: Beitragssätze PV/KV/UV/Versorgung, Beitragsgrundlage (Einkünfte, Mindest-/Höchstwerte laut Kammer bzw. SVS).\nWartezeiten für den Zeitplan: Eintragung in die Kammerliste bzw. Zulassung (siehe Abschnitt 1); Beitragsvorschreibung der Kammer meist jährlich (Schätzung).",
+      "next": [
+        {
+          "to": "s4_mehrfach",
+          "when": "die Person hat daneben ein Dienstverhältnis, bezieht eine Pension oder ist mitversichert"
+        },
+        {
+          "to": "s4_berechnung",
+          "when": "keine solchen Nebenumstände"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s4_svs_bsvg": {
+      "title": "Land- und Forstwirtschaft: SVS nach BSVG",
+      "instructions": "Land- und Forstwirt:innen sind bei der SVS nach dem Bauern-Sozialversicherungsgesetz (BSVG) versichert, nicht nach GSVG (svs.at, Bereich Landwirtschaft, contentid=10007.816595).\n- Pflicht: Unfallversicherung ab einem Einheitswert des bewirtschafteten Betriebs von 150 €; Kranken- und Pensionsversicherung ab 1.500 € Einheitswert, oder darunter, wenn der Lebensunterhalt überwiegend aus dem Betrieb bestritten wird.\n- Beitragsgrundlage: Versicherungswert (Prozentsatz des Einheitswerts; Tabelle auf svs.at). Zugepachtete Flächen erhöhen den Einheitswert, verpachtete senken ihn. Einnahmen aus Nebentätigkeiten (z. B. Direktvermarktung, Buschenschank, Urlaub am Bauernhof) kommen gesondert dazu.\n- Option: Statt des Einheitswerts kann die Beitragsgrundlage auf Antrag aus dem Einkommensteuerbescheid kommen (Beitragsgrundlagenoption). Antragsfrist und Bedingungen auf svs.at prüfen (nicht verifiziert). Sinnvoll vor allem, wenn der tatsächliche Gewinn deutlich unter dem Wert nach Einheitswert liegt.\n- Beitragssätze (auf svs.at prüfen, Recherche war widersprüchlich): PV 17 %, KV laut SVS-Merkblatt 6,8 % (andere Quellen nennen 7,65 %), UV 1,9 %, dazu ggf. Betriebshilfe/Wochengeld 0,4 %. Mindest- und Höchstbeitragsgrundlage siehe Beitragstabelle der SVS Bauern 2026. UV-only-Beträge 2026 laut SVS ca. 15,82 € / 31,66 € / 63,39 € pro Monat, jährlich im April eingehoben (mittlere Sicherheit).\n- Steuer: Bei LuF-Pauschalierung (Abschnitt 3) gilt der pauschale Gewinn aus dem Einheitswert.\nRechenweg für s4_berechnung: SV_jahr = Beitragsgrundlage (Versicherungswert bzw. Option) × (PV + KV + UV + Betriebshilfe) – oder einfacher: den SVS-Beitragsrechner Bauern auf svs.at mit dem Einheitswert nutzen (browser) und das Ergebnis übernehmen. Wenn der Einheitswert unbekannt ist (z. B. Fläche noch nicht gekauft/gepachtet), Einheitswert vom Verkäufer/Verpächter oder aus dem Einheitswertbescheid erfragen; bis dahin nur die Größenordnung nennen.\nWartezeiten für den Zeitplan: Einheitswertbescheid bei Neubewirtschaftung (Finanzamt, Dauer nicht veröffentlicht, Schätzung Monate); Meldung bei der SVS binnen 1 Monat ab Beginn der Bewirtschaftung (Frist auf svs.at prüfen).",
+      "next": [
+        {
+          "to": "s4_mehrfach",
+          "when": "die Person hat daneben ein Dienstverhältnis, eine Pension oder ein Gewerbe"
+        },
+        {
+          "to": "s4_berechnung",
+          "when": "keine solchen Nebenumstände"
+        }
+      ],
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4
+    },
+    "s4_mehrfach": {
+      "title": "Mehrfachversicherung, Pension und Mitversicherung",
+      "instructions": "Prüfe nur die zutreffenden Fälle; Fundstellen mit web_search auf svs.at prüfen.\n1. Dienstverhältnis (ASVG) daneben: Beide Versicherungen bestehen nebeneinander (Mehrfachversicherung); die Kleinunternehmer-Ausnahme bzw. Versicherungsgrenze gilt trotzdem. Die Summe aller Beitragsgrundlagen ist mit der Höchstbeitragsgrundlage (2026: 8.085 €/Monat ASVG-Gehalt inkl. Sonderzahlungen bzw. 97.020 €/Jahr GSVG) gedeckelt: Liegt die Summe darüber, wird in KV und PV nur bis zur Höchstgrenze verrechnet. Für vorläufige Beiträge kann eine Differenzvorschreibung beantragt werden, zu viel bezahlte PV/KV wird nach der endgültigen Berechnung erstattet bzw. angerechnet (ob automatisch oder auf Antrag: auf svs.at prüfen, nicht verifiziert). Liegt das ASVG-Einkommen über der GSVG-Mindestbeitragsgrundlage, wird in der GSVG-KV laut Gründungsgraph nur das tatsächliche Einkommen herangezogen (prüfen). In der Rechnung: GSVG-Beitragsgrundlage = min(Einkünfte + SV, Höchstbeitragsgrundlage − ASVG-Beitragsgrundlage). Steuerlich wird das Gehalt zum Gewinn addiert (Progression!); die Lohnsteuer ist schon bezahlt, die ESt-Nachzahlung ist nur der Mehrbetrag.\n2. Pension: Die Pflichtversicherung besteht weiter; PV-Beiträge erhöhen die Pension später geringfügig (Höherversicherung). Bei vorzeitiger Alterspension (Korridor) oder Schwerarbeitspension gelten Zuverdienstgrenzen (Geringfügigkeitsgrenze 551,10 €/Monat 2026) – Überschreiten kann die Pension entfallen lassen. Mit web_search auf pv.at prüfen. Bei Regelpension keine Zuverdienstgrenze.\n3. Kinderbetreuungsgeld: Zuverdienstgrenze laut oesterreich.gv.at prüfen; GSVG-Ausnahme während des Bezugs möglich (svs.at).\n4. Mitversicherte (Kinder/Studierende, Partner:innen): Mit eigener KV-Pflicht endet die Mitversicherung; bei Ausnahme oder unter der Versicherungsgrenze KV-Schutz prüfen (z. B. Selbstversicherung).\nWartezeiten für den Zeitplan: Erstattung bzw. Differenzvorschreibung erst nach Vorliegen aller Beitragsgrundlagen (Schätzung: 1–2 Jahre nach dem Beitragsjahr).",
+      "next": [
+        {
+          "to": "s4_berechnung",
+          "when": "Sonderfälle erfasst"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3
+    },
+    "s4_berechnung": {
+      "title": "Belastung mit run_js berechnen: SVS, Einkommensteuer, Netto, Rücklage",
+      "instructions": "Rechne mit run_js für Jahr 1, 2 und 3 (und bei Bedarf zwei Szenarien: vorsichtig und optimistisch). Nimm die in s4_start geprüften Werte; für 2027 die bestätigten 2027-Werte. Gib alle Beträge auf ganze Euro gerundet aus und kennzeichne das Ergebnis als Richtwert.\n\nEINGABEN: G0 (Gewinn vor SVS, nach Betriebsausgaben bzw. Pauschale), monate (Versicherungsmonate im Jahr), art, gsvg_pflicht, kv_fix (Gewerbe-Erstgründung Jahre 1–2), jahr_nr (1, 2, 3), lohn (steuerpflichtige laufende Bezüge des Jahres, 0 wenn keine), asvg_bg (ASVG-Beitragsgrundlage des Jahres, 0 wenn keine), sonderausgaben, absetzbetraege (Familienbonus Plus 2026: 2.000,16 € je Kind unter 18; Alleinverdiener-/Alleinerzieherabsetzbetrag 2026: 612 € bei 1 Kind, 828 € bei 2, +273 € je weiterem Kind; 2027 prüfen).\n\nKONSTANTEN 2026 (in s4_start geprüft): PV = 0.185, KV = 0.068, VORS = 0.0153, UV_MONAT = 12.95, MIN_BG_MONAT = 551.10, MAX_BG_MONAT = 8085. Tarif 2026 = [[13539,0],[21992,0.2],[36458,0.3],[70365,0.4],[104859,0.48],[1000000,0.5],[Infinity,0.55]]; Tarif 2027 = [[13846,0],[22491,0.2],[37285,0.3],[71960,0.4],[107236,0.48],[1000000,0.5],[Infinity,0.55]] (2027 bestätigen).\n\nSCHRITT 1 – Endgültige SVS (GSVG, wirtschaftliche Belastung des Jahres):\n- Beitragsgrundlage BG = Einkünfte + vorgeschriebene KV- und PV-Beiträge des Jahres. Vereinfacht, wenn die Beiträge des Jahres auch im Jahr bezahlt würden: BG = (G0 − UV_MONAT·monate) / (1 + VORS). Dann BG begrenzen: min = MIN_BG_MONAT·monate, max = MAX_BG_MONAT·monate − asvg_bg (bei Mehrfachversicherung, nicht unter 0).\n- PV_end = BG·PV; KV_end = kv_fix ? MIN_BG_MONAT·monate·KV : BG·KV; VORS_jahr = vorläufige BG·VORS (in Jahren 1–3 = MIN_BG·monate·VORS, wird nicht nachbemessen); UV = UV_MONAT·monate.\n- SV_end = PV_end + KV_end + VORS_jahr + UV.\n- Bei Kleinunternehmer-Ausnahme oder unter der Versicherungsgrenze: SV_end = UV (nur Gewerbe-Ausnahme) bzw. 0 (Neue Selbständige unter der Grenze).\n- Bei Kammerberufen bzw. BSVG: die in s4_svs_kammer bzw. s4_svs_bsvg festgehaltenen Sätze und Grundlagen statt GSVG einsetzen.\n\nSCHRITT 2 – Vorläufige SVS (was in Jahren 1–3 tatsächlich bezahlt wird): SV_vorl = MIN_BG_MONAT·monate·(PV + KV + VORS) + UV (2026 ca. 160,81 €/Monat). Hat die Person eine Hinaufsetzung beantragt, die beantragte BG einsetzen.\nNachzahlung_SVS = SV_end − SV_vorl (kann 0 sein). Sie wird erst nach dem ESt-Bescheid vorgeschrieben (siehe s4_liquiditaet).\n\nSCHRITT 3 – Einkommensteuer (Zufluss-Abfluss-Prinzip, E-A-Rechnung):\n- Gewinn = G0 − im Jahr bezahlte SV (Jahre 1–3 meist SV_vorl; Nachzahlungen sind erst im Zahlungsjahr Betriebsausgabe). Zum Vergleich auch mit SV_end rechnen (wirtschaftliche Sicht).\n- GFB = 0.15 · min(max(Gewinn,0), 33000) (Grundfreibetrag, max. 4.950 €).\n- Einkommen = Gewinn − GFB + lohn − sonderausgaben.\n- ESt = tarif(Einkommen) − absetzbetraege (nicht unter 0). Funktion tarif: Stufen der Reihe nach, je Stufe (min(E, Grenze) − vorige Grenze)·Satz.\n- Bei Gehalt: ESt_mehr = tarif(Einkommen) − tarif(lohn − sonderausgaben) ist die Steuer, die wegen der Selbständigkeit zusätzlich anfällt (die Lohnsteuer ist schon einbehalten; grob, weil Sonderzahlungen mit 6 % und Absetzbeträge nicht exakt abgebildet sind).\n- Pflicht zur Steuererklärung: bei Einkommen über 13.539 € (2026) bzw. immer, wenn neben Lohn andere Einkünfte über 730 € liegen (Veranlagungsfreibetrag § 41 Abs. 3 EStG – auf bmf.gv.at prüfen, Recherche fand den Wert nicht bestätigt).\n\nSCHRITT 4 – Ausgabe als Tabelle je Jahr: G0 | SV vorläufig | SV endgültig | spätere SVS-Nachzahlung | Gewinn | GFB | Einkommen | ESt | Grenzsteuersatz | Netto = G0 − SV_end − ESt | Netto pro Monat (/12) | Gesamtbelastung in % von G0.\n\nSCHRITT 5 – Rücklage pro Monat = (Nachzahlung_SVS + ESt − im Jahr festgesetzte ESt-Vorauszahlungen) / 12, aufgerundet auf 10 €. Zusätzlich die Faustregel der Rechnung angeben (Rücklage in % des Gewinns). Eine offizielle SVS-/WKO-Faustregel wurde nicht gefunden; die Prozentzahl ergibt sich nur aus dieser Rechnung.\n\nPlausibilität: Zum Gegencheck den WKO SV- und Steuer-Rechner (https://www.wko.at/gruendung/sv-steuerrechner) und den SVS-Beitragsrechner (https://www.svs.at/sva-beitrag/) mit denselben Zahlen öffnen (browser) und Abweichungen über ca. 5 % erklären oder melden. Typische Größenordnung (Richtwert, Gewerbe 2026, G0 = 40.000 €, keine anderen Einkünfte): SV_end rund 10.700 €, ESt rund 2.600 €, netto rund 26.700 € (Gesamtbelastung ca. 33 %) – nur als Plausibilitätsanker, die run_js-Zahl gilt.\nWartezeiten: keine.",
+      "next": [
+        {
+          "to": "s4_liquiditaet",
+          "when": "Rechnung liegt vor"
+        }
+      ],
+      "tools": [
+        "run_js",
+        "browser"
+      ],
+      "max_turns": 5
+    },
+    "s4_liquiditaet": {
+      "title": "Zahlungsfluss, Nachzahlungsfallen und Rücklage erklären",
+      "instructions": "Erkläre der Person anhand der Rechnung, WANN welche Beträge fällig werden (Beispiel Gründung 2027; Jahre anpassen). Daten auf bmf.gv.at/usp.gv.at/svs.at mit web_search prüfen.\n1. SVS: Ab Beginn quartalsweise vorläufige Beiträge (28./29.2., 31.5., 31.8., 30.11.). Die Nachbemessung für 2027 kommt erst, wenn der ESt-Bescheid 2027 bei der SVS ist (Erklärung bis 30.6.2028 über FinanzOnline, mit Steuerberatung später) – Nachbelastung dann im Folgejahr in 4 Raten (Schätzung: 2029). In den ersten 3 Jahren auf Antrag Verteilung auf 12 Quartale. Gegenmittel: Hinaufsetzung der vorläufigen Beitragsgrundlage (Antrag bis Jahresende über svsGO).\n2. Einkommensteuer: Im Gründungsjahr setzt das Finanzamt Vorauszahlungen nur fest, wenn bei der Steuernummer-Vergabe (Fragebogen Verf 24) ein Gewinn geschätzt wurde (usp.gv.at „Einkommensteuervorauszahlungen“: im ersten Jahr dient eine Gewinnschätzung als Basis). Fällig 15.2., 15.5., 15.8., 15.11. (§ 45 EStG). Wurde keine oder eine zu niedrige Vorauszahlung festgesetzt, kommt mit dem ersten Bescheid die ganze Steuer für Jahr 1 als Nachzahlung UND gleichzeitig Vorauszahlungen für das laufende Jahr (ESt Jahr 1 + 4 %, ab dem Folgejahr weitere + 5 %). Das ist die häufigste Liquiditätsfalle. Anspruchszinsen (§ 205 BAO): Nachzahlungen ab 1.10. des Folgejahres verzinst mit 2 Prozentpunkten über dem Basiszinssatz (aktuellen Satz auf bmf.gv.at prüfen), Freigrenze 50 €. Vermeiden durch eine freiwillige Anzahlung vor dem 1.10. oder durch einen realistischen Gewinn im Verf 24. Herabsetzungsantrag nur bis 30.9. des Jahres.\n3. Erklärungsfristen: Einkommensteuererklärung (E1 + Beilage E1a bzw. E1a-K bei KU-Pauschalierung) für 2027 bis 30.4.2028 (Papier) bzw. 30.6.2028 (FinanzOnline); mit Steuerberatung längere Fristen (Quotenregelung). Bearbeitungsdauer des Bescheids nicht veröffentlicht (Schätzung: wenige Wochen bis mehrere Monate).\n4. Rücklage: monatlichen Betrag aus s4_berechnung auf ein eigenes Konto (getrennt vom Geschäftskonto) überweisen; empfehlen, die USt (falls regelbesteuert, Abschnitt 2) ebenfalls nicht als Einnahme zu sehen.\n5. Kurzbewertung für Abschnitt 5: Gesamtbelastung in % und Grenzsteuersatz festhalten. Liegt der Gewinn dauerhaft über ca. 70.000–100.000 € oder gibt es Haftungsrisiken, in Abschnitt 5 den Vergleich mit GmbH/FlexCo rechnen.\n\nWartezeiten für den Zeitplan (alle aus diesem Abschnitt übernehmen): SVS-Quartalsfälligkeiten ab Gründung (wiederkehrend); ESt-Vorauszahlungen 15.2./15.5./15.8./15.11. (sobald festgesetzt); Steuererklärung Jahr 1 bis 30.6. des Folgejahres; ESt-Bescheid (Schätzung Wochen bis Monate); Anspruchszinsen ab 1.10. des Folgejahres; SVS-Nachbemessung nach dem Bescheid, Nachbelastung im Jahr darauf (Schätzung: Jahr 3 nach Gründung); Hinaufsetzungsantrag SVS bis 31.12. jedes Jahres; Herabsetzungsantrag ESt bis 30.9.",
+      "next": [
+        {
+          "to": "s5_start",
+          "when": "Belastung und Zahlungsfluss sind erklärt; weiter mit dem Rechtsform-Check"
+        }
+      ],
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3
+    },
+    "s5_start": {
+      "title": "Rechtsform-Check: Ausgangslage aus Abschnitt 0–4 zusammenfassen",
+      "instructions": "Recherchiere hier noch nicht. Fasse für dich und die Person kurz zusammen, was aus den Abschnitten 0 bis 4 feststeht (Annahmen als solche kennzeichnen):\n- Art der Tätigkeit (freies Gewerbe, reglementiertes Gewerbe, Neue Selbständige, Freiberuf mit Kammer, LuF) und ob eine Befähigung noch fehlt.\n- Umsatzsteuer (Kleinunternehmerregelung oder Regelbesteuerung), Gewinnermittlung (E-A-Rechnung, Basispauschalierung, KU-Pauschalierung, Branchenpauschalierung) und das Ergebnis der Belastungsrechnung aus Abschnitt 4 (erwarteter Gewinn Jahr 1 bis 3, SVS, ESt, Netto, empfohlene Rücklage).\n- Fragen, die jetzt über die Rechtsform entscheiden. Was die Person schon beantwortet hat, nicht nochmals fragen:\n  1. Gründet die Person allein oder mit einer oder mehreren anderen Personen, die mitarbeiten oder mitbesitzen sollen? (Default, wenn unklar: allein.)\n  2. Wie hoch ist das Haftungsrisiko? Hoch heißt z. B.: Bau, Produktion oder Produkte mit Produkthaftung, große Einzelaufträge, Personal, hohe Miet- oder Leasingverträge, Kredite, Beratung mit möglichen hohen Vermögensschäden. (Default: normal.)\n  3. Wie hoch ist der dauerhaft erwartete Jahresgewinn ab Jahr 3? Wie viel davon braucht die Person privat und wie viel könnte im Unternehmen bleiben? (Default: Gewinn aus Abschnitt 4, voller Privatbedarf.)\n  4. Sind Investoren, Business Angels oder eine Beteiligung von Mitarbeitenden geplant? (Default: nein.)\n  5. Gibt es berufsrechtliche Vorgaben? Bei Kammerberufen regelt das Berufsrecht, welche Gesellschaftsform zulässig ist:\n     - Ärztinnen und Ärzte nur als Gruppenpraxis-OG oder -GmbH (ÄrzteG).\n     - Rechtsanwälte, Notare, Ziviltechniker, Wirtschaftstreuhänder und Apotheken haben eigene Regeln mit Mindestbeteiligungen von Berufsangehörigen.\n     - Bei LuF entfällt die LuF-Pauschalierung in einer GmbH, und die Tätigkeit wird gewerblich.\n     - Bei Neuen Selbständigen ist eine GmbH ohne Gewerbe kein WKO-Mitglied. Die SV der Geschäftsführerin bzw. des Geschäftsführers ist dann im Einzelfall zu prüfen (ASVG oder GSVG als Neue Selbständige).\n\nEntscheidungslogik, die du gleich anwendest:\n- Mitgründerin oder Mitgründer vorhanden: Ein Einzelunternehmen hat immer genau eine Inhaberin bzw. einen Inhaber und passt daher nicht. Weiter zu s5_mitgruender.\n- Allein, aber mindestens ein Auslöser für die GmbH-Prüfung. Weiter zu s5_vergleich_gmbh. Auslöser sind:\n  - hohes Haftungsrisiko;\n  - dauerhaft zu versteuernder Gewinn über ca. 70.000 €. Laut WKO lohnt sich darunter eine GmbH kaum; das entspricht dem Beginn der 48-%-Stufe bei 70.365 € im Jahr 2026;\n  - Investoren oder Mitarbeiterbeteiligung geplant;\n  - die Person will ausdrücklich eine GmbH.\n- Sonst ist das Einzelunternehmen die Standardempfehlung. Weiter zu s5_empfehlung_eu.\n\nWartezeiten: keine.",
+      "next": [
+        {
+          "to": "s5_mitgruender",
+          "when": "Es gibt eine oder mehrere Mitgründerinnen bzw. Mitgründer"
+        },
+        {
+          "to": "s5_vergleich_gmbh",
+          "when": "Die Person gründet allein, und es liegt mindestens ein GmbH-Auslöser vor (hohes Haftungsrisiko, dauerhafter Gewinn über ca. 70.000 €, Investoren oder Mitarbeiterbeteiligung geplant, ausdrücklicher Wunsch)"
+        },
+        {
+          "to": "s5_empfehlung_eu",
+          "when": "Die Person gründet allein, und es liegt kein GmbH-Auslöser vor"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_mitgruender": {
+      "title": "Mehrere Gründer: OG, KG, GmbH oder FlexCo statt Einzelunternehmen",
+      "instructions": "Erkläre der Person: Ein Einzelunternehmen (auch ein e.U.) hat genau eine Inhaberin bzw. einen Inhaber. Mitgründerinnen und Mitgründer brauchen eine Gesellschaft. Eine Anstellung oder eine stille Beteiligung am Einzelunternehmen ist nur dann eine Alternative, wenn die andere Person nicht Mitinhaberin bzw. Mitinhaber sein soll. Verifiziere Beträge per web_search auf usp.gv.at, wko.at, ris.bka.gv.at (UGB, GmbHG, FlexKapGG, GGG) und svs.at.\n\nOptionen:\n1. OG (offene Gesellschaft):\n   - Mindestens zwei Gesellschafter, kein Mindestkapital.\n   - Alle haften unbeschränkt und solidarisch (§ 128 UGB).\n   - Die OG entsteht erst mit der Eintragung ins Firmenbuch (§ 123 Abs. 1 UGB).\n   - Der Gesellschaftsvertrag ist formfrei; schriftlich wird dringend empfohlen.\n   - Die Firmenbuch-Anmeldung braucht öffentlich beglaubigte Unterschriften aller Gesellschafter (§ 11 UGB). Die Online-Ausnahme ohne Beglaubigung mit ID Austria gilt NUR für Einzelunternehmer (e.U.), nicht für OG oder KG.\n   - Gerichtsgebühren laut RIS ab 1.8.2026 (BGBl. II Nr. 227/2026): Eingabengebühr 47 € plus Eintragungsgebühr 169 €. Mit NeuFöG-Erklärung (nach Beratung durch die WKO) meist befreit.\n   - Notar bzw. Kanzlei für Vertrag und Anmeldung: laut WKO-Gründungskosten (Stand 06.02.2025) ca. 1.500 € für den Vertrag, die Beglaubigung kommt dazu (Schätzung).\n2. KG (Kommanditgesellschaft):\n   - Mindestens eine Komplementärin bzw. ein Komplementär mit unbeschränkter Haftung.\n   - Mindestens eine Kommanditistin bzw. ein Kommanditist, die oder der nur bis zur eingetragenen Haftsumme haftet (§ 171 UGB).\n   - Kosten wie bei der OG.\n   - Passt, wenn eine Person nur Kapital gibt oder ihr Risiko begrenzen will.\n3. GmbH oder FlexCo:\n   - Haftung beschränkt, Mindeststammkapital 10.000 € (davon mindestens 5.000 € bar), Notariatsakt.\n   - Die vereinfachte Gründung ohne Notar nach § 9a GmbHG gibt es nur für eine Ein-Personen-GmbH, also NICHT bei mehreren Gründern.\n   - Details in s5_gmbh_flexco.\n4. GmbH & Co KG: Die GmbH ist Komplementärin. Es sind zwei Gesellschaften zu gründen, der Aufwand ist höher. Nur mit Beratung.\n\nHinweis GesbR: Eine Gesellschaft bürgerlichen Rechts entsteht formlos, wenn zwei gemeinsam auftreten. Sie hat keine Firma, keinen eigenen Gewerbeschein und keine NeuFöG-Befreiung; für ein laufendes Unternehmen ist sie in der Regel ungeeignet. Warne davor, dass sie ungewollt entsteht, wenn vor der Gründung schon gemeinsam Aufträge angenommen werden.\n\nSozialversicherung:\n- OG-Gesellschafter und Komplementäre sind nach § 2 Abs. 1 Z 2 GSVG pflichtversichert, wenn die Gesellschaft WKO-Mitglied ist. Die Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG) steht ihnen nicht zu.\n- Kommanditisten, die nur Kapital beisteuern, sind in der Regel nicht GSVG-versichert. Arbeiten sie gegen Entgelt mit, gilt ASVG.\n- GmbH-Gesellschafter-Geschäftsführer: siehe s5_vergleich_gmbh.\n\nSteuer: OG und KG zahlen selbst keine ESt. Jeder Gesellschafter versteuert seinen Gewinnanteil; die Gesellschaft reicht die E6 ein (Feststellung nach § 188 BAO). Den Gewinnfreibetrag gibt es anteilig.\n\nGewerbe: Die Gesellschaft meldet das Gewerbe selbst an. Bei reglementiertem Gewerbe braucht sie eine gewerberechtliche Geschäftsführerin bzw. einen Geschäftsführer mit Befähigung: ein Gesellschafter oder eine angestellte Person mit mindestens der Hälfte der Normalarbeitszeit (§ 39 GewO).\n\nFrage die Gründer nach Haftungswunsch, Kapital und Rollen, und lass sie wählen. Wollen sie trotz mehrerer Gründer eine Kapitalgesellschaft, rechne den Steuervergleich in s5_vergleich_gmbh.\n\nWartezeiten (für den Zeitplan):\n- Termin bei Notariat bzw. Kanzlei: ca. 1–2 Wochen (Schätzung).\n- Firmenbuch-Eintragung der OG/KG: wenige Tage bis 2 Wochen ab elektronischer Einreichung (Schätzung, keine amtliche Frist; bei Verbesserungsauftrag 1–2 Wochen mehr).\n- Erst nach der Eintragung existiert die OG; vorher nicht in ihrem Namen auftreten.\n- Gewerbeanmeldung der Gesellschaft nach der Eintragung (mit Firmenbuchnummer, FN).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_vergleich_gmbh",
+          "when": "Die Gründer erwägen eine GmbH oder FlexCo, oder der Gewinn ist hoch genug für einen Steuervergleich"
+        },
+        {
+          "to": "s5_empfehlung_og",
+          "when": "Die Gründer wählen OG oder KG (oder GmbH & Co KG mit Beratung)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s5_vergleich_gmbh": {
+      "title": "Steuer- und Kostenvergleich: Einzelunternehmen gegen GmbH/FlexCo (run_js)",
+      "instructions": "Rechne mit run_js einen Vergleich für einen typischen Jahresgewinn ab Jahr 3. Verwende die Zahlen aus Abschnitt 4. Verifiziere vorher per web_search (ris.bka.gv.at, usp.gv.at, bmf.gv.at, svs.at, wko.at) Tarifstufen und Sätze; für 2027 können sie sich ändern. Die Werte sind dieselben wie in graphs/einbringung_in_gmbh.json.\n\nWerte:\n- ESt-Tarif § 33 Abs. 1 EStG 2026 (usp.gv.at und WKO): bis 13.539 € 0 %, bis 21.992 € 20 %, bis 36.458 € 30 %, bis 70.365 € 40 %, bis 104.859 € 48 %, bis 1 Mio. € 50 %, darüber 55 % (befristet bis 2029).\n- ESt-Tarif 2027 laut WKO (Inflationsanpassung, BGBl. II Nr. 260/2026): 13.846 / 22.491 / 37.285 / 71.960 / 107.236 € (im BGBl. bzw. RIS bestätigen).\n- Gewinnfreibetrag § 10 EStG: nur im Einzelunternehmen (anteilig in OG/KG), NICHT in der GmbH.\n  - Grundfreibetrag: 15 % der ersten 33.000 € (max. 4.950 €).\n  - Darüber nur bei Investition. Ab 2027 bis 2029 zählen laut WKO (25.11.2026) Wertpapiere nicht mehr, nur körperliche Wirtschaftsgüter.\n  - Ein wesentlich beteiligter Gesellschafter-Geschäftsführer (über 25 %, Einkünfte aus selbständiger Arbeit) bekommt auf den GF-Bezug nur den Grundfreibetrag (verifizieren).\n- KöSt 23 % (§ 22 Abs. 1 KStG).\n  - Ab Wirtschaftsjahren, die nach dem 31.12.2027 beginnen, ist laut WKO ein Stufentarif angekündigt: 23 % bis 1 Mio. €, 24 % darüber (Budgetbegleitgesetz 2027/2028, BGBl. I Nr. 62/2026; Wortlaut verifizieren). Für kleine Gesellschaften bleibt es bei 23 %.\n  - KESt auf Ausschüttungen 27,5 %.\n  - Belastung bei Vollausschüttung: 1 − 0,77 × 0,725 = 44,175 %. Thesaurierte Gewinne tragen nur 23 %.\n- Mindest-KöSt § 24 Abs. 4 KStG:\n  - 500 € pro Jahr (125 € je Quartal), für GmbH und FlexCo gleich, auch bei Verlust.\n  - Wird auf spätere KöSt angerechnet.\n  - Seit 2024 keine Ermäßigung in den ersten Jahren mehr.\n  - Im RIS ist eine Neufassung ab 2028 angekündigt (BGBl. I Nr. 62/2026): per web_search prüfen, ob sich der Betrag ändert.\n- SV der Gesellschafter-Geschäftsführerin bzw. des -Geschäftsführers (WKO, LBG; auf svs.at verifizieren):\n  - Beteiligung bis 25 %: in der Regel ASVG als Dienstnehmer.\n  - Über 25 % bis unter 50 %: kommt auf Gesellschaftsvertrag und Sperrminorität an. Mit Sperrminorität scheidet ASVG aus → GSVG.\n  - Ab 50 %: GSVG (§ 2 Abs. 1 Z 3 GSVG, wenn die GmbH WKO-Mitglied ist).\n  - Beitragsgrundlage nach GSVG ist der GF-Bezug; Ausschüttungen sind beitragsfrei.\n  - Auf den GF-Bezug wesentlich Beteiligter fallen DB, DZ und Kommunalsteuer (3 %) an. Aktuelle Sätze auf wko.at bzw. usp.gv.at prüfen.\n  - GSVG-Sätze wie in Abschnitt 4: PV 18,5 %, KV 6,8 %, Selbständigenvorsorge 1,53 %, UV 12,95 € pro Monat für 2026 (2027 auf svs.at prüfen).\n\nVarianten:\n- (A) Einzelunternehmen: Gewinn − SVS − Gewinnfreibetrag, dann ESt nach Tarif.\n- (B) GmbH mit Vollausschüttung: (Gewinn − Mehrkosten) × 0,44175.\n- (C) GmbH mit GF-Bezug in Höhe des privaten Bedarfs: GF-Bezug nach Tarif, SV und DB/DZ/KommSt als Aufwand der GmbH; der Rest wird mit 23 % thesauriert (bei späterer Ausschüttung + 27,5 % KESt).\nRechne zusätzlich eine Schleife über den Gewinn (z. B. 40.000 bis 300.000 € in 10.000-€-Schritten) und nenne den Break-even, ab dem B bzw. C günstiger als A ist.\n\nVorlage:\nfunction est(e,t){let s=0,p=0;for(const[g,r]of t){if(e>p){s+=(Math.min(e,g)-p)*r;p=g}}return s}\nconst T26=[[13539,0],[21992,.2],[36458,.3],[70365,.4],[104859,.48],[1e6,.5],[1e12,.55]];\n\nLaufende Mehrkosten der GmbH einrechnen (Schätzungen, als solche kennzeichnen):\n- Doppelte Buchhaltung und Jahresabschluss sind für jede GmbH Pflicht (§ 189 UGB).\n- Steuerberatung für Bilanz, KöSt-Erklärung und GF-Lohnverrechnung: ca. 2.500–6.000 € pro Jahr mehr als bei einer E-A-Rechnung (Schätzung wie in graphs/einbringung_in_gmbh.json; österreichische Zahl nicht amtlich, Angebot einholen).\n- Offenlegung des Jahresabschlusses beim Firmenbuch elektronisch binnen 9 Monaten nach dem Bilanzstichtag (§ 277 UGB; Zwangsstrafen ab 700 €, verifizieren).\n- Mindest-KöSt 500 €.\n- Einmalige Gründungskosten siehe s5_gmbh_flexco.\n\nBewertung (laut WKO „Wahl der Rechtsform aus steuerlicher Sicht“, Stand 01.02.2026; keine Steuerberatung):\n- Bis ca. 70.000 € zu versteuerndem Gewinn ist eine GmbH steuerlich kaum lukrativ.\n- Zwischen ca. 70.000 € und 279.500 € kommt es auf den Einzelfall an: Investitionen, Ausschüttungspolitik, GF-Bezug.\n- Bei Vollausschüttung ist die GmbH laut WKO erst ab ca. 279.500 € pro Jahr steuerlich günstiger. Bleiben Gewinne im Unternehmen und wird der GF-Bezug optimiert, sinkt die Schwelle deutlich.\n- Die oft genannte Faustregel „GmbH ab 80.000–100.000 €“ (auch in graphs/einbringung_in_gmbh.json als Schätzung genannt) gilt nur, wenn ein Teil des Gewinns thesauriert wird. Sie ist keine amtliche Zahl. Die eigene Rechnung mit run_js entscheidet.\n\nGründe außerhalb der Steuer können die GmbH auch ohne Steuervorteil rechtfertigen: Haftungsbeschränkung, Investoren, Mitarbeiterbeteiligung, Nachfolge. Die Haftungsbeschränkung ist aber nicht vollständig:\n- Geschäftsführer haften für Abgaben (§ 9 BAO), SV-Beiträge und Insolvenzverschleppung.\n- Banken verlangen bei Krediten oft eine persönliche Bürgschaft.\n- Viele Haftungsrisiken lassen sich auch im Einzelunternehmen abdecken: Betriebs- oder Berufshaftpflichtversicherung, Haftungsbegrenzung in AGB und Verträgen.\n\nWichtig für Gründer: Wer als Einzelunternehmen startet, kann später steuerneutral einbringen (Art. III UmgrStG, siehe graphs/einbringung_in_gmbh.json). Die Wahl ist also nicht endgültig. Häufiger Weg: Start als Einzelunternehmen mit NeuFöG-Vorteilen und niedrigen Kosten, Einbringung, wenn Gewinn oder Risiko steigen.\n\nZeige das Ergebnis als Tabelle und frage die Person, wofür sie sich entscheidet. Das entscheidet die Person.\n\nWartezeiten: keine (Rechnung im Gespräch). Optional Steuerberatung für die endgültige Rechnung: Termin ca. 1–2 Wochen (Schätzung), darf parallel laufen.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_gmbh_flexco",
+          "when": "Die Person will eine GmbH oder FlexCo gründen (allein oder mit anderen)"
+        },
+        {
+          "to": "s5_empfehlung_og",
+          "when": "Mehrere Gründer entscheiden sich nach dem Vergleich doch für OG oder KG"
+        },
+        {
+          "to": "s5_empfehlung_eu",
+          "when": "Die Person gründet allein und bleibt (vorerst) beim Einzelunternehmen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s5_gmbh_flexco": {
+      "title": "GmbH oder FlexCo: Variante wählen, Gründungsweg und Kosten",
+      "instructions": "Hilf bei der Wahl zwischen GmbH und Flexibler Kapitalgesellschaft (FlexCo, FlexKapGG, seit 1.1.2024). Steuerlich sind beide gleich. Verifiziere per web_search auf usp.gv.at, wko.at und ris.bka.gv.at (GmbHG, FlexKapGG, GGG TP 10). Die Fakten entsprechen graphs/einbringung_in_gmbh.json.\n\nGemeinsam:\n- Mindeststammkapital 10.000 € seit 1.1.2024 (GesRÄG 2023, BGBl. I Nr. 179/2023). Bei Bareinlagen sind mindestens 5.000 € einzuzahlen, nachgewiesen per Bankbestätigung. Die frühere Gründungsprivilegierung (§ 10b GmbHG) ist damit praktisch bedeutungslos (Aufhebung im RIS verifizieren).\n- Gesellschaftsvertrag bzw. Errichtungserklärung als Notariatsakt.\n- Ausnahme: vereinfachte Gründung nach § 9a GmbHG.\n  - Nur möglich, wenn die einzige Gesellschafterin bzw. der einzige Gesellschafter zugleich einzige Geschäftsführerin bzw. Geschäftsführer ist, und nur mit Bareinlage.\n  - Ablauf: Errichtungserklärung mit Mindestinhalt elektronisch über die eGründung im USP (usp.gv.at) mit ID Austria; Einzahlung bei einer teilnehmenden österreichischen Bank, die die Identität prüft.\n  - Kein Notar und keine beglaubigte Firmenbuch-Anmeldung nötig.\n  - Ob die eGründung auch für eine FlexCo angeboten wird, per web_search auf usp.gv.at prüfen (Default: nur GmbH).\n- Die Gesellschaft entsteht erst mit der Eintragung ins Firmenbuch (§ 2 GmbHG). Wer vorher in ihrem Namen handelt, haftet persönlich.\n- Pflichten: doppelte Buchhaltung, Jahresabschluss, Offenlegung binnen 9 Monaten, Mindest-KöSt 500 € pro Jahr, WKO-Mitgliedschaft bei gewerblicher Tätigkeit.\n- Die Gesellschaft meldet das Gewerbe an. Bei reglementiertem Gewerbe braucht sie eine gewerberechtliche Geschäftsführerin bzw. einen Geschäftsführer (§ 39 GewO); das kann die Gesellschafterin bzw. der Gesellschafter mit Befähigung sein.\n\nFlexCo-Besonderheiten:\n- Mindest-Stammeinlage 1 € je Gesellschafterin bzw. Gesellschafter (GmbH: 70 €).\n- Unternehmenswert-Anteile für Mitarbeitende und Investoren: ohne Stimmrecht, mit Gewinnbeteiligung, insgesamt unter 25 % des Stammkapitals (in § 9 FlexKapGG verifizieren).\n- Anteilsübertragungen per Privaturkunde, die ein Notariat oder eine Rechtsanwaltskanzlei errichtet.\n- Umlaufbeschlüsse in Textform; Kapitalmaßnahmen einfacher.\n- Die Gründung selbst braucht wie bei der GmbH einen Notariatsakt. Eine Gründung per Privaturkunde ist NICHT möglich.\n\nFaustregel:\n- Allein gründen, ohne Investoren und ohne Mitarbeiterbeteiligung: GmbH, oft mit vereinfachter Gründung. Sie ist am billigsten und bei Banken und Kunden am bekanntesten.\n- Start-up mit Investoren oder geplanter Mitarbeiterbeteiligung: FlexCo.\n- Ein späterer Wechsel GmbH ↔ FlexCo ist durch Umwandlung möglich (verifizieren).\n\nKosten (WKO-Gründungskosten, Stand 06.02.2025; verifizieren):\n- Ein-Personen-GmbH mit Mindestinhalt bzw. vereinfachter Gründung: ca. 100–150 €.\n- Notariatsakt mit einem Gesellschafter: ca. 500–1.000 €; mit mehreren Gesellschaftern ab ca. 2.000 €.\n- Firmenbuch-Gerichtsgebühr laut WKO ca. 450 €. Mit NeuFöG-Erklärung meist befreit; die Beratung durch die WKO muss vorher stattfinden.\n- Steuerberatung für das laufende Jahr: siehe s5_vergleich_gmbh.\n\nGründungsablauf in Kurzform (für den Zeitplan):\n1. NeuFöG-Beratung bei der WKO, Formular NeuFö-1 bzw. NeuFö-2.\n2. Notartermin oder eGründung.\n3. Bankkonto der Gesellschaft in Gründung, mindestens 5.000 € einzahlen, Bankbestätigung.\n4. Firmenbuch-Anmeldung (über den Notar bzw. bei § 9a über USP und Bank).\n5. Eintragung mit FN.\n6. Gewerbeanmeldung der GmbH, Verf15 beim Finanzamt (Steuernummer, UID), WiEReG-Meldung binnen 4 Wochen ab Eintragung, SVS-Meldung der Gesellschafter-Geschäftsführerin bzw. des -Geschäftsführers.\nDiese Schritte gehören NICHT zu graphs/gruendung_einzelunternehmen.json. Soll ein bestehendes Einzelunternehmen in eine GmbH eingebracht werden, ist graphs/einbringung_in_gmbh.json der richtige Workflow.\n\nWartezeiten (für den Zeitplan):\n- Notartermin: ca. 1–2 Wochen (Schätzung).\n- Firmenbuch-Eintragung: 1–4 Wochen ab vollständiger Anmeldung (WKO-Angabe, Schätzung; bei Verbesserungsauftrag länger). Nach 4 Wochen ohne Eintragung beim Notar bzw. beim Firmenbuchgericht nachfragen.\n- Parallel möglich: Verf15 und Bankkonto schon vor der Eintragung; Gewerbeanmeldung vorbereiten.\n- Kritischer Pfad: Eintragung (FN) → Gewerbeanmeldung → Tätigkeitsbeginn.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Die Variante (GmbH oder FlexCo, ggf. vereinfachte Gründung) ist gewählt oder wird mit Notar bzw. Steuerberatung festgelegt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s5_empfehlung_og": {
+      "title": "Empfehlung OG/KG festhalten und nächsten Workflow nennen",
+      "instructions": "Halte die Entscheidung für OG oder KG (bzw. GmbH & Co KG) mit Begründung fest: Rollen, Haftung, Kapital, Gewinnverteilung.\n\nWichtig: graphs/gruendung_einzelunternehmen.json passt NICHT, weil es um eine Gesellschaft geht. Nächster Weg:\n- Neugründung zu zweit oder zu mehreren:\n  - WKO-Gründerservice (NeuFöG-Beratung, Muster-Gesellschaftsvertrag).\n  - Notar bzw. Kanzlei für Vertrag und beglaubigte Firmenbuch-Anmeldung.\n  - Nach der Eintragung: Gewerbeanmeldung der Gesellschaft (bei reglementiertem Gewerbe mit gewerberechtlicher Geschäftsführerin bzw. Geschäftsführer), Verf16 beim Finanzamt, SVS-Meldung jeder Gesellschafterin bzw. jedes Gesellschafters.\n  - Die Schritte Firmenbuch, Gewerbe, Finanzamt und SVS in graphs/partneraufnahme_og_kg.json (Abschnitte 2 bis 4) sind weitgehend dieselben und dienen als Vorlage.\n- Startet eine Person zuerst allein und kommt der Partner später dazu: zuerst graphs/gruendung_einzelunternehmen.json, später graphs/partneraufnahme_og_kg.json.\n\nEmpfiehl einen schriftlichen Gesellschaftsvertrag (Gewinnverteilung, Entnahmen, Geschäftsführung, Ausscheiden, Tod, Wettbewerbsverbot) und eine Beratung.\n\nWartezeiten: wie in s5_mitgruender (Notartermin 1–2 Wochen, Eintragung wenige Tage bis 2 Wochen; Schätzung).",
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s5_empfehlung_eu": {
+      "title": "Einzelunternehmen bestätigen: Firmenbuch-Option und Ausblick",
+      "instructions": "Bestätige das Einzelunternehmen als empfohlene Rechtsform und begründe es kurz:\n- eine Inhaberin bzw. ein Inhaber, kein Mindestkapital;\n- geringe Gründungskosten (mit NeuFöG meist gebührenfrei);\n- E-A-Rechnung bzw. Pauschalierung möglich;\n- Gewinnfreibetrag.\nNachteil: Die Haftung mit dem Privatvermögen ist unbeschränkt. Empfiehl eine passende Betriebs- oder Berufshaftpflicht und eine Haftungsbegrenzung in den AGB.\n\nKläre die Firmenbuch-Frage (Details in graphs/firmenbucheintragung_eu.json):\n- Pflicht erst bei Rechnungslegungspflicht nach § 189 UGB: derzeit über 700.000 € Umsatzerlöse in zwei aufeinanderfolgenden Geschäftsjahren bzw. über 1 Mio. € in einem Jahr.\n- Stand 18.12.2026: Der Nationalrat hat die Anhebung auf 1 Mio. € (einmalig 1,5 Mio. €) ab 2027 beschlossen, der Bundesrat hat am 16.12.2026 keinen Einspruch erhoben; offen ist nur noch die Kundmachung im BGBl (Inkrafttreten geplant 1.1.2027). Per web_search auf ris.bka.gv.at bzw. parlament.gv.at prüfen.\n- Für Neugründer ist die Eintragung daher praktisch immer freiwillig. Freie Berufe und Neue Selbständige sind nicht eintragungspflichtig.\n- Eine freiwillige Eintragung als e.U. bringt einen Firmennamen mit Fantasiebezeichnung und die Möglichkeit einer Prokura, aber KEINE Haftungsbeschränkung.\n- Die Anmeldung geht online über Justizonline mit ID Austria ohne Beglaubigung; das gibt es nur für Einzelunternehmer (§ 11 Abs. 3 UGB).\n- Gebühren laut RIS ab 1.8.2026: Eingabengebühr 24 € plus Eintragungsgebühr 78 € = 102 € (auf Papier + 24 €). Mit NeuFöG-Erklärung meist befreit.\n- Eintragung: wenige Tage bis 2 Wochen (Schätzung).\n\nAusblick:\n- Steigen Gewinn oder Risiko später, ist die Einbringung in eine GmbH oder FlexCo steuerneutral möglich (Art. III UmgrStG, graphs/einbringung_in_gmbh.json).\n- Die Belastungsrechnung aus Abschnitt 4 und den Vergleich aus s5_vergleich_gmbh jährlich wiederholen.\n- Kommt später eine Partnerin oder ein Partner dazu: graphs/partneraufnahme_og_kg.json.\n\nNächster Workflow: graphs/gruendung_einzelunternehmen.json (Gewerbeanmeldung bzw. Kammer- oder SVS-Meldung, Finanzamt, SVS). Übergib dorthin die Ergebnisse aus Abschnitt 1 bis 4:\n- Tätigkeitsart und Gewerbewortlaut;\n- Befähigung;\n- Kleinunternehmerregelung oder Regelbesteuerung;\n- Gewinnermittlung bzw. Pauschalierung;\n- erwartete Gewinne für die SVS-Beitragsgrundlage (Antrag auf Herabsetzung oder Hinaufsetzung);\n- Firmenbuch ja oder nein.\n\nWartezeiten: keine neuen. Firmenbuch-Eintragung nur, falls gewünscht: wenige Tage bis 2 Wochen (Schätzung).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s5_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s5_zeitplan": {
+      "title": "Zeitplan zusammenführen (Tag 0 = heute bzw. Entscheidungstag)",
+      "instructions": "Recherchiere nicht weiter. Führe alle Wartezeiten, Fristen und Termine aus den Abschnitten 0 bis 5 zu EINEM chronologischen Zeitplan zusammen. Jeder Schritt hat dazu eine Zeile „Wartezeiten“ bzw. „für den Zeitplan“.\n\nBezugspunkt: Tag 0 = heute bzw. der Tag, an dem die Person die Vorprüfung abschließt. Nenne zusätzlich den geplanten Gründungs- bzw. Tätigkeitsbeginn, falls bekannt. Ist ein Datum bekannt, rechne echte Kalenderdaten aus; Fristen, die auf ein Wochenende oder einen Feiertag fallen, enden am nächsten Werktag. Sonst relative Angaben („Woche 1–2“).\n\nTypische Einträge (nur die zutreffenden übernehmen; Dauer und Quelle bzw. „Schätzung“ aus dem jeweiligen Schritt):\n- Vorbereitung:\n  - WKO-Gründerservice bzw. Erstgespräch Steuerberatung: ca. 1–2 Wochen bis zum Termin (Schätzung), parallel.\n  - NeuFöG-Beratung vor jeder Firmenbuch-Anmeldung bzw. Gewerbeanmeldung.\n  - ID Austria, falls noch nicht vorhanden.\n- Abschnitt 1:\n  - Einstufungsanfrage bei WKO bzw. Gewerbebehörde: formlos einige Tage bis 1–2 Wochen (Schätzung); förmliches Feststellungsverfahren § 348 GewO mehrere Monate (Schätzung).\n  - Reglementiertes Gewerbe: mit vollständigem Befähigungsnachweis keine eigene Wartezeit (Ausübung ab vollständiger Anmeldung; Ausnahmen § 95 GewO sowie Versicherungs-, Wertpapier- und Kreditvermittlung erst nach GISA-Eintrag). Individuelle Befähigung (§ 19 GewO): einige Wochen bis ca. 3 Monate (Schätzung), Ausübung erst ab rechtskräftigem Bescheid; EU-Anerkennung ca. 4 Monate; Suche nach gewerberechtlicher Geschäftsführung: offen. Liegt bei reglementiertem Gewerbe auf dem kritischen Pfad.\n  - Kammereintragung bzw. Eintragung in Berufsliste/Gesundheitsberuferegister: einige Wochen bis einige Monate (Schätzung).\n- Abschnitt 2:\n  - Entscheidung Kleinunternehmerregelung oder Verzicht (§ 6 Abs. 3 UStG, Bindung 5 Jahre).\n  - UID-Antrag nur bei Regelbesteuerung bzw. EU-Geschäften (erst im Gründungsworkflow).\n- Abschnitt 3: Wahl der Pauschalierung bzw. Gewinnermittlung. Sie fällt erst mit der Steuererklärung des ersten Jahres: elektronisch bis 30.6. des Folgejahres über FinanzOnline (auf Papier bis 30.4.), mit Steuerberatung länger.\n- Abschnitt 4:\n  - SVS-Vorschreibungen ab Beginn quartalsweise, vorläufig auf Basis der Mindestbeitragsgrundlage bzw. der Schätzung.\n  - Erste SVS-Vorschreibung nach der Anmeldung: Schätzung 2–6 Wochen. Nachbemessung erst nach dem ESt-Bescheid (Gründungsjahr 2027: Bescheid frühestens Mitte 2028, Nachbelastung 2029 in vier Raten, § 35 Abs. 3 GSVG; in den ersten 3 Jahren auf Antrag bis zu 12 Quartale) → monatliche Rücklage aus der Belastungsrechnung oder vorläufige Beitragsgrundlage in svsGO erhöhen.\n  - ESt-Vorauszahlungen ab dem ersten Bescheid.\n- Abschnitt 5:\n  - Notar bzw. eGründung: 1–2 Wochen (Schätzung).\n  - Firmenbuch-Eintragung: GmbH/FlexCo 1–4 Wochen; OG/KG bzw. e.U. wenige Tage bis 2 Wochen (Schätzung).\n  - Danach Gewerbeanmeldung der Gesellschaft; WiEReG-Meldung binnen 4 Wochen ab Eintragung (GmbH, OG/KG).\n- Übergang in den Gründungsworkflow bei Einzelunternehmen (graphs/gruendung_einzelunternehmen.json): Dort ist die Gewerbeanmeldung Tag 0 der Gründung; SVS-Meldung und Finanzamt-Meldung je binnen 1 Monat. Die genauen Fristen stehen dort, hier nur als Ausblick.\n\nOrdne jeden Eintrag einer Art zu: Aktion der Person / Wartezeit / gesetzliche Frist / Entscheidung. Kennzeichne, was parallel laufen kann: Beratungstermine, Befähigungsprüfung, ID Austria und Notartermin laufen unabhängig voneinander.\n\nBestimme den kritischen Pfad bis zum frühestmöglichen Tätigkeitsbeginn:\n- Einzelunternehmen mit freiem Gewerbe: nur die Gewerbeanmeldung (am Tag der Gründung möglich).\n- Reglementiertes Gewerbe: Befähigung bzw. gewerberechtliche Geschäftsführung.\n- Kammerberuf: Kammereintragung.\n- GmbH, FlexCo, OG, KG: Notar → Firmenbuch-Eintragung → Gewerbeanmeldung.\n\nStatus je Eintrag: „erledigt“, „jetzt zu tun“, „wartet (noch offen)“, „wiederkehrend“, „nur falls zutreffend“. Lege fest, was jede Wartezeit auslöst und ab wann nachgefragt werden soll: wenn die obere Spanne überschritten ist.",
+      "next": [
+        {
+          "to": "s5_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s5_fertig": {
+      "title": "Abschluss: Empfehlung, Zeitplan, Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, zusammengeführt aus den Abschnitten 0–5. Behaupte NICHT, dass etwas angemeldet oder erledigt ist: Das war eine Vorprüfung, die Gründung selbst folgt erst.\n\nAufbau:\n1) Kurzfazit (3–6 Sätze):\n   - Tätigkeitsart (freies oder reglementiertes Gewerbe, Neue Selbständige, Freiberuf mit Kammer, LuF) und was dafür nötig ist.\n   - Umsatzsteuer: Kleinunternehmerregelung oder Regelbesteuerung, mit Grund.\n   - Gewinnermittlung bzw. Pauschalierung.\n   - Erwartete Belastung SVS + ESt pro Jahr und empfohlene monatliche Rücklage (Schätzung aus Abschnitt 4).\n   - Empfohlene Rechtsform mit Begründung.\n2) Nächster Workflow:\n   - Einzelunternehmen: „Weiter mit graphs/gruendung_einzelunternehmen.json“. Nenne die Daten, die dorthin mitgenommen werden. Optional e.U.-Eintragung: graphs/firmenbucheintragung_eu.json.\n   - GmbH oder FlexCo: Sag klar, dass der Gründungsgraph für das Einzelunternehmen NICHT passt. Weg: WKO-Gründerservice (NeuFöG), dann eGründung im USP oder Notar, Bank, Firmenbuch, danach Gewerbe, Finanzamt (Verf15), WiEReG, SVS. Die eGründung gibt es nur für eine Ein-Personen-GmbH mit Bareinlage, bei der die Person selbst Geschäftsführerin bzw. Geschäftsführer ist. Wer zuerst als Einzelunternehmen startet und später umsteigt: graphs/gruendung_einzelunternehmen.json, danach graphs/einbringung_in_gmbh.json.\n   - OG/KG: Der Gründungsgraph für das Einzelunternehmen passt NICHT. Weg: WKO-Gründerservice, Notar bzw. Kanzlei, Firmenbuch; die Schritte in graphs/partneraufnahme_og_kg.json dienen als Vorlage. Startet eine Person zuerst allein: graphs/gruendung_einzelunternehmen.json, dann graphs/partneraufnahme_og_kg.json.\n3) ZEITPLAN als Tabelle aus s5_zeitplan, mit den Spalten: Zeitpunkt bzw. Zeitraum | Aufgabe oder Ereignis | Stelle bzw. Portal | Art (Aktion / Wartezeit / Frist / Entscheidung) | Dauer mit Spanne und Quelle bzw. „Schätzung“ | Status. Danach 2–3 Sätze: was parallel läuft, der kritische Pfad, was bei einer Verzögerung zu tun ist.\n4) Checkliste vor der Gründung:\n   - Unterlagen: Ausweis bzw. Reisepass, Meldezettel, ggf. Aufenthaltstitel, Befähigungsnachweis.\n   - ID Austria.\n   - NeuFöG-Beratung.\n   - Gewerbewortlaut (GISA).\n   - Entscheidung Kleinunternehmerregelung oder Verzicht.\n   - Rücklagenkonto für SVS und ESt.\n   - Versicherung.\n   - Kostenvoranschlag der Steuerberatung (bei GmbH zwingend).\n   - Geschäftskonto.\n5) Getroffene Annahmen: jede fehlende Angabe und was angenommen wurde.\n6) Offene Punkte und Unsicherheiten:\n   - Unbestätigte Beträge: Werte für 2027 (ESt-Tarif, SVS-Beitragsgrundlagen, UV, Geringfügigkeitsgrenze), Anhebung nach § 189 UGB, KöSt-Stufentarif und Neufassung der Mindest-KöSt ab 2028, Gerichtsgebühren.\n   - Geschätzte Wartezeiten.\n   - Fragen an WKO, Gewerbebehörde, Kammer oder Steuerberatung.\n   - Empfiehl Steuerberatung insbesondere bei GmbH bzw. FlexCo, Gewinn über ca. 70.000 €, Mitgründern, Kammerberufen, LuF, EU-Geschäften oder Liebhaberei-Risiko.\n7) Quellen (offizielle Links): usp.gv.at, oesterreich.gv.at, wko.at (Gründerservice; Rechtsform-Ratgeber https://www.wko.at/gruendung/rechtsform-ratgeber; Gründungskosten https://www.wko.at/gruendung/gruendungskosten; Rechtsformwahl aus steuerlicher Sicht https://www.wko.at/oe/steuern/wahl-rechtsform-steuerliche-sicht), bmf.gv.at, svs.at, ris.bka.gv.at (EStG, UStG, GewO, GSVG, UGB, GmbHG, FlexKapGG, KStG), justizonline.gv.at.\n\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

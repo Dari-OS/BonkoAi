@@ -1,0 +1,665 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Anlass klären: Grenze naht, schon überschritten, freiwilliger Verzicht oder EU-Geschäfte",
+      "instructions": "Heute ist der 18.12.2026. Die Person betreibt ein Einzelunternehmen (auch e.U.) in Österreich und ist umsatzsteuerlich Kleinunternehmerin bzw. Kleinunternehmer (§ 6 Abs. 1 Z 27 UStG) oder war es bis vor Kurzem. Ziel dieses Abschnitts: Anlass und Fakten sammeln, Zugänge klären, Daten vorbereiten. Hier noch KEINE Berechnung der Grenze und keine Detailberatung; das machen die Abschnitte 1 bis 4.\n\nKurzüberblick (nur zur Orientierung, Details und Prüfung in Abschnitt 1): Seit 1.1.2025 liegt die Kleinunternehmergrenze bei 55.000 € BRUTTO pro Kalenderjahr (vorher 35.000 € netto). Sie darf weder im Vorjahr noch im laufenden Jahr überschritten werden; im laufenden Jahr gibt es eine Toleranz von 10 % (bis 60.500 €). Quelle: usp.gv.at „Kleinunternehmen (Regelung seit 1. Jänner 2025)“, Stand 1.1.2026. Für 2027 wurde keine Änderung gefunden; den Wert 2027 in Abschnitt 1 per web_search auf usp.gv.at/bmf.gv.at bestätigen.\n\n1. Kläre den Anlass (Mehrfachnennung möglich):\n (a) Die Grenze naht: Umsatz im laufenden Jahr nähert sich 55.000 € brutto, noch nicht überschritten.\n (b) Die Grenze ist schon überschritten: im laufenden Jahr (über 55.000 € oder über 60.500 €) oder bereits im Vorjahr (dann gilt die Befreiung im laufenden Jahr gar nicht mehr; eventuell wurden schon Rechnungen ohne USt gestellt, die korrigiert werden müssen).\n (c) Freiwilliger Verzicht auf die Befreiung (Regelbesteuerungsantrag, Formular U12, § 6 Abs. 3 UStG; bindet 5 Kalenderjahre), z. B. wegen hoher Investitionen oder fast nur vorsteuerabzugsberechtigter Geschäftskundschaft.\n (d) Grenzüberschreitend: Umsätze an Kundschaft in anderen EU-Staaten; Frage, ob die EU-Kleinunternehmerregelung (seit 1.1.2025) genutzt werden kann bzw. ob ausländische Umsätze die Grenze beeinflussen.\n (e) Rückkehr: Die Person ist schon regelbesteuert und will wieder Kleinunternehmerin werden, weil der Umsatz gesunken ist (wird in Abschnitt 4 behandelt).\n\n2. Frage gesammelt in EINER Nachricht nur nach, was fehlt:\n - Rechtsform (Einzelunternehmen/e.U.?) und Sitz bzw. Betriebsstätte in Österreich?\n - Art der Tätigkeit (Gewerbe, Neue Selbständige, Freiberuf mit Kammer; z. B. Ärztin/Arzt mit unecht steuerfreien Umsätzen).\n - Seit wann tätig, wie wird der Gewinn ermittelt (Einnahmen-Ausgaben-Rechnung, Basispauschalierung, Kleinunternehmerpauschalierung § 17 Abs. 3a EStG, Bilanz)?\n - Wurde jemals ein U12 (Regelbesteuerungsantrag) abgegeben? Wird schon eine UVA abgegeben?\n - Gibt es eine Steuerberatung?\n - Bekannte Zahlen: Umsatz Vorjahr (2025), Umsatz 2026 bisher, Erwartung 2027 (Details sammelt s0_daten).\n\nStandardannahmen bei fehlender Angabe (jede in die Liste „Annahmen“ eintragen): Einzelunternehmen mit Sitz in Österreich; Tätigkeit läuft; bisher Kleinunternehmer ohne U12; Gewerbe; Einnahmen-Ausgaben-Rechnung; keine Steuerberatung; Anlass (a), wenn die Zahlen fehlen.\n\nAndere Rechtsform (GmbH, OG, KG): Die USt-Regeln sind gleich; weitermachen, die Abweichung vermerken (dieser Ablauf ist auf Einzelunternehmen zugeschnitten). Tätigkeit noch nicht begonnen: Hinweis auf graphs/gruendung_einzelunternehmen.json (dort Schritt Kleinunternehmer/Regelbesteuerung), trotzdem fortfahren, wenn die Person schon über der Grenze plant.\n\nLege jetzt drei Listen für die Schlussantwort an: „Zeitplan“ (jede Wartezeit mit Dauer, Quelle oder „Schätzung“, was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist), „Fristen“ (Meldetermine) und „Annahmen“. Tag 0 = heute bzw. der Tag, an dem die Person mit der Umstellung beginnt. Jeder weitere Schritt trägt dort ein.\n\nWartezeit in diesem Schritt: keine.",
+      "next": [
+        {
+          "to": "s0_abbruch_kein_sitz_at",
+          "when": "Das Unternehmen hat nachweislich weder Sitz noch Betriebsstätte in Österreich"
+        },
+        {
+          "to": "s0_zugang",
+          "when": "Sitz oder Betriebsstätte in Österreich (auch angenommen) und der Anlass ist geklärt oder als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_abbruch_kein_sitz_at": {
+      "title": "Abbruch: kein Unternehmen mit Sitz in Österreich",
+      "instructions": "Erkläre der Person auf Deutsch, warum dieser Ablauf nicht passt: Die österreichische Kleinunternehmerbefreiung (§ 6 Abs. 1 Z 27 UStG) und damit die 55.000-€-Grenze gilt für Unternehmen, die ihr Unternehmen in Österreich betreiben (Sitz bzw. Betriebsstätte im Inland). Ein Unternehmen mit Sitz in einem anderen EU-Staat kann die österreichische Befreiung seit 1.1.2025 nur über die EU-Kleinunternehmerregelung nutzen: Vorabmitteilung im eigenen Ansässigkeitsstaat, EU-Gesamtumsatz höchstens 100.000 € im Vorjahr und im laufenden Jahr, österreichischer Umsatz höchstens 55.000 € (usp.gv.at, Seite „Kleinunternehmerbefreiung für EU-Unternehmen“, Stand 1.1.2026; aktuell per web_search prüfen). Unternehmen aus Drittstaaten können die Befreiung in Österreich nicht nutzen.\n\nAlternativen: (1) bei Sitz in einem anderen EU-Staat: Steuerberatung bzw. Finanzverwaltung im Ansässigkeitsstaat zur EU-Kleinunternehmerregelung; (2) für Umsätze in Österreich ohne Befreiung: Registrierung beim Finanzamt Österreich (Formular Verf19) bzw. OSS; Details in graphs/eu_geschaefte_umsatzsteuer.json; (3) ist doch eine Betriebsstätte in Österreich geplant, den Ablauf neu starten.\n\nGib eine kurze Antwort mit Begründung, den Alternativen und den Quellen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 2
+    },
+    "s0_zugang": {
+      "title": "FinanzOnline-Zugang, ID Austria und elektronische Zustellung klären",
+      "instructions": "Für UID-Antrag (U15), UVA, U12, Jahreserklärung und EU-Kleinunternehmerregelung braucht die Person FinanzOnline (finanzonline.bmf.gv.at) oder eine Steuerberatung mit Vollmacht. Fehlt ein Zugang, ist das KEIN Abbruchgrund, aber die Wartezeit kommt in den Zeitplan. Unbekannt: nimm an, dass eine ID Austria mit Vollfunktion vorhanden ist (Unternehmerinnen und Unternehmer haben sie meist schon), frage aber nach und vermerke die Annahme.\n\nFall A: ID Austria mit Vollfunktion vorhanden. Login direkt bei FinanzOnline oder über usp.gv.at; seit 1.10.2025 braucht der FinanzOnline-Einstieg über das USP ID Austria oder EU-Login. Einzelunternehmerinnen und Einzelunternehmer brauchen KEINE eigene FinanzOnline-Erstanmeldung: Beim ersten Login mit ID Austria einmal die Sozialversicherungsnummer oder die Steuernummer eingeben, dann ist die Person automatisch „Supervisor“ (bmf.gv.at, „Einstiegsinformationen für Unternehmen und Gemeinden“). Wer schon alte FinanzOnline-Kennungen hat, kann die ID Austria unter „Selbstverwaltung“ verknüpfen. Gültigkeit des Signaturzertifikats in der App „ID Austria“ prüfen. Keine Wartezeit.\n\nFall B: nur Basisfunktion bzw. alte Handy-Signatur (am 5.12.2023 eingestellt). War sie behördlich registriert: Online-Upgrade auf oesterreich.gv.at mit gültigem österreichischem Reisepass/Personalausweis („Jetzt aufwerten“), wenige Minuten (Schätzung), nur solange das Zertifikat gültig ist. Sonst wie Fall C.\n\nFall C: keine ID Austria. Termin bei einer Registrierungsbehörde (Passbehörde: Magistrat/BH, viele Gemeinden, Landespolizeidirektion, Dienststellen des Finanzamts Österreich nur mit Termin; Liste auf id-austria.gv.at). Mitnehmen: gültiger Lichtbildausweis, Smartphone mit App „ID Austria“. Kostenlos. Wartezeit auf den Termin: keine amtliche Angabe, Schätzung 1 bis 4 Wochen je nach Ort; Aktivierung danach am selben Tag. Übergangsweise: alte FinanzOnline-Zugangsdaten (Teilnehmer-ID, Benutzer-ID, PIN) funktionieren laut usp.gv.at „bis auf Weiteres“ (als veraltet bezeichnet; ob und wann sie auslaufen, per web_search auf bmf.gv.at prüfen). Neue Zugangscodes per Post (RSa-Brief): Dauer nicht amtlich angegeben, Schätzung 1 bis 2 Wochen; sofort persönlich bei einer Dienststelle des Finanzamts Österreich.\n\nFall D: Steuerberatung mit Vollmacht (siehe nächster Schritt): Sie kann UVA, U15, U12 und Erklärungen über ihren eigenen Zugang einreichen; keine Wartezeit für die Person. Bescheide werden trotzdem der Person selbst zugestellt.\n\nElektronische Zustellung (DataBox): Bescheide (UID-Vergabe, U12-Bestätigung, Mitteilungen zur EU-Kleinunternehmerregelung, Vorauszahlungen) kommen in die FinanzOnline-DataBox und gelten mit dem Einlangen als zugestellt, auch ungelesen und ohne E-Mail-Verständigung (BFG-Rechtsprechung). Wer eine Umsatzsteuerjahreserklärung abgeben muss – also spätestens nach dem Wechsel in die Regelbesteuerung –, kann seit 1.9.2025 nicht mehr auf die elektronische Zustellung verzichten (FinanzOnline-Verordnung, BGBl. II 190/2025); ab 2027 steht die Regel in § 99 BAO (Wortlaut per web_search auf ris.bka.gv.at prüfen). Hat die Person als Kleinunternehmer früher verzichtet, wird sie jetzt wieder in die e-Zustellung einbezogen. Aufgabe: In FinanzOnline unter „Admin“ → „Zustellung“ (bzw. „Eigene Daten“) eine E-Mail-Adresse hinterlegen und die Verständigung aktivieren (Menüpfad bei Bedarf mit browser prüfen); DataBox mindestens wöchentlich öffnen. Jeder Bescheid löst ab Zustellung eine Beschwerdefrist von 1 Monat aus.\n\nSteuernummer und UID nachsehen: Die Steuernummer steht auf jedem Bescheid und ist in FinanzOnline über „Abfragen“ sichtbar; eine UID (Format ATU + 8 Ziffern) steht im UID-Bescheid. Die Person soll nur sagen, OB sie vorhanden sind, die Nummern nicht in den Chat kopieren.\n\nZeitplan-Eintrag: Art des Zugangs; bei Fall C die Termin-Wartezeit (Schätzung 1 bis 4 Wochen) bzw. Zugangscodes per Post (Schätzung 1 bis 2 Wochen). Parallel möglich: Daten sammeln (s0_daten), Rechnungsvorlage vorbereiten, Steuerberatung kontaktieren. Auslöser für den nächsten Schritt: Login funktioniert oder Steuerberatung übernimmt. Verzögerung: andere Registrierungsbehörde mit früherem Termin, persönlich zum Finanzamt oder Steuerberatung einschalten. Ist die Grenze schon überschritten, darf das Warten auf den Zugang die Umstellung der Rechnungen NICHT verzögern (USt ist ab dem überschreitenden Umsatz geschuldet, auch ohne UID).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_steuerberatung",
+          "when": "Der Zugangsweg ist geklärt (vorhanden, beantragt oder über Steuerberatung) bzw. als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_steuerberatung": {
+      "title": "Steuerberatung einbinden oder selbst machen?",
+      "instructions": "Kläre, ob die Person die Umstellung selbst macht oder eine Steuerberatung einbindet. Beides ist möglich; die Pflichten bleiben bei der Person.\n\nSteuerberatung dringend empfehlen, wenn mindestens einer dieser Punkte zutrifft:\n- Die Grenze ist schon seit einiger Zeit überschritten und es wurden Rechnungen ohne USt gestellt (Rechnungskorrektur, Nachzahlung, ggf. Selbstanzeige bzw. Berichtigung bei verspäteten UVA prüfen lassen).\n- Größere Investitionen in den letzten 5 Jahren oder ein Gebäude/Umbau in den letzten 20 Jahren (Vorsteuerberichtigung § 12 Abs. 10 und 11 UStG zugunsten der Person; Berechnung in Abschnitt 3).\n- Freiwilliger Verzicht (U12) wegen der 5-jährigen Bindung.\n- Gemischte Umsätze (steuerpflichtig und unecht steuerfrei, z. B. Ärztin/Arzt mit Gutachten oder Kosmetik), EU-Geschäfte, Gastronomie mit mehreren Steuersätzen (20/10/4,9 %).\n- Die Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG) oder die SVS-Kleinunternehmer-Ausnahme könnte wegfallen.\n\nWenn ja:\n- Suche: Kammer der Steuerberater:innen und Wirtschaftsprüfer (KSW), Berater-Suche auf ksw.or.at; für WKO-Mitglieder bietet die WKO Gründer- und Steuerservice eine Erstauskunft (per web_search auf wko.at prüfen). Für einfache Buchhaltung/UVA auch Bilanzbuchhaltung bzw. Personenbuchhaltung (Berufsrechte per web_search prüfen).\n- Kosten: keine amtlichen Tarife; Honorar frei vereinbart. Vorab ein schriftliches Angebot (Pauschale für Umstellung, laufende UVA, Jahreserklärung) einholen. Nenne keine erfundenen Beträge.\n- Vollmacht: Die Steuerberatung lädt die Vollmacht in ihrem FinanzOnline hoch („Vertretungsbeziehung verwalten“); Bescheide gehen weiterhin auch an die Person (DataBox). Ob eine Zustellvollmacht vereinbart wird, mit der Kanzlei klären.\n- Wartezeit: Erstgespräch Schätzung 1 bis 3 Wochen (Jahresende ist Hochsaison, im Dezember eher länger). Parallel: Daten sammeln (nächster Schritt), damit das Erstgespräch kurz bleibt.\n\nWenn nein: Der Ablauf führt die Person selbst durch; vermerke in „Annahmen“, dass die Person selbst einreicht. Kostenlose Quellen: usp.gv.at, bmf.gv.at, WKO-Steuerservice.\n\nZeitplan-Eintrag: ggf. Termin Steuerberatung (Schätzung 1 bis 3 Wochen). Auslöser für den nächsten Schritt: Entscheidung getroffen. Verzögerung: Ist die Grenze schon überschritten, nicht auf die Kanzlei warten, sondern die Rechnungen sofort mit USt stellen (Abschnitt 2).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_daten",
+          "when": "Entscheidung über Steuerberatung getroffen oder als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s0_daten": {
+      "title": "Zahlen und Unterlagen sammeln (Umsätze, Kundschaft, Investitionen, Nummern)",
+      "instructions": "Sammle die Daten, die Abschnitt 1 (Grenze prüfen) bis 4 brauchen. Frage gesammelt in einer Nachricht; was die Person nicht weiß, als Annahme vermerken. Quellen der Person: Einnahmen-Ausgaben-Rechnung bzw. Einnahmenjournal, Ausgangsrechnungen, Kontoauszüge, Registrierkassen-Berichte (Monats-/Jahresbeleg), Plattform-Auszüge (Etsy, Amazon, Airbnb usw.), letzte Bescheide.\n\n1. Umsätze (BRUTTO, d. h. inkl. der USt, die die Person als Regelbesteuerte verrechnen müsste; Kleinunternehmer stellen ohne USt aus, daher ist der Rechnungsbetrag der Bruttobetrag):\n - Umsatz des Vorjahres 2025 gesamt.\n - Umsatz 2026 pro Monat (Jänner bis jetzt), mit Datum und Betrag der größten Rechnungen ab etwa 50.000 € Jahressumme (wichtig, um später den Umsatz zu finden, mit dem 55.000 € bzw. 60.500 € überschritten wurden).\n - Prognose für den Rest von 2026 und für 2027 (je Monat oder Jahressumme).\n - Lege die Zahlen mit run_js als Tabelle an (Monat, Betrag, kumulierte Summe); keine Grenzprüfung hier, das macht Abschnitt 1.\n2. Art der Umsätze (für die Frage, was zur Grenze zählt; Bewertung in Abschnitt 1): normale Lieferungen/Leistungen im Inland; Verkauf von Anlagevermögen (z. B. altes Auto, Geräte) und Geschäftsveräußerung; unecht steuerfreie Umsätze nach § 6 UStG (z. B. Heilbehandlung, Versicherungsvermittlung, Vermietung unter bestimmten Bedingungen); Umsätze an Kundschaft im Ausland (EU und Drittland, getrennt nach Waren und Dienstleistungen); Reverse-Charge-Bezüge und Wareneinkäufe aus der EU (zählen nicht, aber für die Vollständigkeit).\n3. Kundschaft: Anteil B2B (Unternehmen, meist vorsteuerabzugsberechtigt) und B2C (Privatpersonen, auch Ärztinnen/Ärzte, Versicherungen und Vereine ohne Vorsteuerabzug zählen hier zu „wie B2C“). Laufende Verträge, Abos, Pauschalen oder Angebote mit fixen Preisen (für die Preiskommunikation in Abschnitt 2): sind die Preise als „inkl.“, „zzgl.“ oder ohne USt-Angabe vereinbart?\n4. Branche und Steuersatz: welcher USt-Satz gilt für die Leistungen? 20 % Normalsatz; 10 % (z. B. viele Lebensmittel, Speisen in der Gastronomie, Bücher, Personenbeförderung, Wohnungsvermietung); 13 % (z. B. Beherbergung, bestimmte Kultur- und Agrarleistungen); seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel laut Anlage 3 UStG (usp.gv.at „Neuer USt-Satz“, BGBl. I Nr. 37/2026; nicht in der Gastronomie). Satz je Leistung per web_search auf usp.gv.at/bmf.gv.at bestätigen; unklar → 20 % annehmen und vermerken.\n5. Investitionen und Vorräte (für die Vorsteuerberichtigung zugunsten der Person bei Wechsel in die Regelbesteuerung, § 12 Abs. 10 und 11 UStG; Berechnung in Abschnitt 3): Liste der Anschaffungen von Anlagevermögen der letzten 5 Kalenderjahre (2022–2026; Datum, Nettobetrag, darauf bezahlte USt, betriebliche Nutzung) und Gebäude bzw. Umbauten der letzten 20 Jahre; aktueller Waren- und Materialbestand mit den Einkaufsrechnungen (Umlaufvermögen, noch nicht verkauft). Die Belege sind ohnehin aufzubewahren (7 Jahre, bei Grundstücken 22 Jahre, § 132 BAO, § 18 Abs. 10 UStG).\n6. Nummern und Status: Steuernummer vorhanden? UID vorhanden (ATU + 8 Ziffern; Kleinunternehmer haben sie nur auf Antrag mit U15)? U12 schon einmal abgegeben (Datum)? Wird schon UVA abgegeben? Registrierkasse vorhanden (Steuersätze müssen später umgestellt werden)?\n7. Nebeneffekte (nur notieren, geprüft in Abschnitt 3): SVS-Kleinunternehmer-Ausnahme von KV/PV (Voraussetzung u. a. Jahresumsatz aus allen unternehmerischen Tätigkeiten höchstens 55.000 € UND Einkünfte höchstens 6.613,20 € im Jahr 2026; svs.at); Kleinunternehmerpauschalierung bei der Einkommensteuer (§ 17 Abs. 3a EStG, ebenfalls an die 55.000-€-Grenze gebunden).\n\nStandardannahmen: Monatszahlen fehlen → Jahresumsatz gleichmäßig auf die Monate verteilt (Annahme deutlich markieren, weil der Überschreitungszeitpunkt davon abhängt); keine Auslandsumsätze; keine Investitionen über 1.000 € netto; Steuersatz 20 %; Preise ohne USt-Angabe vereinbart.\n\nWartezeit: Die Person muss eventuell Belege zusammensuchen (Schätzung 1 bis 3 Tage). Parallel: Zugang (s0_zugang) und Steuerberatung laufen weiter. Ist die Grenze nach den vorliegenden Zahlen offensichtlich schon überschritten, nicht auf vollständige Unterlagen warten, sondern mit den vorhandenen Zahlen weitergehen und die Lücken in „Annahmen“ vermerken.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_eu",
+          "when": "Die Person hat Umsätze an Kundschaft in anderen EU-Staaten, kauft Waren in der EU ein oder fragt nach der EU-Kleinunternehmerregelung"
+        },
+        {
+          "to": "s0_checkliste",
+          "when": "Keine EU-Bezüge (nur Inland oder nur Drittland); Daten gesammelt oder Lücken als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_eu": {
+      "title": "EU-Umsätze erfassen und für die EU-Kleinunternehmerregelung markieren",
+      "instructions": "Erfasse die EU-Bezüge, damit Abschnitt 1 sie richtig in die Grenze einrechnet und Abschnitt 4 die EU-Kleinunternehmerregelung prüfen kann. Noch keine Detailberatung.\n\nSammle pro EU-Mitgliedstaat und pro Kalenderjahr (2025 und 2026 bisher, Prognose 2027): Umsatz, getrennt nach (a) Waren an Unternehmen (B2B), (b) Waren an Privatpersonen (B2C, Fernverkauf), (c) Dienstleistungen an Unternehmen, (d) Dienstleistungen an Privatpersonen (insb. elektronische/digitale Leistungen); außerdem Wareneinkäufe aus der EU (Erwerbsschwelle 11.000 €) und bezogene Dienstleistungen aus dem Ausland (z. B. Google Ads, Meta-Werbung, Software-Abos). Lege mit run_js eine Tabelle an.\n\nMerker (Prüfung in Abschnitt 1 und 4, Werte dort per web_search bestätigen):\n- EU-Kleinunternehmerregelung (seit 1.1.2025): Ein österreichischer Kleinunternehmer kann die Befreiung auch in anderen EU-Staaten nutzen, wenn der EU-weite Gesamtumsatz im Vorjahr und im laufenden Jahr höchstens 100.000 € beträgt (OHNE Toleranz) und im jeweiligen Zielstaat dessen nationale Grenze eingehalten wird. Anmeldung: Vorabmitteilung über FinanzOnline (Portal unter „Externe Verfahren/Links“), mit Zielstaaten und Umsätzen je Staat im Vor- und laufenden Jahr; KU-Identifikationsnummer mit Suffix „-EX“ (keine UID); Bearbeitung laut Gesetz innerhalb von 35 Werktagen (Wartezeit, in den Zeitplan); danach Quartalsmeldung bis zum letzten Tag des Monats nach Quartalsende (usp.gv.at „Kleinunternehmerbefreiung in anderen Mitgliedstaaten“, Stand 2026). Wird die EU-weite Grenze überschritten, endet die Befreiung in den anderen Staaten sofort.\n- Ob die EU-Kleinunternehmerregelung bei Regelbesteuerung in Österreich (Grenze überschritten oder U12) weiter genutzt werden kann, ist nicht gesichert: Die Richtlinie stellt auf den Unionsumsatz und die Grenze des Ziellandes ab, die österreichischen Hinweise sind nicht eindeutig. Bei einer bestehenden EX-Nummer daher in Abschnitt 4 per web_search auf usp.gv.at/bmf.gv.at prüfen, ob eine Meldung bzw. Abmeldung im Portal nötig ist.\n- B2C-Fernverkäufe und digitale B2C-Leistungen: ab 10.000 € EU-weit (netto, Vorjahr oder laufendes Jahr) Leistungsort im Bestimmungsland (OSS), außer EU-Kleinunternehmerregelung.\n- B2B-Dienstleistungen: Leistungsort beim Kunden (Reverse Charge); dafür braucht auch der Kleinunternehmer eine UID (U15) und eine Zusammenfassende Meldung.\nDie Details stehen in graphs/eu_geschaefte_umsatzsteuer.json (Abschnitte 1, 3 und 4); verweise bei umfangreichen EU-Geschäften dorthin.\n\nMarkiere in „Annahmen“/Checkliste: „EU-Kleinunternehmerregelung prüfen (Abschnitt 4)“ und, falls schon eine EX-Nummer besteht, „Abmeldung/Meldung bei Wegfall der österreichischen Befreiung prüfen“.\n\nWartezeit in diesem Schritt: keine; spätere Wartezeit EU-KU-Nummer bis 35 Werktage (nur wenn sie neu beantragt wird) in den Zeitplan vormerken.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_checkliste",
+          "when": "EU-Umsätze je Staat erfasst oder als Annahme vermerkt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_checkliste": {
+      "title": "Vorbereitung zusammenfassen und an die Grenzprüfung übergeben",
+      "instructions": "Fasse für die Person kurz zusammen (Deutsch, als Liste):\n1. Anlass (a bis e aus s0_start).\n2. Zugang: FinanzOnline/ID Austria vorhanden oder beantragt (mit Wartezeit), DataBox-Verständigung aktiviert, Steuerberatung ja/nein.\n3. Zahlen: Umsatz 2025, Umsatz 2026 kumuliert pro Monat, Prognose Rest 2026 und 2027, Art der Umsätze, B2B/B2C-Anteil, Steuersatz(e), Investitionen der letzten 5 bzw. 20 Jahre, Warenbestand, Steuernummer/UID/U12/UVA-Status, Registrierkasse, laufende Verträge mit Fixpreisen.\n4. EU-Bezüge und Merker „EU-Kleinunternehmerregelung prüfen“ (falls zutreffend).\n5. Annahmen (alles, was nicht belegt ist).\n6. Bisherige Einträge in „Zeitplan“ und „Fristen“.\n\nWichtiger Hinweis für die Person, falls die Zahlen schon jetzt über 55.000 € (Vorjahr) oder über 60.500 € (laufendes Jahr) liegen: Ab sofort keine neuen Rechnungen mehr ohne USt stellen, bis Abschnitt 1 und 2 geklärt sind; im Zweifel Rechnungen erst nach der Prüfung ausstellen.\n\nÜbergabe: Alle Anlässe gehen zuerst in Abschnitt 1 (Grenze prüfen). Das gilt auch beim reinen freiwilligen Verzicht (U12) und bei der Rückkehr zur Kleinunternehmerregelung: Abschnitt 1 prüft die Ausgangslage und leitet selbst in Abschnitt 4 weiter.\n\nWartezeit in diesem Schritt: keine.",
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Die Vorbereitung ist zusammengefasst (auch mit offenen Punkten oder Annahmen); weiter mit der Grenzprüfung"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s1_start": {
+      "title": "Grenze prüfen: Umsätze für die Kleinunternehmergrenze erfassen",
+      "instructions": "Heute ist der 18.12.2026. Ziel dieses Abschnitts: feststellen, ob und ab wann die Kleinunternehmerbefreiung (§ 6 Abs. 1 Z 27 UStG idF ab 1.1.2025, BGBl. I Nr. 144/2024) wegfällt. Maßgeblich sind die Kalenderjahre 2025 (Vorjahr für 2026), 2026 (laufend, Dezember läuft noch; Vorjahr für 2027) und die Prognose 2027.\n\nÜbernimm, was aus Abschnitt 0 schon bekannt ist, und frage nur Fehlendes gesammelt in EINER Nachricht ab:\n1. Umsätze (Rechnungsbeträge, wie mit der Kundschaft vereinbart) 2025 gesamt und 2026 pro Monat bis heute, mit Datum und Betrag der größeren Einzelrechnungen ab ca. 45.000 € Jahressumme (nötig, um den Überschreitungsumsatz zu finden). Dazu die erwarteten Rechnungen bis 31.12.2026 und eine grobe Prognose 2027.\n2. ALLE unternehmerischen Tätigkeiten der Person: Gewerbe, freiberufliche Tätigkeit, Vermietung (Wohnung, Geschäftsraum, Ferienwohnung), Land- und Forstwirtschaft. Die Grenze gilt pro Person (Unternehmer) für alle Tätigkeiten zusammen; WKO nennt ausdrücklich Gewerbe, Vermietung sowie Land- und Forstwirtschaft (WKO OÖ, Stand 01.06.2026).\n3. Art der Umsätze, für die Abgrenzung im nächsten Schritt: Verkauf von Anlagevermögen (z. B. Firmenauto, Maschine, Laptop) oder Verkauf/Übertragung eines ganzen Betriebs bzw. Teilbetriebs; Heilbehandlungen (Ärztin/Arzt, Psychotherapie, Gesundheitsberufe), Versicherungs- oder Bausparkassenvermittlung, Aufsichtsratsvergütungen, Anlagegold, Leistungen an Kundschaft in anderen EU-Staaten oder Drittländern (B2B-Dienstleistungen, Fernverkäufe).\n4. Wurden 2025/2026 bereits Rechnungen MIT Umsatzsteuer ausgestellt oder Umsatzsteuervoranmeldungen (UVA) abgegeben? Wurde schon ein Regelbesteuerungsantrag (Formular U12) gestellt?\n5. Möchte die Person freiwillig auf die Befreiung verzichten (Option zur Regelbesteuerung), obwohl die Grenze nicht überschritten ist?\n\nStandardannahmen, wenn unbekannt (in 'Annahmen' festhalten): alle Rechnungen sind Inlandsumsätze zum Normalsatz 20 %; keine Hilfsgeschäfte; keine U12-Option; bisher keine Rechnung mit USt.\n\nKurz erklären (Quelle: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html (Letzte Aktualisierung 1.1.2026); https://www.wko.at/steuern/kleinunternehmerregelung-umsatzsteuer (Stand 01.06.2026)):\n- Grenze: 55.000 € pro Kalenderjahr, 'brutto' im Sinn von WKO/USP: Seit 2025 wird keine fiktive Umsatzsteuer mehr herausgerechnet; laut Gesetz ist 'nicht auf die Bemessungsgrundlage bei unterstellter Steuerpflicht abzustellen', maßgeblich ist das gesamte vereinbarte Entgelt, also der Betrag, den die Kundschaft tatsächlich zahlt (die frühere Grenze 35.000 € netto galt bis 31.12.2024 und spielt für 2026/2027 keine Rolle mehr).\n- Die Befreiung gilt automatisch, ohne Antrag, nur wenn die Grenze im Vorjahr NICHT überschritten wurde UND im laufenden Jahr nicht (bzw. nur innerhalb der Toleranz) überschritten wird.\n- Verifiziere per web_search auf usp.gv.at oder bmf.gv.at, dass 55.000 € auch 2027 gelten (Stand Recherche 18.12.2026: keine Änderung beschlossen; das AbgÄG 2026 ändert laut Geschwister-Graph graphs/jahrespflichten_steuer_svs.json nur Dreiecksgeschäfte und die EU-KU-Regelung).\n\nIst die Person bereits auf Grund der U12-Option regelbesteuert, ist dieser Ablauf nur für die Rückkehr zur Befreiung relevant (Abschnitt 4).\n\nWartezeit in diesem Schritt: keine (nur Datensammlung).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_umsatz_berechnen",
+          "when": "Umsatzangaben liegen vor (auch geschätzt) und die Person hat zumindest teilweise Umsätze, die keine unecht befreiten Umsätze sind"
+        },
+        {
+          "to": "s1_abbruch_nur_unecht_befreit",
+          "when": "Die Person erzielt AUSSCHLIESSLICH unecht steuerfreie Umsätze (z. B. nur Heilbehandlungen als Ärztin/Arzt nach § 6 Abs. 1 Z 19 UStG oder nur Versicherungsvermittlung nach Z 13) und will nicht freiwillig optieren"
+        },
+        {
+          "to": "s4_start",
+          "when": "Die Person ist sicher unter der Grenze (Vorjahr und laufendes Jahr deutlich unter 55.000 €) und will nur freiwillig auf die Befreiung verzichten (U12) oder es geht nur um die EU-Kleinunternehmerregelung bzw. die Rückkehr zur Befreiung"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_umsatz_berechnen": {
+      "title": "Maßgeblichen Umsatz mit run_js berechnen (was zählt, was nicht)",
+      "instructions": "Berechne mit run_js für 2025, 2026 (laufend, kumuliert pro Rechnung bzw. Monat) und die Prognose 2027 den für die Grenze maßgeblichen Umsatz.\n\nZÄHLT MIT (usp.gv.at 'Kleinunternehmen', Stand 1.1.2026; WKO):\n- alle steuerbaren Lieferungen und sonstigen Leistungen im Inland (Leistungsort Österreich), B2B und B2C, mit dem gesamten vereinbarten Entgelt (brutto = Rechnungsbetrag ohne Herausrechnen einer fiktiven USt);\n- Umsätze aller Tätigkeiten der Person zusammen (Unternehmenseinheit), auch steuerpflichtige Vermietung (z. B. Wohnungsvermietung, die normal mit 10 % steuerpflichtig wäre; Ferienwohnung);\n- B2C-Fernverkäufe und elektronische Leistungen an EU-Privatpersonen, solange die EU-weite 10.000-€-Schwelle nicht überschritten ist (Leistungsort bleibt Österreich; so auch graphs/eu_geschaefte_umsatzsteuer.json).\n\nZÄHLT NICHT MIT:\n- Hilfsgeschäfte einschließlich Geschäftsveräußerung (z. B. Verkauf des betrieblichen Autos, alter Geräte, Verkauf des ganzen Betriebs);\n- bezogene Leistungen, für die die Person selbst Steuer schuldet (Reverse Charge, z. B. Google Ads, Meta) und innergemeinschaftliche Erwerbe sowie Einfuhren;\n- die unecht steuerfreien Umsätze nach § 6 Abs. 1 Z 8 lit. d und j, Z 9 lit. b und d, Z 10 bis 15, Z 17 bis 26 und Z 28 UStG (usp.gv.at, Stand 1.1.2026), z. B. Anlagegold, Aufsichtsratsvergütungen, Versicherungs- und Bausparkassenvertreter (Z 13), Heilbehandlungen als Ärztin/Arzt (Z 19), Pflege und Tagesmütter. ACHTUNG: Steuerfreie Umsätze, die NICHT in dieser Liste stehen, zählen mit, insbesondere Grundstücksverkäufe nach Z 9 lit. a und steuerfreie Vermietung von Grundstücken bzw. Geschäftsräumen nach Z 16; ebenso echt steuerfreie Umsätze wie Ausfuhrlieferungen. Liste vor der Anwendung per web_search bzw. browser auf ris.bka.gv.at (UStG 1994, § 6 Abs. 1 Z 27, Fassung vom 18.12.2026) bestätigen;\n- Umsätze mit Leistungsort im Ausland, z. B. B2B-Dienstleistungen an Unternehmen in anderen EU-Staaten (Leistungsort beim Kunden, § 3a Abs. 6 UStG; laut Geschwister-Graph graphs/eu_geschaefte_umsatzsteuer.json, Schritt s4_ku_status).\n\nZeitpunkt der Zurechnung: Kalenderjahr. Es gibt keine Hochrechnung auf ein volles Jahr bei Gründung im laufenden Jahr (ein Rumpfjahr zählt mit seinem tatsächlichen Umsatz; per web_search in den UStR 2000, Rz 994 ff., auf findok.bmf.gv.at bestätigen). Ob bei Istbesteuerung (z. B. Freiberufler, § 17 UStG) auf vereinnahmte oder vereinbarte Entgelte abzustellen ist, nach den UStR prüfen; Standardannahme: Zeitpunkt der Leistung bzw. Rechnung; bei Zahlungen, die über den Jahreswechsel gehen, beide Varianten rechnen und die strengere für die Planung verwenden.\n\nrun_js-Ausgabe: (a) Umsatz 2025, (b) kumulierter Umsatz 2026 pro Rechnung/Monat inkl. erwarteter Dezember-Rechnungen, (c) Datum und Betrag der Rechnung, mit der kumuliert 55.000 € und mit der 60.500 € überschritten werden (falls ja), (d) Prognose 2027 mit Monatsdurchschnitt und dem voraussichtlichen Monat, in dem 50.000 € (Warnschwelle), 55.000 € und 60.500 € erreicht würden. Beispielcode-Idee: Rechnungen sortieren, laufende Summe bilden, erste Rechnung mit Summe > 60500 markieren.\n\nBei Unklarheit, ob ein Umsatz zählt: beide Varianten rechnen; ändert sich das Ergebnis, Steuerberatung bzw. Anfrage an das Finanzamt (FinanzOnline-Nachricht 'Sonstige Anbringen') empfehlen und die strengere Variante annehmen.\n\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_einordnung",
+          "when": "Die maßgeblichen Umsätze 2025, 2026 und die Prognose 2027 sind berechnet"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_einordnung": {
+      "title": "Fall einordnen: Vorjahr, Toleranz oder sofortiger Wegfall",
+      "instructions": "Ordne mit den Zahlen aus s1_umsatz_berechnen genau einen Fall zu (Rechtslage § 6 Abs. 1 Z 27 UStG idF ab 1.1.2025; Quellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/weitere-steuertatbestaende-und-befreiungen/kleinunternehmen.html (Letzte Aktualisierung 1.1.2026); https://www.usp.gv.at/aktuelles/newsliste/kleinunternehmerregelung-ab-2025.html (Stand 26.2.2025); https://www.wko.at/steuern/kleinunternehmerregelung-umsatzsteuer (Stand 01.06.2026)). Prüfe zuerst das Jahr 2026, dann 2027.\n\nFall A – Vorjahr über 55.000 €: Umsatz 2025 > 55.000 € → für 2026 KEINE Befreiung, ab 1.1.2026 Regelbesteuerung, auch wenn 2026 weniger Umsatz anfällt (USP-Beispiel: 60.000 € im Vorjahr → keine Befreiung im Folgejahr, auch bei nur 49.000 € im laufenden Jahr). Die 10-%-Toleranz hilft hier NICHT: sie wirkt nur im Jahr der Überschreitung; schon 55.001 € im Vorjahr schließen die Befreiung aus (so verstehen es USP und WKO: 'im Folgejahr jedenfalls nicht mehr anwendbar').\nFall B – Toleranz: Umsatz 2025 ≤ 55.000 € und 2026 über 55.000 € bis höchstens 60.500 € → 2026 bleibt die Befreiung für das ganze Jahr (Rechnungen 2026 ohne USt), ab 1.1.2027 zwingend Regelbesteuerung.\nFall C – über 60.500 €: Umsatz 2025 ≤ 55.000 € und 2026 über 60.500 € → die Befreiung entfällt für den Umsatz, mit dem die Grenze überschritten wird, und für alle folgenden Umsätze (USP). Frühere Umsätze 2026 bleiben befreit (keine Rückwirkung aufs ganze Jahr, anders als bis 2024). USP-Beispiel: 54.800 € bis 31.10.2025, dann Rechnung über 7.000 € am 1.11. → ab dieser Rechnung (1.11.) steuerpflichtig.\nFall D – Befreiung bleibt: 2025 ≤ 55.000 € und 2026 ≤ 55.000 € → 2026 Kleinunternehmer. Dann 2027 vorausschauen: Prognose 2027 über 55.000 € bzw. über 60.500 € → gleiche Logik für 2027 (Fall B oder C im Jahr 2027 vorbereiten).\nFall E – freiwilliger Verzicht trotz Unterschreiten (Abschnitt 4).\n\nHinweise:\n- Die Toleranz ist nach heutiger Rechtslage nicht auf 'einmal in 5 Jahren' beschränkt (diese Beschränkung gab es bis 2024). In keiner amtlichen Quelle (USP, WKO) wird eine solche Beschränkung genannt; per web_search auf ris.bka.gv.at (§ 6 Abs. 1 Z 27 UStG) bestätigen. Praktisch spielt das keine Rolle, weil jede Überschreitung über 55.000 € ohnehin das Folgejahr ausschließt.\n- Tagesgenau entscheidet die einzelne Rechnung: WKO-Beispiel 52.000 € bis 1.11., plus 8.000 € am 5.11. = 60.000 € → diese Rechnung bleibt noch ohne USt; eine weitere Rechnung, mit der 60.500 € überschritten werden, ist schon steuerpflichtig (inkl. des Überschreitungsumsatzes selbst).\n- Für Dezember 2026 vorrechnen: Bringen die noch ausstehenden Dezember-Rechnungen 2026 die Summe über 60.500 €, wird aus Fall B ein Fall C. Gestaltung durch bloßes Verschieben der Rechnung ist nur zulässig, wenn auch die Leistung tatsächlich erst 2027 erbracht wird (Leistungszeitpunkt zählt, nicht nur das Rechnungsdatum); keine Scheingestaltung empfehlen.\n- Ob die Person das rechtzeitig umgesetzt hat (USt verrechnet, UVA abgegeben), entscheidet, ob eine Korrektur nötig ist.\n\nSchreibe das Ergebnis klar auf: Status 2026, Status 2027, Stichtag der Steuerpflicht (1.1.2026, Datum der Überschreitungsrechnung 2026 oder 1.1.2027) – das ist 'Tag 0' für den Zeitplan in Abschnitt 4.\n\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_vorjahr_ueber",
+          "when": "Fall A: Umsatz 2025 über 55.000 €, also schon seit 1.1.2026 keine Befreiung"
+        },
+        {
+          "to": "s1_ueber_toleranz",
+          "when": "Fall C: Umsatz 2026 (inkl. Dezember-Rechnungen) übersteigt 60.500 €"
+        },
+        {
+          "to": "s1_toleranz",
+          "when": "Fall B: Umsatz 2026 über 55.000 € bis 60.500 €, oder Fall D mit Prognose 2027 über 55.000 € (Wechsel ab 1.1.2027 bzw. im Lauf von 2027 vorbereiten)"
+        },
+        {
+          "to": "s1_ku_bleibt",
+          "when": "Fall D: 2025 und 2026 je höchstens 55.000 € und Prognose 2027 ebenfalls darunter; die Befreiung bleibt"
+        },
+        {
+          "to": "s4_start",
+          "when": "Fall E: Die Grenze ist nicht überschritten, die Person will aber freiwillig zur Regelbesteuerung optieren (U12)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_vorjahr_ueber": {
+      "title": "Fall A: Befreiung seit 1.1.2026 weggefallen – Umsetzung prüfen",
+      "instructions": "Der Umsatz 2025 lag über 55.000 € brutto. Damit war die Person ab 1.1.2026 NICHT mehr Kleinunternehmer; alle Umsätze 2026 sind steuerpflichtig (§ 6 Abs. 1 Z 27 UStG, usp.gv.at 'Kleinunternehmen', Stand 1.1.2026). Für 2027 gilt: Liegt auch 2026 über 55.000 €, bleibt 2027 Regelbesteuerung; liegt 2026 darunter und 2027 voraussichtlich darunter, wäre ab 1.1.2027 die Befreiung wieder anwendbar (automatisch, ohne Antrag) – das prüft Abschnitt 4 (Rückkehr, Vorsteuerberichtigung zulasten).\n\nFrage (falls nicht bekannt): Wurde 2026 schon Umsatzsteuer auf den Rechnungen ausgewiesen, wurden UVAs abgegeben und die Zahllast bezahlt, gibt es eine UID?\n- Ja, alles seit 1.1.2026 umgesetzt → nur noch Abschnitt 2 zur Kontrolle (Rechnungsmerkmale, Preise) und Abschnitt 3 (UVA, U1 2026, Vorsteuer).\n- Nein oder nur teilweise → Nachholen nötig: Die USt 2026 ist seit Jänner geschuldet; für jede bisher ohne USt ausgestellte Rechnung 2026 entsteht eine Steuerschuld. Gehe zu s1_nachholen.\n\nHinweis für die Person: Die Pflichten zur U1 2026 bestehen ohnehin (Frist 30.4.2027 Papier bzw. 30.6.2027 FinanzOnline, § 134 BAO; bei Steuerberatung länger), Details in Abschnitt 3.\n\nWartezeiten für den Zeitplan: keine eigene; Stichtag der Steuerpflicht = 1.1.2026.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s1_nachholen",
+          "when": "Seit 1.1.2026 wurden Rechnungen ohne USt gestellt oder UVAs/Zahlungen fehlen"
+        },
+        {
+          "to": "s2_start",
+          "when": "Die Regelbesteuerung ist seit 1.1.2026 bereits korrekt umgesetzt oder es gab 2026 noch keine Umsätze"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s1_ueber_toleranz": {
+      "title": "Fall C: Über 60.500 € – ab der Überschreitungsrechnung steuerpflichtig",
+      "instructions": "Der Umsatz 2026 überschreitet 60.500 € (55.000 € + 10 % Toleranz). Folge (§ 6 Abs. 1 Z 27 UStG; usp.gv.at 'Kleinunternehmen', Stand 1.1.2026; WKO 'Kleinunternehmerregelung', Stand 01.06.2026): Die Befreiung entfällt SOFORT für den Umsatz, mit dem die Grenze überschritten wird, und für alle folgenden Umsätze. Alle früheren Umsätze 2026 bleiben steuerfrei; sie werden nicht nachträglich steuerpflichtig. 2027 ist die Person jedenfalls regelbesteuert (Vorjahr über 55.000 €).\n\nGehe mit der Person die run_js-Liste aus s1_umsatz_berechnen durch und lege fest:\n1. Die Überschreitungsrechnung (Datum, Betrag, Kunde) – ab ihr gilt die Steuerpflicht, und zwar für den ganzen Betrag dieser Rechnung, nicht nur für den Teil über 60.500 €.\n2. Alle danach erbrachten Leistungen 2026 (inkl. Dezember-Rechnungen, die noch kommen).\n3. Steuersatz je Leistung (20 % Normalsatz; 10 %/13 % ermäßigt; seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel, laut Geschwister-Graph graphs/jahrespflichten_steuer_svs.json, BGBl. I Nr. 37/2026 – im RIS prüfen, wenn relevant).\n\nLiegt die Überschreitung noch in der Zukunft (z. B. erwartete Dezember-Rechnung): Diese Rechnung schon MIT USt ausstellen (vollständige Rechnung nach § 11 UStG; ab 400 € brutto mit eigener UID – bis zur UID-Vergabe die Steuernummer angeben und die UID nachreichen, Details Abschnitt 2), und B2B-Kundschaft vorab informieren.\n\nIst die Überschreitung schon passiert und wurden danach Rechnungen ohne USt gestellt oder keine UVA abgegeben → s1_nachholen.\n\nMeldung an das Finanzamt: Eine ausdrückliche Pflicht, das Überschreiten zu melden, nennen USP und WKO nicht. Praktisch erfährt das Finanzamt es durch UID-Antrag (U15), UVA und U1 (Abschnitt 2/3). Ob § 120 BAO (Anzeige von Umständen, die eine Abgabepflicht begründen, binnen eines Monats) zusätzlich greift, ist nicht verifiziert – per web_search auf ris.bka.gv.at (BAO § 120) prüfen und vorsorglich die Änderung zeitnah über FinanzOnline mitteilen (in Abschnitt 2 zusammen mit dem UID-Antrag).\n\nWartezeiten für den Zeitplan: Stichtag der Steuerpflicht = Datum der Überschreitungsrechnung; erste UVA für das Quartal (bzw. den Monat) dieser Rechnung, fällig am 15. des zweitfolgenden Monats nach Ende des Zeitraums (§ 21 Abs. 1 UStG; Q4/2026 → 15.2.2027), Details Abschnitt 3.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s1_nachholen",
+          "when": "Die Überschreitung liegt in der Vergangenheit und danach wurden Rechnungen ohne USt gestellt bzw. fällige UVAs nicht abgegeben"
+        },
+        {
+          "to": "s2_start",
+          "when": "Die Überschreitung steht erst bevor oder wurde bereits korrekt mit USt abgerechnet"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_toleranz": {
+      "title": "Fall B: Toleranzbereich – Befreiung endet mit 31.12., Umstieg vorbereiten",
+      "instructions": "Der Umsatz 2026 liegt über 55.000 €, aber höchstens bei 60.500 € (bzw. die Prognose 2027 übersteigt 55.000 €). Folge (usp.gv.at 'Kleinunternehmen', Stand 1.1.2026; WKO, Stand 01.06.2026): Die Befreiung bleibt für das ganze Jahr 2026, Rechnungen 2026 weiter ohne USt mit Kleinunternehmer-Hinweis. Ab 1.1.2027 ist die Person zwingend regelbesteuert, unabhängig vom Umsatz 2027 (Vorjahr über 55.000 €). USP-Beispiel: 55.400 € im Jahr 2025 → 2025 befreit, ab 1.1.2026 nicht mehr.\n\nAchtung, Dezember 2026: Jede weitere Leistung 2026, mit der die Summe 60.500 € übersteigt, ist schon steuerpflichtig (dann Fall C, s1_ueber_toleranz). Mit run_js den verbleibenden Spielraum bis 60.500 € ausrechnen und der Person nennen.\n\nPflichten für 2026 trotz Befreiung: Nach dem Wortlaut von § 21 Abs. 6 UStG entfällt die Erklärungspflicht nur bei Umsatz bis 55.000 €; daher U1 2026 abgeben (Umsätze als steuerfrei nach § 6 Abs. 1 Z 27 erklärt), Frist 30.4.2027 Papier bzw. 30.6.2027 FinanzOnline (so auch graphs/jahrespflichten_steuer_svs.json, s2_ku_pruefung; in Abschnitt 3 bestätigen).\n\nPrognose-Fall 2027 (2026 noch unter 55.000 €, aber 2027 erwartet darüber): Bleibt der Umsatz 2027 bei höchstens 60.500 €, gilt die Befreiung für ganz 2027 und endet mit 1.1.2028; übersteigt er 2027 die 60.500 €, endet sie schon ab dem Überschreitungsumsatz 2027 (Logik wie Fall C). Monatliches Monitoring einrichten (s1_ku_bleibt beschreibt es) und den Umstieg nach Abschnitt 2 rechtzeitig vorbereiten (Vorlauf für Preisinformation an Kundschaft ca. 4 Wochen, Schätzung).\n\nVorbereitungszeit bis 1.1.2027: heute 18.12.2026, also rund 2 Wochen. UID (U15) jetzt beantragen, damit sie bis zu den ersten Rechnungen 2027 da ist (Wartezeit laut Geschwister-Graphen Schätzung 1–4 Wochen, Abschnitt 2).\n\nWartezeiten für den Zeitplan: Stichtag der Steuerpflicht 1.1.2027 (bzw. 1.1.2028 im Prognosefall); erste UVA Q1/2027 fällig 18.05.2027 (15.5. Samstag, 17.5. Pfingstmontag; § 108 Abs. 3 BAO) (Quartalszeitraum, weil Vorjahresumsatz ≤ 100.000 €; Details Abschnitt 3); U1 2026 bis 30.6.2027.",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_ueber_toleranz",
+          "when": "Die Dezember-Rechnungen 2026 würden die Summe doch über 60.500 € bringen"
+        },
+        {
+          "to": "s2_start",
+          "when": "Toleranzfall bestätigt: Umstieg auf Regelbesteuerung zum 1.1.2027 (bzw. später im Prognosefall) vorbereiten"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_nachholen": {
+      "title": "Zu spät bemerkt: Steuer nachholen und Rechnungen berichtigen",
+      "instructions": "Die Steuerpflicht hat schon begonnen (Fall A ab 1.1.2026 bzw. Fall C ab der Überschreitungsrechnung), aber es wurden Rechnungen ohne USt gestellt und/oder keine UVA abgegeben. Ziel: Schaden begrenzen und Finanzstrafrecht vermeiden. Empfiehl hier ausdrücklich eine Steuerberatung (Wirtschaftstreuhänder), wenn mehr als einige hundert Euro USt betroffen sind.\n\n1. Betroffene Rechnungen auflisten (run_js): je Rechnung Datum, Kunde (B2B mit Vorsteuerabzug oder B2C), Bruttobetrag, Steuersatz.\n2. Steuer berechnen:\n   - B2B-Kundschaft mit Vorsteuerabzug: Rechnung berichtigen bzw. stornieren und neu ausstellen (§ 11 UStG), Nettobetrag = bisheriger Betrag, plus USt; die Kundschaft zahlt die USt nach und zieht sie als Vorsteuer ab – für sie kostenneutral. Vorher klären, ob der Vertrag 'zuzüglich USt' oder 'Endpreis' vorsah: Bei vereinbartem Endpreis besteht kein Anspruch auf Nachzahlung; dann wie B2C.\n   - B2C bzw. Endpreis vereinbart: Die USt ist aus dem erhaltenen Betrag herauszurechnen (20 %: Brutto/1,2 × 0,2 = 16,67 % des Betrags; 10 %: Brutto/1,1 × 0,1; 13 %: Brutto/1,13 × 0,13). Das ist ein Margenverlust.\n   - Rechnungen, auf denen USt ausgewiesen wurde, obwohl keine Steuerpflicht bestand (z. B. vor dem Stichtag), schuldet die Person nach § 11 Abs. 12 UStG bis zur Berichtigung trotzdem.\n3. UVA nachholen: für jeden betroffenen Voranmeldungszeitraum (Quartal, bei Vorjahresumsatz über 100.000 € Monat; Abschnitt 3) eine UVA (Formular U30) in FinanzOnline abgeben und die Zahllast sofort zahlen. Ist das Jahr 2026 schon vorbei, wird alles spätestens in der U1 2026 erklärt. Vorsteuern aus Eingangsrechnungen ab dem Stichtag können gegengerechnet werden (Abschnitt 3).\n4. Folgen und wie sie zu mindern sind (BAO; Werte per web_search auf ris.bka.gv.at prüfen):\n   - Säumniszuschlag § 217 BAO: 2 % der verspätet entrichteten Steuer; wird nicht festgesetzt, wenn er unter 50 € liegt (§ 217 Abs. 10); weitere je 1 % bei längerer Säumnis (Abs. 3). Antrag auf Herabsetzung/Nichtfestsetzung bei fehlendem groben Verschulden nach § 217 Abs. 7 BAO möglich (z. B. erstmaliges Versehen bei der neuen Bruttogrenze).\n   - Verspätungszuschlag § 135 BAO: bis 10 % der Steuer möglich, Ermessen des Finanzamts (nicht verifiziert, prüfen).\n   - Finanzstrafrecht: Nicht oder verspätet entrichtete Vorauszahlungen können eine Finanzordnungswidrigkeit oder Abgabenhinterziehung sein (§ 33 Abs. 2 lit. a, § 49 FinStrG – prüfen). Ob eine nachträglich eingereichte UVA allein als Selbstanzeige (§ 29 FinStrG) wirkt, ist laut BFG-Rechtsprechung nicht gesichert (u. a. fehlende Täternennung). Daher: VOR jeder Prüfungshandlung des Finanzamts eine ausdrückliche Selbstanzeige mit Täternennung und Offenlegung aller Beträge erwägen, Zahlung innerhalb eines Monats ab Festsetzung bzw. Bekanntgabe; bei Selbstanzeige erst im Zuge einer Prüfung fällt eine Abgabenerhöhung an (§ 29 Abs. 6 FinStrG). Das gemeinsam mit der Steuerberatung entscheiden; nicht selbst rechtlich verbindlich beurteilen.\n5. Dokumentation: Umsatzliste, berichtigte Rechnungen, Kundenschreiben und Zahlungsbelege aufbewahren (7 Jahre, § 132 BAO).\n\nWartezeiten für den Zeitplan: Korrektur sofort (Tag 0 bis ca. 2 Wochen, Schätzung) – UVA-Nachmeldung und Zahlung möglichst noch im Dezember 2026; Rückmeldung der B2B-Kundschaft auf berichtigte Rechnungen: Schätzung 2–4 Wochen (Zahlungsziel); Bescheid über Säumniszuschlag: kommt in die FinanzOnline-Databox, keine amtliche Frist (Schätzung einige Wochen); Antrag nach § 217 Abs. 7 BAO binnen der Rechtsmittelfrist von 1 Monat ab Zustellung des Bescheids (§ 245 BAO, prüfen). Parallel zu Abschnitt 2 (UID, Rechnungsvorlagen) möglich.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Korrekturplan steht (Rechnungen, UVA-Nachmeldung, ggf. Selbstanzeige mit Steuerberatung); weiter mit dem laufenden Umstieg"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_ku_bleibt": {
+      "title": "Befreiung bleibt: Grenze laufend überwachen",
+      "instructions": "Die Person bleibt Kleinunternehmer (2025 und 2026 je höchstens 55.000 €, Prognose 2027 darunter). Keine Umstellung nötig. Richte mit ihr ein einfaches Monitoring ein (Empfehlung WKO, Stand 01.06.2026: Gesamtumsatz des Kalenderjahres aller Tätigkeiten monatlich mitrechnen, Puffer einplanen):\n1. Monatlich (z. B. am Monatsersten) die Rechnungssumme des Jahres kumulieren, getrennt nach 'zählt' und 'zählt nicht' (Liste aus s1_umsatz_berechnen). Eine Tabellenvorlage oder das Einnahmen-Journal genügt.\n2. Warnschwelle 50.000 € (Schätzung, kein amtlicher Wert): ab da Rechnungsvorlage mit USt, Preisliste brutto/netto und UID-Antrag (U15) vorbereiten, damit beim Überschreiten von 60.500 € die nächste Rechnung sofort mit USt gestellt werden kann.\n3. Über 55.000 €: Befreiung im laufenden Jahr nur noch bis 60.500 €, Folgejahr jedenfalls Regelbesteuerung – dann diesen Ablauf erneut starten.\n4. Große Einzelaufträge vorher durchrechnen: Eine einzige Rechnung, die die Summe über 60.500 € bringt, ist bereits zur Gänze steuerpflichtig.\n\nHinweise zu anderen Grenzen (nur erwähnen, Details in graphs/jahrespflichten_steuer_svs.json): Die SVS-Ausnahme von Kranken- und Pensionsversicherung für Kleinunternehmer (§ 4 Abs. 1 Z 7 GSVG) hat eigene Voraussetzungen (2026: Umsatz höchstens 55.000 € und Einkünfte höchstens 6.613,20 €; Werte 2027 auf svs.at prüfen). Die Kleinunternehmerpauschalierung bei der Einkommensteuer (§ 17 Abs. 3a EStG) knüpft an die umsatzsteuerliche Befreiung an.\n\nPflichten trotz Befreiung (Reverse Charge bei Online-Werbung aus der EU, UID, ZM) behandelt graphs/eu_geschaefte_umsatzsteuer.json; die EU-Kleinunternehmerregelung und einen freiwilligen Verzicht behandelt Abschnitt 4.\n\nWartezeiten für den Zeitplan: keine; wiederkehrend monatliche Umsatzkontrolle, jährliche Prüfung zum Jahreswechsel.",
+      "tools": [
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Monitoring ist eingerichtet; weiter zu Sonderfällen (Option, EU-Kleinunternehmerregelung) und Zeitplan"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s1_abbruch_nur_unecht_befreit": {
+      "title": "Abbruch: nur unecht steuerfreie Umsätze – Kleinunternehmergrenze ohne Bedeutung",
+      "instructions": "Gib eine abschließende Antwort auf Deutsch. Erkläre: Die Person erzielt ausschließlich Umsätze, die schon nach einer anderen Bestimmung von § 6 Abs. 1 UStG unecht steuerfrei sind (z. B. Heilbehandlungen als Ärztin/Arzt nach Z 19, Versicherungsvermittlung nach Z 13). Diese Umsätze bleiben steuerfrei, egal wie hoch sie sind; bestimmte davon zählen laut usp.gv.at ('Kleinunternehmen', Stand 1.1.2026) auch gar nicht zur 55.000-€-Grenze. Ein Überschreiten der Kleinunternehmergrenze ändert daher nichts: keine USt auf diese Rechnungen, kein Vorsteuerabzug, keine UVA – außer es fällt Steuer an (Reverse Charge bei Bezug von Leistungen aus dem Ausland, z. B. Online-Werbung; innergemeinschaftliche Erwerbe über 11.000 €).\n\nWichtige Ausnahmen, die die Person prüfen soll:\n- Kommen auch nur kleine steuerpflichtige Nebenumsätze dazu (z. B. Gutachten, Kosmetik, Verkauf von Produkten, Vortragstätigkeit, Vermietung), gilt für diese die Kleinunternehmerregelung; dann diesen Ablauf erneut mit diesen Umsätzen starten. Welche unecht befreiten Umsätze in die Grenze einzurechnen sind, steht in § 6 Abs. 1 Z 27 UStG (ris.bka.gv.at).\n- Reverse-Charge-Pflichten: siehe graphs/eu_geschaefte_umsatzsteuer.json.\n- Steuerberatung bzw. Kammer (z. B. Ärztekammer) bei Mischtätigkeit.\n\nNenne alle getroffenen Annahmen und die Quellen (usp.gv.at Kleinunternehmen; ris.bka.gv.at § 6 UStG).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 2
+    },
+    "s2_start": {
+      "title": "Umstieg vorbereiten: Stichtag, FinanzOnline, UID-Status",
+      "instructions": "Ab hier bereitest du mit der Person den Umstieg auf die Regelbesteuerung vor (Umsatzsteuer ausweisen und abführen, Vorsteuerabzug). Übernimm aus Abschnitt 1 den Stichtag der Steuerpflicht (\"Tag 0\"):\n- Toleranz überschritten (mehr als 10 % über 55.000 € brutto, also über 60.500 €): steuerpflichtig ist laut USP (Seite „Kleinunternehmen (Regelung seit 1. Jänner 2025)“, Stand 1.1.2026) bereits der Umsatz, mit dem die Grenze überschritten wird, und alle folgenden Umsätze; frühere Umsätze des Jahres bleiben befreit.\n- Grenze innerhalb der Toleranz überschritten (55.000 bis 60.500 €): Befreiung bleibt bis 31.12.; Steuerpflicht ab 1.1. des Folgejahres.\n- Freiwillige Option (U12, Abschnitt 4): ab 1.1. des gewählten Jahres, 5 Jahre bindend.\nWerte 2027 per web_search auf usp.gv.at bzw. bmf.gv.at prüfen (bis 18.12.2026 keine Änderung von 55.000 € / 10 % bekannt).\n\n1. FinanzOnline: Hat die Person Zugang (ID Austria oder Zugangscodes)? Falls nein, wurde das in Abschnitt 0 beantragt; bis dahin kann die Steuerberatung über ihren Zugang handeln.\n2. e-Zustellung: Wer UVAs abgeben muss, kann laut BFG-Rechtsprechung zu § 98 BAO nicht auf die elektronische Zustellung in die FinanzOnline-DataBox verzichten. Bescheide gelten mit Einlangen in der DataBox als zugestellt, auch ungelesen. Rate der Person: e-Mail-Benachrichtigung in FinanzOnline aktivieren und die DataBox mindestens wöchentlich prüfen. (Aktuelle Fassung von § 98 BAO per web_search auf ris.bka.gv.at kurz prüfen; ein Entwurf 2026 will den Verzicht für Pflichtteilnehmer ganz streichen.)\n3. Finanzamt informieren: Ein eigenes Pflichtformular für den Wegfall der Kleinunternehmerbefreiung gibt es laut USP/WKO nicht; das Finanzamt erfährt es spätestens über die erste UVA bzw. die Umsatzsteuererklärung. Empfehlung (keine Pflicht): kurze Mitteilung über FinanzOnline („Eingaben > Anbringen“, sonstiges Anbringen) mit Steuernummer, Stichtag und Bitte um Vergabe der UID, damit UID und UVA-Zeitraum zeitnah erfasst werden.\n4. UID-Nummer (ATU + 8 Ziffern): Frag, ob die Person schon eine hat (z. B. weil sie als Kleinunternehmerin mit U15 eine für EU-Geschäfte beantragt hat, siehe graphs/eu_geschaefte_umsatzsteuer.json). Eine vorhandene UID bleibt gültig, es wird nichts neu vergeben. Laut USP bekommen vorsteuerabzugsberechtigte Unternehmer die UID von Amts wegen (meist mit dem Fragebogen Verf24); laut WKO (Stand 1.6.2026) kommt sie bei der Option automatisch. Ob sie beim Überschreiten der Grenze ohne Antrag kommt, ist nirgends offiziell geregelt: daher nicht warten, sondern aktiv beantragen.\nUnbekannt? Standardannahme: keine UID vorhanden (Bescheide in der DataBox und den Steuerkontoauszug prüfen lassen; eine UID steht auch im Kopf früherer Bescheide).\n\nWartezeiten für den Zeitplan: keine in diesem Schritt (FinanzOnline-Zugang siehe Abschnitt 0).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_uid_beantragen",
+          "when": "Die Person hat noch keine UID-Nummer oder weiß es nicht"
+        },
+        {
+          "to": "s2_rechnungsvorlage",
+          "when": "Die Person hat bereits eine gültige UID-Nummer (ATU…)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s2_uid_beantragen": {
+      "title": "UID-Nummer beantragen (Formular U15)",
+      "instructions": "Die UID wird für Rechnungen über 400 € brutto (eigene UID ist Pflichtangabe), für EU-Geschäfte und für die UID-Abfrage von Kundinnen und Kunden gebraucht.\n\nSo geht es:\n- Antrag mit Formular U15 „Antrag auf Vergabe einer Umsatzsteuer-Identifikationsnummer“ beim Finanzamt Österreich. Online in FinanzOnline über „Eingaben > Anträge“ (falls U15 dort nicht als eigenes Formular angeboten wird: als Anbringen mit dem ausgefüllten U15-PDF von formulare.bmf.gv.at, Stand 14.02.2025). Per web_search auf usp.gv.at den aktuellen Weg prüfen.\n- Angaben: Steuernummer, Name, Anschrift, Beginn der Umsatzsteuerpflicht (Stichtag aus Abschnitt 1), Begründung „Wegfall der Kleinunternehmerbefreiung gem. § 6 Abs. 1 Z 27 UStG ab …“ bzw. „Regelbesteuerungsantrag U12 vom …“.\n- Mit Steuerberatung: Die Kanzlei stellt den Antrag über ihren Zugang.\n- Kosten: keine.\n\nWartezeit: Es gibt keine offizielle Bearbeitungsdauer. Schätzung 1 bis 4 Wochen (wie in graphs/eu_geschaefte_umsatzsteuer.json). Die UID kommt als Bescheid bzw. Mitteilung in die DataBox.\nParallel weiterarbeiten: Rechnungsvorlage, Preise, Kunden-Info und Kasse (die nächsten Schritte) hängen nicht von der UID ab.\nWas bis dahin gilt: Kleinbetragsrechnungen bis 400 € brutto brauchen keine eigene UID. Für größere Rechnungen in der Wartezeit: Rechnung mit USt-Ausweis ausstellen und vermerken „UID beantragt“; nach Erhalt die UID ergänzen bzw. die Rechnung berichtigen, falls die Kundin oder der Kunde für den Vorsteuerabzug eine vollständige Rechnung verlangt (Schätzung der Praxis, nicht offiziell geregelt; Steuerberatung fragen).\nBei Verzögerung: nach 4 Wochen ohne UID beim Finanzamt nachfragen (Finanzamt Österreich, Tel. 050 233 233 oder über FinanzOnline-Anbringen).\n\nWartezeit für den Zeitplan: „UID-Vergabe: 1 bis 4 Wochen ab Antrag (Schätzung), parallel zu allen weiteren Schritten“.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_rechnungsvorlage",
+          "when": "U15 ist gestellt (oder die Person stellt ihn in Kürze) und die Wartezeit ist vermerkt"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s2_rechnungsvorlage": {
+      "title": "Rechnungsvorlage auf Regelbesteuerung umstellen",
+      "instructions": "Stelle mit der Person die Rechnungsvorlage (Word/Excel, Buchhaltungs- oder Fakturierungssoftware, Webshop) auf den Stichtag um. Pflichtangaben nach § 11 UStG (Fassung ab 24.12.2025, RIS; per web_search auf usp.gv.at „Formerfordernisse einer Rechnung“ prüfen):\n\nRechnungen über 400 € brutto (§ 11 Abs. 1 Z 3):\n- Name und Anschrift der leistenden Person und der Empfängerin bzw. des Empfängers\n- Menge und handelsübliche Bezeichnung der Ware bzw. Art und Umfang der Leistung\n- Tag bzw. Zeitraum der Lieferung oder Leistung\n- Entgelt (netto) je Steuersatz, anzuwendender Steuersatz, Steuerbetrag\n- Ausstellungsdatum, fortlaufende Rechnungsnummer\n- eigene UID-Nummer\n- über 10.000 € brutto an Unternehmer im Inland zusätzlich die UID der Empfängerin bzw. des Empfängers.\n\nKleinbetragsrechnung bis 400 € brutto (§ 11 Abs. 6; USP, Stand 1.1.2026): Name und Anschrift der leistenden Person, Menge/Bezeichnung bzw. Art und Umfang, Tag der Leistung, Bruttobetrag und Steuersatz, Ausstellungsdatum genügen.\n\nWas wegfallen muss: der Hinweis „Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG“. Ab dem Stichtag darf er nicht mehr auf Rechnungen stehen. Die vereinfachte Rechnung „unabhängig vom Betrag“, die Kleinunternehmer seit 2025 nutzen durften, gilt nicht mehr.\n\nSteuersätze: 20 % Normalsatz; ermäßigt 10 % und 13 % für die im UStG aufgezählten Leistungen; seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel (Anlage 3 UStG, nicht in der Gastronomie; USP-Meldung „Neuer USt-Satz“, Stand 10.7.2026). Frag, was die Person verkauft, und prüfe den richtigen Satz per web_search (usp.gv.at, wko.at „ermäßigte Umsatzsteuersätze“). Im Zweifel 20 %.\n\nSonderfälle:\n- Leistungen an Unternehmer in anderen EU-Staaten (Reverse Charge, ig. Lieferung): eigene Rechnungsregeln, siehe graphs/eu_geschaefte_umsatzsteuer.json.\n- Wird zu viel oder zu Unrecht USt ausgewiesen, schuldet die Person den ausgewiesenen Betrag allein aufgrund der Rechnung (§ 11 Abs. 12 UStG), bis sie die Rechnung berichtigt; die Berichtigung wirkt erst ab dem Zeitraum der Berichtigung (USP „Falscher Steuerausweis“). Deshalb auf keiner Rechnung VOR dem Stichtag USt ausweisen.\n- Kundinnen und Kunden mit UID (B2B, besonders neue oder einmalige): UID über FinanzOnline (UID-Bestätigungsverfahren Stufe 2) prüfen und Ausdruck aufbewahren; Pflicht ist das im Inland nicht, aber Nachweis über 10.000 € empfohlen.\n- Rechnungsnummern: Der Nummernkreis darf weiterlaufen; ein neuer Kreis ab Stichtag ist erlaubt und erleichtert die Trennung.\n\nBiete an, mit run_js eine Musterrechnung (netto, USt, brutto) zu rechnen.\nFrag zum Schluss: Wurden für Umsätze ab dem Stichtag schon Rechnungen ohne USt ausgestellt (z. B. weil der Wegfall erst jetzt bemerkt wurde)?\nWartezeiten für den Zeitplan: keine (Umstellung der Vorlage am besten vor dem Stichtag bzw. sofort).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_alte_rechnungen",
+          "when": "Es gibt Rechnungen ohne USt für Umsätze ab dem Stichtag, oder die Person ist nicht sicher"
+        },
+        {
+          "to": "s2_preise",
+          "when": "Ab dem Stichtag wurden noch keine Rechnungen ohne USt ausgestellt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_alte_rechnungen": {
+      "title": "Rechnungen ohne USt ab dem Stichtag korrigieren",
+      "instructions": "Für Umsätze ab dem Stichtag schuldet die Person die Umsatzsteuer, auch wenn die Rechnung keine ausweist. Wichtig ist, ob der vereinbarte Preis netto oder brutto gemeint war.\n\n1. Liste erstellen (Rechnungsnummer, Datum, Kunde, B2B/B2C, Betrag, Steuersatz). Beim Überschreiten der Toleranz ist schon die Rechnung, mit der 60.500 € überschritten werden, steuerpflichtig (USP).\n2. Wer trägt die USt?\n   - Ohne Vereinbarung gilt ein vereinbarter Preis nach herrschender Ansicht als Bruttopreis (inkl. USt); die Person kann die USt dann nicht einseitig aufschlagen. Die USt wird aus dem Betrag herausgerechnet: bei 20 % sind 1/6 (16,67 %) des Bruttobetrags USt. Beispiel 1.200 € → 1.000 € netto + 200 € USt. Mit run_js für alle betroffenen Rechnungen rechnen.\n   - Steht im Vertrag oder Angebot „zuzüglich USt“ bzw. „netto“, darf die USt nachverrechnet werden.\n   - B2B-Kundschaft mit Vorsteuerabzug: Meist bereit, die USt nachzuzahlen, weil sie die Vorsteuer zurückbekommt. Höflich fragen; neue Rechnung mit USt-Ausweis schicken.\n   (Die Brutto-Vermutung ist nicht ausdrücklich gesetzlich geregelt: bei größeren Beträgen Steuerberatung bzw. WKO-Rechtsservice fragen. Als Annahme vermerken.)\n3. Berichtigung: Die Person stellt eine berichtigte Rechnung aus, die auf die ursprüngliche verweist (Nummer, Datum) und Entgelt, Steuersatz und Steuerbetrag getrennt ausweist (WKO „Berichtigung von Rechnungen“). Nur die Ausstellerin bzw. der Aussteller darf berichtigen. Erst mit dieser Rechnung hat B2B-Kundschaft den Vorsteuerabzug. Alternativ: Storno der alten Rechnung und Neuausstellung mit neuer Nummer.\n4. Steuer melden: Die USt gehört in die UVA des Zeitraums, in dem der Umsatz ausgeführt wurde (Sollbesteuerung) bzw. bezahlt wurde (Istbesteuerung, typisch für Freiberufler und Einnahmen-Ausgaben-Rechner bis 110.000 € Vorjahresumsatz; in Abschnitt 3 klären). Ist die Frist schon vorbei: UVA nachholen bzw. berichtigen und zahlen (Abschnitt 3). Geschieht das vor einer Prüfung, wirkt es wie eine Selbstanzeige nach § 29 FinStrG nur, wenn die Voraussetzungen erfüllt sind; bei Beträgen über einigen hundert Euro oder bei mehreren Monaten Steuerberatung einbinden.\n\nWartezeit für den Zeitplan: Antwort der Kundinnen und Kunden auf die berichtigte Rechnung (Schätzung 1 bis 3 Wochen); die Fristen für nachzureichende UVAs stehen in Abschnitt 3. Kann parallel zur Preis-Kommunikation laufen.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_preise",
+          "when": "Die betroffenen Rechnungen sind erfasst und das Vorgehen pro Kunde ist geklärt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_preise": {
+      "title": "Preise anpassen und Kundschaft informieren",
+      "instructions": "Klär mit der Person, wer ihre Kundschaft ist (Anteile schätzen):\n- B2B mit Vorsteuerabzug (normale Unternehmen): Für sie ist die USt ein durchlaufender Posten. Empfehlung: Netto-Preis gleich lassen, ab Stichtag „zzgl. 20 % USt“. Für diese Kundschaft kostenneutral.\n- Kundschaft OHNE Vorsteuerabzug: Privatpersonen (B2C), andere Kleinunternehmer, Ärztinnen und Ärzte, Banken, Versicherungen, viele Vereine, Gemeinden im Hoheitsbereich. Für sie wird es um bis zu 20 % teurer, wenn die Person den Netto-Preis hält.\n\nFür Kundschaft ohne Vorsteuerabzug entscheiden (mit run_js durchrechnen):\na) Preis um die USt erhöhen (100 € → 120 €; Risiko: Kunden springen ab),\nb) Bruttopreis halten und die USt herausrechnen (Einnahme sinkt um 16,67 %, z. B. 100 € → 83,33 € netto),\nc) Mittelweg (z. B. +10 %). Gegenrechnen: Ab jetzt gibt es Vorsteuerabzug aus Einkäufen (Abschnitt 3), das gleicht einen Teil aus.\n\nPreisangaben: Gegenüber Verbraucherinnen und Verbrauchern müssen Preise inklusive USt angegeben werden (§ 9 Preisauszeichnungsgesetz: Bruttopreise; aktuelle Fassung per web_search auf ris.bka.gv.at prüfen, Novelle BGBl. I Nr. 43/2026 ab 1.7.2026). Website, Preisliste, Angebote, Aushang und Webshop umstellen. B2B-Preislisten dürfen netto sein, wenn das klar als „zzgl. USt“ bezeichnet ist.\n\nNeue Angebote ab sofort mit „Preise zzgl. 20 % USt“ (B2B) bzw. „inkl. 20 % USt“ (B2C) formulieren, damit nicht der gleiche Streit wie bei den alten Rechnungen entsteht.\n\nFrag: Gibt es laufende Verträge (Abos, Wartungs- oder Betreuungsverträge, Pauschalen, Mitgliedschaften, Projekte mit Fixpreis über den Stichtag hinaus)?\nWartezeiten für den Zeitplan: Preisinformation an Bestandskundschaft vor dem Stichtag (Empfehlung: mindestens 4 Wochen Vorlauf, Schätzung; bei Verträgen die Fristen im Vertrag).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s2_vertraege",
+          "when": "Es gibt laufende Verträge, Abos oder Fixpreis-Projekte über den Stichtag hinaus"
+        },
+        {
+          "to": "s2_kasse",
+          "when": "Keine laufenden Verträge; die Preisentscheidung ist getroffen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_vertraege": {
+      "title": "Laufende Verträge und Abos: darf die USt aufgeschlagen werden?",
+      "instructions": "Geh die laufenden Verträge einzeln durch. Pro Vertrag klären: Steht der Preis „inkl. USt“, „zzgl. USt“/„netto“ oder ohne Angabe? Gibt es eine Preisanpassungsklausel? Kündigungsfristen?\n\nB2B:\n- „zzgl. USt“/„netto“: USt ab dem Stichtag aufschlagen, Kundschaft schriftlich informieren.\n- Ohne Angabe: gilt im Zweifel als Bruttopreis. Aufschlag nur mit Zustimmung; meist unproblematisch, weil die Kundschaft die Vorsteuer abziehen kann. Kurze schriftliche Vereinbarung (E-Mail genügt) einholen.\n\nB2C (Konsumentenschutzgesetz, RIS, Fassung ab 1.1.2026):\n- Eine einseitige Preiserhöhung ist nur wirksam, wenn der Vertrag die Umstände der Preisänderung klar umschreibt, diese sachlich gerechtfertigt sind und vom Willen der Unternehmerin bzw. des Unternehmers unabhängig sind; die Klausel muss auch eine Preissenkung vorsehen (§ 6 Abs. 1 Z 5 KSchG). Der Wegfall der eigenen Kleinunternehmerbefreiung hängt vom eigenen Umsatz ab, eine allgemeine „Steueränderungs“-Klausel deckt ihn daher wahrscheinlich nicht (Einschätzung, nicht gerichtlich geklärt: im Zweifel Rechtsberatung bzw. WKO).\n- Bei Leistungen innerhalb von 2 Monaten nach Vertragsabschluss ist eine Preiserhöhung nur bei ausdrücklicher Aushandlung zulässig (§ 6 Abs. 2 Z 4 KSchG; gilt nicht für Dauerschuldverhältnisse).\n- Ohne wirksame Klausel: Den bisherigen Bruttopreis bis zum nächsten möglichen Kündigungstermin weiter verrechnen (USt herausrechnen), und für danach ein neues Angebot mit dem neuen Preis machen (Änderungskündigung) oder die ausdrückliche Zustimmung einholen. Schweigen ist keine Zustimmung, außer der Vertrag sieht eine wirksame Zustimmungsfiktion vor (streng geprüft).\n\nVorlage für die Kundeninformation mit der Person formulieren: ab wann, alter und neuer Preis, Grund (gesetzliche Umsatzsteuerpflicht nach Überschreiten der Kleinunternehmergrenze), bei B2C das Kündigungsrecht bzw. die Bitte um Zustimmung.\n\nFixpreis-Projekte über den Stichtag: Teilleistungen vor dem Stichtag sind noch steuerfrei, wenn sie abgegrenzt abgerechnet werden; sonst gilt der Zeitpunkt der Leistung. Bei größeren Projekten Steuerberatung fragen.\n\nWartezeiten für den Zeitplan: Versand der Information (Empfehlung 4 bis 6 Wochen vor dem Stichtag bzw. vor dem nächsten Kündigungstermin, Schätzung); Rückmeldungen der Kundschaft (Schätzung 2 bis 4 Wochen). Läuft parallel zu UID-Vergabe und Kasse.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s2_kasse",
+          "when": "Für jeden laufenden Vertrag ist das Vorgehen festgelegt"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s2_kasse": {
+      "title": "Registrierkasse, Webshop und Abschluss der Umstellung",
+      "instructions": "Frag, ob die Person eine Registrierkasse, eine Kassen-App, einen Webshop oder ein Buchungs-/Fakturierungssystem nutzt.\n\nRegistrierkasse (RKSV):\n- Kleinunternehmer buchen in der Kasse über den Steuersatz „Satz-Null“ (0 %). Ab dem Stichtag die Artikel auf den richtigen Satz umstellen: „Satz-Normal“ 20 %, „Satz-Ermäßigt-1“ 10 %, „Satz-Ermäßigt-2“ 13 %; für den 4,9-%-Satz auf Grundnahrungsmittel (seit 1.7.2026) die Zuordnung in der RKSV beim Kassenhersteller erfragen (BMF-Entwurf vom 24.02.2026 zur RKSV; per web_search auf bmf.gv.at prüfen).\n- Die Umstellung macht man in den Kasseneinstellungen bzw. über den Kassenanbieter; am besten nach dem Tagesabschluss vor dem Stichtag. Eine neue Registrierung der Kasse in FinanzOnline ist dafür nach bisheriger Kenntnis nicht nötig (nicht offiziell bestätigt, beim Anbieter nachfragen).\n- Belege zeigen danach die Beträge je Steuersatz; der Kleinunternehmer-Hinweis auf dem Beleg muss weg.\n- Registrierkassenpflicht (§ 131b BAO; USP, Stand 1.10.2026): erst wenn beide Grenzen überschritten sind, 15.000 € Jahresumsatz und 7.500 € Barumsätze (netto). Wer die Grenze 55.000 € überschreitet und bar kassiert, ist meist bereits kassenpflichtig: wenn noch keine Kasse vorhanden ist, auf graphs/jahrespflichten_steuer_svs.json verweisen (Anschaffung, Registrierung in FinanzOnline binnen einer Woche).\n\nWebshop, Plattformen und Software: Steuersätze, Preisanzeige „inkl. USt“, Rechnungsvorlage und Hinweis-Texte umstellen; bei Marktplätzen (Etsy, Amazon u. a.) den USt-Status im Verkäuferkonto ändern und die UID eintragen, sobald sie da ist.\n\nZusammenfassung für den Zeitplan (alle Wartezeiten dieses Abschnitts):\n- UID-Vergabe nach U15: 1 bis 4 Wochen (Schätzung), parallel.\n- Preisinformation an Bestandskundschaft: 4 bis 6 Wochen Vorlauf (Empfehlung, Schätzung); Rückmeldungen 2 bis 4 Wochen.\n- Berichtigte Rechnungen: Rückmeldung der Kundschaft 1 bis 3 Wochen (Schätzung).\n- Rechnungsvorlage und Kasse: sofort bzw. bis zum Stichtag, keine Wartezeit.\nFasse kurz zusammen, was erledigt und was noch offen ist (z. B. UID noch nicht da), und gehe zu den laufenden Pflichten.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Kasse/Systeme sind umgestellt oder der Plan dafür steht"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_start": {
+      "title": "Laufende USt-Pflichten nach dem Umstieg: Ausgangsdaten",
+      "instructions": "Ab hier geht es um die laufenden Pflichten nach dem Ende der Kleinunternehmerbefreiung (§ 6 Abs. 1 Z 27 UStG) bzw. nach der freiwilligen Option (U12): Umsatzsteuervoranmeldung (UVA), Vorsteuerabzug, Vorsteuerberichtigung, Jahreserklärung U1 sowie Folgen bei SVS und Einkommensteuer. Übernimm die Daten aus den Abschnitten 0 bis 2, frage NUR Fehlendes gesammelt in einer Nachricht:\n1. Beginn der Steuerpflicht (Datum): 1.1. des Folgejahres (Toleranzfall bis 60.500 €), Datum des Umsatzes, mit dem 60.500 € überschritten wurden (ab diesem Umsatz einschließlich, usp.gv.at „Kleinunternehmen“, Stand 1.1.2026), oder Beginn der Option.\n2. Umsatz des Vorjahres (für den UVA-Zeitraum zählt der Vorjahresumsatz; bei Kleinunternehmern der Bruttobetrag ohne fiktive USt).\n3. Wurden für Zeiträume NACH Beginn der Steuerpflicht schon UVA abgegeben und USt gezahlt? (wichtig, wenn die Überschreitung erst später bemerkt wurde)\n4. Soll- oder Istbesteuerung (freiberuflich Tätige und nicht buchführungspflichtige Kleinbetriebe meist Ist; im Zweifel Steuerberatung bzw. FinanzOnline-Bescheid).\n5. Investitionen der KU-Zeit mit Rechnung und ausgewiesener USt: Anlagegüter der letzten 5 Kalenderjahre (Geräte, Fahrzeuge außer PKW/Kombi, Maschinen, Software), Gebäude/Umbauten der letzten 20 Jahre, Warenvorräte und noch nicht verwendete Gegenstände am Stichtag.\n6. Wer macht UVA und U1: selbst über FinanzOnline oder Steuerberatung?\n7. SVS-Status: Kleinunternehmer-Ausnahme von KV/PV (§ 4 Abs. 1 Z 7 GSVG) beantragt? Einkommensteuer bisher mit Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG, Beilage E1a-K)?\n\nStandardannahmen bei Unwissen (in „Annahmen“ eintragen): Istbesteuerung nur bei freiberuflicher Tätigkeit, sonst Sollbesteuerung; keine UVA abgegeben; keine Investitionen; Person macht alles selbst; keine SVS-Ausnahme; EAR ohne Pauschalierung.\n\nWartezeiten: keine.",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_uva_zeitraum",
+          "when": "Sobald die Daten (oder die Standardannahmen) feststehen."
+        }
+      ]
+    },
+    "s3_uva_zeitraum": {
+      "title": "UVA-Zeitraum festlegen und Fristen berechnen",
+      "instructions": "Bestimme den Voranmeldungszeitraum (§ 21 Abs. 2 UStG; usp.gv.at „Umsatzsteuervoranmeldung“, Stand 1.1.2026; 2027-Werte per web_search auf usp.gv.at bestätigen, laut Rechercheabschnitt keine Änderung für 2027 bekannt):\n- Vorjahresumsatz über 100.000 €: monatlich (Pflicht).\n- Vorjahresumsatz über 55.000 € bis 100.000 €: Kalendervierteljahr. Freiwillig monatlich, wenn die erste UVA des Jahres (Jänner) fristgerecht abgegeben wird; bindet für das Kalenderjahr. Sinnvoll bei erwarteten Vorsteuerüberschüssen (Investitionen), weil das Geld früher zurückkommt.\n- Vorjahresumsatz bis 55.000 € (typisch: Option per U12 oder Überschreiten von 60.500 € im laufenden Jahr): Kalendervierteljahr, und die UVA muss NICHT eingereicht werden, wenn die Vorauszahlung rechtzeitig und vollständig bezahlt wird (UVA-Verordnung BGBl. II Nr. 206/1998 i. d. F. BGBl. II Nr. 401/2024, Grenze seit 2025 55.000 € statt 35.000 €; Wortlaut im RIS per web_search verifizieren). Einreichen trotzdem bei Überschuss (Gutschrift, z. B. durch Vorsteuerberichtigung), bei verspäteter oder unvollständiger Zahlung oder auf Aufforderung des Finanzamts. Die Zahllast muss trotzdem berechnet und gezahlt werden.\n- Toleranzfall (Vorjahr 55.000 € bis 60.500 €): Steuerpflicht ab 1.1.; Vorjahr über 55.000 € → quartalsweise UVA-Pflicht.\n\nFrist für Einreichung UND Zahlung: 15. des zweitfolgenden Monats nach Ende des Zeitraums (§ 21 Abs. 1 UStG). Fällt der Tag auf Samstag, Sonntag oder Feiertag, verschiebt sich die Frist auf den nächsten Werktag (§ 108 Abs. 3 BAO; im BMF-Steuerkalender bestätigen). Termine 2027 wie in graphs/jahrespflichten_steuer_svs.json: Quartal Q4/2026 → 15.02.2027; Q1/2027 → 18.05.2027 (15.05. Samstag, 17.05. Pfingstmontag); Q2/2027 → 16.08.2027; Q3/2027 → 15.11.2027; Q4/2027 → 15.02.2028. Monatlich: 15. des zweitfolgenden Monats (03/2027 → 18.05.2027, 06/2027 → 16.08.2027, 11/2027 → 17.01.2028).\n\nBerechne mit run_js ab dem Beginn der Steuerpflicht alle Zeiträume und Fälligkeiten der nächsten 12 Monate (Wochenende/Feiertage verschieben) und prüfe, ob schon Fälligkeiten in der Vergangenheit liegen (heute = 18.12.2026). Beispiel: Steuerpflicht ab einem Umsatz im August 2026 → Q3/2026 war am 16.11.2026 fällig (15.11. Sonntag), Q4/2026 am 15.02.2027.\n\nTrage jede Fälligkeit in den Zeitplan ein (Wartezeit: keine; Auslöser = Ende des Zeitraums).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_nachholung",
+          "when": "Mindestens eine UVA-/Zahlungsfrist ab Beginn der Steuerpflicht ist schon verstrichen, ohne dass USt erklärt bzw. gezahlt wurde (Überschreitung zu spät bemerkt)."
+        },
+        {
+          "to": "s3_uva_laufend",
+          "when": "Es ist noch keine Frist verstrichen bzw. alle bisherigen Zeiträume sind ordnungsgemäß erledigt."
+        }
+      ]
+    },
+    "s3_nachholung": {
+      "title": "Versäumte UVA nachholen: Berichtigung, Selbstanzeige, Zuschläge",
+      "instructions": "Die Kleinunternehmergrenze wurde überschritten und für Zeiträume ab dem Überschreitungsumsatz wurde keine USt erklärt/gezahlt. Seit 2025 ist (über 60.500 €) bereits der Umsatz, mit dem die Grenze überschritten wird, steuerpflichtig, nicht rückwirkend das ganze Jahr (usp.gv.at „Kleinunternehmen“, Stand 1.1.2026).\n\nVorgehen:\n1. Mit run_js die geschuldete USt je versäumtem Zeitraum berechnen: B2B-Rechnungen, die noch berichtigt werden können (Abschnitt 2), mit Netto × Steuersatz; nicht nachverrechenbare B2C-Umsätze: USt aus dem Brutto herausrechnen (Brutto / 1,2 × 0,2 bei 20 %; 10 % bzw. 13 % entsprechend). Vorsteuern aus Eingangsrechnungen ab Beginn der Steuerpflicht abziehen (s3_vorsteuer).\n2. Fehlende UVA über FinanzOnline nachreichen und sofort zahlen. Weil die Steuer vorsätzlich oder fahrlässig verkürzt sein könnte (Finanzvergehen nach §§ 33, 34 bzw. 49 FinStrG, Wortlaut nicht verifiziert), die Nachreichung als Selbstanzeige nach § 29 FinStrG gestalten (RIS geprüft): Verfehlung beim Finanzamt darlegen, alle Tatsachen offenlegen, Zahlung binnen 1 Monat ab Selbstanzeige (Zahlungserleichterung nach § 212 BAO bis 2 Jahre möglich). Unwirksam, wenn die Tat schon entdeckt und das bekannt ist, Verfolgungshandlungen gesetzt sind oder für denselben Abgabenanspruch schon eine Selbstanzeige erstattet wurde. Nach angekündigter Prüfung/Nachschau zusätzlich Abgabenerhöhung (§ 29 Abs. 6: 5 %, über 33.000 € 15 %, über 100.000 € 20 %, über 250.000 € 30 % des Mehrbetrags; aktuelle Fassung im RIS prüfen). Laut VwGH kann die Selbstanzeige für UVA-Zeiträume auch mit der U1 erfolgen (nicht im Volltext geprüft).\n3. Zuschläge: Säumniszuschlag 2 % (§ 217 BAO, nicht unter 50 €), Antrag auf Nichtfestsetzung bei fehlendem groben Verschulden (§ 217 Abs. 7 BAO); Verspätungszuschlag bis 10 % (§ 135 BAO).\n4. Dringend Steuerberatung empfehlen, wenn mehrere Zeiträume, höhere Beträge oder eine angekündigte Prüfung betroffen sind. Ein Finanzstrafverfahren nie selbst ausschließen.\n\nWartezeiten für den Zeitplan: Nachreichung sofort (Tag 0 bis wenige Tage); Zahlung spätestens 1 Monat nach Selbstanzeige; Bescheide über Zuschläge kommen erfahrungsgemäß einige Wochen später (Schätzung) in die Databox.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_uva_laufend",
+          "when": "Nachholung (bzw. Übergabe an Steuerberatung) ist geplant oder erledigt."
+        }
+      ]
+    },
+    "s3_uva_laufend": {
+      "title": "UVA laufend abgeben und Zahllast zahlen",
+      "instructions": "Ablauf je Voranmeldungszeitraum (wie graphs/jahrespflichten_steuer_svs.json):\n1. Umsätze nach Steuersätzen (20 %, 13 %, 10 %, seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel) und abziehbare Vorsteuern aus den Aufzeichnungen sammeln; bei Sollbesteuerung zählt der Monat der Leistung (Rechnung spätestens im Folgemonat verschiebt um einen Monat), bei Istbesteuerung der Zahlungseingang. Zahllast bzw. Überschuss mit run_js berechnen.\n2. U30 in FinanzOnline: „Eingaben“ → „Erklärungen“ → „U30 Umsatzsteuervoranmeldung“ (elektronisch Pflicht; Papier nur bei Unzumutbarkeit, usp.gv.at). Mit Steuerberatung: diese übernimmt.\n3. Zahlung aufs Abgabenkonto (eps-Überweisung in FinanzOnline oder Überweisung mit Verrechnungsweisung „U“ + Zeitraum, z. B. U 01/2027).\n4. Bei UVA-Befreiung (Vorjahr ≤ 55.000 €): nur zahlen, mit korrekter Verrechnungsweisung; Berechnung trotzdem aufbewahren.\n\nFolgen bei Verspätung: Säumniszuschlag 2 % (§ 217 BAO, ab 50 €; weitere je 1 % nach 3 und 6 Monaten), Verspätungszuschlag bis 10 % (§ 135 BAO). Kann nicht gezahlt werden: UVA trotzdem fristgerecht einreichen und vor Fälligkeit Zahlungserleichterung (§ 212 BAO) beantragen. Fehler: berichtigte UVA für denselben Zeitraum oder Korrektur in der nächsten UVA bzw. spätestens in der U1.\n\nTipp: monatlich 20 % (bzw. den jeweiligen Satz) der Bruttoeinnahmen / 6 auf ein eigenes Steuerkonto legen.\n\nWartezeiten: keine; Fälligkeiten aus s3_uva_zeitraum in den Zeitplan übernehmen.",
+      "tools": [
+        "run_js"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_vorsteuer",
+          "when": "Ablauf ist erklärt und die erste Fälligkeit ist im Zeitplan."
+        }
+      ]
+    },
+    "s3_vorsteuer": {
+      "title": "Vorsteuerabzug ab Beginn der Steuerpflicht",
+      "instructions": "Grundsatz: Als Kleinunternehmer stand kein Vorsteuerabzug zu (unecht steuerbefreit, usp.gv.at „Kleinunternehmen“). Ab Beginn der Steuerpflicht darf die Person Vorsteuer abziehen (§ 12 Abs. 1 UStG; usp.gv.at „Vorsteuerabzug“, Stand 1.1.2026), wenn:\n- die Leistung NACH Beginn der Steuerpflicht für das Unternehmen erbracht wurde (bei Anzahlungen: Zahlung nach Beginn); Leistungen aus der KU-Zeit bleiben ohne Abzug, außer über die Vorsteuerberichtigung (nächster Schritt). Die Abgrenzung bei Rechnungen, die in der KU-Zeit eingehen, aber Leistungen danach betreffen, ist in Österreich nicht amtlich nachgelesen worden (nicht verifiziert) → im Zweifel nach Leistungszeitpunkt richten und Steuerberatung fragen.\n- eine ordnungsgemäße Rechnung nach § 11 UStG vorliegt (bis 400 € brutto Kleinbetragsrechnung; darüber u. a. UID des Lieferanten, ab 10.000 € brutto auch die eigene UID).\n- Ausschlüsse: PKW/Kombi (außer Fahrzeuge mit 0 g CO2, mit Grenzen), Repräsentationsaufwand; Istversteuerer mit Vorjahresumsatz bis 2 Mio. € erst nach Bezahlung der Eingangsrechnung.\n\nLieferanten informieren: ab jetzt Rechnungen mit ausgewiesener USt und vollständigen Angaben verlangen. Eingangsrechnungen ab Stichtag getrennt ablegen.\n\nFrage, ob in der KU-Zeit (Anlagegüter der letzten 5 Jahre, Gebäude/Umbauten der letzten 20 Jahre) Investitionen mit ausgewiesener USt angeschafft wurden oder am Stichtag Warenvorräte/unbenutzte Gegenstände da sind.\n\nWartezeiten: keine.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_vorsteuerberichtigung",
+          "when": "Es gibt Investitionen, Gebäude/Umbauten oder Vorräte aus der KU-Zeit mit Rechnungen, auf denen USt ausgewiesen ist."
+        },
+        {
+          "to": "s3_u1",
+          "when": "Keine solchen Investitionen oder Vorräte (oder keine Rechnungen mit USt vorhanden)."
+        }
+      ]
+    },
+    "s3_vorsteuerberichtigung": {
+      "title": "Vorsteuerberichtigung zugunsten (§ 12 Abs. 10, 11 UStG) berechnen",
+      "instructions": "Der Wechsel von der Kleinunternehmerbefreiung zur Steuerpflicht ist eine Änderung der für den Vorsteuerabzug maßgebenden Verhältnisse; die in der KU-Zeit nicht abgezogene Vorsteuer kann anteilig nachgeholt werden (UStR 2000 zu § 12 Abs. 10 ff. per web_search auf findok.bmf.gv.at bestätigen; die Anwendung auf den KU-Wechsel ist in dieser Recherche nicht amtlich nachgelesen, entspricht aber der herrschenden Praxis).\n\nRegeln (RIS § 12 UStG, Fassung 18.12.2026):\n- Anlagevermögen (Abs. 10): Berichtigungszeitraum = Jahr der erstmaligen Verwendung + 4 folgende Kalenderjahre (insgesamt 5). Für jedes Jahr ab dem Wechsel innerhalb dieses Zeitraums wird 1/5 der ursprünglichen Vorsteuer berichtigt. Im Jahr des Wechsels bei Wechsel während des Jahres nur zeitanteilig bzw. nach dem Nutzungsverhältnis (UStR prüfen).\n- Grundstücke/Gebäude inkl. aktivierungspflichtiger Umbauten: Jahr der erstmaligen Verwendung + 19 folgende Jahre (insgesamt 20), je Jahr 1/20 (für ältere Fälle mit Erstverwendung vor 1.4.2012 galt ein kürzerer Zeitraum, nicht verifiziert). Aufbewahrungspflicht für Grundstücksunterlagen 22 Jahre (§ 18 Abs. 10 UStG).\n- Bagatellgrenze (Abs. 13, RIS wörtlich): keine Berichtigung nach Abs. 10, wenn der Betrag je Gegenstand und Kalenderjahr 60 € nicht übersteigt.\n- Umlaufvermögen und noch nicht als Anlagevermögen genutzte Gegenstände (Abs. 11): Warenvorräte, Rohstoffe, unbenutzte Geräte am Stichtag → Berichtigung zur Gänze im Veranlagungszeitraum des Wechsels. Die Bagatellgrenze bezieht sich laut Wortlaut nur auf Abs. 10.\n- Nötig: Rechnung mit ausgewiesener USt (§ 11 UStG) und Nachweis von Anschaffung und Erstverwendung; ohne Rechnung keine Berichtigung.\n\nBerechne mit run_js je Gegenstand: Vorsteuer laut Rechnung, Jahr der Erstverwendung, restliche Jahre im Zeitraum ab dem Wechsel, Betrag je Jahr (Vorsteuer / 5 bzw. / 20), Prüfung > 60 €; plus Summe Abs. 11. Beispiel: Laptop 2024 um 2.400 € brutto (400 € USt), Wechsel 1.1.2027 → Zeitraum 2024–2028, Restjahre 2027 und 2028 → je 80 € (> 60 €) → insgesamt 160 €.\n\nWo geltend machen: in der UVA (Kennzahl für Berichtigungen nach § 12 Abs. 10 und 11, im aktuellen U30 nachsehen) des Zeitraums, in dem der Wechsel erfolgt bzw. für Abs. 10 jeweils im letzten Zeitraum des Jahres, spätestens in der U1 (Vorgehen per web_search auf bmf.gv.at bestätigen). Ergibt sich ein Überschuss: UVA einreichen, auch wenn sonst die UVA-Befreiung gilt.\n\nHinweis für später (Abschnitt 4, Rückkehr zur KU): umgekehrt kommt es zur Berichtigung zulasten.\n\nWartezeiten: keine; Folgejahres-Berichtigungen (z. B. 2028) als wiederkehrende Termine in den Zeitplan. Gutschrift auf dem Abgabenkonto: Rückzahlung beantragbar (Dauer: Schätzung wenige Wochen; bei größeren Beträgen mögliche Nachschau des Finanzamts).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_u1",
+          "when": "Berichtigungsbeträge sind berechnet und zugeordnet (oder es ergibt sich wegen der Bagatellgrenze nichts)."
+        }
+      ]
+    },
+    "s3_u1": {
+      "title": "Umsatzsteuerjahreserklärung U1",
+      "instructions": "Ab dem Jahr, in dem USt geschuldet wird, ist die U1 abzugeben (Befreiung nach § 21 Abs. 6 UStG gilt nur, wenn keine Steuer zu entrichten ist; bei Option U12 ausdrücklich Pflicht, usp.gv.at „Kleinunternehmen“). Im Wechseljahr (Überschreiten von 60.500 € unter dem Jahr) enthält die U1 die steuerfreien KU-Umsätze bis zum Überschreitungsumsatz und die steuerpflichtigen danach (wie die Aufteilung im Formular einzutragen ist, in der U1-Ausfüllhilfe auf bmf.gv.at nachsehen; nicht verifiziert). Im Toleranzfall (über 55.000 € bis 60.500 €) ist das Jahr selbst noch befreit; trotzdem die U1 für dieses Jahr abgeben (Umsätze als steuerfrei nach § 6 Abs. 1 Z 27 erklärt), weil § 21 Abs. 6 UStG die Erklärungsbefreiung nur bei Umsatz bis 55.000 € vorsieht (so auch Abschnitt 1, s1_toleranz, und graphs/jahrespflichten_steuer_svs.json, s2_ku_pruefung).\n\nFristen (§ 134 Abs. 1 BAO; usp.gv.at „Umsatzsteuererklärung“, Stand 1.1.2026): 30.4. des Folgejahres auf Papier bzw. 30.6. elektronisch über FinanzOnline (für 2026: 30.06.2027). Mit Steuerberatung (Quotenregelung) später. Fristverlängerung auf Antrag (§ 134 Abs. 2 BAO). Die U1 ergänzt die UVA; Differenzen sind binnen eines Monats nach Bescheidzustellung zu zahlen (Nachforderung lt. Bescheid, Fälligkeit im Bescheid). Vorsteuerberichtigungen und vergessene Vorsteuern spätestens hier erfassen.\n\nWartezeiten: Bescheid nach Einreichung erfahrungsgemäß einige Tage bis wenige Wochen (Schätzung), Zustellung in die Databox; Frist für Zahlung lt. Bescheid.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s3_svs_est",
+          "when": "U1-Pflicht und Frist sind geklärt und im Zeitplan."
+        }
+      ]
+    },
+    "s3_svs_est": {
+      "title": "Folgen für SVS (Kleinunternehmer-Ausnahme) und Einkommensteuer (KU-Pauschalierung)",
+      "instructions": "A) SVS – Kleinunternehmer-Ausnahme von Kranken- und Pensionsversicherung (§ 4 Abs. 1 Z 7 GSVG; svs.at „Ausnahme für Kleinunternehmer“; Werte 2027 auf svs.at prüfen):\n- Voraussetzungen: Jahresumsatz aus allen unternehmerischen Tätigkeiten höchstens 55.000 € (seit 2025; eigene SVS-Grenze, gleicher Betrag wie im UStG, aber eine 10-%-Toleranz wie im UStG nennt die SVS nicht → wer über 55.000 € liegt, muss mit Wegfall rechnen) UND Einkünfte höchstens 6.613,20 € (2026).\n- Wird eine Grenze überschritten, fällt die Ausnahme rückwirkend für das ganze Jahr weg; die SVS prüft nachträglich anhand der Steuerbescheide und verrechnet KV und PV nach (Nachverrechnung). Unfallversicherung (12,95 €/Monat 2026) bleibt ohnehin.\n- Empfehlung: SVS über svsGO informieren und Rücklagen bilden; mit run_js eine grobe Nachzahlung schätzen (KV 6,8 %, PV 18,5 % der Beitragsgrundlage, Mindestbeitragsgrundlage beachten; Werte auf svs.at prüfen). Neue Selbständige ohne Gewerbe: keine Ausnahme, sondern Versicherungsgrenze (siehe graphs/jahrespflichten_steuer_svs.json).\n\nB) Einkommensteuer – Kleinunternehmerpauschalierung (§ 17 Abs. 3a EStG; wko.at „Pauschalierung für Kleinunternehmer“, Stand 1.4.2026):\n- Knüpft an die USt-Kleinunternehmergrenze 55.000 € brutto an. Toleranzfall bis 60.500 €: Pauschalierung für dieses Jahr weiter möglich. Über 60.500 €: für das ganze Jahr verloren, ebenso im Folgejahr.\n- Freiwillige Option zur Regelbesteuerung (U12) schadet NICHT: die Pauschalierung bleibt möglich, solange die Umsätze unter der Grenze liegen.\n- Sätze: 45 % der Betriebseinnahmen, höchstens 24.750 €; Dienstleistungsbetriebe 20 %, höchstens 11.000 €; daneben SVS-Beiträge. Formular E1a-K. Wechsel zurück zur EAR: 3 Jahre Sperre.\n- Bei Regelbesteuerung in der EAR: Netto- oder Bruttomethode (USt als Einnahme, Zahlung ans Finanzamt als Ausgabe) wählbar; Methode einheitlich halten (EStR auf bmf.gv.at prüfen, nicht verifiziert).\n- Fällt die Pauschalierung weg: Belege für tatsächliche Ausgaben sammeln (Einnahmen-Ausgaben-Rechnung); Vergleich in graphs/jahrespflichten_steuer_svs.json.\n\nWartezeiten für den Zeitplan: SVS-Nachverrechnung erst nach Einlangen des ESt-Bescheids bei der SVS (Datum offen, Schätzung einige Monate nach Bescheid); ESt-Erklärung 2026 bis 30.06.2027 elektronisch.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "SVS- und ESt-Folgen sind erklärt; weiter mit den Sonderfällen (Option, EU-Kleinunternehmerregelung, Rückkehr zur KU) und dem Zeitplan."
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Sonderfälle: Was trifft noch zu? (freiwillige Option, EU-Kleinunternehmerregelung, Rückkehr zur Befreiung)",
+      "instructions": "Dieser Abschnitt wird über drei Wege erreicht. Stelle zuerst anhand der bisherigen Notizen fest, welcher Weg vorliegt, und führe in der Liste „Erledigt in diesem Durchlauf“ einen Merker:\n(a) Pflichtwechsel: Die Person kommt aus Abschnitt 3 (Grenze überschritten, Umstieg und laufende Pflichten erledigt). Hier NICHT mehr zur freiwilligen Option gehen (die Person ist ohnehin regelbesteuert). Nur noch prüfen: Ist die Rückkehr zur Befreiung in einem späteren Jahr realistisch (Umsatz könnte wieder unter 55.000 € brutto fallen, z. B. Saison- oder Einmaleffekt)? Und: Hat sie Umsätze in anderen EU-Staaten, für die die EU-Kleinunternehmerregelung relevant ist bzw. bisher genutzt wurde (eine bestehende EU-KU-Registrierung muss bei Überschreiten der Unionsgrenze oder Wegfall der Befreiung beendet bzw. gemeldet werden)?\n(b) Freiwillige Option: Die Person kommt aus Abschnitt 1 und will trotz Umsatz unter der Grenze auf die Befreiung verzichten (Regelbesteuerungsantrag U12). Steht in den Notizen schon „U12 eingebracht“ bzw. „Option verworfen“ (Merker gesetzt, weil sie nach dem Umstieg über Abschnitt 2 und 3 hierher zurückkommt), dann NICHT erneut zum Vergleich bzw. U12, sondern nur noch EU-KU (falls zutreffend) bzw. Zeitplan. So entsteht keine Schleife.\n(c) Befreiung bleibt: Die Person kommt aus Abschnitt 1, Umsatz unter 55.000 € brutto (bzw. Toleranzfall im laufenden Jahr), kein Optionswunsch. Dann nur Überwachung festhalten (Umsatz monatlich mitrechnen, Warnschwelle z. B. 50.000 €) und prüfen, ob die EU-Kleinunternehmerregelung relevant ist.\n\nFrage nur, was fehlt: (1) Erbringt die Person Leistungen mit Leistungsort in ANDEREN EU-Staaten (vor allem B2C-Fernverkäufe/elektronische Dienstleistungen über der 10.000-€-Schwelle, Leistungen vor Ort im Ausland wie Workshops, Grundstücksleistungen, Märkte) und will sie dort steuerfrei bleiben? (2) Rechnet sie damit, dass der Umsatz in einem späteren Jahr wieder unter 55.000 € fällt, oder hat sie schon einmal per U12 optiert (Bindung prüfen)? Default bei „weiß nicht“: keine Auslandsumsätze mit ausländischem Leistungsort → EU-KU nicht nötig; Rückkehr nur als Hinweis.\n\nHinweis: Die Regeln zu B2B-Leistungen ins EU-Ausland, UID, ZM und OSS stehen ausführlich in graphs/eu_geschaefte_umsatzsteuer.json; hier nur die Kleinunternehmer-Sonderfälle.\nWartezeit in diesem Schritt: keine.",
+      "next": [
+        {
+          "to": "s4_option_vergleich",
+          "when": "Weg (b): Person will freiwillig auf die Befreiung verzichten und U12 ist in diesem Durchlauf noch NICHT behandelt"
+        },
+        {
+          "to": "s4_eu_ku_pruefen",
+          "when": "Person hat oder plant steuerbare Umsätze in anderen EU-Staaten, für die die EU-Kleinunternehmerregelung in Frage kommt oder schon genutzt wird (und U12 ist erledigt bzw. nicht Thema)"
+        },
+        {
+          "to": "s4_rueckkehr_ku",
+          "when": "Keine EU-KU-Frage, aber die Person ist regelbesteuert (Pflicht oder Option) und eine spätere Rückkehr zur Befreiung ist denkbar oder gefragt"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Nichts davon trifft (mehr) zu: weiter zum Zeitplan"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_option_vergleich": {
+      "title": "Freiwillige Option: Lohnt sich der Verzicht auf die Kleinunternehmerbefreiung?",
+      "instructions": "Rechne mit run_js einen Vergleich für die nächsten 5 Kalenderjahre (so lange bindet der Verzicht mindestens, § 6 Abs 3 UStG 1994). Frage dazu ab bzw. schätze mit der Person:\n1. Kundschaft: Anteil der Umsätze an vorsteuerabzugsberechtigte Unternehmen (B2B) vs. Privatpersonen bzw. nicht abzugsberechtigte Kund:innen (B2C, Ärzt:innen, Versicherungen, Banken, Vereine). B2B-Kundschaft ist von zusätzlicher USt nicht belastet (sie zieht sie als Vorsteuer ab); bei B2C muss entweder der Preis um die USt (meist 20 %, je Branche 10 %/13 %, seit 1.7.2026 4,9 % für bestimmte Grundnahrungsmittel – Satz per web_search auf usp.gv.at prüfen) steigen oder die Marge sinkt (bei unverändertem Bruttopreis gehen 1/6 = 16,67 % des Preises als USt weg).\n2. Erwartete Vorsteuern pro Jahr: laufende Kosten mit USt (Miete, Material, Software, Telefon) und geplante Investitionen (Fahrzeug – bei PKW grundsätzlich KEIN Vorsteuerabzug außer Fiskal-LKW/E-Auto-Regeln, per web_search prüfen; Maschinen, IT, Umbau). Faustregel: Option lohnt sich bei hohen Investitionen am Anfang oder überwiegend B2B-Kundschaft; bei B2C-Kundschaft mit wenig Vorleistungen fast nie.\n3. Formel (run_js): Vorteil pro Jahr = Vorsteuer – (USt auf B2C-Umsätze, die nicht überwälzt werden kann) – Zusatzkosten (Buchhaltung/Steuerberatung für UVA und U1, Schätzung z. B. 300–1.500 €/Jahr, Angebot einholen). Summiere über 5 Jahre und zeige das Ergebnis als Tabelle. Hinweis: Bei Investitionen im Optionszeitraum und späterer Rückkehr zur Befreiung muss die Vorsteuer anteilig zurückgezahlt werden (Vorsteuerberichtigung § 12 Abs 10 UStG, Anlagevermögen 5 Jahre, Grundstücke 20 Jahre; siehe Rückkehr-Schritt) – das in die Rechnung einbeziehen.\n4. Weitere Folgen: UVA-Pflicht (Quartal bei Vorjahresumsatz bis 100.000 €, sonst Monat), U1-Jahreserklärung, UID für Rechnungen (Abschnitt 2), Kasse/Rechnungsvorlagen umstellen. Die einkommensteuerliche Kleinunternehmerpauschalierung (§ 17 Abs 3a EStG) bleibt trotz Option möglich, solange die Umsätze unter der Grenze liegen: Voraussetzung ist, dass die Befreiung anwendbar WÄRE; ein Verzicht per U12 schadet nicht (wko.at „Pauschalierung für Kleinunternehmer“, Stand 1.4.2026; so auch Abschnitt 3, s3_svs_est, und graphs/jahrespflichten_steuer_svs.json, s3_pauschalierung; per web_search auf bmf.gv.at bestätigen). Keine Auswirkung auf die SVS-Pflichtversicherung selbst; die SVS-Kleinunternehmer-Ausnahme (KV/PV) hängt an eigenen Grenzen (Umsatz und Einkünfte), nicht an der USt-Option – auf svs.at prüfen.\nGib eine klare Empfehlung mit Begründung, die Entscheidung trifft die Person. Bei Investitionen über ca. 10.000 € oder Unsicherheit: Steuerberatung empfehlen.\nHalte für den Zeitplan fest: Entscheidungstermin (sinnvoll vor dem 1.1. des Jahres, ab dem die Option gelten soll). Wartezeit in diesem Schritt: keine.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_option_u12",
+          "when": "Person entscheidet sich für den Verzicht (Option zur Regelbesteuerung)"
+        },
+        {
+          "to": "s4_eu_ku_pruefen",
+          "when": "Person verzichtet NICHT (bleibt Kleinunternehmer; Merker „Option verworfen“) und hat Umsätze in anderen EU-Staaten, für die die EU-KU-Regelung in Frage kommt"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Person verzichtet NICHT (Merker „Option verworfen“) und keine EU-KU-Frage"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_option_u12": {
+      "title": "Regelbesteuerungsantrag einbringen (Formular U12, § 6 Abs 3 UStG)",
+      "instructions": "Rechtsgrundlage und Form (BMF-Formular U 12, Version 01/2025, formulare.bmf.gv.at; usp.gv.at „Kleinunternehmen (Regelung seit 1. Jänner 2025)“): Die Person erklärt dem Finanzamt Österreich SCHRIFTLICH, dass sie auf die Steuerbefreiung nach § 6 Abs 1 Z 27 UStG verzichtet und ihre Umsätze nach den allgemeinen Vorschriften versteuert. Das Formular U12 ist nicht zwingend („in anderer Form, jedoch jedenfalls schriftlich“). Einbringung: FinanzOnline (Formular U12 bzw. „Eingaben > Anbringen“ – genauen Menüweg per web_search/browser auf bmf.gv.at prüfen) oder auf Papier beim Finanzamt; mit Steuerberatung über deren Zugang.\nInhalt: Steuernummer, Name, „Ich verzichte auf die Steuerbefreiung gemäß § 6 Abs 1 Z 27 UStG 1994 ab dem Kalenderjahr ____“. Die Option wirkt immer für ein GANZES Kalenderjahr ab 1.1.\nFrist: bis zur Rechtskraft des Umsatzsteuer-(Veranlagungs-)Bescheids für dieses Jahr. ACHTUNG Rückwirkung: Wird die Option während des Jahres für das laufende Jahr erklärt, gilt sie ab 1.1. dieses Jahres – alle bisher ohne USt gestellten Rechnungen des Jahres sind dann steuerpflichtig (B2B: Rechnungen berichtigen und USt nachverrechnen; B2C: USt mit run_js aus dem Bruttobetrag herausrechnen = Brutto/1,2×0,2 bei 20 %). Empfehlung: Option für das FOLGEJAHR erklären und vor dem 1.1. einbringen, oder für das laufende Jahr nur, wenn bisher kaum Umsatz bzw. nur B2B-Umsatz angefallen ist.\nBindung: mindestens fünf Kalenderjahre (U12-Erläuterungen, § 6 Abs 3 UStG). Danach gilt der Verzicht WEITER, bis er ausdrücklich widerrufen wird; der Widerruf wirkt nur ab Beginn eines Kalenderjahres und muss bis spätestens 31. Jänner dieses Jahres schriftlich beim Finanzamt eingebracht werden (U12-Erläuterungen). Rechne mit run_js das frühestmögliche Widerrufsjahr (Optionsjahr + 5) und den Stichtag 31.1. aus und trage ihn in den Zeitplan ein.\nFolgen: Vorsteuerabzug nach § 12 UStG ab dem Optionsjahr (für Investitionen aus der KU-Zeit ggf. Vorsteuerberichtigung zugunsten, Abschnitt 3); UVA und U1 wie bei Pflichtwechsel (Abschnitt 3); UID, Rechnungen, Preise (Abschnitt 2).\nVerifiziere per web_search, ob das U12-Formular eine neuere Version als 01/2025 hat.\nWartezeit: keine Genehmigung nötig – die Erklärung wirkt mit Einbringung (Bestätigung bzw. Erfassung in FinanzOnline, Schätzung wenige Tage bis 2 Wochen; Einbringungsnachweis aufheben). Setze den Merker „U12 eingebracht am …, ab Kalenderjahr …“. Für den Zeitplan: Einbringungsdatum, Wirkungsbeginn 1.1., Ende der Bindung, frühester Widerruf bis 31.1. des Jahres nach Ablauf.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "U12 eingebracht und der Umstieg (UID, Rechnungen, Preise, Kasse) wurde in diesem Durchlauf noch NICHT bearbeitet – danach über Abschnitt 3 zurück zu s4_start"
+        },
+        {
+          "to": "s4_eu_ku_pruefen",
+          "when": "U12 eingebracht, Umstieg schon bearbeitet, und EU-KU-Frage offen"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "U12 eingebracht, Umstieg schon bearbeitet, keine weiteren Sonderfälle"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_eu_ku_pruefen": {
+      "title": "EU-Kleinunternehmerregelung (seit 1.1.2025): Voraussetzungen prüfen",
+      "instructions": "Seit 1.1.2025 (Richtlinie (EU) 2020/285, in Österreich umgesetzt mit dem AbgÄG 2024, BGBl. I Nr. 113/2024; UStG-Fundstelle – genannt wird Art 6a UStG – per web_search auf ris.bka.gv.at verifizieren) kann ein in Österreich ansässiges Unternehmen die Kleinunternehmerbefreiung auch in ANDEREN EU-Mitgliedstaaten nutzen (usp.gv.at „Kleinunternehmerbefreiung in anderen EU-Mitgliedstaaten (Regelungen seit 1. Jänner 2025)“, Stand 1.1.2026). Wichtig: Die österreichischen Umsätze laufen weiter nach § 6 Abs 1 Z 27 (55.000 € brutto); die EU-KU-Regelung betrifft nur Umsätze mit Leistungsort im anderen Staat.\nVoraussetzungen, mit run_js prüfen:\n1. Unionsumsatz (Summe aller Umsätze in allen 27 Mitgliedstaaten inkl. Österreich) im Vorjahr UND im laufenden Jahr höchstens 100.000 € (EU-Kommission, sme-vat-rules.ec.europa.eu). Über 100.000 € → Regelung nicht möglich; dann im Zielland registrieren bzw. B2C über OSS (graphs/eu_geschaefte_umsatzsteuer.json, Abschnitt 3).\n2. Im jeweiligen Zielland wird dessen NATIONALE Kleinunternehmergrenze eingehalten (höchstens 85.000 € nach der Richtlinie; Werte je Land auf sme-vat-rules.ec.europa.eu → „National VAT rules“ bzw. in der TEDB-Datenbank ec.europa.eu/taxation_customs/tedb prüfen). Beispiele laut EU-Kommission (Abruf 12/2026, vor Verwendung prüfen): Deutschland 25.000 € Vorjahr / 100.000 € laufendes Jahr; Italien 85.000 €; Slowenien 60.000 €; Kroatien 60.000 €; Frankreich 85.000 € Waren bzw. 37.500 € Dienstleistungen (Toleranz bis 93.500 €/41.250 €); Ungarn 20 Mio. HUF ab 2026, 22 Mio. HUF ab 2027. Tschechien, Slowakei, Niederlande, Polen: Werte nur in der TEDB – per web_search/browser nachschlagen.\n3. Branchenausschlüsse im Zielland: Mitgliedstaaten dürfen Tätigkeiten ausschließen bzw. Sektorgrenzen festlegen (z. B. Polen: u. a. Rechts- und Beratungsleistungen, bestimmte verbrauchsteuerpflichtige Waren; Kroatien: Reverse-Charge-Umsätze; Ungarn: neue Gebäude). Für jedes Zielland auf der Länderseite prüfen.\n4. Sitz in Österreich. Ob zusätzlich die österreichische Befreiung bestehen muss bzw. wie eine regelbesteuerte Person (Pflicht oder U12) die Regelung nutzen kann, ist laut Recherche offen: per web_search auf usp.gv.at/bmf.gv.at prüfen; bei Unklarheit Steuerberatung.\nIst die Person bereits EU-KU-registriert und wurde der Unionsumsatz von 100.000 € überschritten: Die grenzüberschreitende Befreiung endet ab diesem Umsatz; das Überschreiten ist dem Finanzamt zu melden (laut Richtlinie binnen 15 Arbeitstagen – per web_search auf usp.gv.at/ris.bka.gv.at verifizieren); dann Registrierung/OSS im Zielland. Weiter zum Schritt „laufende Pflichten“ (dort Beendigung).\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_eu_ku_anmelden",
+          "when": "Voraussetzungen erfüllt und die Person will die Regelung neu nutzen (noch keine EX-Nummer)"
+        },
+        {
+          "to": "s4_eu_ku_laufend",
+          "when": "Person ist schon EU-KU-registriert (EX-Nummer vorhanden) – laufende Pflichten, Änderungen oder Beendigung"
+        },
+        {
+          "to": "s4_rueckkehr_ku",
+          "when": "Regelung nicht möglich oder nicht gewünscht, und die Person ist regelbesteuert mit möglicher späterer Rückkehr zur Befreiung"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Regelung nicht möglich oder nicht gewünscht; sonst nichts offen (Verweis auf graphs/eu_geschaefte_umsatzsteuer.json für Registrierung/OSS)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s4_eu_ku_anmelden": {
+      "title": "EU-Kleinunternehmerregelung: Vorabmitteilung über FinanzOnline und EX-Nummer",
+      "instructions": "Ablauf laut usp.gv.at („Kleinunternehmerbefreiung in anderen EU-Mitgliedstaaten“, Stand 1.1.2026):\n1. Vorabmitteilung elektronisch an das Finanzamt Österreich über FinanzOnline: im BMF-Portal unter „Externe Verfahren/Links“ (genauer Menüpunkt per browser/web_search auf usp.gv.at bzw. bmf.gv.at prüfen). Angaben: Mitgliedstaaten, in denen die Befreiung genutzt werden soll; Unionsumsatz des laufenden und des vorigen Kalenderjahres, aufgeteilt nach Mitgliedstaaten; manche Staaten verlangen zusätzlich das vorvorige Jahr und die Branche (Tätigkeit). Unterlagen vorher mit der Person zusammenstellen (Umsatzliste je Land und Jahr).\n2. Keine UID nötig und keine UID-Vergabe dadurch. Das Finanzamt prüft, leitet an den/die Zielstaat(en) weiter und vergibt eine KU-Identifikationsnummer mit dem Suffix „EX“ (keine UID, nur Kennung im EU-System). Die Person wird verständigt, sobald der Zielstaat bestätigt.\n3. Wartezeit: laut Richtlinie (EU) 2020/285 bzw. AbgÄG 2024 innerhalb von 35 Arbeitstagen ab Eingang der Vorabmitteilung, länger, wenn zur Verhinderung von Steuerhinterziehung nötig (Quelle sekundär, auf usp.gv.at keine Zahl; per web_search verifizieren). Bis zur Bestätigung gilt die Befreiung im Zielland noch NICHT: Umsätze dort bis dahin nach dessen Regeln behandeln (Registrierung/OSS) oder erst danach erbringen. Ab wann genau die Befreiung im Zielland gilt (Tag der Verständigung?), per web_search prüfen. Bei mehr als 35 Arbeitstagen ohne Rückmeldung: beim Finanzamt Österreich nachfragen (Databox prüfen).\n4. Rechnungen in den Zielstaat: Hinweis auf die Steuerbefreiung nach dem Recht des Ziellandes und die EX-Nummer – genaue Pflichtangaben des Ziellandes auf dessen Länderseite (sme-vat-rules.ec.europa.eu) prüfen.\nFür den Zeitplan: Tag der Vorabmitteilung, erwartete EX-Nummer (bis 35 Arbeitstage, mit run_js in Kalenderdatum umrechnen), erste Quartalsmeldung.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_eu_ku_laufend",
+          "when": "Vorabmitteilung eingebracht (oder geplant) – weiter mit den laufenden Pflichten"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_eu_ku_laufend": {
+      "title": "EU-Kleinunternehmerregelung: Quartalsmeldung, Änderungen, Beendigung",
+      "instructions": "Laufende Pflichten laut usp.gv.at (Stand 1.1.2026):\n- Quartalsmeldung über FinanzOnline ab Vergabe der EX-Nummer: Unionsumsatz des Kalendervierteljahres je Mitgliedstaat (inkl. Österreich). Frist: bis zum letzten Tag des Monats, der auf das Quartal folgt (also 30.4., 31.7., 31.10., 31.1.). Ob bei null Umsatz eine Nullmeldung nötig ist, steht nicht auf usp.gv.at – per web_search prüfen; im Zweifel Nullmeldung abgeben. Verspätete Meldungen können zu Prüfungen und Sanktionen der anderen Mitgliedstaaten führen.\n- Änderungen (weiteres Land, Ende einer Tätigkeit) vorab über FinanzOnline melden.\n- Überschreiten der 100.000 € Unionsumsatz: Meldung an das Finanzamt (laut Richtlinie binnen 15 Arbeitstagen, auf usp.gv.at nicht beziffert – verifizieren); die grenzüberschreitende Befreiung endet, die KU-ID wird deaktiviert. Ab welchem Umsatz genau (laut Länderseiten z. B. Italien: Überschreiten von 100.000 € → Ende am selben Tag) per web_search prüfen. Danach im Zielland registrieren bzw. B2C über OSS (graphs/eu_geschaefte_umsatzsteuer.json).\n- Überschreiten der NATIONALEN Grenze eines Ziellandes: Befreiung endet für dieses Land (Toleranzregeln je Land, z. B. Frankreich +10 %, Deutschland bis 100.000 € im laufenden Jahr); Folgen auf der Länderseite prüfen.\n- Freiwillige Beendigung jederzeit über FinanzOnline möglich. Ob danach eine Wiederaufnahme-Sperre gilt, per web_search prüfen (auf usp.gv.at nicht erwähnt).\n- Ein Wechsel in Österreich zur Regelbesteuerung (Grenze überschritten oder U12) ist bei der EU-KU-Registrierung zu berücksichtigen: per web_search prüfen, ob die Registrierung dann zu beenden ist.\nLege mit der Person eine Erinnerung für jeden Quartalstermin an. Für den Zeitplan: Quartalsmeldungen 30.4./31.7./31.10./31.1. (wiederkehrend), ggf. Überschreitungsmeldung binnen 15 Arbeitstagen.\nWartezeit in diesem Schritt: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_rueckkehr_ku",
+          "when": "Person ist in Österreich regelbesteuert und eine spätere Rückkehr zur Befreiung ist denkbar oder gefragt"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Sonst: weiter zum Zeitplan"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_rueckkehr_ku": {
+      "title": "Später zurück zur Kleinunternehmerbefreiung: Voraussetzungen und Vorsteuerberichtigung zulasten",
+      "instructions": "1. Wann gilt die Befreiung wieder? Kraft Gesetz automatisch, sobald der Umsatz im Vorjahr 55.000 € (brutto) nicht überschritten hat und im laufenden Jahr nicht überschreitet (§ 6 Abs 1 Z 27 UStG, RIS, Fassung ab 1.1.2026) – kein Antrag nötig, ABER nur, wenn keine Option bindet:\n   - Pflichtwechsel ohne U12: Befreiung gilt wieder ab 1.1. des Jahres, das auf ein Jahr mit Umsatz bis 55.000 € folgt (Beispiel: Umsatz 2027 = 50.000 € → 2028 wieder KU, solange 2028 unter der Grenze bleibt).\n   - Nach Option (U12): mindestens 5 Kalenderjahre gebunden; danach gilt der Verzicht weiter, bis er ausdrücklich schriftlich widerrufen wird – Widerruf nur mit Wirkung ab 1.1., einzubringen bis spätestens 31. Jänner dieses Jahres (U12-Erläuterungen). Ohne rechtzeitigen Widerruf bleibt die Person regelbesteuert. Rechne mit run_js das frühestmögliche Jahr aus.\n   Ob das Finanzamt bei Rückkehr informiert werden muss bzw. ob die UID bestehen bleibt, ist nicht amtlich belegt: Empfehlung, die Änderung formlos über FinanzOnline mitzuteilen und die UID zu behalten, wenn Reverse-Charge-Bezüge oder EU-B2B-Leistungen bestehen (per web_search auf usp.gv.at prüfen).\n2. Vorsteuerberichtigung ZULASTEN (§ 12 Abs 10 und 11 UStG, RIS; UStR 2000 Rz zur Änderung der Verhältnisse per web_search auf findok.bmf.gv.at prüfen): Der Wechsel zurück zur unecht steuerfreien KU-Befreiung ist eine Änderung der Verhältnisse. Für Anlagegüter, für die in der Regelbesteuerung Vorsteuer abgezogen wurde und deren Berichtigungszeitraum noch läuft, ist die Vorsteuer anteilig zurückzuzahlen:\n   - Bewegliches Anlagevermögen: Jahr der erstmaligen Verwendung + 4 Folgejahre (5 Jahre), je Jahr 1/5.\n   - Grundstücke/Gebäude (inkl. aktivierungspflichtiger Aufwendungen): Jahr der Verwendung + 19 Folgejahre (20 Jahre), je Jahr 1/20.\n   - Umlaufvermögen (Waren- und Materialvorräte) und nicht verbrauchte Dienstleistungen: Berichtigung voll im Veranlagungszeitraum des Wechsels (§ 12 Abs 11).\n   - Bagatellgrenze: keine Berichtigung nach Abs 10, wenn der Betrag je Gegenstand und Kalenderjahr 60 € nicht übersteigt (§ 12 Abs 13; ältere Fassungen/UStR nennen 220 € – für das Jahr der Anschaffung die geltende Fassung prüfen).\n   - Erklärt wird die Berichtigung in der Umsatzsteuer-Jahreserklärung (U1) des jeweiligen Jahres; im Rückkehrjahr ist daher trotz Befreiung eine U1 abzugeben, wenn eine Berichtigung zu zahlen ist (Steuerschuld). Mit run_js je Anlagegut: Vorsteuer × (Restjahre/5 bzw. /20) berechnen, Summe pro Jahr ausweisen; Vorräte zum Stichtag erfassen.\n   Spiegelbildlich gilt beim Umstieg in die Regelbesteuerung die Berichtigung ZUGUNSTEN (Abschnitt 3); ob sie für Anlagen aus der KU-Zeit voll zusteht (UStR-Hinweis auf Anlagen ab 2014), per web_search prüfen.\n3. Praktisches: Rechnungen ab Rückkehrdatum wieder ohne USt mit Hinweis „Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs 1 Z 27 UStG“; Kasse und Vorlagen umstellen; Preise neu kalkulieren (kein Vorsteuerabzug mehr). Laufend monatlich den Umsatz mitrechnen (55.000 € / Toleranz 60.500 €).\nVor der Entscheidung zu einem Widerruf: mit run_js Rückzahlung der Vorsteuer gegen Ersparnis (keine USt auf B2C) vergleichen; bei größeren Beträgen Steuerberatung.\nFür den Zeitplan: frühestes Rückkehrjahr, Widerrufsfrist 31.1., Berichtigungsbeträge je Jahr in der U1 (Frist 30.4. Papier bzw. 30.6. FinanzOnline des Folgejahres). Wartezeit: keine Behördenwartezeit (gilt kraft Gesetz bzw. mit Einbringung des Widerrufs).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0 bis 4 festgehaltenen Wartezeiten, Fristen und Freigabe-Zeitpunkte zu EINEM chronologischen Zeitplan zusammen. Bezugspunkt: Tag 0 = Tag der Grenzüberschreitung (Umsatz, mit dem 60.500 € überschritten wurden), bzw. 1.1. des Jahres der Regelbesteuerung (Toleranzfall oder Vorjahr über 55.000 €), bzw. Tag der Optionsentscheidung (U12) oder – wenn die Befreiung bleibt – heute. Ist ein Datum bekannt, rechne echte Kalenderdaten (Fristen auf Wochenende/Feiertag enden am nächsten Werktag); sonst relative Angaben.\nKategorien: (a) Vorbereitung (FinanzOnline-Zugang/ID Austria, Umsatzlisten, Anlagenverzeichnis); (b) Aktionen mit Datum (U15/UID-Antrag, Rechnungsvorlagen und Kasse umstellen, Preisinformation an Kund:innen, Rechnungsberichtigungen, U12, Vorabmitteilung EU-KU, Widerruf); (c) Wartezeiten mit Spanne und Quelle bzw. „Schätzung“ (UID per Databox: Schätzung 1–4 Wochen wie in Abschnitt 2 und graphs/eu_geschaefte_umsatzsteuer.json, nach 4 Wochen ohne UID beim Finanzamt nachfragen; EX-Nummer: bis 35 Arbeitstage laut RL 2020/285; Erfassung U12: Schätzung bis 2 Wochen); (d) gesetzliche Fristen (UVA und Zahlung am 15. des zweitfolgenden Monats nach Ende des Quartals bzw. Monats, § 21 UStG; U1 bis 30.4. Papier/30.6. FinanzOnline des Folgejahres; EU-KU-Quartalsmeldung bis Ende des Folgemonats; Überschreitungsmeldung EU-KU binnen 15 Arbeitstagen; U12 bis Rechtskraft des USt-Bescheids; Widerruf bis 31.1.; Ende der 5-Jahres-Bindung); (e) Freigaben („USt-pflichtig ab“, „Vorsteuerabzug ab“, „B2B-Rechnungen über 400 € brutto vollständig erst mit UID“, „im Zielland befreit ab Bestätigung der EX-Nummer“).\nParallel: UID-Antrag, Umstellung der Vorlagen/Kasse, Preisinformation und Vorsteuer-Inventur laufen unabhängig; die Vorabmitteilung EU-KU ist von der UID unabhängig. Kritischer Pfad: Für die ersten korrekten Rechnungen mit USt an B2B-Kundschaft über 400 € die UID; für die erste UVA-Frist die vollständige Buchhaltung ab Steuerpflicht; bei Rückwirkung (Überschreitung über 60.500 € erst später bemerkt oder Option fürs laufende Jahr) die Nachholung der UVA und Rechnungsberichtigungen (Säumniszuschläge, § 217 BAO).\nStatus je Eintrag: „erledigt“, „jetzt zu tun“, „wartet auf Behörde (noch offen)“, „wiederkehrend“, „nur falls zutreffend“. Für jede Wartezeit: was sie auslöst (z. B. „UID erhalten → in Rechnungsvorlage, Website, Anbieterkonten eintragen“; „EX-Nummer erhalten → auf Rechnungen ins Zielland“) und ab wann nachzufragen ist (obere Spanne überschritten).",
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Ergebnis, Zeitplan und Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten (0–4) zusammengeführt. Behaupte NICHT, dass alles erledigt ist, solange UID, EX-Nummer, Bescheide, erste UVA oder Rechnungsberichtigungen ausstehen; formuliere z. B. „Ab [Datum] sind Sie umsatzsteuerpflichtig. Offen sind noch: …“ bzw. „Sie bleiben Kleinunternehmer; beobachten Sie …“.\nAufbau:\n1) Kurzfazit: Status (Kleinunternehmer bleibt / Toleranzfall – ab 1.1. Folgejahr regelbesteuert / sofort regelbesteuert ab Überschreitungsumsatz / freiwillige Option ab Kalenderjahr X mit Bindung bis Y), maßgebliche Umsätze (Vorjahr, laufendes Jahr, gerechnet nach § 6 Abs 1 Z 27 UStG: 55.000 € brutto, Toleranz 60.500 €), UVA-Zeitraum, Vorsteuerabzug ab, EU-KU ja/nein.\n2) ZEITPLAN als Tabelle (aus dem vorigen Schritt): Zeitpunkt, Aufgabe/Ereignis, Stelle/Portal (FinanzOnline, Finanzamt Österreich, usp.gv.at, Kassensoftware, Zielland), Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. „Schätzung“, Status. Danach zwei, drei Sätze zu Parallelität, kritischem Pfad und was bei Verzögerung zu tun ist.\n3) Checkliste mit Portal, Formular (U15, U12, UVA U30, U1, Vorabmitteilung/Quartalsmeldung EU-KU, Widerruf), Unterlagen, Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen.\n4) Rechnungen und Preise: Pflichtangaben ab dem Wechsel (USt-Satz und -Betrag, Nettobetrag, eigene UID ab 400 € brutto, UID der Kundschaft ab 10.000 € brutto; kein KU-Hinweis mehr) bzw. bei Rückkehr der KU-Hinweis; Preisentscheidung B2B/B2C.\n5) Laufende Termine (UVA-Fälligkeiten, U1, EU-KU-Quartalsmeldungen, Widerrufsfrist 31.1., Umsatz-Monitoring).\n6) Vorsteuer: Abzug ab wann, Vorsteuerberichtigung zugunsten bzw. zulasten mit Beträgen je Jahr (falls berechnet).\n7) Annahmen (jede fehlende Angabe und was angenommen wurde).\n8) Offene Punkte und Unsicherheiten (z. B. nicht verifizierte Fristen wie 35 Arbeitstage/15 Arbeitstage EU-KU, nationale Grenzen der Zielländer, 60-€-Bagatellgrenze-Fassung, Werte für 2027 auf bmf.gv.at/usp.gv.at prüfen); Empfehlung, wann Steuerberatung sinnvoll ist (Rückwirkung, Investitionen, EU-Umsätze).\n9) Quellen-Links (usp.gv.at, bmf.gv.at inkl. Formular U12, ris.bka.gv.at UStG §§ 6, 12, 21, sme-vat-rules.ec.europa.eu, ggf. svs.at). Verweise bei Bedarf auf graphs/eu_geschaefte_umsatzsteuer.json und graphs/jahrespflichten_steuer_svs.json.\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}

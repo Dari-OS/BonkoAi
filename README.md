@@ -122,6 +122,14 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
   - `einbringung_in_gmbh.json`: converting into a GmbH or FlexCo
   - `partneraufnahme_og_kg.json`: taking in a partner (OG or KG)
   - `betriebsschliessung.json`: closing the business for good
+- Further workflows researched with the full parallel web search (sections and search agents):
+  - `vorpruefung_taetigkeit_besteuerung.json`: before founding, which activity type, tax regime
+    and legal form fits (entry point that hands over to the founding graph)
+  - `gruendung_aus_anstellung_oder_arbeitslosigkeit.json`: founding while employed or unemployed
+  - `kleinunternehmergrenze_ueberschritten.json`: crossing or giving up the small-business VAT limit
+  - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
+  - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
+  - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
 
 ```sh
 BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \

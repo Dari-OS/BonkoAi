@@ -1,0 +1,777 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage: Betriebskonzept, Standort und Status erfassen",
+      "instructions": "Lies aus der Aufgabe heraus, was die Person über ihr geplantes Lokal schon gesagt hat, und frage gezielt nach, was fehlt. In diesem Abschnitt werden nur Fakten gesammelt und Warnflaggen gesetzt; die rechtliche Prüfung von Gewerbe (Abschnitt 1), Betriebsanlage/Gastgarten (Abschnitt 2), Lebensmittelrecht (Abschnitt 3) und Kasse/Steuern (Abschnitt 4) folgt später.\n\nErfasse und halte als Faktenblatt fest (bei unbekannten Angaben die genannte Annahme treffen und als Annahme vermerken):\n1. Betriebsart: Café/Kaffeehaus, Restaurant/Gasthaus, Imbiss/Würstelstand, Bar/Pub, Foodtruck/mobiler Stand, Schutzhütte, Buschenschank/Heuriger, Almausschank, Bauernhofcafé, Vereinskantine/Vereinsfest, sonstiges. Unbekannt: Café/Restaurant in festem Lokal.\n2. Größe und Angebot: Zahl der Verabreichungsplätze (Sitz- und Stehplätze innen), warme Speisen ja/nein (eigene Küche mit Kochen/Frittieren/Grillen?), Alkohol ja/nein (auch Spirituosen?), Gastgarten ja/nein (auf Privatgrund oder öffentlichem Gehsteig?), Musik (Hintergrundmusik, Live, TV-Übertragungen), geplante Öffnungszeiten (vor allem nach 22 Uhr), Beherbergung (Zimmer) ja/nein. Unbekannt: bis 50 Plätze, warme Speisen ja, Alkohol ja, kein Gastgarten, Hintergrundmusik, Öffnung bis 22 Uhr.\n3. Standort: Bundesland, Gemeinde, Adresse; ob das Lokal schon gefunden ist; ob es bisher schon ein Gastronomielokal war (Übernahme) oder ein Geschäft/Büro/Wohnung/Neubau ist (Neuerrichtung bzw. Nutzungsänderung); ob es umgebaut werden soll (Küche, Abluft, WC). Unbekannt: Lokal noch nicht fix, Wien als Beispiel nur zur Erklärung, sonst beim konkreten Land recherchieren.\n4. Vertragsstand: Mietvertrag/Pachtvertrag/Kaufvertrag noch nicht unterschrieben, unterschrieben, oder nur Angebot/Vorvertrag? Wird ein bestehender Betrieb vom Vormieter gekauft (Inventar, Ablöse, Firmenname, Personal)? Unbekannt: nichts unterschrieben.\n5. Person und Unternehmen: Ist das Einzelunternehmen schon gegründet (Gewerbeberechtigung, SVS, Steuernummer vorhanden)? Hat die Person schon eine Gastgewerbeberechtigung oder einschlägige Ausbildung/Praxis (nur erfassen, Prüfung in Abschnitt 1)? ID Austria mit Vollfunktion vorhanden? Mitarbeitende geplant? Unbekannt: nicht gegründet, keine Berechtigung, keine ID Austria, Mitarbeitende später.\n6. Geplantes Eröffnungsdatum und Budget für Umbau/Kaution/Ablöse.\n\nLege für die Schlussantwort eine Liste „Zeitplan“ an (Tag 0 = heute). In jedem Schritt mit Wartezeit trägst du ein: was gewartet wird, die erwartete Dauer (mit Quelle oder als „Schätzung“ markiert), was parallel läuft, was den nächsten Schritt auslöst, was bei Verzögerung zu tun ist. Lege außerdem eine Liste „Warnflaggen für spätere Abschnitte“ an (z. B. „Küchenabluft nötig → Abschnitt 2“, „Gastgarten auf Gehsteig → Abschnitt 2“, „Musik → AKM, Abschnitt 4“, „Beherbergung → Ortstaxe, Abschnitt 4“).\n\nErkläre der Person kurz die Reihenfolge: Der Standort ist der kritische Pfad. Ein Lokal darf erst öffnen, wenn Gewerbeberechtigung, Betriebsanlage (bzw. Freistellung), Baurecht und Kasse passen; eine Gewerbeanmeldung allein reicht nicht (usp.gv.at, Gastronomie: Gewerbeanmeldung und Betriebsanlagengenehmigung sind getrennte Verfahren).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_ausserhalb_gewo",
+          "when": "Die Tätigkeit ist möglicherweise von der Gewerbeordnung ausgenommen: Buschenschank/Heuriger, Almausschank, Mostschank/Bauernhofcafé eines landwirtschaftlichen Betriebs mit eigenen Produkten, Vereinsfest/Vereinskantine oder reine Privatzimmervermietung"
+        },
+        {
+          "to": "s0_gruendung_zugang",
+          "when": "In allen anderen Fällen (normales Gastgewerbe in festem Lokal, Foodtruck, Schutzhütte, Imbiss usw.)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_ausserhalb_gewo": {
+      "title": "Sonderfall: Ausschank außerhalb der Gewerbeordnung",
+      "instructions": "Prüfe, ob die geplante Tätigkeit wirklich außerhalb der Gewerbeordnung liegt. Verifiziere Paragraphen und Landesregeln per web_search auf ris.bka.gv.at (GewO § 2 in der geltenden Fassung, Landes-Buschenschankgesetz), wko.at und lko.at (Landwirtschaftskammer).\n\n1. Buschenschank (§ 2 Abs. 1 Z 5 GewO; Details im Buschenschankgesetz des jeweiligen Landes, z. B. Steiermärkisches Buschenschankgesetz 1979): Nur Besitzerinnen und Besitzer von Wein- oder Obstgärten dürfen eigenen Wein, Obstwein, Trauben- und Obstmost, Säfte und selbst gebrannte Schnäpse/Liköre ausschenken, dazu kalte Speisen und – wo landesüblich – Mineralwasser und kohlensäurehaltige Getränke. Warme Speisen sind NICHT zulässig (wko.at/wien, „Land- und Forstwirtschaft – Ausnahmen von der Gewerbeordnung“). Weitere Bedingungen (z. B. Lage im Weinbaugebiet, Ausschankzeiten, Anzeige bei Gemeinde/BH, Musikverbot) regelt das Land – per web_search im RIS (Landesrecht) für das konkrete Bundesland prüfen; nicht verifiziert ist, ob es Höchsttage pro Jahr gibt.\n2. Land- und forstwirtschaftliche Nebengewerbe (§ 2 Abs. 4 GewO, Nummer im RIS prüfen): z. B. Almausschank (Verabreichen eigener Produkte und ortsüblicher Flaschengetränke im Rahmen der Almbewirtschaftung) und Be- und Verarbeitung überwiegend eigener Naturprodukte, solange der land- und forstwirtschaftliche Charakter gewahrt bleibt. Ein Bauernhofcafé mit zugekauften Waren, warmen Speisen oder Restaurantbetrieb ist in aller Regel ein Gastgewerbe (Einschätzung, nicht verifiziert: bei Landwirtschaftskammer bzw. Gewerbebehörde nachfragen).\n3. Privatzimmervermietung (§ 2 Abs. 1 Z 9 GewO): durch gewöhnliche Haushaltsmitglieder als häusliche Nebenbeschäftigung, höchstens 10 Fremdenbetten. Mehr Betten, eigene Wohnungen außerhalb des Haushalts oder gewerbeähnliche Zusatzleistungen fallen unter das Gastgewerbe (Frühstückspension bis 10 Betten ist ein freies Gastgewerbe nach § 111 Abs. 2 GewO).\n4. Vereinsfeste/Vereinskantine: Gelegentliche Feste gemeinnütziger Vereine können außerhalb der GewO liegen, wenn keine Gewinnerzielungsabsicht besteht (§ 1 GewO); steuerlich gelten eigene Regeln (BAO §§ 45 ff., „kleines“ vs. „großes“ Vereinsfest). Ein regelmäßiger Kantinenbetrieb oder ein Lokal mit Gewinnabsicht braucht eine Gewerbeberechtigung. Nicht verifiziert: konkrete Grenzen – per web_search (bmf.gv.at Vereinsrichtlinien, wko.at „Gastronomische Tätigkeit von Vereinen“) prüfen.\n\nWichtig: Auch ohne Gewerbeordnung gelten Lebensmittelrecht (Registrierung als Lebensmittelunternehmer, Hygiene, Allergeninformation), Jugendschutz, Baurecht/Widmung, Registrierkassen- und Belegpflicht (Sonderregeln für Buschenschank prüfen) und Steuerrecht. Sozialversicherung bei Landwirtinnen und Landwirten in der Regel über SVS (Bauern) statt GSVG – nicht verifiziert, bei svs.at prüfen.\n\nEntscheide mit der Person: Liegt die Tätigkeit vollständig in einer Ausnahme, endet dieser Gastgewerbe-Leitfaden mit einem Hinweisblatt. Überschreitet sie die Grenzen (warme Speisen, Zukauf, regelmäßiger Restaurantbetrieb, mehr als 10 Betten) oder plant die Person ohnehin ein Gastgewerbe daneben, geht es normal weiter; vermerke die Ausnahme als Warnflagge.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_abbruch_ausserhalb_gewo",
+          "when": "Die Tätigkeit fällt vollständig unter eine Ausnahme (Buschenschank, Almausschank, Nebengewerbe, Privatzimmervermietung, gelegentliches Vereinsfest) und die Person will nicht darüber hinausgehen"
+        },
+        {
+          "to": "s0_gruendung_zugang",
+          "when": "Die Tätigkeit überschreitet die Ausnahme oder ein Gastgewerbe ist zusätzlich geplant oder es ist unklar (dann vorsichtshalber Gastgewerbe annehmen)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s0_abbruch_ausserhalb_gewo": {
+      "title": "Ende: Tätigkeit außerhalb der Gewerbeordnung",
+      "instructions": "Schreibe die Schlussantwort auf Deutsch: Die geplante Tätigkeit (benennen) ist nach § 2 GewO von der Gewerbeordnung ausgenommen; ein Gastgewerbe-Gewerbeschein und eine gewerbliche Betriebsanlagengenehmigung sind dafür nicht nötig, darum passt dieser Leitfaden nicht. Liste stattdessen auf, was trotzdem zu erledigen ist: (1) Landesrecht: Buschenschankgesetz bzw. Anzeige bei Gemeinde/BH nach Landesrecht (konkretes Gesetz und Frist per web_search nennen, sonst als „prüfen“ markieren); (2) Lebensmittelrecht: Registrierung als Lebensmittelunternehmer bei der Lebensmittelaufsicht des Landes, Hygiene/HACCP, Allergeninformation (siehe Abschnitt 3 dieses Leitfadens sinngemäß); (3) Baurecht/Widmung der Räume; (4) Jugendschutz (Aushang, Abgabeverbote nach Landesgesetz); (5) Steuern: Einkünfte aus Land- und Forstwirtschaft bzw. Vereinsbesteuerung, Registrierkassen- und Belegerteilungspflicht inkl. Sonderregeln (bmf.gv.at prüfen); (6) Sozialversicherung über SVS (Landwirtschaft) prüfen. Ansprechstellen: Landwirtschaftskammer (lko.at), Gemeinde, BH/Magistrat, WKO-Gründerservice bei Abgrenzungsfragen. Alternative: Wer später warme Speisen, zugekaufte Getränke oder einen ganzjährigen Restaurantbetrieb will, braucht eine Gastgewerbeberechtigung – dann diesen Leitfaden von vorne starten. Nenne Quellen (ris.bka.gv.at GewO § 2, wko.at „Land- und Forstwirtschaft – Ausnahmen von der Gewerbeordnung“, Landesgesetz) und kennzeichne nicht verifizierte Punkte.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 4
+    },
+    "s0_gruendung_zugang": {
+      "title": "Gründungsstand und ID Austria klären",
+      "instructions": "Kläre zwei Voraussetzungen, die parallel zur Standortsuche laufen.\n\n1. Ist das Einzelunternehmen schon gegründet?\n- Nein: Die Basisgründung (Gewerbeanmeldung, NeuFö-Erklärung, SVS, Finanzamt/Steuernummer) folgt dem Leitfaden graphs/gruendung_einzelunternehmen.json. Für die Gastronomie ersetzt Abschnitt 1 dieses Leitfadens dort die Gewerbeeinordnung (Gastgewerbe ist grundsätzlich reglementiert, Ausnahmen nach § 111 Abs. 2 GewO). Vermerke: Gewerbeanmeldung erst einreichen, wenn der Standort (Gewerbestandort = Lokaladresse) feststeht; vorher können NeuFö-Beratung, Businessplan und Befähigungsnachweise vorbereitet werden. Die NeuFö-Befreiung setzt voraus, dass die Erklärung vor der Gründung mit Beratung abgegeben wird – nicht vergessen.\n- Ja, mit anderem Gewerbe: Für die Gastronomie braucht es zusätzlich eine Gastgewerbeberechtigung (Abschnitt 1); ein weiterer Standort ist ggf. als weitere Betriebsstätte anzuzeigen (siehe graphs/gewerbe_erweitern_standort.json).\n- Ja, schon mit Gastgewerbe: Berechtigung im GISA (gisa.gv.at, Abfrage) auf Betriebsart und Standort prüfen; neuer Standort = Standortverlegung bzw. weitere Betriebsstätte (Abschnitt 1).\n- Übernahme eines Betriebs: Die Gewerbeberechtigung des Vorgängers geht NICHT über; die Person braucht eine eigene.\n\n2. ID Austria: Mit Vollfunktion gehen eGründung/Gewerbeanmeldung am USP (usp.gv.at; Gründungskonto braucht ID Austria oder EU-Login), FinanzOnline und SVS online. Ohne ID Austria: Registrierung bei einer Registrierungsbehörde (Passbehörde/BH/Magistrat, viele Gemeinden, Landespolizeidirektion, Finanzamt mit Termin; Liste auf id-austria.gv.at), mitbringen amtlicher Lichtbildausweis, ggf. Passfoto, Smartphone mit App „ID Austria“. Upgrade von Basis- auf Vollfunktion teils online möglich. Ohne ID Austria ist die Gründung trotzdem möglich (persönlich bei BH/Magistrat, GISA-Onlineformular ohne Login, WKO-Gründerservice). Details wie in graphs/gruendung_einzelunternehmen.json (Schritt „ID Austria“).\n\nZeitplan-Einträge: ID Austria – Termin bei der Registrierungsbehörde 1 bis 4 Wochen (Schätzung, je Behörde verschieden; aktuelle Termine online prüfen), Termin selbst wenige Minuten, Aktivierung am selben Tag. Basisgründung laut graphs/gruendung_einzelunternehmen.json läuft PARALLEL zur Standortprüfung, Gewerbeanmeldung aber erst mit fixer Lokaladresse. Bei Verzögerung: andere Registrierungsbehörde mit früherem Termin wählen oder ohne ID Austria gründen.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_standort",
+          "when": "Immer, sobald Gründungsstand und Zugangsweg geklärt sind"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s0_standort": {
+      "title": "Standort prüfen, BEVOR der Mietvertrag unterschrieben wird",
+      "instructions": "Prüfe mit der Person den Standort. Grundsatz: Keinen Miet-, Pacht- oder Kaufvertrag unterschreiben und keine Ablöse zahlen, bevor Widmung, Baukonsens und Betriebsanlagen-Situation geklärt sind. Die Gewerbebehörde prüft Widmung und Baurecht nicht mit; ihr Bescheid ersetzt keine Bau- oder Widmungsentscheidung (so auch graphs/gewerbe_erweitern_standort.json). Recherchiere landesspezifisch mit web_search/browser (Website des Landes bzw. der Gemeinde, ris.bka.gv.at Landesrecht, wko.at). Hier nur Fakten sammeln und Flaggen setzen; die Betriebsanlagen-Einstufung (§ 74, § 359b GewO, Freistellungsverordnung) macht Abschnitt 2.\n\nFoodtruck/mobiler Stand: kein festes Lokal. Statt Punkt 1–3 klären: Stellplätze (Privatgrund mit Zustimmung des Eigentümers; öffentlicher Grund braucht Gebrauchserlaubnis bzw. Marktbewilligung der Gemeinde – in Wien Marktamt/Marktordnung; Details in Abschnitt 2), Lager-/Vorbereitungsküche (ist wieder ein fester Standort mit Widmungsprüfung), Wasser/Abwasser. Danach direkt zur Zusammenfassung.\n\n1. Flächenwidmung (Raumordnungsrecht des Landes): Widmung der Liegenschaft im Flächenwidmungsplan nachsehen – Wien: Flächenwidmungs- und Bebauungsplan online (wien.gv.at/flaechenwidmung, Planungsauskunft MA 21), andere Länder über das GIS des Landes (z. B. NÖ Atlas, DORIS OÖ, SAGIS Salzburg, GIS Steiermark – URL per web_search verifizieren) oder Bauamt der Gemeinde. Gastronomie ist in Kerngebiet, gemischtem Baugebiet und Geschäftsvierteln typischerweise zulässig, im Wohngebiet je nach Land nur, wenn keine unzumutbare Belästigung entsteht; in Wiener Wohnzonen (§ 7a BO für Wien) gelten Einschränkungen. Im reinen Wohngebiet ist ein Lokal mit Küchenabluft, Abendbetrieb oder Musik oft problematisch (Einschätzung; konkret beim Bauamt fragen). Dauer: Online-Abfrage sofort, Auskunft Bauamt wenige Tage (Schätzung).\n2. Baukonsens und Verwendungszweck: Beim Bauamt (Wien: MA 37 Baupolizei, Planeinsicht nur mit Termin) bzw. beim Vermieter den Baubescheid und die bewilligten Pläne anfordern: Ist der Raum als Gastlokal (oder zumindest Geschäftslokal) bewilligt? Eine Änderung des Verwendungszwecks (Wohnung/Büro/Geschäft → Gastlokal) oder Umbauten (Küche, Abluft über Dach, Durchbrüche, WC) brauchen je nach Landesbauordnung eine Baubewilligung oder Bauanzeige (Wien: § 60 Abs. 1 lit. c bzw. § 62 BO für Wien). Eigenes Verfahren bei der Baubehörde, parallel zur Gewerbebehörde: Entscheidungspflicht höchstens 6 Monate (§ 73 AVG), viele Länder kürzer; Schätzung für kleine Umbauten 1–3 Monate.\n3. Bauliche Gastro-Knackpunkte (Flaggen für Abschnitt 2, Quelle: WKO-Merkblätter Kleingastronomie, z. B. wko.at/ooe „Merkblatt Kleingastronomie“): Kundentoiletten (Zahl nach Gästeanzahl, mind. eine möglichst barrierefrei; Geschlechtertrennung beim Personal ab je 5 gleichzeitig Beschäftigten), mechanische Lüftung der Küche und meist des Gastraums (Richtwert 35–50 m³/h pro Verabreichungsplatz laut WKO OÖ, ÖNORM EN 16798-3), Abluftführung über Dach möglich?, Fettabscheider für den Kanalanschluss, Brandschutz/Fluchtwege (WKO „Leitfaden Brandschutz Gastronomie“), Barrierefreiheit (Landesbaurecht, Behindertengleichstellung), Lieferzufahrt, Müllraum, Nachbarn (Wohnungen darüber? Lärm, Geruch). Fehlt etwas, Kosten grob schätzen lassen.\n4. Nutzungsrecht: Mietvertrag muss Gastronomie als Verwendungszweck erlauben. Bei Wohnungseigentumsobjekten: Änderung der Widmung zum Gastlokal braucht Zustimmung der übrigen Wohnungseigentümer oder ersatzweise des Gerichts (§ 16 Abs. 2 WEG); ist das Objekt schon als Gastlokal gewidmet, entfällt das.\n\nErgebnis festhalten: Standort grün (Widmung und Konsens passen), gelb (Nutzungsänderung/Umbau nötig – machbar, aber mit Zeit und Kosten) oder rot (Widmung schließt Gastronomie aus, Eigentümer/WEG verweigern, Abluft technisch unmöglich).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_uebernahme",
+          "when": "Das Lokal war bisher schon ein Gastronomiebetrieb (Übernahme vom Vormieter/Vorbetreiber), Standort grün oder gelb"
+        },
+        {
+          "to": "s0_mietvertrag",
+          "when": "Neuerrichtung oder Nutzungsänderung (bisher kein Gastlokal), Standort grün oder gelb"
+        },
+        {
+          "to": "s0_zusammenfassung",
+          "when": "Foodtruck/mobiler Stand ohne festes Lokal, oder das Lokal ist schon im Eigentum der Person bzw. der Vertrag ist schon unterschrieben und geprüft"
+        },
+        {
+          "to": "s0_abbruch_standort",
+          "when": "Standort rot: Widmung, Baurecht, WEG/Eigentümer oder Technik schließen den geplanten Gastbetrieb dort aus und die Person findet keine Änderung des Konzepts, die das löst"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s0_uebernahme": {
+      "title": "Übernahme eines bestehenden Lokals: Unterlagen des Vorgängers",
+      "instructions": "Bei einem Lokal, in dem schon Gastronomie betrieben wurde, vor der Unterschrift vom Vormieter/Vermieter anfordern und prüfen (die rechtliche Bewertung macht Abschnitt 2; hier nur sammeln und flaggen):\n1. Betriebsanlagengenehmigung: alle Bescheide samt Betriebsbeschreibung, Plänen, Auflagen (Sitzplätze, Betriebszeiten, Lüftung, Musik, Gastgarten). Die Genehmigung hängt an der Anlage, nicht an der Person; ein Inhaberwechsel berührt sie nicht (§ 80 Abs. 5 GewO) – aber nur im GENEHMIGTEN Umfang. Fehlen Unterlagen: binnen 6 Wochen nach Übernahme Zusammenstellung der Genehmigungsbescheide bei der Behörde beantragen (§ 79d Abs. 1 GewO) – Frist in den Zeitplan. Wirtschaftlich unzumutbare Auflagen: Antrag auf Fristerstreckung (seit GewO-Novelle 2026 bis höchstens 5 Jahre, vorher 3; § 79d Abs. 2 GewO, Wortlaut im RIS prüfen).\n2. Erlöschen: Seit der GewO-Novelle BGBl. I Nr. 100/2026 (in Kraft 30.10.2026) erlischt die Genehmigung erst, wenn der Betrieb mehr als 7 Jahre (vorher 5) in allen wesentlichen Teilen unterbrochen war; vor dem 30.10.2026 bereits erloschene Genehmigungen bleiben erloschen (wko.at/betriebsanlagen/gewerbeordnungsnovelle-betriebsanlagenrecht; Wortlaut § 80 Abs. 1 im RIS prüfen). Frage: Seit wann steht das Lokal leer?\n3. Deckt der Bescheid das NEUE Konzept? (Café genehmigt, Restaurant mit Küche geplant; mehr Plätze; längere Zeiten; Musik) → Flagge „Änderungsgenehmigung § 81 GewO prüfen, Abschnitt 2“.\n4. War die bisherige Nutzung überhaupt genehmigt? Fehlender Bescheid trotz Genehmigungspflicht → Flagge „Neugenehmigung, Abschnitt 2“; das kostet Monate.\n5. Baukonsens: Ist das Lokal baurechtlich als Gastlokal bewilligt (siehe Vorschritt)?\n6. Kauf eines laufenden Betriebs (nicht nur Räume): Haftung für Schulden des Vorgängers prüfen – § 1409 ABGB (Vermögensübernahme), § 38 UGB (Unternehmenserwerb mit Fortführung), § 14 BAO (Abgabenschulden des Betriebs, Haftung begrenzt), § 67 Abs. 4 ASVG (Beitragsschulden). Vom Verkäufer Rückstandsbescheinigungen von Finanzamt und ÖGK verlangen, Kaufpreis bis dahin teilweise treuhändig zurückhalten (Empfehlung, Rechtsberatung). WKO-Checkliste für Übernehmer: wko.at/oe/gruendung/checkliste-uebernahme (Schulden, Grundbuch, Miet- und Dauerschuldverträge, aufrechte Betriebsanlagengenehmigung, Flächenwidmung, Befähigung). Personal geht bei Betriebsübergang nach AVRAG mit über → später graphs/erster_mitarbeiter.json beachten.\n7. Ablöse/Inventar: Investitions- und Inventarablöse nur gegen Inventarliste und Zustandsprüfung (Küchengeräte, Lüftung, Kassensystem; alte Registrierkasse ist an den Vorgänger gebunden). Ablösen nur für das Mietrecht selbst sind bei Mietverhältnissen im Anwendungsbereich des MRG nach § 27 MRG verboten – ob das MRG auf das Geschäftslokal anwendbar ist (Voll-/Teilanwendung, Baujahr), in jedem Fall prüfen lassen (nicht verifiziert). Bei Übernahme eines Mietrechts im Zuge einer Unternehmensveräußerung darf der Vermieter im MRG-Vollanwendungsbereich den Hauptmietzins bis zum angemessenen Betrag anheben (§ 12a Abs. 2 MRG, binnen 6 Monaten nach Anzeige) – Mehrkosten einplanen.\n\nZeitplan-Einträge: Unterlagen vom Vorgänger – sofort bis 2 Wochen (Schätzung); Zusammenstellung der Bescheide bei der Behörde – Antrag binnen 6 Wochen ab Übernahme, Bearbeitung Schätzung 2–6 Wochen; Rückstandsbescheinigungen – Schätzung wenige Tage bis 2 Wochen. Parallel: Mietvertragsentwurf verhandeln, Projektsprechtag buchen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_mietvertrag",
+          "when": "Immer, nachdem die Unterlagen angefordert bzw. geprüft und die Flaggen gesetzt sind"
+        }
+      ],
+      "max_turns": 7
+    },
+    "s0_mietvertrag": {
+      "title": "Mietvertrag absichern",
+      "instructions": "Gib der Person eine Checkliste für den Miet- bzw. Pachtvertrag des Lokals (Empfehlungen aus der Praxis, kein amtliches Muster; vor Unterschrift WKO-Rechtsservice oder Anwalt drüberschauen lassen). Ist der Vertrag schon unterschrieben, prüfe die Punkte nur und vermerke Risiken.\n1. Verwendungszweck ausdrücklich „Gastronomiebetrieb (Betriebsart …) mit Küche/Ausschank, Öffnungszeiten bis …, ggf. Gastgarten und Musik“; Zustimmung des Vermieters zu nötigen Umbauten (Abluft über Dach, Fettabscheider, WC) und zum Einreichen von Bau- und Betriebsanlagenanträgen (Unterschrift des Eigentümers auf Bauansuchen ist oft nötig).\n2. Aufschiebende Bedingung oder Rücktrittsrecht ohne Kosten, falls Betriebsanlagengenehmigung, Baubewilligung oder Gastgarten-Bewilligung nicht oder nur mit unzumutbaren Auflagen erteilt werden – mit Frist (z. B. 6 Monate).\n3. Mietfreie bzw. reduzierte Zeit für Umbau und Behördenverfahren; Mietbeginn erst ab Übergabe/Bescheid.\n4. Dauer, Kündigungsverzicht des Vermieters lang genug zur Amortisation der Investitionen; Weitergabe-/Unterverpachtungsrecht; Regelung zu Investitionen bei Vertragsende.\n5. Werbeschilder/Schanigarten vor dem Haus, Lärm-/Geruchsregeln der Hausordnung, Betriebskosten (Lüftung, Fettabscheider-Wartung, Müll), Kaution/Bankgarantie, Wertsicherung.\n6. Mietrechtsgesetz: Ob das MRG (voll/teilweise) gilt, hängt von Gebäude und Objekt ab; § 12a MRG (Mietzinsanhebung bei Unternehmensveräußerung) und § 27 MRG (verbotene Ablösen) beachten – prüfen lassen.\n7. Wohnungseigentum: Zustimmung nach § 16 Abs. 2 WEG schriftlich vorliegen lassen, falls nötig.\nBei schon unterschriebenem Vertrag ohne Rücktrittsrecht: Warnflagge „Mietkosten laufen auch während der Genehmigungsdauer“ setzen. Zeitplan: Vertragsverhandlung Schätzung 1–4 Wochen, parallel zu Projektsprechtag und Gründung.",
+      "tools": [
+        "web_search"
+      ],
+      "next": [
+        {
+          "to": "s0_projektsprechtag",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_projektsprechtag": {
+      "title": "Vorbesprechung bei Behörde und WKO",
+      "instructions": "Empfiehl, das Lokalprojekt vor dem Einreichen (und am besten vor Vertragsunterschrift) mit Behörde und WKO zu besprechen; das spart oft Monate, weil fehlende Unterlagen und Auflagen früh sichtbar werden.\n- Wien: monatliche Projektsprechtage der Betriebsanlagenzentren der Magistratischen Bezirksämter, donnerstags 8–13 Uhr (Woche je nach Bezirk), mit Juristinnen/Juristen, Sachverständigen der MA 36, Arbeitsinspektorat und WKO Wien; telefonische Voranmeldung beim zuständigen MBA nötig (wko.at/wien „Projektsprechtage zur Betriebsanlagengenehmigung“, wien.gv.at/mba/projekt.html). Kosten: nicht verifiziert (vermutlich kostenlos, bei Anmeldung fragen).\n- Andere Länder: Viele Bezirkshauptmannschaften und Statutarstädte bieten Betriebsanlagen- bzw. Projektsprechtage an (z. B. Tirol: monatlich außer Juli/August). Per web_search „Betriebsanlagensprechtag <BH/Stadt>“ den Termin finden; sonst direkt die Gewerbe-/Anlagenabteilung anrufen.\n- WKO: kostenlose Gründerberatung (Gründerservice des Landes) und Betriebsanlagen-/Standortservice; Fachgruppe Gastronomie für branchenspezifische Fragen. Unterlagenliste vorab: wko.at „Betriebsanlagen – Einreichunterlagen Gastronomie/Hotellerie“ (PDF).\n- Mitnehmen: Skizze/Grundriss mit Plätzen, Betriebsbeschreibung (Betriebsart, Öffnungszeiten, Geräte mit Anschlussleistung, Lüftung, Musik, Gastgarten), vorhandene Bescheide des Vorgängers, Widmungsauskunft.\nOptional: Ist die Person schon sicher (z. B. Übernahme mit passendem Bescheid und ohne Änderungen), kann der Termin entfallen – vermerke das.\n\nZeitplan-Eintrag: nächster Sprechtag je nach Bezirk innerhalb von bis zu ca. 4 Wochen (Schätzung aus dem Monatsrhythmus); WKO-Beratung meist innerhalb weniger Tage (Schätzung). Parallel: Mietvertragsverhandlung, Basisgründung, Befähigungsnachweis (Abschnitt 1). Auslöser für den nächsten Schritt: Termin gebucht oder bewusst ausgelassen; das Ergebnis fließt in Abschnitt 2 ein.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s0_zusammenfassung",
+          "when": "Termin gebucht/erledigt oder bewusst ausgelassen"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s0_abbruch_standort": {
+      "title": "Ende: Standort für Gastronomie ungeeignet",
+      "instructions": "Schreibe die Schlussantwort auf Deutsch: Erkläre klar, dass das geplante Lokal an diesem Standort nicht (oder nicht in dieser Form) betrieben werden kann, und warum (Flächenwidmung, fehlender und nicht erreichbarer Baukonsens, verweigerte Zustimmung von Eigentümer/Wohnungseigentümern, technisch unmögliche Abluft o. Ä.). Das gilt unabhängig von einer Gewerbeberechtigung. Ein Betrieb trotzdem wäre rechtswidrig (Bau- und Raumordnungsrecht des Landes; ohne nötige Betriebsanlagengenehmigung Strafe nach § 366 Abs. 1 Z 2 GewO bis 3.600 € und Schließung nach § 360 GewO) und gefährdet Mietvertrag und Investitionen. Alternativen: (1) anderen Standort suchen, der schon als Gastlokal mit gültiger Betriebsanlagengenehmigung bewilligt ist (z. B. über WKO-Plattformen für freie Lokale, Makler) – Mietvertrag erst nach Widmungs- und Bescheidprüfung unterschreiben; (2) Konzept ändern, sodass es zulässig wird (ohne Kochküche/Abluft, kürzere Öffnungszeiten, keine Musik, weniger Plätze – Prüfung in Abschnitt 2); (3) Foodtruck/Marktstand oder Catering mit Vorbereitungsküche an geeignetem Ort; (4) Umwidmung bei der Gemeinde anregen (dauert erfahrungsgemäß viele Monate bis Jahre, Ausgang offen); (5) bei verweigerter WEG-Zustimmung gerichtliche Ersetzung nach § 16 WEG prüfen (Rechtsberatung). Wurde schon ein Vertrag unterschrieben: Rücktrittsklauseln prüfen, sonst Rechtsberatung. Fertige Gründungsschritte bleiben gültig (Gewerbeberechtigung an neuen Standort verlegen). Quellen nennen (Flächenwidmungsplan/GIS des Landes, Landesbauordnung im RIS, wko.at).",
+      "tools": [
+        "web_search"
+      ],
+      "next": [],
+      "max_turns": 3
+    },
+    "s0_zusammenfassung": {
+      "title": "Vorbereitung zusammenfassen und Flaggen übergeben",
+      "instructions": "Fasse für die Person und für die folgenden Abschnitte zusammen:\n1. Faktenblatt (aus s0_start) mit allen Annahmen.\n2. Standortampel und Begründung; bei Übernahme: welche Bescheide vorliegen, ob sie das neue Konzept decken, Leerstandsdauer, laufende 6-Wochen-Frist nach § 79d GewO.\n3. Warnflaggen je Abschnitt: Abschnitt 1 (Gastgewerbe frei/reglementiert, Befähigung vorhanden?, Sonderfall § 2 GewO); Abschnitt 2 (Betriebsanlage neu/Änderung/Übernahme, Küchenabluft, Plätze, Öffnung nach 22 Uhr, Musik, Gastgarten auf Privat-/öffentlichem Grund, Baubewilligung/Nutzungsänderung, Foodtruck-Stellplätze); Abschnitt 3 (warme Speisen, Alkohol, Trinkwasser aus eigenem Brunnen); Abschnitt 4 (Kasse, Musik/TV → AKM/ORF-Beitrag, Beherbergung → Ortstaxe, Mitarbeitende → graphs/erster_mitarbeiter.json, Umsatz über/unter der Kleinunternehmergrenze 55.000 EUR brutto → graphs/kleinunternehmergrenze_ueberschritten.json).\n4. Offene Unterlagen und wer sie liefert (Vormieter, Vermieter, Bauamt, Behörde).\n5. Zeitplan-Einträge aus Abschnitt 0: ID Austria (1–4 Wochen, Schätzung), Widmungsauskunft (sofort bis wenige Tage), Bauakt/Baukonsens (Schätzung 1–3 Wochen bis zur Einsicht), Baubewilligung/Nutzungsänderung (Schätzung 1–3 Monate, max. 6 Monate nach § 73 AVG), Unterlagen Vorgänger und § 79d-Frist (6 Wochen ab Übernahme), Mietvertrag (1–4 Wochen), Projektsprechtag (bis ca. 4 Wochen). Markiere den kritischen Pfad: Standort/Mietvertrag → Betriebsanlage (Abschnitt 2) → Eröffnung. Gründung, Befähigung und Kasse laufen parallel.\nWeise ausdrücklich darauf hin: Mietvertrag erst unterschreiben, wenn die Standortprüfung grün ist oder ein Rücktrittsrecht vereinbart ist.",
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nach der Zusammenfassung"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s1_start": {
+      "title": "Gastgewerbe einordnen: frei, reglementiert, Nebenrecht oder Buschenschank",
+      "instructions": "Ordne das geplante Lokal anhand der Angaben aus Abschnitt 0 (Betriebsart, Sitzplätze, Alkohol, warme Speisen, Beherbergung) gewerberechtlich ein. Rechtsgrundlage ist § 111 GewO (RIS, Fassung seit 18.07.2017, BGBl. I Nr. 94/2017 – vor der Beratung mit web_search auf ris.bka.gv.at prüfen, ob es eine neuere Fassung gibt). Grundsatz (§ 111 Abs. 1): Für die Beherbergung von Gästen sowie für die Verabreichung von Speisen jeder Art und den Ausschank von Getränken braucht man die Gewerbeberechtigung für das Gastgewerbe (§ 94 Z 26 GewO, reglementiertes Gewerbe mit Befähigungsnachweis). 'Verabreichung/Ausschank' ist jede Vorkehrung, die darauf abgestellt ist, dass Speisen oder Getränke an Ort und Stelle genossen werden (§ 111 Abs. 3) – reiner Verkauf zum Mitnehmen ohne Tische, Stehpulte oder Ablagen ist KEIN Gastgewerbe (dann Handelsgewerbe, freies Gewerbe). Ausnahmen ohne Befähigungsnachweis (§ 111 Abs. 2, freie Gastgewerbe; wörtlich): Z 1 Ausschank/Verkauf von Getränken in handelsüblich verschlossenen Gefäßen durch Omnibus-Mietwagen-Unternehmer an ihre Fahrgäste; Z 2 Schutzhütte (einfach ausgestatteter Betrieb in einer für den öffentlichen Verkehr nicht oder nur schlecht erschlossenen Gegend, auf Bergsteiger und Bergwanderer abgestellt – dort Speisen jeder Art und alle Getränke); Z 3 'die Verabreichung von Speisen in einfacher Art und den Ausschank von nichtalkoholischen Getränken und von Bier in handelsüblichen verschlossenen Gefäßen, wenn hiebei nicht mehr als acht Verabreichungsplätze (zum Genuss von Speisen und Getränken bestimmte Plätze) bereitgestellt werden' – das ist der typische Würstelstand/Imbiss/kleine Kaffeeecke; Z 4 Beherbergung mit höchstens 10 Fremdenbetten samt Frühstück, kleinen Imbissen, nichtalkoholischen Getränken, Flaschenbier und gebrannten geistigen Getränken als Beigabe; Z 5 Buschenschank nach Landesrecht (§ 2 Abs. 9 GewO, siehe s1_buschenschank); Z 6 Ausschank nichtalkoholischer Getränke durch Automaten. Prüfe mit der Person konkret: (a) Wie viele Verabreichungsplätze insgesamt (Sitz- UND Stehplätze, Stehtische, Bar- und Fensterplätze, Gastgarten zählen mit)? (b) Werden alkoholische Getränke außer Flaschen-/Dosenbier ausgeschenkt (offenes Bier vom Fass, Wein, Spritzer, Cocktails, Spirituosen)? (c) Sind die Speisen 'einfacher Art' (laut WKO typische Imbissform, einfache Zubereitung, keine vollwertige Restaurantküche, einfaches Geschirr/Selbstbedienung)? Ein Café mit Siebträger-Kaffee und Kuchen fällt nur unter Z 3, wenn höchstens 8 Plätze und kein Alkohol außer Flaschenbier angeboten werden. Café, Restaurant, Bar/Pub mit mehr Plätzen, offenem Alkohol oder Küche = reglementiertes Gastgewerbe. Nebenrechte anderer Gewerbe (WKO 'Verabreichungs- und Ausschankrechte außerhalb der Gastronomie', Stand 29.07.2026): Wer bereits eine Gewerbeberechtigung als Lebensmittelhändler, Bäcker, Fleischer oder Konditor hat, darf in eingeschränktem Umfang ohne Gastgewerbe verabreichen – Lebensmittelhandel: einfache Speisen, nichtalkoholische Getränke und Flaschen-/Dosenbier, höchstens 8 Verabreichungsplätze; Bäcker und Fleischer: eigene Produkte bzw. einfache Fleischspeisen/Imbisse, nichtalkoholische Getränke und Flaschenbier, ohne Platz-Obergrenze, aber Charakter des Handwerksbetriebs muss gewahrt bleiben; Konditor: kleine warme/kalte Speisen und Getränke aller Art im Verkaufslokal. Details per web_search auf wko.at prüfen. Foodtruck: Gastgewerbe (frei nach Z 3 nur bei max. 8 Plätzen und einfachen Speisen, sonst reglementiert); Standort im Gewerberegister ist der Hauptstandort; Stand- und Betriebsanlagenfragen je Stellplatz folgen in Abschnitt 2 (WKO-Infoblatt Foodtruck). Fehlen Angaben, frage nach; ohne Antwort nimm reglementiertes Gastgewerbe an (der sichere Fall) und vermerke die Annahme. Wichtig vorweg: Egal welche Einordnung – die Gewerbeberechtigung allein erlaubt NICHT, das Lokal zu öffnen; dazu braucht es zusätzlich die Betriebsanlagengenehmigung bzw. Klärung der Genehmigungsfreiheit (Abschnitt 2). Für den Zeitplan: Einordnung hat keine Wartezeit.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_frei",
+          "when": "Das Lokal fällt vollständig unter eine Ausnahme des § 111 Abs. 2 Z 1, 2, 3, 4 oder 6 (z. B. höchstens 8 Verabreichungsplätze, einfache Speisen, nur alkoholfreie Getränke und Flaschenbier)"
+        },
+        {
+          "to": "s1_nebenrecht",
+          "when": "Die Person hat bereits eine Gewerbeberechtigung als Lebensmittelhändler, Bäcker, Fleischer oder Konditor und will nur im Rahmen dieser Nebenrechte verabreichen"
+        },
+        {
+          "to": "s1_buschenschank",
+          "when": "Es geht um einen Buschenschank (Ausschank eigener Wein-/Obstweinproduktion durch Land- und Forstwirt:innen) nach Landesrecht"
+        },
+        {
+          "to": "s1_befaehigung",
+          "when": "Reglementiertes Gastgewerbe nötig (Café/Restaurant/Bar/Imbiss mit mehr als 8 Plätzen, offenem Alkohol oder Küche) oder Angaben fehlen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_frei": {
+      "title": "Freies Gastgewerbe nach § 111 Abs. 2",
+      "instructions": "Erkläre: Für die Ausnahme braucht die Person keinen Befähigungsnachweis, muss das Gewerbe aber trotzdem anmelden (freies Gewerbe, WKO-Pflichtmitgliedschaft, SVS-Pflichtversicherung wie bei jedem Gewerbe). Den genauen Gewerbewortlaut aus der 'Bundeseinheitlichen Liste der freien Gewerbe' des BMWET (aktuelle Fassung, zuletzt Stand 09.09.2026 – per web_search auf bmwet.gv.at prüfen) übernehmen, z. B. für Z 3 sinngemäß 'Gastgewerbe in der Betriebsart Imbissstube/Würstelstand gemäß § 111 Abs. 2 Z 3 GewO 1994 (Verabreichung von Speisen in einfacher Art und Ausschank von nichtalkoholischen Getränken und von Bier in handelsüblichen verschlossenen Gefäßen, höchstens acht Verabreichungsplätze)'. Bei der Anmeldung ist die Betriebsart zu bezeichnen (§ 111 Abs. 5 GewO). Grenzen und Fallen, die die Person kennen muss: Der 9. Verabreichungsplatz (auch Stehtisch, Gastgarten-Bank, Barhocker), offenes Bier, Wein/Spritzer, Spirituosen oder eine echte Restaurantküche machen den Betrieb zum reglementierten Gastgewerbe. Ein späterer Wechsel auf eine Betriebsart mit Befähigungsnachweis ist eine NEUE Gewerbeanmeldung nach § 339 mit Befähigungsnachweis (§ 111 Abs. 5); andere Änderungen der Betriebsart sind der Behörde anzuzeigen. Ausübung über den Umfang hinaus ist unbefugte Gewerbeausübung (§ 366 Abs. 1 Z 1 GewO, Geldstrafe bis 3.600 € – Betrag per web_search auf ris.bka.gv.at prüfen). Bei Plänen, später zu wachsen, schon jetzt den Weg zum Befähigungsnachweis (s1_befaehigung) skizzieren. Zeitplan: freie Gewerbe dürfen ab Einlangen der vollständigen Anmeldung ausgeübt werden – keine Wartezeit (siehe s1_uebergabe); die Betriebsanlage (Abschnitt 2) bleibt trotzdem Voraussetzung für die Öffnung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Immer (Wortlaut und Grenzen geklärt)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_nebenrecht": {
+      "title": "Verabreichung als Nebenrecht eines bestehenden Gewerbes",
+      "instructions": "Bestätige anhand des GISA-Auszugs (gisa.gv.at, öffentliche Abfrage) die bestehende Berechtigung (Lebensmittelhandel, Bäcker, Fleischer, Konditor) und den Standort. Erkläre den Umfang des Nebenrechts laut WKO ('Verabreichungs- und Ausschankrechte außerhalb der Gastronomie', Stand 29.07.2026; per web_search prüfen): Lebensmittelhandel max. 8 Verabreichungsplätze, einfache Speisen, nichtalkoholische Getränke und Flaschen-/Dosenbier, der Handel muss tatsächlich betrieben werden; Bäcker/Fleischer ohne Platz-Obergrenze, nur im Verkaufslokal, eigene Erzeugnisse bzw. einfache Imbisse, keine eigene Gastro-Küche, Charakter des Bäcker-/Fleischerbetriebs bleibt gewahrt; Konditor: kleine warme und kalte Speisen sowie Getränke aller Art im Verkaufslokal. Geht das Vorhaben darüber hinaus (eigenständiges Café/Restaurant, offener Alkohol beim Bäcker, mehr als 8 Plätze beim Händler), ist zusätzlich das Gastgewerbe anzumelden. Eine neue Gewerbeanmeldung ist im Rahmen des Nebenrechts nicht nötig; ist der Standort neu, ist eine weitere Betriebsstätte bzw. Standortverlegung der Behörde anzuzeigen (§ 46 Abs. 2 GewO, spätestens am Tag der Aufnahme bzw. Nutzung des neuen Standorts). Wartezeit: keine. Die Betriebsanlage muss für die Verabreichung (Sitzplätze, Lüftung, WC-Anlagen) trotzdem passen – Abschnitt 2.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_befaehigung",
+          "when": "Das Vorhaben geht über das Nebenrecht hinaus und braucht das reglementierte Gastgewerbe"
+        },
+        {
+          "to": "s1_uebergabe",
+          "when": "Das Vorhaben bleibt im Nebenrecht"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s1_buschenschank": {
+      "title": "Buschenschank nach Landesrecht",
+      "instructions": "Erkläre: Der Buschenschank ist kein Gastgewerbe im Sinn der GewO, sondern Teil der Land- und Forstwirtschaft (§ 2 Abs. 9 GewO; § 111 Abs. 2 Z 5) und wird durch das Buschenschankgesetz des jeweiligen Bundeslandes geregelt (z. B. Steiermärkisches Buschenschankgesetz 1979, NÖ Buschenschankgesetz, Burgenländisches Buschenschankgesetz; Wien und andere Länder per web_search auf ris.bka.gv.at, Landesrecht, prüfen). Voraussetzungen typischerweise: Land- und Forstwirt:in, Ausschank von Wein/Obstwein (je nach Land auch Most, Traubensaft) aus eigener Erzeugung, kalte Speisen bzw. die im Landesgesetz erlaubten Speisen; Spirituosen und warme Küche sind meist eingeschränkt – Speisen- und Getränkeliste des Landesgesetzes wörtlich prüfen. Verfahren (Beispiel Steiermark, § 2 Stmk BSG): schriftliche Anzeige an die Bezirksverwaltungsbehörde (BH/Magistrat) mit Name, Wohnsitz, Ausschanklokal, Erzeugungsort, Erntemenge, Menge und Art der auszuschenkenden Weine und Ausschankzeitraum; die Gemeinde bestätigt die Angaben; die BH kann einen unverhältnismäßigen Zeitraum untersagen. In anderen Ländern Anzeige ggf. bei Gemeinde/BH – nachsehen. Sozialversicherung: SVS (Bereich Landwirtschaft), nicht WKO; Ansprechpartner Landwirtschaftskammer (lko.at). Wartezeit: SCHÄTZUNG – Anzeige einige Wochen vor dem geplanten Ausschankbeginn einbringen; die genaue Frist steht im Landesgesetz. Geht das Angebot über den Buschenschank hinaus (zugekaufte Weine, Bier, warme Küche), braucht es das Gastgewerbe (zurück zur Einordnung). Hinweis für die folgenden Abschnitte: Eine gewerberechtliche Betriebsanlagengenehmigung (§ 74 GewO) gilt für den Buschenschank nicht, aber Bau- und Feuerpolizeirecht, Lebensmittelhygiene, Allergeninformation, Registrierkassen- und Belegpflicht gelten (ob und in welchem Umfang die Barumsatzverordnung Erleichterungen für Buschenschanken vorsieht, ist nicht verifiziert – in Abschnitt 4 per web_search auf bmf.gv.at prüfen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Buschenschank nach Landesrecht möglich, Anzeige vorbereitet"
+        },
+        {
+          "to": "s1_start",
+          "when": "Das Angebot geht über den Buschenschank hinaus – neu einordnen"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s1_befaehigung": {
+      "title": "Befähigungsnachweis für das Gastgewerbe klären",
+      "instructions": "Rechtsgrundlage: Gastgewerbe-Verordnung (Zugangsvoraussetzungen), BGBl. II Nr. 51/2003, zuletzt geändert durch BGBl. II Nr. 76/2024 (aktuelle Fassung auf ris.bka.gv.at, Gesetzesnummer 20002443, prüfen). Frage die Person nach Ausbildung und Berufspraxis. Der Befähigungsnachweis gilt nach § 1 Abs. 1 als erbracht durch (sinngemäß, Wortlaut prüfen): Z 1 Diplom einer Fachakademie für Tourismus; Z 3 FH-Abschluss mit Schwerpunkt Tourismus; Z 4 Abschluss einer Höheren Lehranstalt für Tourismus (inkl. Sonderformen/Schulversuche) mit Praktikum; Z 5 Lehrabschlussprüfung Koch/Köchin, Restaurantfachmann/-frau, Hotel- und Gastgewerbeassistent:in oder Systemgastronomiefachmann/-frau (bzw. kaufmännischer Lehrberuf, wenn die Lehre in einem Gastgewerbebetrieb absolviert wurde); Z 6 mindestens dreijährige berufsbildende mittlere/höhere Schule mit gastronomischem Schwerpunkt plus Praktikum; Z 7 mindestens zweijähriger Lehrgang mit Gastro-Schwerpunkt plus Praktikum; Z 8 drei Jahre ununterbrochen leitende Tätigkeit (§ 18 Abs. 3 GewO) im Gastgewerbe; Z 9/10 Konditor-Lehrabschluss plus 1,5 Jahre selbständig/Betriebsleitung bzw. 2,5 Jahre leitend im Gastgewerbe; Z 11 Befähigungsprüfung. Abs. 2: Konditor-Meisterprüfung genügt für Kaffeekonditorei und Eissalon. Dauer der Praktika: RIS-Zusammenfassung nennt 3 Monate, WKO-Seite 12 Wochen – im Verordnungstext prüfen. WICHTIG: Ein reiner Universitätsabschluss reicht seit 15.03.2024 NICHT mehr (§ 1 Abs. 1 Z 2 nach VfGH V 362/2023 aufgehoben, BGBl. II Nr. 76/2024); alte Bescheide/Nachsichten bleiben gültig. EU/EWR/CH-Qualifikationen: Anerkennung/Gleichhaltung nach §§ 373c ff GewO beim Landeshauptmann (laut usp.gv.at ca. 4 Monate, gebührenfrei). Liegt ein Nachweis vor: Zeugnisse/Dienstzeugnisse (bei Z 8 mit Beschreibung der leitenden Tätigkeit) als PDF für die Anmeldung vorbereiten – es gibt dann KEINE Prüf-Wartezeit vor der Ausübung. Liegt keiner vor, zeige die Wege: (A) Befähigungsprüfung bei der Meisterprüfungsstelle der WKO (s1_pruefung), (B) individueller Befähigungsnachweis nach § 19 GewO bei der Gewerbebehörde, wenn Ausbildung und Praxis inhaltlich die nötigen Kenntnisse belegen (z. B. lange Gastro-Praxis ohne Leitungsfunktion); die Behörde kann die Befähigung auch eingeschränkt anerkennen; Antrag zusammen mit oder vor der Anmeldung; gebührenfrei (usp.gv.at, wie gruendung_einzelunternehmen.json); keine besondere gesetzliche Frist – SCHÄTZUNG einige Wochen bis ca. 3 Monate; Ausübung erst ab Rechtskraft des Bescheids. (C) gewerberechtliche:r Geschäftsführer:in (s1_geschaeftsfuehrer). (D) Vorerst als freies Gastgewerbe nach § 111 Abs. 2 Z 3 starten (max. 8 Plätze, einfache Speisen, kein offener Alkohol) und später aufstocken. Fehlen Angaben, nimm an, dass kein Nachweis vorliegt, und nenne alle Wege.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Die Person hat einen vollständigen Befähigungsnachweis nach der Gastgewerbe-Verordnung oder einen Anerkennungsbescheid"
+        },
+        {
+          "to": "s1_pruefung",
+          "when": "Die Person will die Befähigungsprüfung ablegen oder einen individuellen Befähigungsnachweis nach § 19 beantragen"
+        },
+        {
+          "to": "s1_geschaeftsfuehrer",
+          "when": "Die Person will eine:n gewerberechtliche:n Geschäftsführer:in mit Befähigungsnachweis bestellen"
+        },
+        {
+          "to": "s1_frei",
+          "when": "Die Person beschränkt sich vorerst auf ein freies Gastgewerbe nach § 111 Abs. 2 Z 3"
+        },
+        {
+          "to": "s1_abbruch_befaehigung",
+          "when": "Kein Nachweis, kein Geschäftsführer verfügbar, keine Prüfung/kein § 19-Antrag gewünscht und ein freies Gastgewerbe passt nicht"
+        }
+      ],
+      "max_turns": 8
+    },
+    "s1_pruefung": {
+      "title": "Befähigungsprüfung oder individueller Befähigungsnachweis (§ 19)",
+      "instructions": "(A) Befähigungsprüfung Gastgewerbe: Anmeldung bei der Meisterprüfungsstelle der Landes-Wirtschaftskammer des Wohnsitzes/Standorts (online, z. B. NÖ: pruefungen-noe.at); Zulassung ab 18 Jahren, keine Praxis nötig. Aufbau laut Prüfungsordnung (Gastgewerbe-Befähigungsprüfungsordnung, in Kraft seit 01.09.2004): Modul 1 schriftlich, Modul 2 mündlich; einzelne Module/Gegenstände können aufgrund von Vorbildung ersetzt werden. Ob zusätzlich eine Unternehmerprüfung abzulegen ist bzw. durch welche Zeugnisse sie entfällt, per web_search auf wko.at (Meisterprüfungsstelle des Bundeslandes) prüfen – nicht verifiziert. Kosten laut WKNÖ/WKO Burgenland (Stand 01.07.2026): Modul 1 113,00 €, Modul 2 518,00 €; seit 01.01.2024 übernimmt der Bund die Gebühren für den Erst- und Zweitantritt (WKO FAQ Meister-/Befähigungsprüfung) – ab dem dritten Antritt zahlt man selbst; unentschuldigtes Fernbleiben verbraucht einen Gratis-Antritt. Aktuelle Beträge und Termine 2027 per web_search prüfen. Vorbereitungskurse (WIFI) sind freiwillig; Dauer und Kosten per web_search auf wifi.at prüfen (nicht verifiziert). Termine: wenige pro Jahr (z. B. NÖ 2027: Modul 1 am 05.04.2027, Modul 2 im März/April/Mai 2027) – Wartezeit bis zum Zeugnis SCHÄTZUNG 2 bis 6 Monate inkl. Vorbereitung. Während der Wartezeit kann Abschnitt 2 (Betriebsanlage, Mietvertrag mit Bedingung) bereits laufen; das Gewerbe darf erst nach bestandenem Prüfungszeugnis angemeldet und ausgeübt werden – oder überbrückend mit Geschäftsführer:in. (B) Individueller Befähigungsnachweis (§ 19 GewO): Antrag bei der Gewerbebehörde des Standorts (BH/Magistrat, in Wien Magistratisches Bezirksamt), formlos oder im GISA mit der Anmeldung; Belege: Lebenslauf, Dienstzeugnisse mit Tätigkeitsbeschreibung, Kurs- und Schulzeugnisse (z. B. HACCP, Hygiene, Lehrgänge); die Behörde kann die Befähigung auch eingeschränkt (z. B. auf eine Betriebsart) anerkennen. Gebührenfrei; keine besondere Entscheidungsfrist – SCHÄTZUNG einige Wochen bis ca. 3 Monate, allgemeine Höchstfrist 6 Monate (§ 73 AVG). Die Anmeldung gilt erst mit Rechtskraft des Bescheids als erstattet (Zustellung, 4 Wochen Beschwerdefrist oder früher mit Rechtsmittelverzicht). Halte für den Zeitplan fest: gewählter Weg, Antrags-/Prüfungsdatum, erwartetes Zeugnis bzw. Bescheid (Quelle oder SCHÄTZUNG).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Prüfung bestanden bzw. Antrag nach § 19 wird gemeinsam mit der Anmeldung eingebracht"
+        },
+        {
+          "to": "s1_geschaeftsfuehrer",
+          "when": "Die Person will die Wartezeit mit einer:m Geschäftsführer:in überbrücken"
+        },
+        {
+          "to": "s1_frei",
+          "when": "Bis zum Nachweis startet die Person mit einem freien Gastgewerbe nach § 111 Abs. 2 Z 3"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_geschaeftsfuehrer": {
+      "title": "Gewerberechtliche:r Geschäftsführer:in (§ 39 GewO)",
+      "instructions": "Erkläre die Voraussetzungen (§ 39 GewO, RIS): Der/die Geschäftsführer:in muss den Befähigungsnachweis für das Gastgewerbe und die persönlichen Voraussetzungen (volljährig, keine Ausschlussgründe nach § 13) erfüllen, Wohnsitz im Inland haben (Ausnahmen EWR/CH, § 39 Abs. 2a), eine selbstverantwortliche Anordnungsbefugnis im Betrieb haben und der Bestellung nachweislich (schriftlich) zugestimmt haben. Weil das Gastgewerbe ein Gewerbe mit Befähigungsnachweis ist, muss er/sie – auch beim Einzelunternehmen – ein mindestens zur Hälfte der wöchentlichen Normalarbeitszeit im Betrieb beschäftigter, nach Sozialversicherungsrecht voll versicherungspflichtiger Arbeitnehmer sein (§ 39 Abs. 2; also mindestens ca. 20 Wochenstunden bei 40-Stunden-KV, Entgelt über der Geringfügigkeitsgrenze 2026 551,10 €/Monat und nach KV Hotel- und Gastgewerbe). 'Leih-' oder Papier-Geschäftsführer ohne tatsächliche Tätigkeit sind unzulässig (§ 39 Abs. 3: er/sie muss sich im Betrieb tatsächlich betätigen); bei Verstößen haften Inhaber:in und Geschäftsführer:in verwaltungsstrafrechtlich. Kosten: Gehalt plus Lohnnebenkosten (ca. 30 % zusätzlich, SCHÄTZUNG) – mit run_js grob rechnen, wenn die Person ein Gehalt nennt. Ablauf: Dienstvertrag, Dienstgeberkonto/Beitragskontonummer bei der ÖGK und Anmeldung VOR Arbeitsantritt per ELDA (Details: graphs/erster_mitarbeiter.json); bei der Gewerbeanmeldung die Geschäftsführer-Daten, Zustimmungserklärung, Befähigungsnachweis des GF und Nachweis der Anmeldung zur Sozialversicherung beilegen. Wechselt oder endet die Bestellung, ist das der Behörde anzuzeigen (§ 39 Abs. 4); scheidet der GF aus, muss binnen 6 Monaten ein neuer bestellt werden (§ 9 Abs. 2 analog – per web_search prüfen), sonst endet die Ausübungsbefugnis. Wartezeit: keine eigene Behördenwartezeit; kritisch ist die Suche nach einer geeigneten Person (SCHÄTZUNG 2 bis 8 Wochen) und die ÖGK-Anmeldung vor Arbeitsantritt.",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Ein:e geeignete:r Geschäftsführer:in steht fest und stimmt zu"
+        },
+        {
+          "to": "s1_befaehigung",
+          "when": "Keine geeignete Person gefunden – andere Wege prüfen"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_abbruch_befaehigung": {
+      "title": "Abbruch: Gastgewerbe derzeit nicht möglich",
+      "instructions": "Gib eine abschließende Antwort auf Deutsch: Das geplante Lokal (reglementiertes Gastgewerbe, § 94 Z 26, § 111 Abs. 1 GewO) darf ohne Befähigungsnachweis bzw. Geschäftsführer:in nicht angemeldet und nicht betrieben werden; unbefugte Gewerbeausübung ist eine Verwaltungsübertretung (§ 366 Abs. 1 Z 1 GewO, Geldstrafe bis 3.600 €). Zeige die Alternativen mit grober Dauer (als SCHÄTZUNG markieren): (1) Befähigungsprüfung bei der WKO-Meisterprüfungsstelle (Erst- und Zweitantritt gebührenfrei seit 2024; 2 bis 6 Monate inkl. Vorbereitung); (2) individueller Befähigungsnachweis nach § 19, sobald genug Praxis vorliegt; (3) Lehrabschluss/Praxis nach der Gastgewerbe-Verordnung (z. B. 3 Jahre leitende Tätigkeit); (4) gewerberechtliche:r Geschäftsführer:in (mindestens halbe Normalarbeitszeit, voll versichert); (5) Konzept verkleinern auf freies Gastgewerbe nach § 111 Abs. 2 Z 3 (max. 8 Verabreichungsplätze, einfache Speisen, alkoholfreie Getränke und Flaschenbier); (6) Beratung beim WKO-Gründerservice bzw. Fachgruppe Gastronomie. Rate, keinen Mietvertrag ohne Rücktrittsklausel zu unterschreiben, solange die Befähigung offen ist. Nenne getroffene Annahmen und Quellen (ris.bka.gv.at, wko.at, usp.gv.at).",
+      "tools": [],
+      "next": [],
+      "max_turns": 2
+    },
+    "s1_anmeldung": {
+      "title": "Gastgewerbe anmelden (USP/GISA)",
+      "instructions": "Erkläre die Anmeldung bei der Gewerbebehörde des Standorts (BH bzw. Magistrat; in Wien Magistratisches Bezirksamt), konsistent mit graphs/gruendung_einzelunternehmen.json. Wege: (1) mit ID Austria über usp.gv.at (eGründung, inkl. Finanzamt-Meldung im selben Durchgang) oder direkt im GISA (gisa.gv.at, Formular 'Gewerbe – Anmeldung'); (2) GISA-Formular ohne Login, schriftlich/persönlich bei der Behörde oder über das WKO-Gründerservice. GISA-Express (automatische Freigabe, Auszug sofort) gibt es nur, wenn keine Beilagen hochgeladen werden müssen – beim reglementierten Gastgewerbe mit Befähigungsnachweis/Geschäftsführer wird daher in der Regel manuell bearbeitet; beim freien Gastgewerbe nach § 111 Abs. 2 ist GISA-Express möglich (per web_search auf usp.gv.at 'GISA-Express' prüfen). Angaben: genauer Gewerbewortlaut ('Gastgewerbe' bzw. Wortlaut des freien Gastgewerbes) UND die Betriebsart, in der das Gastgewerbe ausgeübt wird (§ 111 Abs. 5 GewO, z. B. Café, Restaurant, Gasthaus, Bar, Imbissstube, Foodtruck – Änderungen der Betriebsart später anzeigen), Standort (Lokaladresse; beim Foodtruck Hauptstandort), Beginn. Beilagen: Ausweis bzw. Staatsbürgerschaftsnachweis, ggf. Aufenthaltstitel, Erklärung über Ausschlussgründe (§ 13), Strafregisterbescheinigung des Herkunftsstaats nur bei Auslandswohnsitz bzw. weniger als 5 Jahren in Österreich (nicht älter als 3 Monate), Befähigungsnachweis bzw. § 19-Antrag/Anerkennungsbescheid, ggf. GF-Unterlagen (Zustimmung, Befähigung, SV-Anmeldung), NeuFö 2 falls vorhanden (spart andere Abgaben). Kosten: Gewerbeanmeldung und GISA-Auszug gebührenfrei – keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at 'Gewerbe – Anmeldung', Stand 20.03.2026; gebührenfrei seit 18.07.2017). Kosten entstehen indirekt: WKO-Grundumlage der Fachgruppe Gastronomie bzw. Beherbergung (Höhe je Bundesland per web_search prüfen), SVS-Beiträge (graphs/gruendung_einzelunternehmen.json). Weitere Betriebsstätte oder späterer Standortwechsel: anzeigepflichtig nach § 46 Abs. 2 GewO spätestens am Tag der Aufnahme bzw. Nutzung. Wartezeit: GISA-Express sofort; sonst Eintragung ins GISA binnen höchstens 3 Monaten (§ 340 Abs. 1), Auszug per Post, SCHÄTZUNG 1 bis 3 Wochen. Halte Einreichdatum, Weg und erwarteten GISA-Auszug fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Immer (Anmeldung vorbereitet bzw. eingebracht)"
+        }
+      ],
+      "max_turns": 6
+    },
+    "s1_uebergabe": {
+      "title": "Ab wann darf das Gastgewerbe ausgeübt werden – und warum das Lokal trotzdem noch nicht öffnen darf",
+      "instructions": "Bestimme das 'darf Gewerbe ausüben ab'-Datum (§ 5 Abs. 1, § 340 GewO): Das Gastgewerbe ist KEIN Zuverlässigkeitsgewerbe nach § 95 (§ 95 Abs. 1 nennt § 94 Z 26 nicht; RIS/jusline Stand 18.12.2026). Daher: (a) freies Gastgewerbe und reglementiertes Gastgewerbe mit vollständigem Befähigungsnachweis bzw. bestelltem Geschäftsführer: Ausübung ab Einlangen der vollständigen Anmeldung samt Beilagen; die Behörde prüft danach und trägt binnen höchstens 3 Monaten ins GISA ein (§ 340 Abs. 1); fehlen Voraussetzungen, stellt sie das mit Bescheid fest und untersagt die Ausübung (§ 340 Abs. 3). Unvollständige Unterlagen verschieben den Beginn auf das Einlangen der letzten Unterlage. (b) individueller Befähigungsnachweis (§ 19), Anerkennung (§ 373c) oder Nachsicht von Ausschlussgründen (§ 26): erst ab Rechtskraft des Bescheids. (c) Nebenrecht oder Buschenschank: keine Gewerbeanmeldung, siehe vorige Schritte. SEHR WICHTIG – sage es ausdrücklich: Die Gewerbeberechtigung erlaubt nur die Tätigkeit als solche. Öffnen und Gäste bewirten darf die Person erst, wenn auch die Betriebsanlage passt: genehmigungspflichtige Betriebsanlagen dürfen erst mit (rechtskräftiger) Betriebsanlagengenehmigung betrieben werden (§ 74 GewO, Verfahren § 359b vereinfacht bzw. ordentlich – Abschnitt 2); Betrieb ohne Genehmigung ist strafbar (§ 366 Abs. 1 Z 2 GewO, bis 3.600 €) und kann zur Schließung führen (§ 360). Dazu kommen Bau-/Nutzungsbewilligung, Lebensmittelrecht (Abschnitt 3) und Registrierkasse (Abschnitt 4). Bis dahin erlaubt: Einkauf, Einrichtung, Personal suchen, Marketing, Probebetrieb nur ohne zahlende Gäste. Folgen der Berechtigung: Pflichtmitgliedschaft WKO (Sparte Tourismus und Freizeitwirtschaft, Fachgruppe Gastronomie bzw. Hotellerie), automatische Meldung an die SVS (GSVG-Pflichtversicherung ab Erlangung der Gewerbeberechtigung, Details graphs/gruendung_einzelunternehmen.json), Finanzamt-Meldung binnen 1 Monat selbst erledigen (Abschnitt 4 bzw. Gründungsgraph). Tipp zur Reihenfolge: Die Anmeldung erst kurz vor der geplanten Öffnung bzw. dem Genehmigungsbescheid einbringen, wenn die Person SVS-Beiträge für Monate ohne Umsatz vermeiden will – aber früh genug, dass die Betriebsanlagen-Antragstellung (die keine Gewerbeberechtigung voraussetzt, per web_search prüfen) nicht blockiert wird. Halte für den Zeitplan fest: Gewerbewortlaut, Betriebsart, Einordnung (frei/reglementiert/Nebenrecht/Buschenschank), Nachweisweg, Einreichdatum, 'darf Gewerbe ausüben ab' (konkret oder 'ab Rechtskraft, voraussichtlich ca. …', Quelle bzw. SCHÄTZUNG), erwarteter GISA-Auszug, Geschäftsführer ja/nein, und den Merksatz 'Öffnung erst nach Abschnitt 2'.",
+      "tools": [],
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer (Gewerbe-Status und Zeitplan festgehalten)"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s2_start": {
+      "title": "Betriebsanlage Gastlokal: Ausgangslage und Genehmigungspflicht",
+      "instructions": "Dieser Abschnitt klärt, ab wann im Lokal Gäste bewirtet werden dürfen: gewerberechtliche Betriebsanlage (§§ 74 ff GewO), Baurecht, Gastgarten, Sperrzeiten und Nichtraucherschutz. Die Gewerbeberechtigung aus Abschnitt 1 erlaubt NUR die Tätigkeit, nicht den Betrieb des Lokals an diesem Ort; beides braucht man. Übernimm aus Abschnitt 0 (Betriebsart, Sitzplätze, Alkohol, warme Speisen, Musik, Gastgarten, Standort, Neubau oder Übernahme) und frage, was fehlt: (1) Fläche des Lokals in m² (Gastraum, Küche, Lager, WC, sonstige Betriebsflächen, OHNE Gastgarten auf öffentlichem Grund); (2) elektrische Anschlussleistung der Geräte in kW (Herd, Kombidämpfer, Fritteuse, Kühlung, Kaffeemaschine; grob aus Typenschildern bzw. Angebot des Küchenplaners, im Normalfall eines kleinen Lokals deutlich unter 100 kW); (3) Küchenabluft (Dunstabzug mit Abluft über Dach/Fassade oder nur Umluft), Außengeräte (Klima, Kühlaggregat, Wärmepumpe); (4) Öffnungszeiten inkl. Anlieferung; (5) Musik (nur Hintergrund, laut, live, DJ); (6) Gastgarten ja/nein, auf privatem oder öffentlichem Grund, Zahl der Plätze; (7) wurde im Lokal schon ein Gastbetrieb geführt, liegt der Genehmigungsbescheid des Vorgängers vor? Fehlt etwas, nimm den Normalfall an (Fläche unter 800 m², Anschlussleistung unter 300 kW, Abluft über Dach nötig, nur Hintergrundmusik, Öffnung bis 22 Uhr) und halte die Annahmen fest.\n\nEinordnung (identisch mit graphs/gewerbe_erweitern_standort.json, Schritt s3_pflicht): Genehmigungspflichtig ist eine Anlage schon dann, wenn sie GEEIGNET ist, Nachbarn durch Lärm, Geruch usw. zu belästigen oder Gäste/Nachbarn zu gefährden (§ 74 Abs 2 GewO), auch durch das Verhalten der Gäste (§ 74 Abs 3). Die 2. Genehmigungsfreistellungsverordnung (BGBl. II Nr. 80/2015 idF BGBl. II Nr. 172/2018) stellt aus dem Gastro-Bereich NUR Eissalons frei (und Beherbergung bis 30 Gästebetten mit bloß Frühstück/kleinem Imbiss) – und auch das nur ohne Lüftungs-/Klimateile außerhalb der Gebäudehülle und ohne Musik über Hintergrundlautstärke (§ 2 der VO). Café, Restaurant, Imbiss, Bar, Pub, Würstelstand mit fixer Hütte sind NICHT freigestellt und gelten praktisch immer als genehmigungspflichtig (Küchenabluft, Gästelärm, Musik, Parkplätze). Eine Kaffeebar ohne Küche und ohne Außengerät ist ein Grenzfall: Default trotzdem genehmigungspflichtig; Klarheit bringt ein Projektsprechtag bei der Behörde oder ein Feststellungsbescheid nach § 358 Abs 1 GewO (Entscheidungsfrist 4 Monate, § 359a). Den Text der Freistellungsverordnung bei Bedarf mit browser auf ris.bka.gv.at prüfen. Sonderfälle: Foodtruck/mobiler Stand ohne feste Einrichtung ist keine örtlich gebundene Betriebsanlage, braucht aber für jeden Standplatz eine Erlaubnis des Grundeigentümers bzw. auf öffentlichem Grund nach § 82 StVO/Marktordnung der Gemeinde – kurz erklären und dann zum Gastgarten-/Sperrzeitenteil. Buschenschank nach Landesrecht ist keine Gewerbe-Betriebsanlage (Landes-Buschenschankgesetz prüfen).\n\nOhne nötige Genehmigung zu betreiben ist strafbar (§ 366 Abs 1 Z 2 GewO, Geldstrafe bis 3.600 €), die Behörde kann das Lokal schließen (§ 360). Wartezeit in diesem Schritt: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_uebernahme",
+          "when": "Im Lokal wurde bereits ein Gastgewerbe betrieben und die Person übernimmt es (Ablöse, neuer Mietvertrag für ein bestehendes Gastlokal)"
+        },
+        {
+          "to": "s2_antrag",
+          "when": "Neues Lokal (bisher kein Gastbetrieb dort) und genehmigungspflichtig bzw. im Zweifel genehmigungspflichtig"
+        },
+        {
+          "to": "s2_bau",
+          "when": "Genehmigungsfrei: Eissalon bzw. Frühstückspension innerhalb der Freistellungsverordnung, oder Foodtruck/mobiler Stand ohne feste Betriebsanlage, oder Buschenschank nach Landesrecht"
+        }
+      ]
+    },
+    "s2_uebernahme": {
+      "title": "Übernommenes Lokal: Deckt der alte Bescheid das neue Konzept?",
+      "instructions": "Die Betriebsanlagengenehmigung hängt an der Anlage, nicht an der Person: Ein Inhaberwechsel berührt ihre Wirksamkeit nicht (§ 80 Abs 5 GewO). Eine eigene Genehmigung oder Meldung des 'Betreiberwechsels' an die Betriebsanlagenbehörde ist gesetzlich nicht vorgesehen; die Person braucht aber ihre EIGENE Gewerbeberechtigung für den Standort (Abschnitt 1) – die des Vorgängers geht nicht über. Das Lokal darf nur im GENEHMIGTEN Umfang weiterbetrieben werden. Prüfe mit der Person: (1) Bescheid vorhanden? Genehmigungsbescheid(e) samt Betriebsbeschreibung, Plänen und Auflagen vom Vorgänger bzw. Vermieter verlangen (am besten VOR Unterschrift des Mietvertrags bzw. der Ablösevereinbarung). Fehlen sie: binnen 6 Wochen nach der Übernahme bei der Behörde eine Zusammenstellung der Genehmigungsbescheide beantragen (§ 79d Abs 1 GewO; Kopien auf eigene Kosten). (2) Erloschen? Die Genehmigung erlischt, wenn der Betrieb mehr als sieben Jahre in allen wesentlichen Teilen unterbrochen war (§ 80 Abs 1 GewO idF BGBl. I Nr. 100/2026, früher fünf Jahre – bei langem Leerstand bei der Behörde nachfragen und die aktuelle Fassung auf ris.bka.gv.at prüfen). (3) Deckt der Bescheid das NEUE Konzept? Vergleiche Punkt für Punkt: Betriebsart (Café vs. Restaurant mit Küche), Zahl der Verabreichungsplätze, Betriebszeiten, Küchengeräte und Abluft, Musik, Gastgarten. Typische Abweichungen: aus Café wird Restaurant mit Fritteuse/Abluft; aus Restaurant wird Bar mit Musik bis 4 Uhr; mehr Sitzplätze; neuer Gastgarten; längere Öffnungszeiten – das ist eine Änderung nach § 81 (nächster Schritt). (4) Auflagen erfüllbar? Binnen 6 Wochen nach Übermittlung der Zusammenstellung bzw. nach der Übernahme kann beantragt werden, dass Auflagen, die sofort wirtschaftlich unzumutbar sind, erst nach einer Frist von höchstens fünf Jahren erfüllt werden müssen (§ 79d Abs 2); Aufhebung/Abänderung von Auflagen nach § 79c. Hinweis: Hat der Vorgänger ohne (ausreichende) Genehmigung betrieben, übernimmt die Person dieses Problem – sie haftet ab Übernahme selbst nach § 366. Wartezeiten für den Zeitplan: Frist 6 Wochen ab Übernahme für den Antrag auf Bescheid-Zusammenstellung (§ 79d Abs 1) und für den Antrag nach § 79d Abs 2; Bearbeitung der Zusammenstellung Schätzung 2–6 Wochen (keine eigene gesetzliche Frist außer § 359a). Weiterbetrieb im genehmigten Umfang ist sofort ab Übernahme möglich (sobald die eigene Gewerbeberechtigung besteht).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_bau",
+          "when": "Gültiger Bescheid vorhanden und das geplante Konzept ist vollständig davon gedeckt"
+        },
+        {
+          "to": "s2_aenderung",
+          "when": "Bescheid vorhanden, das neue Konzept weicht aber davon ab"
+        },
+        {
+          "to": "s2_antrag",
+          "when": "Kein Bescheid vorhanden/auffindbar, Genehmigung erloschen, oder der frühere Betrieb war nie genehmigt"
+        }
+      ]
+    },
+    "s2_aenderung": {
+      "title": "Konzept weicht vom alten Bescheid ab (§ 81 GewO)",
+      "instructions": "Wie in graphs/gewerbe_erweitern_standort.json (s3_aenderung): Eine Änderung braucht eine Änderungsgenehmigung, wenn sie zur Wahrung der Schutzinteressen des § 74 Abs 2 nötig ist (§ 81 Abs 1). Keine Genehmigung u. a. bei gleichartigem Geräteersatz (§ 81 Abs 2 Z 5) und Änderungen, die das Emissionsverhalten überhaupt nicht nachteilig beeinflussen (Z 9). Änderungen nach Z 7 (Emissionsverhalten zu den Nachbarn nicht nachteilig, Beeinträchtigungen zumutbar) sind VORHER mit Unterlagen nach § 353 anzuzeigen (§ 81 Abs 3); die Behörde nimmt binnen 2 Monaten mit Bescheid zur Kenntnis, erst danach darf geändert betrieben werden (§ 345 Abs 6). Für die Gastronomie gilt als Faustregel: neue oder stärkere Küchenabluft, Fritteuse/Grill, mehr Sitzplätze, längere Betriebszeiten (v. a. nach 22 Uhr), Musik über Hintergrundlautstärke, neue Außengeräte → genehmigungspflichtige Änderung oder mindestens Z 7-Anzeige. Neue Kaffeemaschine statt alter, neue Möbel, anderer Name → frei. Ein Gastgarten ist meist KEINE § 81-Änderung, sondern läuft über die Anzeige nach § 76a (Schritt s2_gastgarten), solange er dessen Grenzen einhält. Alternative: Konzept an den bestehenden Bescheid anpassen (z. B. Öffnung bis 22 Uhr, keine Fritteuse) und so ohne Verfahren starten, Ausbau später. Im Zweifel Projektsprechtag bei der Behörde. Ändern ohne nötige Genehmigung: § 366 Abs 1 Z 3 GewO, bis 3.600 €; Schließung nach § 360 möglich. Ist eine Änderungsgenehmigung nötig, umfasst sie die bestehende Anlage, soweit nötig (§ 81 Abs 1 Satz 2); das vereinfachte Verfahren gilt für die Anlage inklusive Änderung (§ 359b Abs 1 Z 5). Wartezeiten: genehmigungsfreie Änderung sofort; Z 7-Anzeige bis 2 Monate bis zum Kenntnisnahmebescheid; Änderungsgenehmigung wie Neugenehmigung (vereinfacht 2 Monate, ordentlich 4 Monate). Bis dahin darf das Lokal im ALTEN genehmigten Umfang betrieben werden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_antrag",
+          "when": "Änderung ist genehmigungspflichtig oder als Z 7-Änderung anzuzeigen"
+        },
+        {
+          "to": "s2_bau",
+          "when": "Änderung ist genehmigungs- und anzeigefrei, oder die Person passt das Konzept an den bestehenden Bescheid an"
+        }
+      ]
+    },
+    "s2_antrag": {
+      "title": "Antrag Betriebsanlagengenehmigung vorbereiten (Gastlokal)",
+      "instructions": "Zuständig ist die Bezirksverwaltungsbehörde des Standorts: Bezirkshauptmannschaft, in Statutarstädten der Magistrat, in Wien das Magistratische Bezirksamt des Bezirks (technische Amtssachverständige der MA 36). Erster Schritt: Projektsprechtag/Vorbesprechung bei der Behörde (Termin Schätzung 1–4 Wochen) und die kostenlose Betriebsanlagenberatung der WKO des Bundeslands (in Wien gibt es eine eigene WKO-Checkliste 'Einreichunterlagen Betriebsanlage Gastgewerbe' – mit web_search suchen). Dort klären: welches Verfahren (vereinfacht oder ordentlich), welche Gutachten. Unterlagen nach § 353 GewO (Z 1 vierfach, elektronisch eine Ausfertigung): a) Betriebsbeschreibung: Betriebsart, Zahl der Verabreichungsplätze innen und im Gastgarten, Betriebszeiten inkl. Anlieferung, Musik (Hintergrund/Lautsprecher/live), Personal, Maschinen- und Geräteliste mit kW, Kühl- und Lüftungsgeräte; b) Pläne: Lageplan, Grundriss mit Raumwidmungen, Möblierung, Fluchtwegen, Notbeleuchtung, Schnitt mit Abluftführung; c) Abfallwirtschaftskonzept (Speisereste/Küchenabfälle, Altspeiseöl, Glas, Verpackungen). Z 2 einfach: technische Unterlagen, bei Gastro typisch Lüftungsprojekt (Küchenabluft in der Regel über Dach, Zuluft), Angaben zum Fettabscheider (Anschluss an Kanal, Gemeinde/Kanalbetreiber), Lärmangaben (Gästelärm, Musik, Außengeräte; bei Nachbarwohnungen oft schalltechnisches Gutachten verlangt), Elektro- und Brandschutzbefunde, Sanitärausstattung (Gäste-WC nach Platzzahl laut Bauordnung bzw. OIB-Richtlinie 3 des Landes). Bei Mitarbeiter:innen Angaben zum Arbeitnehmerschutz (Umkleide, Personal-WC), das Arbeitsinspektorat wird beteiligt (§ 93 ASchG). Einreichung elektronisch über die Website der BH/des Magistrats, per E-Mail oder über usp.gv.at (ID Austria). Pläne: in der Praxis Baumeister/Architekt/Küchenplaner/technisches Büro (Kosten Schätzung einige hundert bis mehrere tausend Euro; Lüftungsplanung und Lärmgutachten extra). Behördenkosten (aktuell prüfen): Eingabengebühr 14,30 € pro Antrag, Beilagengebühr 3,90 € je Bogen, höchstens 21,80 € je Beilage (Gebührengesetz), Verwaltungsabgabe für den Bescheid, Kommissionsgebühren je angefangene halbe Stunde und Amtsorgan nach Landesrecht, nichtamtliche Sachverständige zahlt die Antragstellerin. Mit run_js eine grobe Kostensumme rechnen (als Schätzung kennzeichnen). Wartezeiten: Projektsprechtag 1–4 Wochen (Schätzung); Planerstellung inkl. Lüftung 2–6 Wochen (Schätzung); parallel laufen Gewerbeanmeldung (Abschnitt 1), Bauverfahren (s2_bau) und Gastgarten-Anzeige.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_verfahren",
+          "when": "Unterlagen sind zusammengestellt bzw. die Person weiß, was einzureichen ist, und reicht (bald) ein"
+        }
+      ]
+    },
+    "s2_verfahren": {
+      "title": "Verfahren: vereinfacht (§ 359b) oder ordentlich – Bescheid abwarten",
+      "instructions": "VEREINFACHTES VERFAHREN (§ 359b GewO), wenn EINE Voraussetzung erfüllt ist: Z 1 alle genehmigungsrelevanten Maschinen/Geräte sind typengenehmigt oder haushaltsübliche Geräte; ODER Z 2 Räume und sonstige Betriebsflächen insgesamt höchstens 800 m² UND elektrische Anschlussleistung der Maschinen höchstens 300 kW; ODER Z 3 Anlagenart in einer Verordnung nach § 359b Abs 5. Ein typisches Café, Imbiss oder Restaurant erfüllt Z 2 – die Behörde entscheidet aber selbst, welches Verfahren sie führt. Ablauf: Bekanntmachung des Projekts, Unterlagen liegen bis 3 Wochen zur Einsicht auf; Nachbarn können nur einwenden, dass das vereinfachte Verfahren unzulässig ist. Entscheidungsfrist: 2 Monate ab vollständigem Antrag (§ 359b Abs 4). ORDENTLICHES VERFAHREN (bei größeren Lokalen oder wenn § 359b nicht passt): meist Augenschein/mündliche Verhandlung mit Amtssachverständigen (Lärm, Lüftung, Bau), Arbeitsinspektorat und Nachbarn; Kundmachung u. a. an der Amtstafel und in den Nachbarhäusern (§ 356 Abs 1); Nachbarn ohne rechtzeitige Einwendungen verlieren die Parteistellung (§ 42 AVG). Entscheidungsfrist: 4 Monate ab Einlangen (§ 359a Abs 1). Fristen laufen erst ab VOLLSTÄNDIGEN Unterlagen (Verbesserungsaufträge § 13 Abs 3 AVG verlängern de facto). Säumnis: nach Fristablauf Säumnisbeschwerde ans Landesverwaltungsgericht (Art 130 Abs 1 Z 3 B-VG) – vorher bei der Behörde nachfragen. Beschwerde gegen den Bescheid binnen 4 Wochen. BETRIEBSBEGINN: Gäste erst ab Zustellung des Genehmigungsbescheids; ab dann darf auch vor Rechtskraft betrieben werden, wenn alle Auflagen eingehalten sind (§ 78 Abs 1). Vorher Betrieb = § 366 Abs 1 Z 2 GewO bis 3.600 €, Schließung nach § 360. Einrichten und Umbauen vorher auf eigenes Risiko; Mietzahlungen laufen meist schon – daher mietfreie Zeit bzw. Rücktrittsklausel bis zum Bescheid verhandeln. Eine im Bescheid angeordnete Fertigstellungsanzeige (§ 359 Abs 1) nach Fertigstellung erstatten. Realistische Dauer (Schätzung, keine amtliche Statistik): vereinfacht 1–3 Monate, ordentlich 2–6 Monate ab Einreichung. Für den Zeitplan mit run_js festhalten: Einreichdatum, späteste gesetzliche Bescheidfrist (Einreichdatum + 2 bzw. 4 Monate), frühester Eröffnungstag = Zustellung des Bescheids (sofern Baurecht und Gewerbeberechtigung passen).",
+      "tools": [
+        "web_search",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_bau",
+          "when": "Bescheid erteilt (ggf. mit Auflagen) oder Antrag eingereicht und die Person plant den Rest parallel"
+        },
+        {
+          "to": "s2_abbruch_versagt",
+          "when": "Die Genehmigung wurde versagt oder die Behörde hat klar gemacht, dass das Lokal am Standort nicht genehmigungsfähig ist, und die Person will nicht umplanen"
+        }
+      ]
+    },
+    "s2_bau": {
+      "title": "Parallel: Baurecht, Benützung, Arbeitnehmerschutz",
+      "instructions": "Die Betriebsanlagengenehmigung ersetzt KEINE Baubewilligung (sie weist nur auf entgegenstehende Vorschriften hin, § 359 Abs 1 GewO). Flächenwidmung und Mietvertrag wurden in Abschnitt 0 geprüft; hier geht es um das Bauverfahren. (1) Nutzungsänderung: Wird eine Fläche erstmals als Gastlokal genutzt (z. B. ehemaliges Geschäft oder Büro), ist das je nach Landesbauordnung bewilligungs- oder anzeigepflichtig, besonders wenn sich Brandschutz, Fluchtwege, Stellplatzpflicht, Lüftung (Abluft über Dach = Eingriff in allgemeine Teile, auch Zustimmung von Vermieter/Eigentümergemeinschaft nötig) oder WC-Anlagen ändern. In Wien Baubewilligung nach § 60 Abs 1 BO bzw. Bauanzeige nach § 62 BO (MA 37, Baupolizei); in den anderen Ländern beim Bürgermeister/Bauamt der Gemeinde – mit web_search die Bauordnung des Landes und die Seite der Gemeinde prüfen. Ein übernommenes Gastlokal ohne bauliche Änderungen braucht meist kein Bauverfahren (Baukonsens für Gastronomie trotzdem beim Bauamt/Vermieter erfragen). (2) Nach Fertigstellung je nach Land Fertigstellungsanzeige bzw. Benützungsbewilligung, erst dann nutzen. (3) Freigestellte Anlagen (Eissalon) und Foodtrucks sind vom Baurecht nicht befreit (Hütte, Stand, Werbeanlagen). (4) Arbeitnehmerschutz: Bei genehmigter Betriebsanlage ist das Arbeitsinspektorat im Verfahren beteiligt (§ 93 ASchG); unabhängig davon gelten ab dem ersten Mitarbeiter Arbeitsstättenverordnung, Evaluierung und Sicherheits- und Gesundheitsschutzdokument – Details in graphs/erster_mitarbeiter.json. (5) Wiederkehrende Prüfungen (Elektroanlage, Feuerlöscher, Lüftung/Fettabscheider-Wartung) im Kalender eintragen und Bescheide samt Plänen im Lokal aufbewahren. Wartezeiten: Bauverfahren Landesrecht, keine einheitliche Frist; Entscheidungspflicht höchstens 6 Monate (§ 73 AVG), Schätzung für kleine Umbauten 1–3 Monate; läuft PARALLEL zur Betriebsanlagengenehmigung; Benützung erst nach Fertigstellungsanzeige/Benützungsbewilligung (Landesrecht). Bei Verzögerung: Stand bei der Baubehörde erfragen, Eröffnungstermin verschieben statt ohne Konsens zu öffnen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_gastgarten",
+          "when": "Die Person plant einen Gastgarten (privat oder auf öffentlichem Grund) oder einen Foodtruck-/Stand-Platz auf öffentlichem Grund"
+        },
+        {
+          "to": "s2_sperrzeit",
+          "when": "Kein Gastgarten und kein Standplatz auf öffentlichem Grund geplant"
+        }
+      ]
+    },
+    "s2_gastgarten": {
+      "title": "Gastgarten: Anzeige nach § 76a GewO und Erlaubnis für öffentlichen Grund",
+      "instructions": "Zwei getrennte Wege, die meist BEIDE nötig sind. (A) Gewerberecht – § 76a GewO: Ein Gastgarten braucht KEINE Betriebsanlagengenehmigung, wenn: auf öffentlichem Grund oder an öffentliche Verkehrsflächen angrenzend Betrieb nur 8–23 Uhr, auf sonstigem (privatem) Grund nur 9–22 Uhr; höchstens 75 Verabreichungsplätze; nur Verabreichung von Speisen und Ausschank von Getränken (kein Kochen/Grillen im Garten); lautes Sprechen, Singen und Musizieren untersagt und darauf an allen Zugängen durch Hinweisschilder aufmerksam gemacht. Die Gemeinde kann per Verordnung für bestimmte Gebiete andere (meist längere Sommer-)Zeiten festlegen (z. B. Linzer Gastgartenverordnung 2025 bis 24 Uhr von Mai bis September) – mit web_search nach 'Gastgartenverordnung <Gemeinde>' suchen. Der Gastgarten ist der Behörde (BH/Magistrat/in Wien Magistratisches Bezirksamt) VORHER anzuzeigen, mit Beschreibung und Plan (Lage, Zugänge, Möblierung, Durchgangsbreiten, Plätze, Zeiten, Abstand zu Nachbarn); Unterlagen § 353 Z 1 lit a–c, vierfach bzw. elektronisch einfach. In Wien ist die Anzeige kostenlos (wien.gv.at, 'Gastgarten – Anzeige'). Betrieb ab Anzeige; fehlen die Voraussetzungen, untersagt die Behörde binnen 3 Monaten ab vollständiger Anzeige. Wird der Rahmen überschritten (mehr als 75 Plätze, längere Zeiten, Musik, Grill), braucht der Gastgarten eine Betriebsanlagengenehmigung (zurück zu s2_antrag bzw. Teil des Hauptantrags). (B) Öffentlicher Grund (Gehsteig, Platz): zusätzlich Erlaubnis des Straßenerhalters. WIEN: Schanigarten-Bewilligung nach dem Wiener Gebrauchsabgabegesetz beim Magistratischen Bezirksamt (Antrag online über mein.wien.gv.at mit ID Austria; Beilagen: bemaßter Lageplan mit Restgehsteigbreite, Fotos der Möblierung und des Standorts, je zweifach). Seit 1.9.2023 ganzjährige Schanigärten unter erleichterten Bedingungen möglich (LGBl. Wien Nr. 36/2023); Erstbewilligung bis 1 Jahr, Verlängerung bis 7 Jahre. Gebrauchsabgabe je angefangenem m² und angefangenem Monat nach Zone (wien.gv.at nennt Zone 1 24,50 €, Zone 2 12,40 €, Zone 3 2,60 € (Stand 2025); laut WKO für 2027 höhere Sätze beschlossen (25,70/13/2,80 €) – Stand der Seite unklar, mit browser auf wien.gv.at bzw. im Tarif des GAG prüfen; Jahresabgabe im Voraus bis 31. Jänner), dazu Bundesgebühren (Antrag 21 €, elektronisch 13 €, plus Beilagen) und Verwaltungsabgabe. Mit run_js die Abgabe für die geplante Fläche und Monate rechnen. ANDERE LÄNDER: Bewilligung nach § 82 StVO (Benützung von Straßen zu verkehrsfremden Zwecken) bei der Bezirksverwaltungsbehörde bzw. auf Gemeindestraßen bei der Gemeinde, plus Zustimmung/Vertrag und Gebrauchsabgabe bzw. Benützungsentgelt der Gemeinde als Straßenerhalter – mit web_search 'Gastgarten <Gemeinde> Bewilligung' prüfen. Rauchen im Gastgarten ist erlaubt, solange er eine Freifläche bleibt (siehe s2_nichtraucher); Wetterschutz/Überdachung kann ihn zum Raum machen und ist baurechtlich zu prüfen. Wartezeiten: § 76a-Anzeige – Betrieb ab Einbringung, Untersagungsrisiko bis 3 Monate; Schanigarten/§ 82 StVO – keine veröffentlichte Frist, Schätzung 4–8 Wochen, daher früh beantragen (Verlängerung am Ende der Vorsaison einbringen); ohne Bewilligung kein Tisch auf dem Gehsteig.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_sperrzeit",
+          "when": "Gastgarten bzw. Standplatz ist angezeigt/beantragt oder die Person hat die Anforderungen festgehalten"
+        }
+      ]
+    },
+    "s2_sperrzeit": {
+      "title": "Sperrstunde und Aufsperrstunde (§ 113 GewO, Landesverordnung)",
+      "instructions": "Die Sperrzeiten legt der Landeshauptmann durch Verordnung fest (§ 113 Abs 1 GewO), getrennt nach Betriebsarten. Orientierung (WKO-Übersicht Sperrzeiten, Stand 05.01.2026; mit web_search die geltende Landes-Sperrzeitenverordnung auf ris.bka.gv.at bzw. wko.at prüfen): WIEN – Restaurant, Gasthaus, Kaffeehaus, Café-Restaurant, Espresso, Eissalon Sperrstunde 2 Uhr, Aufsperrstunde 6 Uhr; Bar 4 bis 10 Uhr; Würstelstand 4 bis 7 Uhr; sonstige Betriebsarten 0 bis 6 Uhr. NIEDERÖSTERREICH – allgemein 0 bis 5 Uhr, Gasthaus/Restaurant 2 Uhr, Café/Bar/Diskothek 5 Uhr. OBERÖSTERREICH – allgemein 2 bis 6 Uhr, Café/Pub 4 Uhr. STEIERMARK – allgemein 2 bis 5 Uhr, Café/Bar/Diskothek 5 Uhr. KÄRNTEN, SALZBURG, TIROL – allgemein 2 bis 6 Uhr. BURGENLAND 1 bis 6 Uhr, VORARLBERG 1 bis 5 Uhr. Wichtig: (1) Maßgeblich ist die Betriebsart, wie sie in der Gewerbeanmeldung/im Betriebsanlagenbescheid steht – die Bezeichnung (z. B. 'Bar' statt 'Café') bestimmt die Sperrstunde; das mit Abschnitt 1 abstimmen. (2) Der Betriebsanlagenbescheid kann KÜRZERE Betriebszeiten vorschreiben; es gilt immer die strengere Regel. Gastgärten haben die eigenen Zeiten des § 76a (s2_gastgarten). (3) Die Gemeinde kann für einen einzelnen Betrieb eine spätere Sperrstunde/frühere Aufsperrstunde bewilligen (§ 113 Abs 3, nicht bei wiederholter Nachbarbelästigung) und muss bei wiederholter Belästigung der Nachbarn durch Gäste eine frühere Sperrstunde vorschreiben (§ 113 Abs 5). (4) Pflichten: Während der Sperrzeit Lokal und Gastgarten geschlossen halten, keine Gäste einlassen und anwesende Gäste rechtzeitig auf die Sperrstunde hinweisen (§ 113 Abs 7; Beherbergungsgäste ausgenommen). Verstöße sind Verwaltungsübertretungen nach der GewO (Strafrahmen nach § 368 bis 1.090 €; konkrete Strafnorm auf ris.bka.gv.at prüfen) und Anlass für § 113 Abs 5. Die aktuellen Absatznummern im RIS-Text von § 113 prüfen. Für Einzelveranstaltungen (Silvester, Feste) bei der Gemeinde nach einer Ausnahme fragen. Wartezeit: keine; eine Verlängerung nach § 113 Abs 3 ist ein Gemeindeverfahren (Schätzung 2–8 Wochen, keine veröffentlichte Frist).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_nichtraucher",
+          "when": "Immer, nachdem die geltenden Sperrzeiten für die Betriebsart festgehalten sind"
+        }
+      ]
+    },
+    "s2_nichtraucher": {
+      "title": "Nichtraucherschutz (TNRSG): Rauchverbot, Shisha, Kennzeichnung",
+      "instructions": "Seit 1.11.2019 gilt in der gesamten Gastronomie ein absolutes Rauchverbot (Tabak- und Nichtraucherinnen- bzw. Nichtraucherschutzgesetz – TNRSG, idF BGBl. I Nr. 66/2019; der frühere § 13a mit Raucherräumen ist aufgehoben – die geltenden Paragrafen mit browser auf ris.bka.gv.at prüfen). Umfang: alle den Gästen zugänglichen Räume, auch Festzelte, Vereinslokale/-kantinen, Kioske und geschlossene Veranstaltungen, zu jeder Zeit (auch Ruhetag). Erfasst sind Tabakerzeugnisse, E-Zigaretten, Tabakerhitzer, pflanzliche Raucherzeugnisse und Wasserpfeifen/Shisha – laut oesterreich.gv.at (Stand 30.07.2026) auch tabakfreie Nikotin- und Nikotinersatzprodukte. Eine Shisha-Bar ist daher im Innenraum NICHT möglich, auch nicht mit nikotinfreien Steinen (Detail auf ris.bka.gv.at bzw. sozialministerium.gv.at prüfen, im Zweifel verboten). Eine Übergangsregel für Shisha-Bars gibt es nicht. Erlaubt ist Rauchen nur auf Freiflächen (Gastgarten, Schanigarten, Terrasse, Innenhof). Ein Gastgarten bleibt Freifläche, wenn er oben offen ist (auch wenn seitlich umschlossen) ODER überdacht ist und seitlich offen bzw. höchstens zur Hälfte geschlossen (Auslegung des Gesundheitsministeriums laut WKO-FAQ); ein rundum geschlossener Wintergarten/Zelt ist ein Raum. Beherbergung: In Mischbetrieben kein Rauchen in Restaurant/Bar; ein Raucherraum ist nur in reinen Beherbergungsbereichen unter strengen Bedingungen möglich (keine Verabreichung von Speisen/Getränken). Pflichten der Inhaberin: für die Einhaltung sorgen (Gäste auffordern, nötigenfalls Bewirtung einstellen), in allen Räumen deutlich 'Rauchen verboten' bzw. Piktogramme anbringen, alte Raucherraum-Aufkleber entfernen; Gestaltung frei, aber gut sichtbar. Neu: TNRSG-Novelle BGBl. I Nr. 68/2026 (in Kraft teils 20.08.2026, teils 31.12.2026) regelt Nikotinbeutel und verbietet Einweg-E-Zigaretten (Verkauf bis 31.12.2026) – relevant, wenn das Lokal solche Produkte verkauft; ob sich am Gastro-Rauchverbot etwas ändert, mit web_search prüfen. Strafen (§ 14 TNRSG, auf RIS bestätigen): Inhaberin bis 2.000 €, im Wiederholungsfall bis 10.000 €; rauchende Gäste bis 100 €, im Wiederholungsfall bis 1.000 €. Halte fest: Schilder bestellt/angebracht, Raucherbereich nur im Gastgarten, Shisha nicht geplant bzw. Konzept geändert. Wartezeit: keine.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer, nachdem Nichtraucherschutz und alle Betriebsanlagen-Wartezeiten für den Zeitplan festgehalten sind"
+        }
+      ]
+    },
+    "s2_abbruch_versagt": {
+      "title": "Betriebsanlage nicht genehmigungsfähig – Optionen",
+      "instructions": "Erkläre auf Deutsch: Ohne Betriebsanlagengenehmigung darf das Lokal nicht betrieben werden (§ 74 Abs 2 GewO; Strafe § 366 Abs 1 Z 2 bis 3.600 €; Schließung § 360). Optionen: (1) Beschwerde an das Landesverwaltungsgericht binnen 4 Wochen ab Zustellung (§ 7 Abs 4 VwGVG), Entscheidung binnen 4 Monaten (vereinfachtes Verfahren 2 Monate) – nur bei fachlich angreifbarer Versagung, Beratung durch WKO-Rechtsservice oder Anwalt; (2) umplanen: Abluft über Dach statt Fassade, Schallschutz, keine Musik, kürzere Öffnungszeiten (bis 22 Uhr), weniger Plätze, Café statt Restaurant mit Fritteuse – und neu einreichen; (3) Mietvertrag: Rücktrittsklausel/aufschiebende Bedingung nutzen, falls vereinbart, sonst rechtliche Beratung zum Ausstieg; (4) anderer Standort (Mischgebiet/Kerngebiet, ehemaliges Gastlokal mit gültigem Bescheid); (5) Konzept ohne feste Betriebsanlage (Foodtruck, Catering aus gemieteter, bereits genehmigter Gastroküche). Die Gewerbeberechtigung (Abschnitt 1) bleibt bestehen; wird sie nicht genutzt, ggf. ruhend melden (graphs/gewerbe_ruhend_melden.json) oder Standort verlegen (graphs/gewerbe_erweitern_standort.json). Nenne die offenen Punkte und Quellen (ris.bka.gv.at, wko.at Betriebsanlagenberatung).",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": []
+    },
+    "s3_start": {
+      "title": "Lebensmittelrecht, Jugendschutz, Alkohol: Ausgangslage klären",
+      "instructions": "Abschnitt 3 klärt die lebensmittelrechtlichen Pflichten (Registrierung, Hygiene/HACCP, Allergene, Trinkwasser), die Preisauszeichnung und den Jugendschutz. Diese Pflichten gelten ab dem ersten Tag des Betriebs. Sie laufen PARALLEL zur Betriebsanlagengenehmigung (Abschnitt 2) und blockieren die Eröffnung in der Regel nicht durch eine Behördenwartezeit, aber die Unterlagen müssen bei der ersten (unangekündigten) Kontrolle vorliegen.\n\nÜbernimm die Fakten aus s0_start (Betriebsart, Bundesland, Alkohol ja/nein, warme Speisen ja/nein, Mitarbeiter geplant). Erfrage zusätzlich, falls noch unbekannt:\n1. Wird Wasser aus dem öffentlichen Netz bezogen oder aus einem eigenen Brunnen/einer Quelle (typisch bei Schutzhütten, Landgasthäusern)? Standardannahme: öffentliches Netz.\n2. Werden Speisen nur vor Ort verabreicht bzw. an Endverbraucher abgegeben, oder werden auch Lebensmittel tierischen Ursprungs (Fleisch, Wurst, Fisch, Eier, Milchprodukte) für ANDERE Betriebe hergestellt/geliefert (z. B. Belieferung von Kantinen, Großhandel)? Standardannahme: nur Endverbraucher → Registrierung genügt.\n3. Sollen Tabakwaren verkauft werden (Zigarettenautomat, Verkauf an der Theke)? Standardannahme: nein.\n4. Gibt es Personal oder mitarbeitende Familienangehörige? (Für Hygieneschulung und Allergenschulung relevant; Anmeldung selbst → graphs/erster_mitarbeiter.json.)\n5. Wer ist in welchen Öffnungszeiten anwesend (für die geschulte Person bei mündlicher Allergeninformation)?\n\nWartezeiten dieses Abschnitts (für den Zeitplan in Abschnitt 4 sammeln): Registrierung (in der Regel ohne eigene Wartezeit), Hygiene- und Allergenschulung (Kurstermin, Schätzung 1–4 Wochen bis zum nächsten Termin, Kurs selbst halbtags bis 1 Tag), Trinkwasserbefund bei eigenem Brunnen (Schätzung 1–3 Wochen Laborlaufzeit), Erstkontrolle der Lebensmittelaufsicht (unangekündigt, kein fester Zeitpunkt).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_registrierung",
+          "when": "Immer, sobald die Fakten erfasst bzw. Standardannahmen gesetzt sind"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s3_registrierung": {
+      "title": "Registrierung als Lebensmittelunternehmer (Art. 6 VO 852/2004, § 10 LMSVG)",
+      "instructions": "Jeder Gastronomiebetrieb ist Lebensmittelunternehmer und muss bei der Lebensmittelaufsicht registriert sein.\n\n1. Rechtsgrundlage: Art. 6 Abs. 2 VO (EG) 852/2004 und § 10 Abs. 1 LMSVG: Meldung des Betriebs an den Landeshauptmann (vollzogen durch die Lebensmittelaufsicht des Landes; in Wien das Marktamt MA 59) „zwecks Eintragung“ VOR Aufnahme der Tätigkeit. Die Registrierung ist eine Meldung, kein Genehmigungsverfahren; es gibt keinen Bescheid, auf den man warten müsste.\n\n2. Automatisch über die Gewerbeanmeldung? § 10 Abs. 3 LMSVG verpflichtet die Behörde, vorhandene Daten (u. a. Gewerberegister/GISA) zu nutzen. In der Praxis wird ein gewerblicher Gastronomiebetrieb deshalb häufig über die Daten der Gewerbeanmeldung erfasst. Eine ausdrückliche Regel „Gewerbeanmeldung = Lebensmittelregistrierung“ ist aber nicht belegt (offener Punkt). Rate der Person daher IMMER: nach der Gewerbeanmeldung bei der Lebensmittelaufsicht des Landes bzw. beim Bezirkshauptmannschafts-/Magistrats-Lebensmittelinspektorat (Wien: MA 59) kurz per E-Mail oder Telefon nachfragen, ob der Betrieb (Standortadresse!) registriert ist, und sonst formlos bzw. mit dem Landesformular melden. Suche das Formular per web_search: „Registrierung Lebensmittelbetrieb <Bundesland>“ (z. B. noe.gv.at, land-oberoesterreich.gv.at, tirol.gv.at, wien.gv.at). Die Meldung ist nach bisherigem Wissen kostenlos (prüfen).\n\n3. Separate Meldung jedenfalls nötig, wenn keine Gewerbeanmeldung erfolgt: Buschenschank/Urprodukte-Ausschank, Vereinsfeste/-kantinen, Schutzhütten eines alpinen Vereins, landwirtschaftliche Direktvermarktung. Foodtruck: der Betrieb (Fahrzeug + Stützpunkt/Lagerort) muss registriert sein; zuständig ist meist die Behörde des Betriebssitzes – vor Ort nachfragen.\n\n4. Zulassung statt Registrierung (Art. 4 VO 853/2004, § 10 Abs. 1 LMSVG): nur wenn Lebensmittel tierischen Ursprungs für andere Betriebe hergestellt/geliefert werden (z. B. Fleischzerlegung, Faschiertes, Rohmilchprodukte für Wiederverkäufer). Die reine Abgabe an Endverbraucher im Lokal ist ausgenommen (Einzelhandel im Sinn von Art. 1 VO 853/2004; Ausnahme für geringe, örtlich begrenzte Belieferung anderer Einzelhändler: Lebensmittelaufsicht fragen). Ist eine Zulassung nötig: Antrag beim Landeshauptmann (Veterinärbehörde), Vor-Ort-Prüfung, Wartezeit mehrere Wochen bis Monate (Schätzung) – diese Tätigkeit darf erst ab Zulassung aufgenommen werden; das Lokal selbst kann vorher öffnen.\n\n5. Änderungen melden: wesentliche Änderungen der Tätigkeit und die Betriebsschließung sind ebenfalls zu melden (Art. 6 Abs. 2 VO 852/2004).\n\n6. Strafe: Verstöße gegen § 10 Abs. 1 LMSVG sind nach § 90 LMSVG strafbar (laut jusline-Fassung Stand 2026 bis 35.000 €, im Wiederholungsfall 70.000 €; Wortlaut und Absatz vor Nennung auf ris.bka.gv.at prüfen).\n\nWartezeiten: Meldung sofort möglich (online/E-Mail); Bestätigung der Behörde Schätzung wenige Tage bis 2 Wochen; blockiert die Eröffnung nicht, sofern gemeldet. Parallel: HACCP-Unterlagen, Schulungen. Auslöser: Meldung abgeschickt bzw. Registrierung bestätigt. Keine Antwort nach 2 Wochen: telefonisch nachfassen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_hygiene",
+          "when": "Immer, nachdem Registrierung (oder Zulassungsbedarf) geklärt ist"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_hygiene": {
+      "title": "HACCP-Eigenkontrolle, Hygieneschulung und Personalhygiene",
+      "instructions": "Erkläre die Hygienepflichten und erstelle mit der Person eine Liste der Unterlagen.\n\n1. HACCP-Eigenkontrolle (Art. 5 VO 852/2004): Ein Gastronomiebetrieb muss ein auf HACCP-Grundsätzen beruhendes Eigenkontrollsystem haben. Für kleine Betriebe genügt meist die Anwendung der amtlich veröffentlichten „Leitlinie für eine gute Hygienepraxis und die Anwendung der Grundsätze des HACCP in Gastronomiebetrieben“ (Leitlinien veröffentlicht vom Gesundheitsministerium auf verbrauchergesundheit.gv.at; Übersicht auch bei wko.at „Lebensmittelhygiene-Leitlinien“). Suche die aktuelle Fassung per web_search und verlinke sie. Typische Unterlagen (Leitlinie konkret prüfen): Gefahrenanalyse/kritische Punkte, Reinigungs- und Desinfektionsplan, Temperaturaufzeichnungen (Kühlung, Tiefkühlung, Heißhalten, Abkühlen), Wareneingangskontrolle mit Lieferantenliste (Rückverfolgbarkeit Art. 18 VO 178/2002), Schädlingsbekämpfung (Monitoring, ggf. Fachfirma), Schulungsnachweise. Bei Übernahme eines bestehenden Lokals: Zustand von Kühlgeräten, Handwaschbecken (eigenes in der Küche!), Oberflächen und Lüftung prüfen; bauliche Mängel sind häufige Beanstandungen.\n\n2. Hygieneschulung (Anhang II Kap. XII VO 852/2004): Betriebsinhaber muss sicherstellen, dass Personal entsprechend seiner Tätigkeit geschult ist. Es gibt kein bundesweit vorgeschriebenes Zertifikat, aber eine dokumentierte Schulung ist Pflicht und wird bei Kontrollen verlangt; Länder (z. B. NÖ) empfehlen jährliche Wiederholung. Anbieter: WKO-Fachgruppen Gastronomie und WIFI (z. B. WKO Kärnten ca. 55 € Mitglieder/120 € Nichtmitglieder, Stand unklar – aktuell prüfen), Online-Kurse (z. B. E-Learning-Plattform des Landes NÖ). Die inhabende Person selbst sollte den Kurs vor Eröffnung machen und dann das Personal unterweisen.\n\n3. Personalhygiene/„Gesundheitszeugnis“: Ein amtliches Gesundheitszeugnis ist in Österreich nicht vorgeschrieben. Stattdessen gilt die „Leitlinie zur Sicherung der gesundheitlichen Anforderungen an Personen beim Umgang mit Lebensmitteln“ (BMG, 2013): jede Person mit Lebensmittelkontakt erhält vor Arbeitsbeginn eine schriftliche Belehrung und unterschreibt eine Erklärung; Ausschluss von der Arbeit bei bestimmten Infektionen (z. B. Durchfall, Erbrechen, infizierte Wunden). Belehrungen aufbewahren. Personalanmeldung selbst: graphs/erster_mitarbeiter.json.\n\nWartezeiten: Hygienekurs Schätzung 1–4 Wochen bis zum nächsten Termin (online sofort), Dauer halbtags bis 1 Tag; HACCP-Unterlagen anlegen 1–3 Tage Eigenaufwand (Schätzung). Alles parallel zu Abschnitt 2 möglich; fertig spätestens zum Eröffnungstag. Auslöser: Schulungsnachweis und Ordner „Eigenkontrolle“ vorhanden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_allergene",
+          "when": "Immer, nachdem die Hygienepflichten erklärt und die Unterlagenliste erstellt ist"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_allergene": {
+      "title": "Allergeninformation (Allergeninformationsverordnung, 14 Allergene)",
+      "instructions": "Bei nicht vorverpackten Speisen und Getränken muss über die 14 Hauptallergene (Anhang II VO 1169/2011, Art. 44) informiert werden. Österreichische Detailregeln: Allergeninformationsverordnung BGBl. II Nr. 175/2014 idF BGBl. II Nr. 249/2017 (Text auf ris.bka.gv.at prüfen).\n\n1. Die 14 Allergene mit den in Österreich üblichen Buchstabencodes: A glutenhaltiges Getreide, B Krebstiere, C Eier, D Fisch, E Erdnüsse, F Soja, G Milch/Laktose, H Schalenfrüchte, L Sellerie, M Senf, N Sesam, O Sulfite (> 10 mg/kg bzw. l), P Lupinen, R Weichtiere (die Buchstaben I, J, K, Q werden nicht verwendet; Legende mit Volltext muss auf der Karte stehen; Liste mit der WKO-Legende abgleichen).\n\n2. Wahl der Form:\n- Schriftlich: Buchstabencodes auf der Speise-/Getränkekarte, Aushang oder Allergenmappe. Keine Schulungspflicht, aber Dokumentation.\n- Mündlich: zulässig, wenn (a) ein gut sichtbarer, leserlicher Hinweis angebracht ist, dass Informationen über Allergene beim Personal erhältlich sind, (b) eine schriftliche Dokumentation (z. B. Allergenmatrix je Gericht; keine Rezepte mit Mengen nötig) im Betrieb vorliegt und (c) die Auskunft von einer dafür GESCHULTEN Person gegeben wird, deren Schulungsnachweis im Betrieb aufliegt. WKO empfiehlt, dass während der gesamten Öffnungszeit eine geschulte Person anwesend ist (Urlaubs-/Krankenvertretung planen); ob das gesetzliche Bedingung ist, ist nicht eindeutig belegt – sicherheitshalber so einrichten.\n- Süßungsmittel-Hinweise sind immer schriftlich nötig.\n\n3. Schulung: Anbieter WKO-Fachgruppen, WIFI, AGES, Diätolog:innen; auch der/die Inhaber:in kann bei entsprechender Fachkunde schulen. Kein gesetzliches Wiederholungsintervall mehr (FAQ verbrauchergesundheit.gv.at), aber bei Rezeptänderungen die Dokumentation aktualisieren. Empfehlung: Ist niemand geschult, zunächst schriftliche Kennzeichnung auf der Karte wählen – dann blockiert der Kurstermin die Eröffnung nicht.\n\n4. Strafe/Kontrolle: Lebensmittelaufsicht prüft; meist zuerst Maßnahmenbescheid mit Frist (§ 39 LMSVG), Verwaltungsstrafe nach § 90 LMSVG (Höhe auf ris.bka.gv.at prüfen).\n\nWartezeiten: Kurs Schätzung 1–4 Wochen bis Termin, Dauer wenige Stunden bis halber Tag; Allergenmatrix erstellen 1–2 Tage nach Fixierung der Karte (Schätzung). Parallel zu allem anderen. Auslöser: Karte mit Codes oder Hinweis + Dokumentation + Schulungsnachweis fertig.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_trinkwasser",
+          "when": "Der Betrieb nutzt einen eigenen Brunnen, eine Quelle oder eine nicht öffentliche Wasserversorgung"
+        },
+        {
+          "to": "s3_preise",
+          "when": "Der Betrieb hängt am öffentlichen Wasserversorgungsnetz (Standardannahme)"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_trinkwasser": {
+      "title": "Eigene Wasserversorgung: Trinkwasseruntersuchung",
+      "instructions": "Wird Wasser aus eigenem Brunnen oder eigener Quelle für Speisen, Getränke, Eis oder zum Spülen verwendet, ist der Betrieb für die Trinkwasserqualität nach der Trinkwasserverordnung (TWV, BGBl. II Nr. 304/2001 in geltender Fassung) verantwortlich.\n\n1. Untersuchung durch eine dazu berechtigte Stelle (AGES, akkreditiertes/befugtes Labor, Untersuchungsanstalt des Landes) VOR Eröffnung: Probenahme vor Ort, Befund und Gutachten aufbewahren. Umfang und Häufigkeit richten sich nach Anhang II TWV (abhängig von der abgegebenen Wassermenge); für kleine Gastro-Anlagen meist mindestens jährliche Untersuchung – den genauen Umfang beim Labor bzw. der Bezirksverwaltungsbehörde/Trinkwasseraufsicht des Landes erfragen (nicht abschließend belegt).\n2. Bei Beanstandung: Verwendung als Trinkwasser einstellen, Aufbereitung (z. B. UV-Anlage) und Nachuntersuchung; bis dahin abgefülltes Wasser verwenden.\n3. Die Wasserversorgung ist auch Teil der Betriebsanlage (Abschnitt 2) und kann wasserrechtlich bewilligungspflichtig sein – bei der BH nachfragen.\n\nWartezeiten: Labortermin + Befund Schätzung 1–3 Wochen; bei Beanstandung Aufbereitung + Nachuntersuchung weitere 2–6 Wochen (Schätzung) – liegt dann auf dem kritischen Pfad für die Eröffnung. Auslöser: einwandfreier Befund liegt vor.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_preise",
+          "when": "Immer, nachdem der Untersuchungsweg geklärt ist (Befund kann noch ausständig sein, dann als offenen Punkt vermerken)"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s3_preise": {
+      "title": "Preisauszeichnung und § 112 Abs. 4 GewO (günstige alkoholfreie Getränke)",
+      "instructions": "1. Preisauszeichnungsgesetz (PrAG; Bestimmungen für das Gastgewerbe auf ris.bka.gv.at prüfen, laut Recherche § 6): Preisverzeichnisse für Speisen und Getränke in ausreichender Zahl auflegen und den Gästen vor der Bestellung und auf Verlangen bei der Abrechnung vorlegen. Betriebe, die regelmäßig warme Speisen anbieten, müssen zusätzlich ein Preisverzeichnis gut lesbar AUSSEN beim Eingang anbringen. Preise sind Inklusivpreise (USt und alle sonstigen Zuschläge enthalten). Gedeck/Couvert oder Zuschläge (z. B. Gastgarten) nur, wenn sie im Preisverzeichnis klar ausgewiesen sind (Wortlaut prüfen). Strafe laut Recherche bis 2.500 € (Bezirksverwaltungsbehörde; prüfen). Infos: wko.at „Preisauszeichnung Gastgewerbe“, usp.gv.at.\n\n2. Nur wenn Alkohol ausgeschenkt wird – § 112 Abs. 4 GewO: auf Verlangen kalte nicht alkoholische Getränke ausschenken UND mindestens zwei Sorten kalter nicht alkoholischer Getränke anbieten, die nicht teurer sind als das billigste kalte alkoholische Getränk (Vergleich auf Basis gleicher Menge, z. B. Literpreis); diese Getränke in der Karte deutlich kennzeichnen. Laut WKO zählen Leitungswasser nicht und zwei geschmacklich gleiche Getränke nicht als zwei Sorten (wko.at „Tipps zur Marktamtskontrolle“). Mit run_js die Literpreise der Karte vergleichen, sobald die Person Preise nennt.\n\nWartezeiten: keine Behördenwartezeit; Karte/Aushang bis Eröffnung fertig (Druck Schätzung wenige Tage).",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s3_jugendschutz",
+          "when": "Der Betrieb schenkt Alkohol aus oder verkauft Tabakwaren"
+        },
+        {
+          "to": "s3_kontrolle",
+          "when": "Weder Alkohol noch Tabak"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_jugendschutz": {
+      "title": "Jugendschutz bei Alkohol und Tabak, Tabakverkauf",
+      "instructions": "1. Jugendschutz ist Landesrecht (Jugendschutzgesetz des Bundeslandes, auf ris.bka.gv.at Landesrecht prüfen). Seit der Harmonisierung 2019 gilt in allen Ländern im Kern: kein Alkohol an Personen unter 16; gebrannter Alkohol (Spirituosen) – auch in Mischgetränken/Alkopops – sowie Tabak und verwandte Erzeugnisse (E-Zigaretten, Shisha) nicht unter 18. Abweichungen (z. B. Aufenthaltszeiten Jugendlicher in Lokalen, Branntweinschenken, Nachtlokale) im jeweiligen Landesgesetz bzw. auf usp.gv.at „Jugendschutz Gastronomie“ prüfen.\n2. Ausweis: Bei Zweifeln am Alter Lichtbildausweis verlangen und Abgabe verweigern; Personal entsprechend unterweisen (Strafe trifft auch die ausschenkende Person). Aushang der Jugendschutzbestimmungen: WKO stellt Aushänge bereit (z. B. wko.at Wien „Aushang Jugendschutz“); ob ein Aushang Pflicht ist, je Land prüfen – Empfehlung: immer aushängen.\n3. Strafen: nach Landesgesetz für Betriebsinhaber und ausschenkende Personen (Höhe je Land prüfen).\n4. Tabakverkauf (nur falls gewünscht): Gastgewerbetreibende dürfen nach dem Tabakmonopolgesetz Tabakwaren, die sie bei einer Trafik (Tabakfachgeschäft) bezogen haben, im Lokal zum Kleinverkaufspreis an Gäste abgeben, auch über Automaten; Automaten müssen eine Altersprüfung (Sperre für unter 18) haben – sonst haftet der Betrieb (LVwG Steiermark 2019). Registrierung bei der Monopolverwaltung (MVG) und Details der Tabaknovelle 2025 auf wko.at FAQ prüfen.\n5. Rauchen: absolutes Rauchverbot in Gastronomieräumen seit 1.11.2019 (TNRSG, inkl. E-Zigarette/Shisha), Gastgarten ausgenommen – Details siehe Abschnitt 2. Ältere Infos zu Raucherräumen oder Lokalen unter 50 m² sind überholt.\n\nWartezeiten: keine Behördenwartezeit; Aushang und Personalunterweisung vor Eröffnung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s3_kontrolle",
+          "when": "Immer, nachdem Jugendschutz (und ggf. Tabakverkauf) geklärt ist"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s3_kontrolle": {
+      "title": "Lebensmittelkontrolle vorbereiten und Abschnitt zusammenfassen",
+      "instructions": "1. Kontrollen: Die Lebensmittelaufsicht des Landes (Wien: MA 59) kontrolliert risikobasiert und in der Regel unangekündigt; neue Betriebe werden häufig in den ersten Monaten besucht (Schätzung, kein fixer Termin). Geprüft werden Hygiene, bauliche Ausstattung, Eigenkontrolle/Temperaturaufzeichnungen, Allergeninformation, Kennzeichnung; Proben können gezogen werden. Bei Mängeln: Maßnahmenbescheid nach § 39 LMSVG mit Frist, bei unsicheren Lebensmitteln sofortige Rücknahme; bei Beanstandungen können Kosten/Gebühren vorgeschrieben werden (§§ 61, 66 LMSVG, Tarif prüfen). Tipp: freiwillige Vorab-Beratung beim Lebensmittelinspektorat oder der WKO-Fachgruppe Gastronomie vor Eröffnung anfragen (Termin Schätzung 1–3 Wochen).\n\n2. Checkliste „Kontroll-Ordner“ im Lokal: Registrierungsbestätigung/Meldung, HACCP-Eigenkontrolle nach Leitlinie, Reinigungsplan, Temperaturlisten, Lieferantenliste, Schädlingsmonitoring, Hygiene-Schulungsnachweise, Belehrungen nach Leitlinie Personengesundheit, Allergendokumentation + Schulungsnachweis (bei mündlicher Info), ggf. Trinkwasserbefund, Preisverzeichnis (außen bei warmen Speisen), Kennzeichnung der zwei günstigen alkoholfreien Getränke, Jugendschutz-Aushang.\n\n3. Zeitplan-Bausteine aus Abschnitt 3 für Abschnitt 4 festhalten: Registrierung (sofort, Bestätigung Tage), Hygiene- und Allergenkurs (Termin 1–4 Wochen, parallel), HACCP-Unterlagen (1–3 Tage Eigenaufwand), Trinkwasserbefund (1–3 Wochen; bei Mängeln länger, dann kritischer Pfad), Erstkontrolle (unangekündigt nach Eröffnung). Nichts davon wartet auf einen Bescheid, außer eine allfällige Zulassung nach VO 853/2004 und eine beanstandete Eigenwasserversorgung. Offene Punkte (z. B. Registrierung noch nicht bestätigt) ausdrücklich weitergeben.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer, nachdem die Checkliste und die Zeitplan-Bausteine erstellt sind"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_start": {
+      "title": "Abschnitt 4: Kasse, Steuern, Abgaben, Musik, Mitarbeiter – Fakten klären",
+      "instructions": "Letzter Abschnitt. Übernimm alle Fakten aus den Abschnitten 0–3 (Betriebsart, Sitzplätze, Bundesland/Gemeinde, Gastgarten auf öffentlichem Grund ja/nein, Musik, Beherbergung, geplantes Eröffnungsdatum, ob schon gegründet). Frage nur nach, was noch fehlt, und nenne jeweils die Standardannahme (in die Liste 'Annahmen' eintragen):\n1. Erwarteter Jahresumsatz netto und Anteil Barzahlungen (bar, Bankomat-/Kreditkarte, Handy-Zahlung vor Ort, Gutscheine zählen als Barumsatz). Unbekannt → Annahme: Umsatz über 15.000 €, Barumsätze über 7.500 € (in der Gastronomie der Normalfall).\n2. Gibt es schon ein Kassensystem (Hersteller, RKSV-fähig, Signaturkarte oder Cloud-Signatur)? Annahme: nein.\n3. Umsatzsteuerstatus: Kleinunternehmer oder Regelbesteuerung, schon eine UID? Annahme: noch offen, wird in s4_umsatzsteuer entschieden.\n4. Musik (Radio, Streaming, CD, Fernseher im Gastraum, Live-Musik, Sportübertragungen)? Annahme: Hintergrundmusik ja.\n5. Beherbergung (Zimmer/Ferienwohnung) ja/nein? Annahme: nein.\n6. Mitarbeiter ab Eröffnung geplant (Anzahl, Stunden, geringfügig, Lehrling)? Annahme: nein, aber Aushilfe wahrscheinlich – nachfragen.\n7. Buchführung selbst oder mit Steuerberatung? Annahme: Einnahmen-Ausgaben-Rechnung, Steuerberatung empfohlen.\nKeine Wartezeit in diesem Schritt.",
+      "next": [
+        {
+          "to": "s4_kasse",
+          "when": "Immer, sobald die Fakten geklärt oder als Annahme festgehalten sind"
+        }
+      ],
+      "max_turns": 3
+    },
+    "s4_kasse": {
+      "title": "Registrierkassen- und Belegerteilungspflicht prüfen",
+      "instructions": "Belegerteilungspflicht (§ 132a BAO): ab dem ersten Barumsatz, unabhängig von Umsatzgrenzen und auch ohne Registrierkasse. Barumsatz = bar, Bankomat-/Kreditkarte, vergleichbare elektronische Zahlung vor Ort, vom Unternehmer ausgegebene Gutscheine. Pflichtinhalt: eindeutige Bezeichnung des Unternehmens, fortlaufende Nummer, Datum, Menge und handelsübliche Bezeichnung, Betrag; mit Registrierkasse zusätzlich Kassen-ID, Uhrzeit, Beträge je Steuersatz, QR-Code (RKSV). Seit 01.10.2026 genügt ein elektronischer Beleg (z. B. Anzeige am Display/QR-Code zum Abrufen, E-Mail, App), wenn er unmittelbar nach der Zahlung bereitsteht und die Art der Ausgabe in der Kasse aufgezeichnet wird; auf Verlangen (bis Geschäftsschluss des Tages) ist ein Papierbeleg auszuhändigen (BMF: https://www.bmf.gv.at/public/top-themen/elektronischer-beleg.html; gleich wie graphs/jahrespflichten_steuer_svs.json). Es gibt KEINE Betragsgrenze (z. B. '35 €'), unter der kein Beleg nötig ist. Belege bzw. Durchschriften 7 Jahre aufbewahren.\n\nRegistrierkassenpflicht (§ 131b BAO): je Betrieb Jahresumsatz über 15.000 € UND Barumsätze über 7.500 € (netto). Beginn: mit Beginn des viertfolgenden Monats nach Ablauf des Umsatzsteuer-Voranmeldungszeitraums, in dem die Grenze erstmals überschritten wurde (USP: https://www.usp.gv.at/themen/steuern-finanzen/steuerliche-rechte-und-pflichten/registrierkassen.html, Stand 01.10.2026). Berechne mit run_js aus Eröffnungsdatum, Monatsumsatz und UVA-Zeitraum (monatlich bzw. quartalsweise; Kleinunternehmer ohne UVA: Kalendervierteljahr), in welchem Monat die Grenze überschritten wird und ab wann die Pflicht spätestens gilt. Bis dahin: Einzelaufzeichnung jedes Barumsatzes (§ 131 BAO) und Belege, z. B. nummerierter Paragon-Block mit Durchschrift.\nEmpfehlung für Gastronomie: Registrierkasse von Anfang an. Ein Café überschreitet die Grenzen meist schon im ersten Quartal; ein Umstieg im laufenden Betrieb ist mühsam, und Kassensysteme lösen gleichzeitig Tischverwaltung, Steuersatz-Trennung 10/20 % und Tagesabschluss.\n\nAusnahmen (Barumsatzverordnung 2015) – für ein Lokal mit festen Räumen in aller Regel NICHT anwendbar: 'Kalte-Hände-Regelung' für Umsätze im Freien bzw. von Haus zu Haus bis 45.000 € netto Jahresumsatz je Betrieb (USP, Stand 01.10.2026; früher 30.000 €; Datum der Anhebung per web_search prüfen) – sie gilt NICHT für einen Gastgarten oder Schanigarten vor einem Lokal und nicht für Umsätze in fest umschlossenen Räumen. Für reine Foodtrucks/Marktstände ohne festen Raum prüfen; Imbisswagen mit Verkaufsraum gelten meist als umschlossen. Weitere Sonderfälle (Alm-/Schutzhütten mit Umsatzgrenze, unentbehrliche Hilfsbetriebe/Kantinen gemeinnütziger Körperschaften, Feste von Vereinen) nur bei passender Betriebsart per web_search auf usp.gv.at bzw. findok.bmf.gv.at (Registrierkassenerlass) verifizieren.\n\nVerstöße: fehlende Registrierkasse oder fehlende Belege sind Finanzordnungswidrigkeiten nach § 51 FinStrG (bis 5.000 €), Manipulation von Aufzeichnungssystemen § 51a FinStrG (bis 25.000 €); Beträge per web_search auf ris.bka.gv.at prüfen. Keine Wartezeit in diesem Schritt; Fristen für den Zeitplan: Belege ab dem ersten Umsatz; spätester Kassenbeginn wie berechnet.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_rksv",
+          "when": "Registrierkasse ist Pflicht oder wird (empfohlen) ab Eröffnung verwendet"
+        },
+        {
+          "to": "s4_umsatzsteuer",
+          "when": "Keine Registrierkassenpflicht (z. B. echte Kalte-Hände-Ausnahme oder Umsatz/Barumsatz sicher unter den Grenzen) und die Person verzichtet bewusst auf eine Kasse – Belegerteilung und Einzelaufzeichnung festhalten"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_rksv": {
+      "title": "RKSV-Kasse einrichten: Signatur, FinanzOnline, Startbeleg",
+      "instructions": "Ablauf nach Registrierkassensicherheitsverordnung (RKSV); Details im BMF-Handbuch Registrierkassen bzw. per web_search auf bmf.gv.at/usp.gv.at verifizieren (Fristen können geändert worden sein):\n1. RKSV-fähiges Kassensystem wählen (Hersteller muss RKSV-Konformität und Datenerfassungsprotokoll DEP-Export bestätigen). Für Gastronomie: Tisch-/Bonierfunktion, getrennte Steuersätze 10/20 %, ggf. elektronischer Beleg (seit 01.10.2026 zulässig), Trinkgeld-Erfassung. Kosten (Schätzung): Tablet-/Cloud-Kasse ab ca. 30–80 €/Monat, Hardware-Kasse einmalig ab ca. 1.000 €; Angebote vergleichen.\n2. Signaturerstellungseinheit beschaffen: Signaturkarte oder Cloud-/HSM-Signatur bei einem österreichischen Vertrauensdiensteanbieter (z. B. A-Trust, GlobalTrust – Anbieter und Preise per web_search prüfen; Schätzung ca. 20–100 € einmalig bzw. pro Jahr). Wartezeit Signaturkarte per Post: Schätzung 3–10 Werktage; Cloud-Signatur meist am selben Tag – oft über den Kassenhersteller.\n3. Registrierung in FinanzOnline (Eingabe 'Registrierkassen' → Signaturerstellungseinheit, dann Kasse mit Kassen-ID und AES-Schlüssel). Kann selbst oder durch die Steuerberatung erfolgen; Zugang zu FinanzOnline mit ID Austria. Frist laut BMF-Handbuch prüfen; Faustregel: vor dem ersten Umsatz erledigen.\n4. Startbeleg (Nullbeleg) erstellen, mit der BMF-Belegcheck-App prüfen und aufbewahren (7 Jahre). Erst dann gilt die Kasse als in Betrieb. Frist für die Prüfung per web_search prüfen; Ziel: vor Eröffnung.\n5. Laufend: Monatsbeleg (Nullbeleg) jeden Monat; Jahresbeleg = Dezember-Monatsbeleg, bis 15.02. des Folgejahres mit der Belegcheck-App prüfen; Datenerfassungsprotokoll quartalsweise extern sichern; jeder Mitarbeiter mit eigenem Bedienerkonto (Empfehlung).\n6. Ausfall: Fällt die Sicherheitseinrichtung bis 48 Stunden aus, weiter kassieren, Belege tragen den Hinweis 'Sicherheitseinrichtung ausgefallen'; nach Behebung Sammelbeleg mit Betrag 0. Dauert der Ausfall länger als 48 Stunden, binnen einer Woche über FinanzOnline melden (BMF-Handbuch). Fällt die ganze Kasse aus: Handbelege (Paragon-Block) und Nacherfassung in der Kasse nach Wiederinbetriebnahme. Außerbetriebnahme (z. B. Schließung, Kassentausch) ebenfalls in FinanzOnline melden.\nWartezeiten für den Zeitplan: Kassenauswahl und Lieferung (Schätzung 1–3 Wochen), Signaturkarte (Schätzung 3–10 Werktage), Registrierung und Startbeleg (wenige Stunden, Schätzung). Parallel zu Betriebsanlage und Lebensmittelregistrierung möglich; spätestens 2 Wochen vor Eröffnung beginnen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_umsatzsteuer",
+          "when": "Immer, sobald der Kassenablauf geklärt ist"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_umsatzsteuer": {
+      "title": "Umsatzsteuer, Kleinunternehmer und Gaststättenpauschalierung",
+      "instructions": "Umsatzsteuer in der Gastronomie (verifiziere per web_search auf bmf.gv.at, usp.gv.at, ris.bka.gv.at – UStG § 10 und Anlage 1):\n- Abgabe von Speisen (vor Ort und zum Mitnehmen, auch Frühstücksbuffet, Catering) grundsätzlich 10 %.\n- Getränke in der Gastronomie grundsätzlich 20 % (auch Kaffee, Tee, Mineralwasser, Säfte, alkoholische Getränke). Ausnahmen wie Milch und Milchmischgetränke mit hohem Milchanteil (10 %) per web_search prüfen.\n- Menüs/Pauschalpreise mit Speise und Getränk (z. B. Mittagsmenü mit Getränk, Frühstück mit Kaffee): Entgelt aufteilen, üblicherweise nach dem Verhältnis der Einzelverkaufspreise – Methode in den UStR prüfen und in der Kasse hinterlegen.\n- Neu seit 01.07.2026: 4,9 % für bestimmte Grundnahrungsmittel (neue Anlage 3 zum UStG, z. B. Milch, Butter, Eier, Gemüse, Obst, Mehl, Brot). Gilt NICHT für Restaurant- und Verpflegungsleistungen; Gastronomie bleibt bei 10 %/20 %. Nur bei reinem Verkauf von gelisteten Lebensmitteln ohne Verpflegungsleistung (z. B. Brot über die Theke) relevant – Abgrenzung per web_search prüfen (https://www.usp.gv.at/aktuelles/newsliste/neuer_ustsatz.html). Für 2027 keine Gastro-Änderung bekannt; per web_search nachsehen.\n- Im Einkauf ist der 4,9-%-Satz für gelistete Lebensmittel Vorsteuer (nur bei Regelbesteuerung abziehbar).\nKleinunternehmerregelung (§ 6 Abs 1 Z 27 UStG): Umsatz bis 55.000 € brutto pro Kalenderjahr, 10 % Toleranz (wie graphs/kleinunternehmergrenze_ueberschritten.json). Gastro-Realität: ein Vollzeit-Lokal überschreitet 55.000 € meist schon im ersten Jahr (ca. 150 € Umsatz pro Tag reichen). Außerdem fällt bei Kleinunternehmern der Vorsteuerabzug aus Einrichtung, Küche und Umbau weg. Prüfe mit run_js (Planumsatz, Investitionen mit Vorsteuer); oft ist der Verzicht auf die Befreiung (Regelbesteuerung, Bindung 5 Jahre, Erklärung beim Finanzamt) günstiger. Bei Überschreiten im laufenden Jahr → graphs/kleinunternehmergrenze_ueberschritten.json. UVA bis 15. des zweitfolgenden Monats (quartalsweise bei Vorjahresumsatz bis 100.000 €, sonst monatlich). UID beantragen, wenn regelbesteuert (Graph gruendung_einzelunternehmen, Abschnitt 3).\nGaststättenpauschalierung (Gastgewerbepauschalierungsverordnung 2013, WKO Stand 01.01.2026 https://www.wko.at/service/steuern/Pauschalierung_im_Gastgewerbe_ab_2013.html): Voraussetzung keine Buchführungspflicht und Vorjahresumsatz höchstens 400.000 € netto; Gewerbeberechtigung Gastgewerbe. Grundpauschale 15 % des Umsatzes (mind. 6.000 €, höchstens 60.000 €); optional Mobilitätspauschale (Gemeinde bis 5.000 Einwohner 6 %/max. 24.000 €, bis 10.000 Einw. 4 %/max. 16.000 €, sonst 2 %/max. 8.000 €) und Energie- und Raumpauschale 8 %/max. 32.000 €. Wareneinkauf, Löhne und Abschreibung zusätzlich. Bindung 3 Jahre nach Abwahl (prüfen). Mit run_js eine grobe Vergleichsrechnung pauschal vs. tatsächliche Ausgaben machen; Werte per web_search auf ris.bka.gv.at prüfen. Entscheidung mit Steuerberatung empfehlen.\nTrinkgeld: für Mitarbeiter einkommensteuerfrei (§ 3 Abs 1 Z 16a EStG), Trinkgeld an den Inhaber selbst ist Betriebseinnahme. SV-Trinkgeldpauschale siehe s4_mitarbeiter.\nKeine eigene Wartezeit; für den Zeitplan: Option zur Regelbesteuerung/UID mit Finanzamt-Meldung (Verf24, binnen 1 Monat ab Beginn), erste UVA, ESt-Erklärung.",
+      "tools": [
+        "run_js",
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_musik_orf",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_musik_orf": {
+      "title": "Musik (AKM), Fernsehen und ORF-Beitrag",
+      "instructions": "Musik im Lokal: Sobald geschützte Musik für Gäste hörbar ist (auch leise Hintergrundmusik über Radio, Streaming oder CD), braucht es eine Bewilligung der AKM (https://www.akm.at/kontakt/musiknutzende/oeffentliche-auffuehrung/; Team HoReCa +43 50717-19000). Anmeldung vor Eröffnung über das AKM-Lizenzportal bzw. Serviceportal. Wird Dauermusik nicht vor Eröffnung gemeldet, kann der doppelte Tarif plus Kontrollkosten verrechnet werden.\n- Tarif: Dauerveranstaltungstarif nach Gästefrequenz und Betriebsgruppe (nicht nach m²); Gesamtvertrag AKM/WKO-Fachverband mit günstigeren Sätzen für WKO-Mitglieder (Stand 2025/2026: Mindestentgelt ca. 5,84 €/Monat im Gesamtvertrag bzw. 8,56 € autonom; Schätzung für ein kleines Café ab ca. 70–200 €/Jahr). Aktuelle Tarife per web_search auf akm.at prüfen, Angebot einholen.\n- Leistungsschutzrechte (LSG für Interpreten und Tonträgerhersteller): Ob die AKM das mitverrechnet oder ein eigener Vertrag nötig ist, per web_search bzw. bei der AKM-Anfrage klären (nicht verifiziert).\n- Private Streaming-Konten (Spotify, YouTube Premium, Apple Music) sind laut deren Nutzungsbedingungen nur für private Nutzung; für das Lokal einen Business-Musikdienst oder Radio nehmen (AGB prüfen).\n- Live-Musik, DJ, Veranstaltungen: jeweils vorher im AKM-Portal anmelden; zusätzlich Veranstaltungsrecht des Landes prüfen (Abschnitt 2).\n- Sportübertragungen (Pay-TV, z. B. Fußball): eigener Gastronomie-Vertrag mit dem Sender nötig; Privatabo reicht nicht.\nORF-Beitrag (ORF-Beitrags-Gesetz 2024; USP, Stand 01.01.2026: https://www.usp.gv.at/themen/betrieb-und-umwelt/laufender-betrieb/weitere-informationen-laufender-betrieb/verpflichtung-von-unternehmen-zum-orf-beitrag.html): Unternehmen zahlen nur, wenn sie kommunalsteuerpflichtig sind, also Dienstnehmer haben. Ohne Mitarbeiter keine Betriebs-Pflicht (der private Haushaltsbeitrag bleibt). Mit Mitarbeitern: 1 Beitrag (15,30 €/Monat = 183,60 €/Jahr) je Gemeinde bis 1,6 Mio. € Lohnsumme des Vorjahres; Vorschreibung automatisch durch die ORF-Beitrags Service GmbH (OBS), zahlbar 14 Tage nach Zustellung; Pflicht ab dem Kalenderjahr nach dem Jahr mit Kommunalsteuerpflicht (per web_search prüfen). Höhe für 2027 prüfen.\nWartezeit für den Zeitplan: AKM-Vertrag vor der Eröffnung (Bearbeitung Schätzung 1–3 Wochen).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_abgaben",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_abgaben": {
+      "title": "Landes- und Gemeindeabgaben: Gebrauchsabgabe, Tourismusbeitrag, Ortstaxe",
+      "instructions": "Prüfe je nach Bundesland und Gemeinde per web_search (Landesrecht auf ris.bka.gv.at, Gemeinde-Website, WKO-Landeskammer):\n1. Gebrauchsabgabe für Gastgarten/Schanigarten auf öffentlichem Grund (Gehsteig, Platz): wird mit der Gebrauchserlaubnis aus Abschnitt 2 vorgeschrieben. Beispiel Wien (Gebrauchsabgabegesetz): Tarif je m² und begonnenem Monat nach Zone; laut wien.gv.at 2025: Zone 1 24,50 €, Zone 2 12,40 €, Zone 3 2,60 €; für 2027 wurden höhere Sätze beschlossen (WKO: 25,70/13/2,80 €) – aktuellen Tarif prüfen. Andere Gemeinden: eigene Verordnungen. Mit run_js die Jahreskosten aus Fläche × Tarif × Monate berechnen.\n2. Tourismusabgaben (Landesrecht, unterschiedlich): Pflichtbeiträge bzw. Interessentenbeiträge in Tirol, Salzburg, Kärnten, Steiermark, Oberösterreich, Niederösterreich, Vorarlberg, Burgenland; Gastronomie ist meist in einer hohen Beitragsgruppe. Bemessung nach Umsatz (oft des Vorvorjahres), jährliche Beitragserklärung beim Land bzw. Tourismusverband, Kleinbetriebe teils befreit (z. B. Salzburg: Beiträge unter 50 € bzw. Umsatz unter 55.000 € befreit – prüfen). Wien: kein solcher Pflichtbeitrag. Ermittle für das Bundesland: Name der Abgabe, Beitragsgruppe Gastgewerbe, Promillesatz, Erklärungsfrist, Ausnahmen.\n3. Nur bei Beherbergung: Ortstaxe/Nächtigungsabgabe bzw. Aufenthaltsabgabe je Nächtigung (Landesgesetz, Gemeinde/Tourismusverband), Gästeblatt/Meldepflicht nach Meldegesetz, Abfuhr meist monatlich oder quartalsweise. In Wien wurde die Ortstaxe angehoben – aktuellen Satz prüfen.\n4. Getränkesteuer: 2000 nach EuGH-Urteil (C-437/97) abgeschafft; heute keine Getränkesteuer. Eine Speiseeissteuer gibt es nach unserem Kenntnisstand ebenfalls nicht mehr – bei der Gemeinde kurz bestätigen lassen.\n5. Kommunalsteuer 3 % der Lohnsumme nur mit Mitarbeitern (an die Gemeinde, monatlich bis 15., Jahreserklärung bis Ende März) – Details in graphs/erster_mitarbeiter.json.\n6. WKO: Gastgewerbe = Mitglied der Sparte Tourismus und Freizeitwirtschaft, Fachgruppe Gastronomie; Grundumlage wie im Gründungsgraph (Folgejahr nach Gründung befreit). Werbe-/Hinweisschilder auf öffentlichem Grund ggf. ebenfalls gebrauchsabgabepflichtig.\nWartezeiten für den Zeitplan: Gebrauchserlaubnis/Schanigarten (Abschnitt 2, Schätzung 4–8 Wochen), erste Tourismusbeitragserklärung (Landesfrist), Ortstaxe ab erster Nächtigung.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "next": [
+        {
+          "to": "s4_mitarbeiter",
+          "when": "Die Person plant Mitarbeiter (auch Aushilfen, geringfügig, Lehrlinge, mithelfende Familienangehörige)"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "Keine Mitarbeiter geplant"
+        }
+      ],
+      "max_turns": 5
+    },
+    "s4_mitarbeiter": {
+      "title": "Mitarbeiter in der Gastronomie (Übergabe an erster_mitarbeiter)",
+      "instructions": "Für den gesamten Ablauf (Dienstgeberkonto/Beitragskontonummer, ÖGK-Anmeldung VOR Arbeitsantritt über ELDA bzw. USP, Lohnverrechnung, Kommunalsteuer, DB/DZ, Arbeitnehmerschutz, Evaluierung) auf graphs/erster_mitarbeiter.json verweisen; hier nur die Gastro-Besonderheiten festhalten:\n- Kollektivvertrag Hotel- und Gastgewerbe (Arbeiter; eigener KV für Angestellte). Stand Dezember 2026: Lohnabschluss mit Geltung ab 01.10.2026 (WKO: https://www.wko.at/kollektivvertrag/lohn-gehaltsabschluss-gastronomie-hotellerie-2026, Lehrlinge 1.–4. Jahr 1.090/1.220/1.445/1.550 €); Mindestlöhne je Lohngruppe und Bundesland per web_search auf kollektivvertrag.at bzw. wko.at prüfen (Quellen widersprechen sich teilweise).\n- Geringfügigkeitsgrenze 2026: 551,10 €/Monat; Wert 2027 prüfen.\n- SV-Trinkgeldpauschale: seit 01.01.2026 bundesweit einheitlich (ÖGK; USP-News 22.01.2026): mit Inkasso 65 € (2026), 85 € (2027), 100 € (2028) pro Monat; ohne Inkasso 45/45/50 €; Lehrlinge 20 €; Teilzeit aliquot. Lohnsteuerfrei (§ 3 Abs 1 Z 16a EStG). Beträge per web_search auf gesundheitskasse.at prüfen. Bei Tronc-System Verteilungsschlüssel festlegen.\n- Arbeitszeit: Ruhezeit grundsätzlich 11 Stunden; im Gastgewerbe bei geteilten Diensten (Unterbrechung mind. 3 Stunden) Verkürzung auf 8 Stunden möglich, Ausgleich nötig (§ 12 AZG, KV) – Arbeitszeitaufzeichnungen sind Pflicht.\n- Lebensmittelhygiene: kein allgemeines Gesundheitszeugnis in Österreich, aber dokumentierte Hygieneschulung bei Eintritt (VO 852/2004 Anhang II Kap. XII) und regelmäßige Wiederholung (gesetzlich kein fixer Turnus, Länder wie NÖ empfehlen jährlich; siehe s3_hygiene), Gesundheitsbelehrung über Tätigkeitsverbote, Allergenschulung für Personen, die mündlich informieren (Abschnitt 3); Nachweise aufbewahren.\n- Jugendschutz bei Mitarbeitern unter 18 (KJBG: Nachtruhe, Alkoholausschank) prüfen.\n- Kassa: eigenes Bedienerkonto pro Mitarbeiter empfohlen.\n- ORF-Beitrag für Unternehmen wird mit Kommunalsteuerpflicht relevant (s4_musik_orf).\nWartezeiten für den Zeitplan: Beitragskontonummer ÖGK (laut erster_mitarbeiter), ÖGK-Anmeldung spätestens vor Arbeitsantritt, erste mBGM und Lohnabgaben bis 15. des Folgemonats, Hygieneschulung vor dem ersten Einsatz.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "next": [
+        {
+          "to": "s4_zeitplan",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 4
+    },
+    "s4_zeitplan": {
+      "title": "Zeitplan zusammenführen (alle Abschnitte)",
+      "instructions": "Recherchiere nicht weiter. Führe alle in den Abschnitten 0–4 festgehaltenen Wartezeiten, Fristen und Freigaben zu EINEM chronologischen Zeitplan zusammen. Tag 0 = Beginn der Vorbereitung (heute bzw. das Datum, an dem die Person mit der Standortprüfung beginnt); ist ein Wunsch-Eröffnungsdatum bekannt, rechne rückwärts und zeige, ob es realistisch ist (Fristen auf Wochenende/Feiertag enden am nächsten Werktag). Ordne jeden Eintrag einer Spur zu; Spuren laufen parallel:\nA) Standort und Baurecht: Flächenwidmung/Baukonsens und Bescheid des Vormieters prüfen (Abschnitt 0; Schätzung 1–4 Wochen), Mietvertrag nur mit aufschiebender Bedingung/Rücktrittsrecht, Baubewilligung oder Nutzungsänderung bei der Baubehörde (Landesrecht; Dauer laut Abschnitt 2, sonst Schätzung 1–6 Monate).\nB) Gewerbe: Befähigungsnachweis (Prüfung: Monate; Anerkennung §§ 373c ff ca. 4 Monate; individueller Befähigungsnachweis § 19: Ausübung erst ab Bescheid) oder gewerberechtlicher Geschäftsführer (§ 39 GewO); Gewerbeanmeldung über USP/GISA; bei vollständigen Nachweisen Ausübung ab Anmeldung, Feststellungsbescheid bzw. Untersagung binnen 3 Monaten (§ 340 GewO). Basisgründung (SVS und Finanzamt je binnen 1 Monat ab Beginn) laut graphs/gruendung_einzelunternehmen.json.\nC) Betriebsanlage (Abschnitt 2): Übernahme mit gedecktem Bescheid → keine neue Genehmigung und keine Meldung des Betreiberwechsels an die Betriebsanlagenbehörde (§ 80 Abs 5 GewO), aber § 79d-Fristen von je 6 Wochen ab Übernahme; Änderung des Konzepts → § 81 (Z 7-Anzeige bis 2 Monate); Genehmigungsfreistellung → keine Wartezeit; vereinfachtes Verfahren § 359b → Entscheidungsfrist 2 Monate ab vollständigem Antrag; ordentliches Verfahren → 4 Monate (§ 359a), real oft länger; Gastgarten: § 76a-Anzeige vor Inbetriebnahme, Untersagung binnen 3 Monaten möglich; Gebrauchserlaubnis auf öffentlichem Grund (Schätzung 4–8 Wochen); Sperrzeiten laut Landesverordnung (§ 113 GewO) für die Öffnungszeiten festhalten. Ohne nötige Genehmigung darf nicht eröffnet werden (§ 366 Abs 1 Z 2 GewO bis 3.600 €).\nD) Lebensmittel (Abschnitt 3): Registrierung als Lebensmittelunternehmer vor Betriebsaufnahme, HACCP-Konzept, Allergeninformation, Hygieneschulung; Erstkontrolle unangekündigt (Wochen bis Monate).\nE) Kasse und Steuern (Abschnitt 4): Kasse und Signatur bestellen (Schätzung 1–3 Wochen), FinanzOnline-Registrierung und Startbeleg vor dem ersten Umsatz, Belege ab dem ersten Umsatz, spätester Kassenbeginn (berechnet in s4_kasse), Entscheidung Kleinunternehmer/Regelbesteuerung und UID, AKM-Vertrag vor Eröffnung.\nF) Mitarbeiter (falls zutreffend): Beitragskontonummer, ÖGK-Anmeldung vor Arbeitsantritt, Hygieneschulung vor dem ersten Einsatz.\nG) Wiederkehrend nach Eröffnung: UVA (15. des zweitfolgenden Monats), Monatsbelege, Jahresbeleg-Prüfung bis 15.02., Tourismusbeitragserklärung, Gebrauchsabgabe, AKM, ESt-Erklärung, SVS-Vorschreibungen, Hygieneschulung regelmäßig wiederholen (Länder empfehlen jährlich), Kleinunternehmergrenze und Registrierkassengrenze jährlich prüfen.\nKritischer Pfad: bestimme ihn aus den Angaben. Meist ist es Standortprüfung → Baurecht/Betriebsanlagenbescheid (2 bzw. 4 Monate); bei fehlendem Befähigungsnachweis ggf. die Befähigungsprüfung bzw. die Suche nach einem gewerberechtlichen Geschäftsführer. Kasse, AKM, Lebensmittelregistrierung und Gründungsmeldungen liegen normalerweise NICHT auf dem kritischen Pfad, müssen aber vor dem Eröffnungstag fertig sein. Frühester Eröffnungstag = spätester der Zeitpunkte: Gewerbe darf ausgeübt werden, Betriebsanlage genehmigt bzw. genehmigungsfrei, Baurecht in Ordnung, Lebensmittelregistrierung gemeldet, Kasse mit geprüftem Startbeleg, ggf. Gastgarten-Erlaubnis (nur für den Gastgarten).\nMarkiere jeden Eintrag mit Status: 'erledigt', 'jetzt zu tun', 'wartet auf Behörde (noch offen)', 'wiederkehrend' oder 'nur falls zutreffend', und nenne bei jeder Wartezeit, ab wann nachgefragt werden soll (wenn die obere Spanne überschritten ist; bei Behördenbescheiden nach Ablauf der Entscheidungsfrist ist eine Säumnisbeschwerde an das Landesverwaltungsgericht möglich (Art 130 Abs 1 Z 3 B-VG) – nur erwähnen, Rat der WKO einholen).",
+      "tools": [],
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ],
+      "max_turns": 2
+    },
+    "s4_fertig": {
+      "title": "Abschluss: Eröffnungsfahrplan, Checkliste und offene Punkte",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten (0–4) zusammengeführt. Behaupte NICHT, dass alles erledigt ist oder das Lokal sicher an einem Datum öffnen darf, solange Bescheide (Gewerbe § 340, Betriebsanlage, Baurecht, Gebrauchserlaubnis), Registrierungen oder Nummern ausständig sind. Formuliere z. B.: 'Das Lokal darf voraussichtlich ab [Datum/Zeitraum] öffnen, sobald folgende Punkte erledigt sind: …'.\nAufbau:\n1) Kurzfazit: Betriebsart, Gewerbe (freies Gastgewerbe nach § 111 Abs 2 oder reglementiert), Befähigungsnachweis bzw. gewerberechtlicher Geschäftsführer, Betriebsanlage (Übernahme/frei/vereinfacht/ordentlich), Gastgarten, Kasse ja/nein ab wann, Kleinunternehmer oder Regelbesteuerung, Pauschalierung ja/nein, Mitarbeiter, frühester realistischer Eröffnungstag und kritischer Pfad.\n2) ZEITPLAN als Tabelle aus dem vorigen Schritt. Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle oder 'Schätzung', Status. Danach zwei, drei Sätze: was parallel läuft, welcher Pfad kritisch ist, was bei Verzögerung zu tun ist.\n3) Checkliste vor der Eröffnung (je Punkt Stelle/Portal, Unterlagen, Kosten soweit bekannt, Frist): Standort/Mietvertrag, Gewerbe, Betriebsanlage, Baurecht, Gastgarten, Lebensmittelregistrierung, HACCP, Allergenliste, Preisauszeichnung, Jugendschutz-Aushang, Nichtraucher-Kennzeichnung, Sperrzeiten/Öffnungszeiten laut Betriebsart und Bescheid, Kasse/Startbeleg, AKM, Versicherungen, Mitarbeiteranmeldung.\n4) Laufende Pflichten nach der Eröffnung: Belege, Monats-/Jahresbeleg (bis 15.02.), UVA, Steuersätze 10/20 %, Gebrauchsabgabe, Tourismusbeitrag, ggf. Ortstaxe, AKM, ORF-Beitrag (nur mit Mitarbeitern), Hygieneschulung, ESt- und SVS-Termine, jährliche Prüfung von Kleinunternehmer- und Registrierkassengrenzen.\n5) Noch offen: alles, worauf gewartet wird, mit erwartetem Eingang und nächstem Schritt.\n6) Annahmen: jede fehlende Angabe und was angenommen wurde.\n7) Unsicherheiten: nicht verifizierte Beträge (z. B. AKM-Tarif, KV-Löhne, Tourismusbeitrag, Gebrauchsabgabe 2027), nur geschätzte Wartezeiten; Empfehlung, wann Steuerberatung, WKO-Gründerservice bzw. die Fachgruppe Gastronomie oder ein Betriebsanlagen-Sprechtag hinzugezogen werden sollte.\n8) Verweise auf weiterführende Graphen: graphs/gruendung_einzelunternehmen.json, graphs/erster_mitarbeiter.json, graphs/kleinunternehmergrenze_ueberschritten.json, graphs/jahrespflichten_steuer_svs.json, graphs/gewerbe_erweitern_standort.json (weiterer Standort).\n9) Quellen-Links (offizielle Seiten).\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "next": [],
+      "max_turns": 1
+    }
+  }
+}
