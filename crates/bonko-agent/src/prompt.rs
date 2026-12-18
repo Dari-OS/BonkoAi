@@ -4,6 +4,7 @@ use std::collections::{BTreeSet, VecDeque};
 
 use bonko_graph::{Graph, Walk};
 
+use crate::state::Answering;
 use crate::{ASK_USER, NEXT_STEP, REENTER_STEP};
 
 /// Default system prompt placed before the step section.
@@ -14,8 +15,11 @@ condition for taking each one. Do the current step's work with the tools availab
 on by calling the `next_step` tool as soon as one condition is met. Only the tools for the \
 current step are available. When a step cannot go on without something only the user knows \
 (a fact about them, a decision, a document), call `ask_user` with one clear question: the task \
-pauses and continues at the same step with their answer. When you reach a final step, finish \
-its work and give your final answer as plain text.";
+pauses and continues at the same step with their answer. Before you change anything outside \
+the conversation for the user (enter values into a website's form, upload a file, submit), \
+show them exactly what you will do and call `ask_user` with `confirm: true`; go ahead only \
+once they approved it. When you reach a final step, finish its work and give your final answer \
+as plain text.";
 
 /// The per-turn section describing where the run is in the graph.
 pub fn render_step(walk: &Walk) -> String {
@@ -59,13 +63,42 @@ pub fn render_step(walk: &Walk) -> String {
 }
 
 /// The note added to the current step while the run continues from the
-/// user's answer to `question`.
-pub fn render_answer(question: &str) -> String {
+/// user's answer.
+pub fn render_answer(answer: &Answering) -> String {
+    let quoted = answer.question.text.trim().replace('\n', "\n> ");
+    if !answer.question.confirm {
+        return format!(
+            "## The user's answer\n\nAt this step you asked the user (with `{ASK_USER}`):\n\n\
+             > {quoted}\n\nTheir latest message is the answer. Use it and continue this step. If \
+             it does not answer the question, work with what it does say, or ask again.\n"
+        );
+    }
+    if answer.approved {
+        format!(
+            "## The user approved\n\nAt this step you asked the user to confirm (with \
+             `{ASK_USER}`):\n\n> {quoted}\n\nThey APPROVED it with the confirm control. Do \
+             exactly what you listed, at this step. Anything you did not list (another value, \
+             another field, another file, submitting when you only asked to fill in) needs a new \
+             confirmation first.\n"
+        )
+    } else {
+        format!(
+            "## The user did not approve\n\nAt this step you asked the user to confirm (with \
+             `{ASK_USER}`):\n\n> {quoted}\n\nThey did NOT approve it: they answered in words \
+             instead. Do not do what you listed. Their latest message may correct values, ask \
+             something, or decline: follow it, and if the action is still wanted, show the \
+             corrected plan and ask again with `confirm: true`.\n"
+        )
+    }
+}
+
+/// What a refused call that needs the user's confirmation tells the model.
+pub fn render_needs_confirmation(tool: &str) -> String {
     format!(
-        "## The user's answer\n\nAt this step you asked the user (with `{ASK_USER}`):\n\n> {}\n\n\
-         Their latest message is the answer. Use it and continue this step. If it does not \
-         answer the question, work with what it does say, or ask again.\n",
-        question.trim().replace('\n', "\n> ")
+        "Not done: this `{tool}` call changes something for the user and needs their approval \
+         at this step first. Show them exactly what you will do (every value, file and button) \
+         and call `{ASK_USER}` with `confirm: true`. Once they approve, repeat the call. Reading \
+         actions need no approval."
     )
 }
 

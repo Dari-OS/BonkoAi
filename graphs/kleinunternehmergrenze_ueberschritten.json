@@ -1,4 +1,6 @@
 {
+  "title": "Kleinunternehmergrenze überschritten oder Verzicht",
+  "description": "Wenn die Umsatzsteuer-Kleinunternehmergrenze (55.000 € brutto) bald erreicht oder schon überschritten ist, oder wenn jemand freiwillig auf die Befreiung verzichten will (U12): Prüfung der Grenze, Folgen, Umstellung auf Regelbesteuerung, Rechnungen mit Umsatzsteuer, UID, UVA, EU-Kleinunternehmerregelung.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -279,18 +281,22 @@
     },
     "s2_uid_beantragen": {
       "title": "UID-Nummer beantragen (Formular U15)",
-      "instructions": "Die UID wird für Rechnungen über 400 € brutto (eigene UID ist Pflichtangabe), für EU-Geschäfte und für die UID-Abfrage von Kundinnen und Kunden gebraucht.\n\nSo geht es:\n- Antrag mit Formular U15 „Antrag auf Vergabe einer Umsatzsteuer-Identifikationsnummer“ beim Finanzamt Österreich. Online in FinanzOnline über „Eingaben > Anträge“ (falls U15 dort nicht als eigenes Formular angeboten wird: als Anbringen mit dem ausgefüllten U15-PDF von formulare.bmf.gv.at, Stand 14.02.2025). Per web_search auf usp.gv.at den aktuellen Weg prüfen.\n- Angaben: Steuernummer, Name, Anschrift, Beginn der Umsatzsteuerpflicht (Stichtag aus Abschnitt 1), Begründung „Wegfall der Kleinunternehmerbefreiung gem. § 6 Abs. 1 Z 27 UStG ab …“ bzw. „Regelbesteuerungsantrag U12 vom …“.\n- Mit Steuerberatung: Die Kanzlei stellt den Antrag über ihren Zugang.\n- Kosten: keine.\n\nWartezeit: Es gibt keine offizielle Bearbeitungsdauer. Schätzung 1 bis 4 Wochen (wie in graphs/eu_geschaefte_umsatzsteuer.json). Die UID kommt als Bescheid bzw. Mitteilung in die DataBox.\nParallel weiterarbeiten: Rechnungsvorlage, Preise, Kunden-Info und Kasse (die nächsten Schritte) hängen nicht von der UID ab.\nWas bis dahin gilt: Kleinbetragsrechnungen bis 400 € brutto brauchen keine eigene UID. Für größere Rechnungen in der Wartezeit: Rechnung mit USt-Ausweis ausstellen und vermerken „UID beantragt“; nach Erhalt die UID ergänzen bzw. die Rechnung berichtigen, falls die Kundin oder der Kunde für den Vorsteuerabzug eine vollständige Rechnung verlangt (Schätzung der Praxis, nicht offiziell geregelt; Steuerberatung fragen).\nBei Verzögerung: nach ca. 6 Wochen ohne UID (wie im Gründungs-Graph, Schätzung) beim Finanzamt nachfragen (Finanzamt Österreich, Tel. 050 233 233 oder über FinanzOnline-Anbringen).\n\nWartezeit für den Zeitplan: „UID-Vergabe: 1 bis 4 Wochen ab Antrag (Schätzung), parallel zu allen weiteren Schritten“.",
+      "instructions": "Die UID wird für Rechnungen über 400 € brutto (eigene UID ist Pflichtangabe), für EU-Geschäfte und für die UID-Abfrage von Kundinnen und Kunden gebraucht.\n\nSo geht es:\n- Antrag mit Formular U15 „Antrag auf Vergabe einer Umsatzsteuer-Identifikationsnummer“ beim Finanzamt Österreich. Online in FinanzOnline über „Eingaben > Anträge“ (falls U15 dort nicht als eigenes Formular angeboten wird: als Anbringen mit dem ausgefüllten U15-PDF von formulare.bmf.gv.at, Stand 14.02.2025). Per web_search auf usp.gv.at den aktuellen Weg prüfen.\n- Angaben: Steuernummer, Name, Anschrift, Beginn der Umsatzsteuerpflicht (Stichtag aus Abschnitt 1), Begründung „Wegfall der Kleinunternehmerbefreiung gem. § 6 Abs. 1 Z 27 UStG ab …“ bzw. „Regelbesteuerungsantrag U12 vom …“.\n- Mit Steuerberatung: Die Kanzlei stellt den Antrag über ihren Zugang.\n- Kosten: keine.\n\nWartezeit: Es gibt keine offizielle Bearbeitungsdauer. Schätzung 1 bis 4 Wochen (wie in graphs/eu_geschaefte_umsatzsteuer.json). Die UID kommt als Bescheid bzw. Mitteilung in die DataBox.\nParallel weiterarbeiten: Rechnungsvorlage, Preise, Kunden-Info und Kasse (die nächsten Schritte) hängen nicht von der UID ab.\nWas bis dahin gilt: Kleinbetragsrechnungen bis 400 € brutto brauchen keine eigene UID. Für größere Rechnungen in der Wartezeit: Rechnung mit USt-Ausweis ausstellen und vermerken „UID beantragt“; nach Erhalt die UID ergänzen bzw. die Rechnung berichtigen, falls die Kundin oder der Kunde für den Vorsteuerabzug eine vollständige Rechnung verlangt (Schätzung der Praxis, nicht offiziell geregelt; Steuerberatung fragen).\nBei Verzögerung: nach ca. 6 Wochen ohne UID (wie im Gründungs-Graph, Schätzung) beim Finanzamt nachfragen (Finanzamt Österreich, Tel. 050 233 233 oder über FinanzOnline-Anbringen).\n\nWartezeit für den Zeitplan: „UID-Vergabe: 1 bis 4 Wochen ab Antrag (Schätzung), parallel zu allen weiteren Schritten“.\n\nAusfüllen im Browser anbieten: Nur wenn die Person den Antrag selbst stellt (nicht über die Steuerberatung) und eine Steuernummer hat. Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie den UID-Antrag (Formular U15) einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s2_u15_ausfuellen` bzw. `s2_u15_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "web_search",
         "browser"
       ],
       "next": [
         {
+          "to": "s2_u15_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den UID-Antrag (Formular U15) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s2_rechnungsvorlage",
-          "when": "U15 ist gestellt (oder die Person stellt ihn in Kürze) und die Wartezeit ist vermerkt"
+          "when": "U15 ist gestellt (oder die Person stellt ihn selbst mit Anleitung in Kürze) und die Wartezeit ist vermerkt"
         }
       ],
-      "max_turns": 4
+      "max_turns": 6
     },
     "s2_rechnungsvorlage": {
       "title": "Rechnungsvorlage auf Regelbesteuerung umstellen",
@@ -544,7 +550,7 @@
     },
     "s4_option_u12": {
       "title": "Regelbesteuerungsantrag einbringen (Formular U12, § 6 Abs 3 UStG)",
-      "instructions": "Rechtsgrundlage und Form (BMF-Formular U 12, Version 01/2025, formulare.bmf.gv.at; usp.gv.at „Kleinunternehmen (Regelung seit 1. Jänner 2025)“): Die Person erklärt dem Finanzamt Österreich SCHRIFTLICH, dass sie auf die Steuerbefreiung nach § 6 Abs 1 Z 27 UStG verzichtet und ihre Umsätze nach den allgemeinen Vorschriften versteuert. Das Formular U12 ist nicht zwingend („in anderer Form, jedoch jedenfalls schriftlich“). Einbringung: FinanzOnline (Formular U12 bzw. „Eingaben > Anbringen“ – genauen Menüweg per web_search/browser auf bmf.gv.at prüfen) oder auf Papier beim Finanzamt; mit Steuerberatung über deren Zugang.\nInhalt: Steuernummer, Name, „Ich verzichte auf die Steuerbefreiung gemäß § 6 Abs 1 Z 27 UStG 1994 ab dem Kalenderjahr ____“. Die Option wirkt immer für ein GANZES Kalenderjahr ab 1.1.\nFrist: bis zur Rechtskraft des Umsatzsteuer-(Veranlagungs-)Bescheids für dieses Jahr. ACHTUNG Rückwirkung: Wird die Option während des Jahres für das laufende Jahr erklärt, gilt sie ab 1.1. dieses Jahres – alle bisher ohne USt gestellten Rechnungen des Jahres sind dann steuerpflichtig (B2B: Rechnungen berichtigen und USt nachverrechnen; B2C: USt mit run_js aus dem Bruttobetrag herausrechnen = Brutto/1,2×0,2 bei 20 %). Empfehlung: Option für das FOLGEJAHR erklären und vor dem 1.1. einbringen, oder für das laufende Jahr nur, wenn bisher kaum Umsatz bzw. nur B2B-Umsatz angefallen ist.\nBindung: mindestens fünf Kalenderjahre (U12-Erläuterungen, § 6 Abs 3 UStG). Danach gilt der Verzicht WEITER, bis er ausdrücklich widerrufen wird; der Widerruf wirkt nur ab Beginn eines Kalenderjahres und muss bis spätestens 31. Jänner dieses Jahres schriftlich beim Finanzamt eingebracht werden (U12-Erläuterungen). Rechne mit run_js das frühestmögliche Widerrufsjahr (Optionsjahr + 5) und den Stichtag 31.1. aus und trage ihn in den Zeitplan ein.\nFolgen: Vorsteuerabzug nach § 12 UStG ab dem Optionsjahr (für Investitionen aus der KU-Zeit ggf. Vorsteuerberichtigung zugunsten, Abschnitt 3); UVA und U1 wie bei Pflichtwechsel (Abschnitt 3); UID, Rechnungen, Preise (Abschnitt 2).\nVerifiziere per web_search, ob das U12-Formular eine neuere Version als 01/2025 hat.\nWartezeit: keine Genehmigung nötig – die Erklärung wirkt mit Einbringung (Bestätigung bzw. Erfassung in FinanzOnline, Schätzung wenige Tage bis 2 Wochen; Einbringungsnachweis aufheben). Setze den Merker „U12 eingebracht am …, ab Kalenderjahr …“. Für den Zeitplan: Einbringungsdatum, Wirkungsbeginn 1.1., Ende der Bindung, frühester Widerruf bis 31.1. des Jahres nach Ablauf.",
+      "instructions": "Rechtsgrundlage und Form (BMF-Formular U 12, Version 01/2025, formulare.bmf.gv.at; usp.gv.at „Kleinunternehmen (Regelung seit 1. Jänner 2025)“): Die Person erklärt dem Finanzamt Österreich SCHRIFTLICH, dass sie auf die Steuerbefreiung nach § 6 Abs 1 Z 27 UStG verzichtet und ihre Umsätze nach den allgemeinen Vorschriften versteuert. Das Formular U12 ist nicht zwingend („in anderer Form, jedoch jedenfalls schriftlich“). Einbringung: FinanzOnline (Formular U12 bzw. „Eingaben > Anbringen“ – genauen Menüweg per web_search/browser auf bmf.gv.at prüfen) oder auf Papier beim Finanzamt; mit Steuerberatung über deren Zugang.\nInhalt: Steuernummer, Name, „Ich verzichte auf die Steuerbefreiung gemäß § 6 Abs 1 Z 27 UStG 1994 ab dem Kalenderjahr ____“. Die Option wirkt immer für ein GANZES Kalenderjahr ab 1.1.\nFrist: bis zur Rechtskraft des Umsatzsteuer-(Veranlagungs-)Bescheids für dieses Jahr. ACHTUNG Rückwirkung: Wird die Option während des Jahres für das laufende Jahr erklärt, gilt sie ab 1.1. dieses Jahres – alle bisher ohne USt gestellten Rechnungen des Jahres sind dann steuerpflichtig (B2B: Rechnungen berichtigen und USt nachverrechnen; B2C: USt mit run_js aus dem Bruttobetrag herausrechnen = Brutto/1,2×0,2 bei 20 %). Empfehlung: Option für das FOLGEJAHR erklären und vor dem 1.1. einbringen, oder für das laufende Jahr nur, wenn bisher kaum Umsatz bzw. nur B2B-Umsatz angefallen ist.\nBindung: mindestens fünf Kalenderjahre (U12-Erläuterungen, § 6 Abs 3 UStG). Danach gilt der Verzicht WEITER, bis er ausdrücklich widerrufen wird; der Widerruf wirkt nur ab Beginn eines Kalenderjahres und muss bis spätestens 31. Jänner dieses Jahres schriftlich beim Finanzamt eingebracht werden (U12-Erläuterungen). Rechne mit run_js das frühestmögliche Widerrufsjahr (Optionsjahr + 5) und den Stichtag 31.1. aus und trage ihn in den Zeitplan ein.\nFolgen: Vorsteuerabzug nach § 12 UStG ab dem Optionsjahr (für Investitionen aus der KU-Zeit ggf. Vorsteuerberichtigung zugunsten, Abschnitt 3); UVA und U1 wie bei Pflichtwechsel (Abschnitt 3); UID, Rechnungen, Preise (Abschnitt 2).\nVerifiziere per web_search, ob das U12-Formular eine neuere Version als 01/2025 hat.\nWartezeit: keine Genehmigung nötig – die Erklärung wirkt mit Einbringung (Bestätigung bzw. Erfassung in FinanzOnline, Schätzung wenige Tage bis 2 Wochen; Einbringungsnachweis aufheben). Setze den Merker „U12 eingebracht am …, ab Kalenderjahr …“. Für den Zeitplan: Einbringungsdatum, Wirkungsbeginn 1.1., Ende der Bindung, frühester Widerruf bis 31.1. des Jahres nach Ablauf.\n\nAusfüllen im Browser anbieten: Nur wenn die Person sich für den Verzicht entschieden hat und ihn selbst einbringt (nicht über die Steuerberatung). Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie den Regelbesteuerungsantrag (Formular U12) einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s4_u12_ausfuellen` bzw. `s4_u12_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "run_js",
         "web_search",
@@ -552,19 +558,23 @@
       ],
       "next": [
         {
+          "to": "s4_u12_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den Regelbesteuerungsantrag (Formular U12) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s2_start",
-          "when": "U12 eingebracht und der Umstieg (UID, Rechnungen, Preise, Kasse) wurde in diesem Durchlauf noch NICHT bearbeitet – danach über Abschnitt 3 zurück zu s4_start"
+          "when": "U12 eingebracht (auch: die Person bringt ihn selbst mit Anleitung ein) und der Umstieg (UID, Rechnungen, Preise, Kasse) wurde in diesem Durchlauf noch NICHT bearbeitet – danach über Abschnitt 3 zurück zu s4_start"
         },
         {
           "to": "s4_eu_ku_pruefen",
-          "when": "U12 eingebracht, Umstieg schon bearbeitet, und EU-KU-Frage offen"
+          "when": "U12 eingebracht (auch: die Person bringt ihn selbst mit Anleitung ein), Umstieg schon bearbeitet, und EU-KU-Frage offen"
         },
         {
           "to": "s4_zeitplan",
-          "when": "U12 eingebracht, Umstieg schon bearbeitet, keine weiteren Sonderfälle"
+          "when": "U12 eingebracht (auch: die Person bringt ihn selbst mit Anleitung ein), Umstieg schon bearbeitet, keine weiteren Sonderfälle"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s4_eu_ku_pruefen": {
       "title": "EU-Kleinunternehmerregelung (seit 1.1.2025): Voraussetzungen prüfen",
@@ -660,6 +670,96 @@
       "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten (0–4) zusammengeführt. Behaupte NICHT, dass alles erledigt ist, solange UID, EX-Nummer, Bescheide, erste UVA oder Rechnungsberichtigungen ausstehen; formuliere z. B. „Ab [Datum] sind Sie umsatzsteuerpflichtig. Offen sind noch: …“ bzw. „Sie bleiben Kleinunternehmer; beobachten Sie …“.\nAufbau:\n1) Kurzfazit: Status (Kleinunternehmer bleibt / Toleranzfall – ab 1.1. Folgejahr regelbesteuert / sofort regelbesteuert ab Überschreitungsumsatz / freiwillige Option ab Kalenderjahr X mit Bindung bis Y), maßgebliche Umsätze (Vorjahr, laufendes Jahr, gerechnet nach § 6 Abs 1 Z 27 UStG: 55.000 € brutto, Toleranz 60.500 €), UVA-Zeitraum, Vorsteuerabzug ab, EU-KU ja/nein.\n2) ZEITPLAN als Tabelle (aus dem vorigen Schritt): Zeitpunkt, Aufgabe/Ereignis, Stelle/Portal (FinanzOnline, Finanzamt Österreich, usp.gv.at, Kassensoftware, Zielland), Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Spanne und Quelle bzw. „Schätzung“, Status. Danach zwei, drei Sätze zu Parallelität, kritischem Pfad und was bei Verzögerung zu tun ist.\n3) Checkliste mit Portal, Formular (U15, U12, UVA U30, U1, Vorabmitteilung/Quartalsmeldung EU-KU, Widerruf), Unterlagen, Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen.\n4) Rechnungen und Preise: Pflichtangaben ab dem Wechsel (USt-Satz und -Betrag, Nettobetrag, eigene UID ab 400 € brutto, UID der Kundschaft ab 10.000 € brutto; kein KU-Hinweis mehr) bzw. bei Rückkehr der KU-Hinweis; Preisentscheidung B2B/B2C.\n5) Laufende Termine (UVA-Fälligkeiten, U1, EU-KU-Quartalsmeldungen, Widerrufsfrist 31.1., Umsatz-Monitoring).\n6) Vorsteuer: Abzug ab wann, Vorsteuerberichtigung zugunsten bzw. zulasten mit Beträgen je Jahr (falls berechnet).\n7) Annahmen (jede fehlende Angabe und was angenommen wurde).\n8) Offene Punkte und Unsicherheiten (z. B. nicht verifizierte Fristen wie 35 Arbeitstage/15 Arbeitstage EU-KU, nationale Grenzen der Zielländer, 60-€-Bagatellgrenze-Fassung, Werte für 2027 auf bmf.gv.at/usp.gv.at prüfen); Empfehlung, wann Steuerberatung sinnvoll ist (Rückwirkung, Investitionen, EU-Umsätze).\n9) Quellen-Links (usp.gv.at, bmf.gv.at inkl. Formular U12, ris.bka.gv.at UStG §§ 6, 12, 21, sme-vat-rules.ec.europa.eu, ggf. svs.at). Verweise bei Bedarf auf graphs/eu_geschaefte_umsatzsteuer.json und graphs/jahrespflichten_steuer_svs.json.\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
       "next": [],
       "max_turns": 1
+    },
+    "s2_u15_ausfuellen": {
+      "title": "UID-Antrag U15 im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst den UID-Antrag (Formular U15) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Steuernummer; Name; Anschrift; Beginn der Umsatzsteuerpflicht (Stichtag aus Abschnitt 1); Begründung „Wegfall der Kleinunternehmerbefreiung gem. § 6 Abs. 1 Z 27 UStG ab …“ bzw. „Regelbesteuerungsantrag U12 vom …“; Kontakt für Rückfragen (Telefon, E-Mail).\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Beim Weg über ein Anbringen: ein von der Person angehängtes, ausgefülltes U15-PDF hochladen; sonst den U15-Inhalt in das Textfeld schreiben.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den UID-Antrag (Formular U15) auf FinanzOnline (finanzonline.bmf.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s2_uid_beantragen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Eingaben > Anträge > Antrag auf Vergabe einer UID (U15), falls angeboten; sonst Eingaben > Sonstige Anbringen mit dem Inhalt des U15 als Text; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Ab 1.1.2027 gilt die FinanzOnline-Verordnung 2027: Gibt es für den Antrag eine eigene Funktion, muss sie verwendet werden; „Sonstige Anbringen“ nur, wenn es keine eigene Funktion gibt (per `web_search` prüfen, falls unklar).\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s2_u15_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s2_uid_beantragen).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_u15_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s2_uid_beantragen",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s2_u15_absenden": {
+      "title": "UID-Antrag U15 nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich den UID-Antrag (Formular U15) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der UID-Antrag ist beim Finanzamt Österreich eingebracht; die UID kommt nach Prüfung als Mitteilung in die Databox (Schätzung 1 bis 4 Wochen). Ein Doppelantrag führt nur zu Rückfragen; zurückziehen ginge nur mit einem eigenen Anbringen.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline: Databox bzw. „Abfragen“/Übermittlungsprotokoll);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s2_u15_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s2_uid_beantragen).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_rechnungsvorlage",
+          "when": "U15 ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab; die Wartezeit ist vermerkt"
+        },
+        {
+          "to": "s2_u15_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s2_uid_beantragen",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s4_u12_ausfuellen": {
+      "title": "Regelbesteuerungsantrag U12 im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst den Regelbesteuerungsantrag (Formular U12) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Steuernummer; Name; Anschrift; Kalenderjahr, ab dem verzichtet wird (Rückwirkung auf 1.1. erklären, falls laufendes Jahr); Text „Ich verzichte auf die Steuerbefreiung gemäß § 6 Abs 1 Z 27 UStG 1994 ab dem Kalenderjahr ____“; Hinweis auf die fünfjährige Bindung (nur zur Information der Person, nicht ins Formular).\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Beim Weg über ein Anbringen: ein von der Person angehängtes, unterschriebenes bzw. ausgefülltes U12-PDF hochladen; sonst den Verzichtstext in das Textfeld schreiben.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den Regelbesteuerungsantrag (Formular U12) auf FinanzOnline (finanzonline.bmf.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s4_option_u12).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Eingaben > Anträge > Verzicht auf die Steuerbefreiung für Kleinunternehmer (U12), falls angeboten; sonst Eingaben > Sonstige Anbringen mit dem Verzichtstext; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Ab 1.1.2027 gilt die FinanzOnline-Verordnung 2027: Gibt es für den Antrag eine eigene Funktion, muss sie verwendet werden; „Sonstige Anbringen“ nur, wenn es keine eigene Funktion gibt (per `web_search` prüfen, falls unklar).\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s4_u12_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s4_option_u12).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s4_u12_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s4_option_u12",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s4_u12_absenden": {
+      "title": "Regelbesteuerungsantrag U12 nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich den Regelbesteuerungsantrag (Formular U12) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der Verzicht auf die Kleinunternehmerbefreiung ist eingebracht und wirkt ab 1.1. des genannten Jahres ohne Genehmigung; er bindet mindestens fünf Kalenderjahre und lässt sich danach nur bis 31.1. mit Wirkung ab diesem Jahr widerrufen.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline: Databox bzw. „Abfragen“/Übermittlungsprotokoll);\n- eine `screenshot`-Datei als Beleg.\n- Setze den Merker „U12 eingebracht am …, ab Kalenderjahr …“ und rechne den frühesten Widerruf wie im Schritt s4_option_u12.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s4_u12_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s4_option_u12).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "U12 abgesendet (Bestätigung festgehalten) oder die Person sendet ihn selbst ab und der Umstieg (UID, Rechnungen, Preise, Kasse) wurde in diesem Durchlauf noch NICHT bearbeitet – danach über Abschnitt 3 zurück zu s4_start"
+        },
+        {
+          "to": "s4_eu_ku_pruefen",
+          "when": "U12 abgesendet (Bestätigung festgehalten) oder die Person sendet ihn selbst ab, Umstieg schon bearbeitet, und EU-KU-Frage offen"
+        },
+        {
+          "to": "s4_zeitplan",
+          "when": "U12 abgesendet (Bestätigung festgehalten) oder die Person sendet ihn selbst ab, Umstieg schon bearbeitet, keine weiteren Sonderfälle"
+        },
+        {
+          "to": "s4_u12_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s4_option_u12",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
     }
   }
 }

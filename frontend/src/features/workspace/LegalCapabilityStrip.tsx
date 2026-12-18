@@ -43,15 +43,15 @@ export interface LegalCapabilityStripProps {
 
 const STAMP_VARIANT_STYLES: Record<BadgeVariant, string> = {
   neutral:
-    'bg-surface-card text-text-primary border-border-control/60 hover:bg-surface-rail',
+    'bg-surface-rail/80 text-text-primary border-border-subtle hover:border-border-control/70 hover:bg-surface-rail',
   allowed:
-    'bg-status-allowed-bg text-status-allowed-fg border-status-allowed-fg/35 hover:border-status-allowed-fg/60',
+    'bg-status-allowed-bg text-status-allowed-fg border-status-allowed-fg/20 hover:border-status-allowed-fg/45',
   async:
-    'bg-status-async-wait-bg text-status-async-wait-fg border-status-async-wait-fg/35 hover:border-status-async-wait-fg/60',
+    'bg-status-async-wait-bg text-status-async-wait-fg border-status-async-wait-fg/20 hover:border-status-async-wait-fg/45',
   blocked:
-    'bg-status-blocked-bg text-status-blocked-fg border-status-blocked-fg/40 hover:border-status-blocked-fg/65',
+    'bg-status-blocked-bg text-status-blocked-fg border-status-blocked-fg/25 hover:border-status-blocked-fg/50',
   accent:
-    'bg-surface-card text-accent-primary border-accent-primary/45 hover:bg-surface-rail',
+    'bg-surface-rail text-accent-primary border-accent-primary/25 hover:border-accent-primary/50',
 };
 
 function getWorkCitationKeys(facts: EinzelunternehmenFacts): readonly LegalI18nKey[] {
@@ -289,7 +289,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
             data-testid="capability-work"
             aria-label={`${tWorkspace('capabilityStrip.workLabel')}: ${workPresentation.valueLabel} (${tapHint})`}
             className={cn(
-              'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+              'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
               STAMP_VARIANT_STYLES[workPresentation.variant],
             )}
           >
@@ -318,7 +318,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
             data-testid="capability-invoices"
             aria-label={`${tWorkspace('capabilityStrip.invoicesLabel')}: ${invoicePresentation.valueLabel} (${tapHint})`}
             className={cn(
-              'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+              'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
               STAMP_VARIANT_STYLES[invoicePresentation.variant],
             )}
           >
@@ -375,7 +375,7 @@ export function LegalCapabilityStrip({ nowMs, className }: LegalCapabilityStripP
                 data-testid={`capability-deadline-${deadline.id}`}
                 aria-label={`${deadlinePrefix}: ${countdownLabel} (${tapHint})`}
                 className={cn(
-                  'inline-flex min-h-11 min-[700px]:min-h-8 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
+                  'inline-flex min-h-11 shrink-0 whitespace-nowrap min-[700px]:min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-tight transition-colors duration-150',
                   STAMP_VARIANT_STYLES[deadlineVariant],
                 )}
               >

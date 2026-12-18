@@ -286,6 +286,24 @@ async def entrypoint(ctx: JobContext) -> None:
         except Exception:
             logger.warning("could not publish voice status")
 
+    async def sync_voice(ask_next: bool) -> None:
+        # Called under the command lock so two fast answers stay in engine order.
+        if ask_next:
+            try:
+                await percept.interrupt()
+            except Exception:
+                logger.warning("could not interrupt previous question")
+        try:
+            await percept.update_instructions(_instructions(state))
+            if ask_next:
+                await percept.generate_reply(
+                    "Answer saved. Call prepare_documents now." if state.get("done")
+                    else "Answer saved. Ask only the new CURRENT STEP question in English. "
+                    + _step_context(state)
+                )
+        except Exception:
+            logger.warning("could not refresh voice instructions or request the next question")
+
     async def handle_command(reader: rtc.TextStreamReader, _identity: str) -> None:
         nonlocal state
         raw = await reader.read_all()
@@ -327,18 +345,8 @@ async def entrypoint(ctx: JobContext) -> None:
                 return
             state = new_state
             await _publish_tree(ctx.room, state)
-            # UI edits change the question the voice model must ask next.
             if voice_ready:
-                try:
-                    await percept.update_instructions(_instructions(state))
-                    if kind == "answer" and command.get("review_id"):
-                        await percept.generate_reply(
-                            "Answer saved. Call prepare_documents now." if state.get("done")
-                            else "Answer saved. Ask only the new CURRENT STEP question in English. "
-                            + _step_context(state)
-                        )
-                except Exception:
-                    logger.warning("could not refresh voice instructions")
+                await sync_voice(ask_next=kind == "answer")
 
     def on_command(reader: rtc.TextStreamReader, participant_identity: str) -> None:
         task = asyncio.create_task(handle_command(reader, participant_identity))
@@ -380,6 +388,7 @@ async def entrypoint(ctx: JobContext) -> None:
     ctx.room.on("participant_connected", on_participant)
     ctx.room.on("participant_disconnected", on_participant_left)
 
+    initial_state = state
     instructions = _instructions(state)
 
     percept = mazed.PerceptSession(
@@ -418,7 +427,11 @@ async def entrypoint(ctx: JobContext) -> None:
     else:
         try:
             await percept.start(ctx.room)
-            voice_ready = True
+            async with lock:
+                voice_ready = True
+                # A typed answer may arrive during the initial Percept handshake.
+                if state is not initial_state and state.get("facts") != initial_state.get("facts"):
+                    await sync_voice(ask_next=True)
             await publish_status("Voice connected. Please speak English.")
             await percept.wait_closed()
             await publish_status("Voice disconnected. You can continue using the tree controls.")

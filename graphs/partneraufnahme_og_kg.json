@@ -1,4 +1,6 @@
 {
+  "title": "Partnerin oder Partner aufnehmen (OG/KG)",
+  "description": "Eine weitere Person ins Unternehmen aufnehmen und dafür eine OG oder KG gründen: Rechtsform, Gesellschaftsvertrag, Firmenbuch, Gewerbe der Gesellschaft, Steuern, Sozialversicherung der neuen Gesellschafterin bzw. des neuen Gesellschafters.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -417,7 +419,7 @@
     },
     "s3_gewerbe_neuanmeldung": {
       "title": "Neue Gewerbeanmeldung der OG/KG und lückenlose Zurücklegung des Einzelgewerbes",
-      "instructions": "Reihenfolge, damit keine Lücke entsteht:\n1. Die OG/KG entsteht erst mit der Firmenbucheintragung (§ 123 UGB, Abschnitt 2); daher meldet die OG/KG ihr Gewerbe erst danach an (ob die Behörde eine Anmeldung vorab mit Wirkung ab Eintragung entgegennimmt, bei der Gewerbebehörde erfragen). Anmeldung bei der Gewerbebehörde des Standorts über GISA (gisa.gv.at) bzw. USP mit ID Austria einer vertretungsbefugten Person oder schriftlich/persönlich (die eGründung im USP deckt OG/KG laut usp.gv.at NICHT ab). Beilagen: Firmenbuchnummer/-auszug, Gewerbewortlaut je Gewerbe, Standort, Daten und Zustimmungserklärung der gewerberechtlichen Geschäftsführerin/des Geschäftsführers, ggf. Befähigungsnachweis, ggf. Strafregisterbescheinigung. Kosten: laut Referenz-Gründungsgraph gebührenfrei (verifizieren).\n2. Arbeitsbeginn der OG/KG: freie Gewerbe und reglementierte Gewerbe nach § 94 ohne § 95 mit der Anmeldung (Einlangen bei der Behörde) – Befähigung muss nachgewiesen sein; § 95-Gewerbe erst mit Rechtskraft des Bescheids nach § 340 GewO (§ 95 Abs 1 GewO, RIS). Wartezeit § 95-Bescheid: Schätzung 4–8 Wochen; Höchstfrist mit web_search verifizieren. Bis dahin arbeitet das Einzelunternehmen unter der alten Berechtigung weiter (falls der Zusammenschlussvertrag das zulässt – mit der Steuerberatung abstimmen).\n3. Zurücklegung der Gewerbeberechtigung der bisherigen Inhaberin/des Inhabers (§ 86 GewO, RIS): wird mit dem Einlangen der Anzeige bei der Behörde wirksam, außer es wird ein späterer Tag genannt oder eine Bedingung gesetzt (Abs 1); nach Einlangen unwiderruflich (Abs 2). Empfehlung: Zurücklegung „mit Wirkung ab dem Tag, an dem die OG/KG die Gewerbeberechtigung erlangt“ bzw. bedingt an die Erlangung durch die OG/KG anzeigen; § 86 Abs 2 sieht ausdrücklich vor, dass so eine bedingte Anzeige hinfällig wird, wenn die andere Person die Berechtigung doch nicht erlangt. Formular „Gewerbe – Endigung/Zurücklegung“ im GISA bzw. USP. Ruhendmeldung (bei der WKO, nur Unterbrechung) ist hier NICHT der richtige Weg, weil der Betrieb in der OG/KG weiterläuft. Folgen: Ende der GSVG-Pflichtversicherung aus dem Einzelgewerbe und der WKO-Mitgliedschaft als Einzelunternehmer:in – die Behörde meldet an SVS/WKO; die Pflichtversicherung als Gesellschafter:in folgt in Abschnitt 4.\n\nWartezeiten für den Zeitplan: Firmenbucheintragung (Abschnitt 2) → Gewerbeanmeldung (sofort danach); GISA-Auszug Schätzung 1–4 Wochen (bei freien Gewerben ist er nur Nachweis, nicht Voraussetzung); § 95: Bescheid Schätzung 4–8 Wochen; Zurücklegung wirksam am gewählten Tag. Parallel: Finanzamt (nächster Schritt). Bei Verzögerung: GISA-Abfrage, Nachfrage bei der Behörde.",
+      "instructions": "Reihenfolge, damit keine Lücke entsteht:\n1. Die OG/KG entsteht erst mit der Firmenbucheintragung (§ 123 UGB, Abschnitt 2); daher meldet die OG/KG ihr Gewerbe erst danach an (ob die Behörde eine Anmeldung vorab mit Wirkung ab Eintragung entgegennimmt, bei der Gewerbebehörde erfragen). Anmeldung bei der Gewerbebehörde des Standorts über GISA (gisa.gv.at) bzw. USP mit ID Austria einer vertretungsbefugten Person oder schriftlich/persönlich (die eGründung im USP deckt OG/KG laut usp.gv.at NICHT ab). Beilagen: Firmenbuchnummer/-auszug, Gewerbewortlaut je Gewerbe, Standort, Daten und Zustimmungserklärung der gewerberechtlichen Geschäftsführerin/des Geschäftsführers, ggf. Befähigungsnachweis, ggf. Strafregisterbescheinigung. Kosten: laut Referenz-Gründungsgraph gebührenfrei (verifizieren).\n2. Arbeitsbeginn der OG/KG: freie Gewerbe und reglementierte Gewerbe nach § 94 ohne § 95 mit der Anmeldung (Einlangen bei der Behörde) – Befähigung muss nachgewiesen sein; § 95-Gewerbe erst mit Rechtskraft des Bescheids nach § 340 GewO (§ 95 Abs 1 GewO, RIS). Wartezeit § 95-Bescheid: Schätzung 4–8 Wochen; Höchstfrist mit web_search verifizieren. Bis dahin arbeitet das Einzelunternehmen unter der alten Berechtigung weiter (falls der Zusammenschlussvertrag das zulässt – mit der Steuerberatung abstimmen).\n3. Zurücklegung der Gewerbeberechtigung der bisherigen Inhaberin/des Inhabers (§ 86 GewO, RIS): wird mit dem Einlangen der Anzeige bei der Behörde wirksam, außer es wird ein späterer Tag genannt oder eine Bedingung gesetzt (Abs 1); nach Einlangen unwiderruflich (Abs 2). Empfehlung: Zurücklegung „mit Wirkung ab dem Tag, an dem die OG/KG die Gewerbeberechtigung erlangt“ bzw. bedingt an die Erlangung durch die OG/KG anzeigen; § 86 Abs 2 sieht ausdrücklich vor, dass so eine bedingte Anzeige hinfällig wird, wenn die andere Person die Berechtigung doch nicht erlangt. Formular „Gewerbe – Endigung/Zurücklegung“ im GISA bzw. USP. Ruhendmeldung (bei der WKO, nur Unterbrechung) ist hier NICHT der richtige Weg, weil der Betrieb in der OG/KG weiterläuft. Folgen: Ende der GSVG-Pflichtversicherung aus dem Einzelgewerbe und der WKO-Mitgliedschaft als Einzelunternehmer:in – die Behörde meldet an SVS/WKO; die Pflichtversicherung als Gesellschafter:in folgt in Abschnitt 4.\n\nWartezeiten für den Zeitplan: Firmenbucheintragung (Abschnitt 2) → Gewerbeanmeldung (sofort danach); GISA-Auszug Schätzung 1–4 Wochen (bei freien Gewerben ist er nur Nachweis, nicht Voraussetzung); § 95: Bescheid Schätzung 4–8 Wochen; Zurücklegung wirksam am gewählten Tag. Parallel: Finanzamt (nächster Schritt). Bei Verzögerung: GISA-Abfrage, Nachfrage bei der Behörde.\n\nAusfüllen durch Bonko (optional, die Gewerbe-Zurücklegung (GISA)): Hat die Person noch nicht gesagt, wie sie es einbringen will, frag mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Option (b) nicht anbieten, wenn laut Beschreibung des browser-Tools der Browser verborgen läuft; dann nur die Anleitung geben. Bei (b) weiter zu `s3_gisa_zuruecklegung_ausfuellen`. Bei (a) die Anleitung oben geben und wie bisher weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -425,10 +427,14 @@
       "next": [
         {
           "to": "s3_finanzamt",
-          "when": "Immer, nachdem Anmeldung und Zurücklegung geplant oder eingebracht sind"
+          "when": "Immer, nachdem Anmeldung und Zurücklegung geplant oder eingebracht sind (auch wenn die Person sie selbst mit Anleitung einbringt)"
+        },
+        {
+          "to": "s3_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Gewerbe-Zurücklegung (GISA) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s3_finanzamt": {
       "title": "Finanzamt: OG/KG mit Verf16 anzeigen, Steuernummer und FinanzOnline",
@@ -524,17 +530,22 @@
     },
     "s4_neuer_gesellschafter": {
       "title": "Neue/r OG-Gesellschafter/in bzw. Komplementär/in: Pflichtversicherung und Meldung",
-      "instructions": "Die neue Person ist nach § 2 Abs. 1 Z 2 GSVG pflichtversichert (Kranken-, Pensions-, Unfallversicherung, dazu Selbständigenvorsorge), sobald sie Gesellschafter/in ist UND die Gesellschaft WKO-Mitglied ist (WKO „Sozialversicherung der Gewerbetreibenden“, https://www.wko.at/sozialversicherung/sozialversicherung-gewerbetreibenden). Unabhängig von Gewinnhöhe; die Kleinunternehmer-Ausnahme steht ihr NICHT zu (§ 4 Abs. 1 Z 7 GSVG nur für Z-1-Personen). Bei Mitarbeit braucht es kein zusätzliches Dienstverhältnis; eine Anstellung der OG-Gesellschafterin bei der eigenen OG ist nicht möglich (verifizieren bei WKO).\n\nMeldung: binnen 1 Monat nach Eintritt der Voraussetzungen (§ 18 Abs. 1 GSVG). Die Gewerbeanmeldung der Gesellschaft gilt nach § 18 Abs. 1 GSVG als Meldung für den Versicherungsbeginn; ob die Behörde dabei alle Gesellschafter/innen an die SVS übermittelt, ist nicht offiziell bestätigt. Daher: Die Person meldet sich selbst bei der SVS (Versicherungserklärung für Gewerbetreibende/Gesellschafter als E-Formular, svs.at/neuzugang, mit ID Austria signieren; Tel. 050 808 808). Angaben: Firma, FN, Beginn, SV-Nummer, Gewinnschätzung, andere Versicherungen. Formularbezeichnung mit web_search auf svs.at prüfen. Verspätete Meldung: Beiträge werden rückwirkend ab Beginn vorgeschrieben; mögliche Beitragszuschläge (§ 35 Abs. 6 GSVG) mit web_search auf ris.bka.gv.at prüfen (verifizieren).\n\nJungunternehmer-/Neuzugangsregel (§ 25a Abs. 4 GSVG, RIS 18.12.2026): War die Person in den letzten 120 Kalendermonaten vor Beginn nicht nach GSVG kranken- und/oder pensionsversichert, gilt in den ersten 2 Kalenderjahren der Krankenversicherung die Mindestbeitragsgrundlage (§ 25 Abs. 4) als vorläufige UND endgültige KV-Beitragsgrundlage, ohne Nachbemessung. Achtung: es zählen Kalenderjahre – Beginn im Dezember verbraucht ein ganzes Jahr; bei Beginn kurz vor Jahresende auf den Jänner verschieben erwägen (Stichtag mit Abschnitt 1/2 abstimmen). In der Pensionsversicherung ist die vorläufige Grundlage in den ersten Jahren die Mindestbeitragsgrundlage (§ 25a Abs. 1 Z 1), danach Nachbemessung nach dem Einkommensteuerbescheid – Nachzahlungen einplanen. War die Person früher GSVG-versichert (innerhalb 120 Monaten), gibt es keine Neuzugangsregel; die vorläufige Grundlage folgt dem drittvorangegangenen Jahr.\n\nMitversicherung endet: War die Person bisher bei Ehepartner/in, Eltern o. Ä. mitversichert, endet das mit eigener Pflichtversicherung (svs.at, Angehörige).\n\nWartezeiten dieses Schritts: Meldung bis Beginn + 1 Monat (Frist). Feststellung/Begrüßungsschreiben der SVS: laut WKO bei Gewerbetreibenden innerhalb von 4 Wochen ab Wirkungsdatum (für Gesellschafter/innen nicht ausdrücklich veröffentlicht; Schätzung 2 bis 6 Wochen). Auslöser für Nachfrage: nach 6 Wochen kein Schreiben -> svsGO prüfen bzw. anrufen. Parallel möglich: alles aus Abschnitt 5.",
+      "instructions": "Die neue Person ist nach § 2 Abs. 1 Z 2 GSVG pflichtversichert (Kranken-, Pensions-, Unfallversicherung, dazu Selbständigenvorsorge), sobald sie Gesellschafter/in ist UND die Gesellschaft WKO-Mitglied ist (WKO „Sozialversicherung der Gewerbetreibenden“, https://www.wko.at/sozialversicherung/sozialversicherung-gewerbetreibenden). Unabhängig von Gewinnhöhe; die Kleinunternehmer-Ausnahme steht ihr NICHT zu (§ 4 Abs. 1 Z 7 GSVG nur für Z-1-Personen). Bei Mitarbeit braucht es kein zusätzliches Dienstverhältnis; eine Anstellung der OG-Gesellschafterin bei der eigenen OG ist nicht möglich (verifizieren bei WKO).\n\nMeldung: binnen 1 Monat nach Eintritt der Voraussetzungen (§ 18 Abs. 1 GSVG). Die Gewerbeanmeldung der Gesellschaft gilt nach § 18 Abs. 1 GSVG als Meldung für den Versicherungsbeginn; ob die Behörde dabei alle Gesellschafter/innen an die SVS übermittelt, ist nicht offiziell bestätigt. Daher: Die Person meldet sich selbst bei der SVS (Versicherungserklärung für Gewerbetreibende/Gesellschafter als E-Formular, svs.at/neuzugang, mit ID Austria signieren; Tel. 050 808 808). Angaben: Firma, FN, Beginn, SV-Nummer, Gewinnschätzung, andere Versicherungen. Formularbezeichnung mit web_search auf svs.at prüfen. Verspätete Meldung: Beiträge werden rückwirkend ab Beginn vorgeschrieben; mögliche Beitragszuschläge (§ 35 Abs. 6 GSVG) mit web_search auf ris.bka.gv.at prüfen (verifizieren).\n\nJungunternehmer-/Neuzugangsregel (§ 25a Abs. 4 GSVG, RIS 18.12.2026): War die Person in den letzten 120 Kalendermonaten vor Beginn nicht nach GSVG kranken- und/oder pensionsversichert, gilt in den ersten 2 Kalenderjahren der Krankenversicherung die Mindestbeitragsgrundlage (§ 25 Abs. 4) als vorläufige UND endgültige KV-Beitragsgrundlage, ohne Nachbemessung. Achtung: es zählen Kalenderjahre – Beginn im Dezember verbraucht ein ganzes Jahr; bei Beginn kurz vor Jahresende auf den Jänner verschieben erwägen (Stichtag mit Abschnitt 1/2 abstimmen). In der Pensionsversicherung ist die vorläufige Grundlage in den ersten Jahren die Mindestbeitragsgrundlage (§ 25a Abs. 1 Z 1), danach Nachbemessung nach dem Einkommensteuerbescheid – Nachzahlungen einplanen. War die Person früher GSVG-versichert (innerhalb 120 Monaten), gibt es keine Neuzugangsregel; die vorläufige Grundlage folgt dem drittvorangegangenen Jahr.\n\nMitversicherung endet: War die Person bisher bei Ehepartner/in, Eltern o. Ä. mitversichert, endet das mit eigener Pflichtversicherung (svs.at, Angehörige).\n\nWartezeiten dieses Schritts: Meldung bis Beginn + 1 Monat (Frist). Feststellung/Begrüßungsschreiben der SVS: laut WKO bei Gewerbetreibenden innerhalb von 4 Wochen ab Wirkungsdatum (für Gesellschafter/innen nicht ausdrücklich veröffentlicht; Schätzung 2 bis 6 Wochen). Auslöser für Nachfrage: nach 6 Wochen kein Schreiben -> svsGO prüfen bzw. anrufen. Parallel möglich: alles aus Abschnitt 5.\n\nAusfüllen durch Bonko (optional, die SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter): Hat die Person noch nicht gesagt, wie sie es einbringen will, frag mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Option (b) nicht anbieten, wenn laut Beschreibung des browser-Tools der Browser verborgen läuft; dann nur die Anleitung geben. Bei (b) weiter zu `s4_svs_versicherungserklaerung_ausfuellen`. Bei (a) die Anleitung oben geben und wie bisher weiter.",
       "tools": [
-        "web_search"
+        "web_search",
+        "browser"
       ],
       "next": [
         {
           "to": "s4_beitraege",
-          "when": "Immer (Meldung erklärt)"
+          "when": "Immer (Meldung erklärt; auch wenn die Person sie selbst mit Anleitung einbringt)"
+        },
+        {
+          "to": "s4_svs_versicherungserklaerung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s4_kommanditist": {
       "title": "Kommanditist/in: versichert oder nicht?",
@@ -701,6 +712,80 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s3_gisa_zuruecklegung_ausfuellen": {
+      "title": "Gewerbe-Zurücklegung (GISA) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Gilt für die Zurücklegung der Gewerbeberechtigung der bisherigen Inhaberin/des bisherigen Inhabers (Punkt 3 in s3_gewerbe_neuanmeldung). Diese Person meldet sich selbst an. Die Gewerbeanmeldung der OG/KG selbst ist nicht Teil dieses Schritts.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du in die Gewerbe-Zurücklegung (GISA) eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Erwartete Felder (im Portal prüfen): GISA-Zahl(en) des Einzelgewerbes; Firmenbuchnummer (e.U.) oder Sozialversicherungsnummer zur Identifikation; Wirksamkeitsdatum „ab dem Tag, an dem die OG/KG die Gewerbeberechtigung erlangt“ bzw. Bedingung nach § 86 Abs 2 GewO, dass die OG/KG dasselbe Gewerbe erlangt (empfohlen).\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (bei der Zurücklegung meist keine).\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Gewerbe-Zurücklegung (GISA) auf dem Unternehmensserviceportal (USP) bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (Anleitung aus `s3_gewerbe_neuanmeldung` kurz wiederholen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Sagt die Beschreibung des browser-Tools, dass der Browser verborgen läuft, kann sich die Person nicht anmelden: erkläre das und geh zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (nach der Anmeldung im USP das GISA-Verfahren „Gewerbeberechtigung – Zurücklegung“ wählen, NICHT „Gewerberechtlicher Geschäftsführer – Abmeldung“; Einstieg auch über https://www.gisa.gv.at; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s3_gisa_zuruecklegung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_gisa_zuruecklegung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, noch nichts abgeschickt"
+        },
+        {
+          "to": "s3_finanzamt",
+          "when": "Die Person macht es doch selbst, der Browser läuft verborgen oder das Portal scheitert (Stand erklärt, manueller Weg erklärt)"
+        }
+      ]
+    },
+    "s3_gisa_zuruecklegung_absenden": {
+      "title": "Gewerbe-Zurücklegung (GISA) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die Gewerbe-Zurücklegung (GISA) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Anzeige langt bei der Gewerbebehörde ein; die Zurücklegung wird mit dem Einlangen bzw. am angegebenen Tag oder bei Eintritt der Bedingung wirksam (§ 86 GewO) und ist danach unwiderruflich. Mit ihr enden WKO-Mitgliedschaft und GSVG-Versicherung aus diesem Gewerbe.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung im USP bzw. GISA, E-Mail-Bestätigung; später aktualisierter Auszug im öffentlichen GISA auf gisa.gv.at);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s3_gisa_zuruecklegung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_finanzamt",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s3_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s4_svs_versicherungserklaerung_ausfuellen": {
+      "title": "SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Erklärung betrifft die NEUE Gesellschafterin bzw. den neuen Gesellschafter (bzw. Komplementär:in). Anmelden und bestätigen muss diese Person selbst; sitzt sie nicht am Computer, ist dieser Weg jetzt nicht möglich – dann zurück zum manuellen Weg.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du in die SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Erwartete Felder (im Portal prüfen): Name, Geburtsdatum und Sozialversicherungsnummer der neuen Person; Adresse; Firma und Firmenbuchnummer der OG/KG; Rolle (OG-Gesellschafter:in bzw. Komplementär:in); Beginn (Tag, ab dem sie Gesellschafter:in ist und die Gesellschaft WKO-Mitglied ist); Gewinnschätzung (aus s4_beitraege, falls schon vorhanden, sonst nachfragen); andere Versicherungen (Anstellung, Pension, bisherige Mitversicherung); Bankverbindung für die Beiträge.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter auf svs.at (Online-Formular, mit ID Austria absenden) bzw. svsGO eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (Anleitung aus `s4_neuer_gesellschafter` kurz wiederholen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://www.svs.at/formulare mit `browser` `open`. Die neue Gesellschafterin bzw. der neue Gesellschafter meldet sich selbst an.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Sagt die Beschreibung des browser-Tools, dass der Browser verborgen läuft, kann sich die Person nicht anmelden: erkläre das und geh zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Online-Formular „Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter“ suchen und online ausfüllen; alternativ in svsGO (https://svsgo.at); Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s4_svs_versicherungserklaerung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s4_svs_versicherungserklaerung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, noch nichts abgeschickt"
+        },
+        {
+          "to": "s4_beitraege",
+          "when": "Die Person macht es doch selbst, der Browser läuft verborgen oder das Portal scheitert (Stand erklärt, manueller Weg erklärt)"
+        }
+      ]
+    },
+    "s4_svs_versicherungserklaerung_absenden": {
+      "title": "SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die SVS-Versicherungserklärung für Gewerbetreibende und Gewerbegesellschafter jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Meldung nach § 18 GSVG langt bei der SVS ein; danach stellt die SVS die Pflichtversicherung fest und schreibt Beiträge ab Beginn vor. Abgeschickt ist sie nicht einfach rückgängig zu machen (nur durch Korrekturmeldung).\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Eingangsbestätigung der SVS, E-Mail, Bearbeitungsstatus und Nachrichten in svsGO);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s4_svs_versicherungserklaerung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s4_beitraege",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s4_svs_versicherungserklaerung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

@@ -43,6 +43,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct GraphSpec {
+    /// Short human-readable name of the whole graph.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// What the graph is for and when it fits, for picking a graph from
+    /// what a user asks (see `bonko_agent::GraphRouter`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// Id of the step the run starts at.
     pub start: String,
     /// Steps by id.
@@ -186,6 +193,19 @@ impl Graph {
     pub fn new(spec: GraphSpec) -> Result<Self, GraphError> {
         validate(&spec)?;
         Ok(Self { spec })
+    }
+
+    /// The graph's title, or else its start step's title.
+    pub fn title(&self) -> &str {
+        match &self.spec.title {
+            Some(title) => title,
+            None => self.step(self.start()).map_or("", |s| s.title.as_str()),
+        }
+    }
+
+    /// What the graph is for, if it says.
+    pub fn description(&self) -> Option<&str> {
+        self.spec.description.as_deref()
     }
 
     /// The id of the start step.

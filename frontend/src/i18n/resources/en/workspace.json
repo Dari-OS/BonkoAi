@@ -166,5 +166,154 @@
         "regelbesteuerung": "Regelbesteuerung (standard VAT)"
       }
     }
+  },
+  "railTabs": {
+    "ariaLabel": "Company dossier views",
+    "plan": "Plan",
+    "documents": "Documents",
+    "audit": "Financial audit"
+  },
+  "companies": {
+    "switcherLabel": "Active companies",
+    "defaultName": "New Einzelunternehmen",
+    "newCompany": "New",
+    "importCompany": "Import",
+    "originFounding": "Founding (AI)",
+    "originImported": "Imported",
+    "readinessShort": "Audit {{score}}%",
+    "deleteAria": "Remove company {{name}}",
+    "importSheetTitle": "Import an existing Austrian company",
+    "importSheetDescription": "Import registry identifiers, revenue estimates, or a JSON/CSV export. Completed steps and your first financial audit are calculated immediately.",
+    "importFileLabel": "Optional: load JSON or CSV company file",
+    "importSampleButton": "Load sample data (Atelier Donau e.U.)",
+    "importSubmit": "Import company",
+    "importSubmitting": "Importing...",
+    "importSuccessNote": "Company persisted and financial audit updated.",
+    "fields": {
+      "name": "Company name",
+      "namePlaceholder": "e.g. Atelier Donau e.U.",
+      "gisaNumber": "GISA number",
+      "gisaPlaceholder": "e.g. 34981204",
+      "taxNumber": "Tax number (Steuernummer)",
+      "taxPlaceholder": "e.g. 09-123/4567",
+      "uidNumber": "VAT ID / UID (optional)",
+      "uidPlaceholder": "e.g. ATU12345678",
+      "firmenbuchNumber": "Firmenbuch number (optional)",
+      "firmenbuchPlaceholder": "e.g. FN 581240a",
+      "tradeCategory": "Trade classification",
+      "vatRegime": "VAT regime",
+      "expectedRevenue": "Expected gross annual turnover (EUR)",
+      "expectedProfit": "Expected annual profit (EUR)"
+    }
+  },
+  "documents": {
+    "sectionTitle": "Documents vault",
+    "sectionSubtitle": "Official filings, uploaded records, and live assistant drafts for the active company.",
+    "liveDraftsTitle": "Live assistant drafts",
+    "companyFilesTitle": "Company documents ({{count}})",
+    "uploadLabel": "Add document",
+    "uploadHint": "Attach a PDF, image, JSON, or text record to this company",
+    "emptyState": "No documents saved yet. Attach an official notice or let the assistant prepare drafts.",
+    "statuses": {
+      "verified": "Verified",
+      "draft": "Draft",
+      "pending": "Pending"
+    },
+    "sources": {
+      "uploaded": "Uploaded",
+      "imported": "Imported",
+      "agent_draft": "AI draft"
+    }
+  },
+  "audit": {
+    "title": "Financial audit & compliance",
+    "readinessLabel": "Audit readiness",
+    "openObligationsLabel": "Open duties",
+    "thresholdTitle": "Turnover vs. Kleinunternehmer threshold (€55,000)",
+    "thresholdNoRevenue": "Estimated turnover not set yet (ask the agent or edit Case profile).",
+    "thresholdRatioLabel": "{{percent}}% utilized",
+    "thresholdRuleVatTitle": "Standard VAT regime active",
+    "thresholdRuleVatBody": "Input tax deduction and periodic VAT returns apply; USP e-Zustellung mandatory.",
+    "findingsTitle": "Audit checks ({{count}})",
+    "lastAudited": "Audited: {{time}}",
+    "severities": {
+      "ok": "Compliant",
+      "attention": "Review",
+      "critical": "Action needed"
+    },
+    "checks": {
+      "trade_missing": {
+        "title": "Activity classification pending",
+        "detail": "Classify your activity (free trade vs. Neuer Selbstständiger) with the assistant."
+      },
+      "trade_proof_needed": {
+        "title": "Qualification proof required",
+        "detail": "Regulated trades require verified qualification proof (master exam, practice, or degree)."
+      },
+      "trade_verified": {
+        "title": "Trade classification recorded",
+        "detail": "GewO classification or non-trade status is locked into the dossier."
+      },
+      "id_austria_ok": {
+        "title": "ID Austria full function active",
+        "detail": "Digital filings via USP eGründung and FinanzOnline Databox are enabled."
+      },
+      "id_austria_pending": {
+        "title": "ID Austria full function pending",
+        "detail": "Activate full ID Austria or book an in-person registration appointment."
+      },
+      "vat_ku_ok": {
+        "title": "Within Kleinunternehmer exemption limit",
+        "detail": "Projected turnover stays below the 2026 €55,000 gross ceiling."
+      },
+      "vat_ku_tolerance": {
+        "title": "Inside 10% tolerance band (€55,001 to €60,500)",
+        "detail": "Stays VAT-exempt this year up to €60,500; regular VAT applies in the following year."
+      },
+      "vat_ku_exceeded": {
+        "title": "Kleinunternehmer ceiling exceeded",
+        "detail": "Turnover above €60,500 triggers immediate standard VAT, UID, and USP e-Zustellung."
+      },
+      "vat_regel_ok": {
+        "title": "Standard VAT regime with UID configured",
+        "detail": "Input tax deduction, VAT invoicing, and periodic UVA filings are active."
+      },
+      "vat_regel_needs_uid": {
+        "title": "UID number pending for standard VAT",
+        "detail": "Invoices above €400 gross require a UID number; request via FinanzOnline."
+      },
+      "vat_unknown": {
+        "title": "VAT regime undecided",
+        "detail": "Choose between €55,000 Kleinunternehmer exemption or standard VAT with the assistant."
+      },
+      "svs_exemption": {
+        "title": "SVS small-business exemption eligible",
+        "detail": "With profit <= €6,613.20 and turnover <= €55,000, only accident insurance (~€12.95/mo) applies."
+      },
+      "svs_filing_open": {
+        "title": "SVS registration due within 1 month",
+        "detail": "Submit your SVS insurance declaration within the 1-month statutory window."
+      },
+      "svs_filed": {
+        "title": "SVS registration covered",
+        "detail": "Social insurance declaration and any parallel ASVG employment are accounted for."
+      },
+      "neufog_active": {
+        "title": "NeuFö 2 fee exemption eligible",
+        "detail": "First-time founders waive Firmenbuch fees, stamp duties, and ancillary payroll levies."
+      },
+      "eu_uid_u15": {
+        "title": "UID required via form U 15",
+        "detail": "B2B EU cross-border services require a UID even under Kleinunternehmer exemption."
+      },
+      "uid_valid": {
+        "title": "Austrian UID number verified",
+        "detail": "Matches ATU followed by 8 digits."
+      },
+      "uid_invalid": {
+        "title": "Check UID format",
+        "detail": "Austrian UID numbers must start with ATU followed by 8 digits."
+      }
+    }
   }
 }

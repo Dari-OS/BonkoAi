@@ -6,17 +6,24 @@
 //! bonko company                                 # show the saved company facts
 //! bonko company set name="Alpha Webdesign" employees=2 vat_id=null
 //! bonko graphs                                  # list the server's graphs
+//! bonko "Ich will meine erste Mitarbeiterin einstellen"  # the server picks the graph
 //! bonko --graph research "How tall is the Eiffel Tower in feet?"
 //! bonko --graph research                        # type the task at the prompt
 //! bonko --json --graph research "..."           # raw frames, one per line
 //! bonko -g research -f report.md "Summarize it" # attach text, a PDF or an image
 //! ```
 //!
+//! Without `--graph`, the server picks the graph for each new question
+//! (auto mode); a user with no company saved starts with founding one.
+//!
 //! When the agent asks something (a line starting with `?`), type the answer
 //! at the `>` prompt and the run continues where it paused. After an answer,
 //! type a follow-up there; `/attach PATH` attaches a file to the next
-//! message (also to an answer, when the question asks for a document). Ctrl-C cancels a run in progress
-//! and quits when idle; Ctrl-D quits.
+//! message (also to an answer, when the question asks for a document).
+//! When it asks for a confirmation (before filling in a form for you),
+//! typing `ja` approves; anything else declines and goes to the agent as
+//! your answer. Ctrl-C cancels a run in progress and quits when idle;
+//! Ctrl-D quits.
 //!
 //! The session token from `register` or `login` is kept per server in
 //! `$XDG_CONFIG_HOME/bonko/sessions.json` (or `~/.config/...`), readable by
@@ -40,6 +47,7 @@ usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [--file PATH].
        bonko [--url ...] logout|whoami
        bonko [--url ...] company [set KEY=VALUE... | clear]
 
+Without --graph, the server picks the graph for each question.
 `company set` changes only the keys given; a value of `null` clears a key.
 
 At the prompt, `/attach PATH` attaches a text file, PDF or PNG/JPEG image to the next message.";
@@ -211,11 +219,28 @@ fn encode(s: &str) -> String {
 
 /// A `message` frame for `text` with `documents` attached.
 fn message(text: &str, documents: &[String]) -> Message {
-    if documents.is_empty() {
-        self::text(json!({ "type": "message", "text": text }))
-    } else {
-        self::text(json!({ "type": "message", "text": text, "documents": documents }))
+    self::text(message_frame(text, documents, false))
+}
+
+fn message_frame(text: &str, documents: &[String], approve: bool) -> Value {
+    let mut frame = json!({ "type": "message", "text": text });
+    if !documents.is_empty() {
+        frame["documents"] = json!(documents);
     }
+    if approve {
+        frame["approve"] = json!(true);
+    }
+    frame
+}
+
+/// Whether `line` approves a confirmation: a plain yes and nothing else, so
+/// a correction ("ja, aber …") is sent as an answer that declines.
+fn approves(line: &str) -> bool {
+    let word = line.trim().trim_end_matches(['.', '!']).to_lowercase();
+    matches!(
+        word.as_str(),
+        "j" | "ja" | "y" | "yes" | "ok" | "okay" | "passt" | "bestätigt" | "approve"
+    )
 }
 
 async fn graphs(url: &str) -> anyhow::Result<Vec<Value>> {
@@ -427,13 +452,11 @@ async fn main() -> anyhow::Result<()> {
     let token = token_for(&args.url).context("log in first: bonko login")?;
     let task = args.words.join(" ");
 
+    // Without --graph, a single graph is used; otherwise the server picks.
     let graph = match (&args.graph, list.as_slice()) {
-        (Some(g), _) => g.clone(),
-        (None, [only]) => only["id"].as_str().unwrap_or_default().to_owned(),
-        (None, _) => {
-            let ids: Vec<&str> = list.iter().filter_map(|g| g["id"].as_str()).collect();
-            bail!("pick a graph with --graph: {}", ids.join(", "));
-        }
+        (Some(g), _) => Some(g.clone()),
+        (None, [only]) => only["id"].as_str().map(str::to_owned),
+        (None, _) => None,
     };
 
     let mut request = args.url.as_str().into_client_request()?;
@@ -448,14 +471,20 @@ async fn main() -> anyhow::Result<()> {
     };
     let mut out = Printer::new(args.json);
 
-    ws.send(text(json!({ "type": "start", "graph": graph })))
-        .await?;
+    let start = match &graph {
+        Some(graph) => json!({ "type": "start", "graph": graph }),
+        None => json!({ "type": "start" }),
+    };
+    ws.send(text(start)).await?;
     loop {
         let frame = next_frame(&mut ws).await?;
         out.frame(&frame);
         match frame["type"].as_str() {
             Some("ready") => break,
-            Some("error") => bail!("the server refused graph `{graph}`"),
+            Some("error") => match &graph {
+                Some(graph) => bail!("the server refused graph `{graph}`"),
+                None => bail!("the server picks no graphs; choose one with --graph"),
+            },
             _ => {}
         }
     }
@@ -477,6 +506,8 @@ async fn main() -> anyhow::Result<()> {
         out.prompt();
     }
 
+    // Whether the agent waits for a confirmation.
+    let mut confirming = false;
     let mut lines = BufReader::new(tokio::io::stdin()).lines();
     loop {
         tokio::select! {
@@ -485,6 +516,7 @@ async fn main() -> anyhow::Result<()> {
                 out.frame(&frame);
                 match frame["type"].as_str() {
                     Some("run_finished" | "run_paused") => {
+                        confirming = frame["type"] == "run_paused" && frame["confirm"] == true;
                         in_flight.clear();
                         running = false;
                         out.prompt();
@@ -519,7 +551,9 @@ async fn main() -> anyhow::Result<()> {
                     out.prompt();
                     continue;
                 }
-                ws.send(message(line, &pending)).await?;
+                let approve = confirming && approves(line);
+                ws.send(text(message_frame(line, &pending, approve))).await?;
+                confirming = false;
                 in_flight = std::mem::take(&mut pending);
                 running = true;
             }
@@ -586,7 +620,16 @@ impl Printer {
                     Some(name) => format!(" (company: {name})"),
                     None => String::new(),
                 };
-                eprintln!("graph `{}` ready{company}", s("graph"));
+                match f["graph"].as_str() {
+                    Some(graph) if f["auto"] == true => {
+                        eprintln!("graph `{graph}` ready: first, founding your company{company}")
+                    }
+                    Some(graph) => eprintln!("graph `{graph}` ready{company}"),
+                    None => eprintln!("ready; Bonko picks the graph for each question{company}"),
+                }
+            }
+            "graph_chosen" => {
+                eprintln!("→ graph `{}` ({}): {}", s("graph"), s("title"), s("reason"))
             }
             "company_updated" => eprintln!("  ✓ saved to your company profile"),
             "run_started" => {
@@ -636,7 +679,15 @@ impl Printer {
                     println!();
                 }
                 println!("\n? {}", s("question"));
-                eprintln!("[paused at {}; type your answer]", last_step(f));
+                if f["confirm"] == true {
+                    eprintln!(
+                        "[paused at {}: type `ja` to approve; anything else declines and is sent as \
+                         your answer, e.g. a correction]",
+                        last_step(f)
+                    );
+                } else {
+                    eprintln!("[paused at {}; type your answer]", last_step(f));
+                }
             }
             "run_failed" if f["resumable"] == true => eprintln!(
                 "\n[run stopped ({}): {}]\n[its work is kept: send a message, such as \"weiter\", to continue]",
@@ -664,4 +715,27 @@ fn cut(s: &str, max: usize) -> String {
     }
     let short: String = s.chars().take(max).collect();
     format!("{short}…")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_plain_yes_approves() {
+        for yes in ["ja", "Ja.", "y", "OK!", "passt"] {
+            assert!(approves(yes), "{yes}");
+        }
+        for no in ["nein", "ja, aber die Adresse ist falsch", "", "jein"] {
+            assert!(!approves(no), "{no}");
+        }
+        assert_eq!(
+            message_frame("ja", &[], true),
+            json!({ "type": "message", "text": "ja", "approve": true })
+        );
+        assert_eq!(
+            message_frame("x", &["doc_1".into()], false),
+            json!({ "type": "message", "text": "x", "documents": ["doc_1"] })
+        );
+    }
 }

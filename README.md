@@ -90,6 +90,10 @@ Replay mode never joins a call or requests camera/microphone access.
 
 ## Workflow graphs
 
+Each graph file starts with a `title` and a `description` saying what it is for and where it
+borders on similar graphs; the server's router reads them to pick the graph for a question
+(see "Picking the graph" below).
+
 - `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
   (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
   Firmenbuch), researched against official sources as of December 2026. The guiding agent
@@ -119,6 +123,12 @@ Replay mode never joins a call or requests camera/microphone access.
   - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
   - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
   - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
+- Where a graph tells the person to file something online (Gewerbeanmeldung, Verf24, U15, U12,
+  E1/U1, OSS, SVS changes, ELDA, GISA Zurücklegung, AMS, funding applications, …), it offers
+  to fill the form in for them instead, with steps `…_ausfuellen` and `…_absenden`: the
+  person approves the values, logs in themselves, and approves again before submitting
+  (see "Filling in forms for the user" below). 35 filings across the 20 graphs; portal menu
+  paths are marked "im Portal prüfen", since the agent reads the live page.
 - `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
   photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
   ready to type into FinanzOnline; it files nothing. When documents are missing it asks for
@@ -154,6 +164,8 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 | `BONKO_MAX_TURNS` | `150` | Most model calls in one run. A run that reaches it keeps its work (`run_failed` with `resumable`). |
 | `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Most text a document may hold (a PDF's extracted text). |
 | `BONKO_MAX_UPLOAD_BYTES` | `16777216` | Largest upload, such as a PDF or an image. |
+| `BONKO_BROWSER` | `headless` | `window` opens a visible browser window, where the user logs in to portals, so the agent can fill in forms for them (see below). |
+| `BONKO_BROWSER_PROFILE` | temporary | Chromium profile folder kept between conversations (logins, cookies). Only one conversation can use a shared profile at a time. |
 | `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
 
 Each connection gets its own agent and browser tab, closed with the connection.
@@ -252,6 +264,66 @@ without text), `507` the server holds 32 MiB of
 documents, `401` no login, `403` a browser origin that may not open the WebSocket either.
 `DELETE /documents/{id}` removes one early.
 
+Documents attached in a conversation are also written to a folder of that conversation, under
+their names, so the agent's browser can upload them to a form; the folder is removed when the
+conversation ends. A PDF is kept as uploaded for this, too, and counts toward the 32 MiB.
+
+### Filling in forms for the user
+
+With `BONKO_BROWSER=window`, the agent can fill in an online form (FinanzOnline, USP, SVS, …)
+in a browser window on the user's computer, so run the server there. It always goes:
+
+1. **Show and confirm.** The agent lists every value it will enter and every file it will
+   upload, and asks with `ask_user { "confirm": true }`. The run pauses with a `run_paused`
+   whose `confirm` is `true`. Only a `message` with `"approve": true` approves it; a client
+   shows it as an explicit approve control (the CLI takes a plain `ja`). An answer in words
+   declines, for example a correction, and the agent shows the corrected list and asks again.
+2. **Log in.** When the portal shows its login (ID Austria), the agent pauses with a plain
+   question and the user logs in in the window themselves. The browser never types into
+   password or one-time-code fields and changes nothing on the ID Austria and Handy-Signatur
+   sites, so the agent can't log in for them.
+3. **Fill in.** The agent fills the confirmed values (`fields`, `fill`) and uploads the
+   confirmed files (`upload`, from the documents attached in this conversation), then reads
+   the form back.
+4. **Submit.** Graphs keep submitting in a step of its own, so it needs a second approval:
+   the agent shows what the form now holds and asks to submit; only after that does it click
+   submit and record the confirmation.
+
+The server enforces the approval: a `browser` call that changes a page (`click`, `type`,
+`fill`, `upload`) is refused unless the user approved a confirmation at the current step.
+The approval lasts across pauses at that step, such as the login, and ends when the run moves
+to another step or the agent asks for a new confirmation. In the library this is
+`GraphAgentBuilder::needs_confirmation(Browser::NAME, Browser::changes_page)` with
+`Session::approve`.
+
+The approval is per step, not per click: inside an approved step the agent could press a
+button it didn't list. Keeping submit in its own step is what puts a second approval in
+front of it.
+
+### Picking the graph (auto mode)
+
+A client may leave the graph choice to the server: `start` without a `graph`.
+
+- **A user with no company saved** goes straight into the founding graph
+  (`BONKO_CREATION_GRAPH`), without asking the model. The founding is the one flow that is
+  started, not picked.
+- **Otherwise** the first message, and every new question after a run has finished, goes to a
+  router first: one model call that sees each graph's `title` and `description` (see the graph
+  files), the message, the names of attached documents and the conversation's last exchange.
+  It answers in one of three ways:
+  - **A graph** (`graph_chosen` frame): the server opens it, closing the earlier conversation,
+    and the run walks it from the start. The new graph is shown the last exchange too, since a
+    short message ("und was kostet das?") may refer to it.
+  - **`stay`**: the message is a follow-up in the open conversation (as without auto mode).
+  - **`none`**: nothing fits (a greeting, an off-topic question, too vague to tell). The router's
+    reply comes as the run's `run_finished` answer, often a question that narrows it down.
+- **Never routed:** answers to the agent's own questions (`run_paused`), approvals, and the
+  first message of the founding conversation the server opened.
+- **The founding graph as a pick:** the router may choose it only while the company's `stage`
+  is unset or `planned`. Once it is `active`, `dormant` or `closed`, it is not offered.
+
+`start` with a `graph` works as before: that graph, no routing.
+
 ### Protocol
 
 Open the WebSocket with the session token (header or cookie); without one the upgrade is
@@ -262,16 +334,17 @@ Client → server:
 
 | `type` | Fields | |
 |---|---|---|
-| `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
-| `message` | `text`, `documents`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
+| `start` | `graph`? | Open a conversation on a graph (replaces an open one); without `graph`, in auto mode (see above). Answered by `ready`. |
+| `message` | `text`, `documents`?, `approve`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. `approve: true` approves a `run_paused` with `confirm` (send it only on the user's explicit approval). |
 | `cancel` | | Stop the run in progress. |
 
 Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`3`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. |
+| `ready` | `graph`, `spec`, `auto`, `protocol` (`5`), `company` | The conversation is open; `spec` is the graph, `company` the user's profile. In auto mode `graph` and `spec` are `null` until a `graph_chosen`, except for a user who starts on the founding graph. |
 | `run_started` | `run`, `follow_up`, `answer`, `resuming` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. `resuming`: the run continues one that failed with `resumable: true`. |
+| `graph_chosen` | `run`, `graph`, `title`, `spec`, `reason` | Auto mode: the run opened this graph for the message and walks it from the start; `reason` is one sentence for the user. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
@@ -279,19 +352,20 @@ Server → client:
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
-| `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
-| `run_failed` | `run`, `code`, `message`, `resumable` | `code`: `cancelled`, `stopped` (a step's `max_turns` plus two calls to move on), `max_turns`, `unfinished`, `model`. `resumable: true` (after `stopped`, `max_turns`, `unfinished`): the run's work is kept, and the next message (such as "weiter") continues at the step it stopped at. Otherwise (`cancelled`, `model`) the message is not kept; send it again to retry. |
-| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
+| `run_paused` | `run`, `question`, `confirm`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. With `confirm`, the question asks the user to approve an action: offer to approve (`approve: true`) or to answer in words, which declines. |
+| `run_failed` | `run`, `code`, `message`, `resumable` | `code`: `cancelled`, `stopped` (a step's `max_turns` plus two calls to move on), `max_turns`, `unfinished`, `model`, `routing` (auto mode: no graph could be picked). `resumable: true` (after `stopped`, `max_turns`, `unfinished`): the run's work is kept, and the next message (such as "weiter") continues at the step it stopped at. Otherwise the message is not kept; send it again to retry. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`, `auto_unavailable`. The connection stays open. |
 
 From a web page on the same site, after logging in (the cookie goes along):
 
 ```js
 await fetch("/auth/login", { method: "POST", body: JSON.stringify({ username, password }) });
 const ws = new WebSocket("ws://127.0.0.1:8787/ws");
-ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
+ws.onopen = () => ws.send(JSON.stringify({ type: "start" })); // the server picks the graph
 ws.onmessage = ({ data }) => {
   const f = JSON.parse(data);
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
+  if (f.type === "graph_chosen") showGraph(f.spec, f.reason);
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
   if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
@@ -306,6 +380,7 @@ cargo run -p bonko-cli -- register ada         # or: login ada (asks for the pas
 cargo run -p bonko-cli -- company set name="Alpha Webdesign" state=Wien employees=0
 cargo run -p bonko-cli -- company              # show it; `company clear` empties it
 cargo run -p bonko-cli -- graphs
+cargo run -p bonko-cli -- "Ich will meine erste Mitarbeiterin einstellen."   # the server picks the graph
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
@@ -328,3 +403,7 @@ Public repo name: `bonkoai`. Local checkout directory: `bankoai`.
 
 The `crates/` workspace includes the Grok graph agent, Tavily tools, researched founding graph, WebSocket server, and CLI from `main`. This owns text AI; the Mazed worker owns voice and vision.
 See [the harness documentation](docs/CUSTOM_HARNESS.md) for its API, protocol, and setup. When running both stacks, set `BONKO_ADDR=127.0.0.1:8789` and point clients to `ws://127.0.0.1:8789/ws`; port 8787 belongs to the deterministic voice engine.
+
+## Gmail for the Rust assistant
+
+See [Connect Gmail](docs/GMAIL_MCP.md) for per-user Google authorization, inbox search, reading, drafts and reviewed sending in `bonko-server`.

@@ -14,7 +14,7 @@ use rig_core::message::Message;
 
 use crate::event::{MAX_TOOL_OUTPUT, RunEvent, truncate};
 use crate::state::{RunState, SharedState, lock};
-use crate::{GraphAgent, NEXT_STEP, REENTER_STEP, RunError, RunOutput};
+use crate::{GraphAgent, NEXT_STEP, Question, REENTER_STEP, RunError, RunOutput};
 
 /// What a session remembers between messages.
 #[derive(Debug, Default, Clone)]
@@ -24,10 +24,21 @@ struct Conversation {
     /// the first.
     path: Vec<String>,
     /// The question the last run paused on, asked at `path`'s last step.
-    question: Option<String>,
+    question: Option<Question>,
+    /// The step at which the user approved a confirmation, while the walk
+    /// is still there.
+    approved: Option<String>,
     /// Why the last run stopped before finishing, at `path`'s last step:
     /// the next message continues there.
     interrupted: Option<String>,
+}
+
+/// Why [`Session::approve`] refused.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum ApproveError {
+    /// No question is pending, or the pending one is not a confirmation.
+    #[error("nothing to approve: the agent is not waiting for a confirmation")]
+    NothingToApprove,
 }
 
 /// A conversation with a [`GraphAgent`]. The first message walks the graph
@@ -44,6 +55,9 @@ struct Conversation {
 /// where it stopped ([`Session::is_resuming`]). A run that fails before the
 /// model provider answers, or that the caller cancels by dropping its
 /// stream, is not kept.
+/// A question with `confirm` set asks the user to approve an action; answer
+/// it with [`approve`](Self::approve) to approve, or with
+/// [`send`](Self::send) to decline or correct it in words.
 ///
 /// Send one message at a time: a message sent while another run of the same
 /// session is going sees the conversation as it was before that run.
@@ -87,7 +101,7 @@ impl Session {
     }
 
     /// The question the last run paused on: the next message answers it.
-    pub fn pending_question(&self) -> Option<String> {
+    pub fn pending_question(&self) -> Option<Question> {
         self.conversation().question.clone()
     }
 
@@ -115,12 +129,33 @@ impl Session {
     /// `prompt` is text, or a user [`Message`] with several parts, such as
     /// text and images for a model that reads them.
     pub fn send(&self, prompt: impl Into<Message>) -> RunStream {
+        self.start(prompt.into(), false)
+    }
+
+    /// Approve the pending confirmation and send `prompt` with it (such as
+    /// "Yes, go ahead"). The run continues at the step that asked, where the
+    /// tool calls the confirmation listed may now run. Refused unless the
+    /// last run paused on a question with `confirm`.
+    pub fn approve(&self, prompt: impl Into<Message>) -> Result<RunStream, ApproveError> {
+        if !self
+            .conversation()
+            .question
+            .as_ref()
+            .is_some_and(|q| q.confirm)
+        {
+            return Err(ApproveError::NothingToApprove);
+        }
+        Ok(self.start(prompt.into(), true))
+    }
+
+    fn start(&self, prompt: Message, approves: bool) -> RunStream {
         let cfg = &self.agent.inner;
         let Conversation {
             history,
             path,
             question,
             interrupted,
+            approved,
         } = self.conversation().clone();
         let history_len = history.len();
 
@@ -129,7 +164,7 @@ impl Session {
         let resumed = interrupted.and_then(|r| cfg.graph.resume(&path).ok().zip(Some(r)));
         let state = if let Some((walk, question)) = answered {
             pending.push_back(step_event(&walk));
-            RunState::answering(walk, question)
+            RunState::answering(walk, question, approved, approves)
         } else if let Some((walk, reason)) = resumed {
             pending.push_back(step_event(&walk));
             RunState::resuming(walk, reason)
@@ -149,13 +184,14 @@ impl Session {
         let inner = self
             .agent
             .rig_agent(state.clone())
-            .prompt(prompt.into())
+            .prompt(prompt)
             .history(history)
             .max_turns(cfg.max_turns)
             .add_hook(
                 crate::StepHook::new(state.clone(), cfg.preamble.clone(), cfg.tool_names.clone())
                     .global_tools(cfg.global_tools.clone())
-                    .context(cfg.context.clone()),
+                    .context(cfg.context.clone())
+                    .confirm(cfg.confirm.clone()),
             )
             .stream();
 
@@ -258,6 +294,7 @@ impl RunStream {
             .extend(response.messages().iter().cloned());
         conversation.path.clone_from(&path);
         conversation.question = None;
+        conversation.approved = None;
         if !state.can_finish() {
             let error = RunError::Unfinished {
                 step: state.walk.current_id().to_owned(),
@@ -291,12 +328,13 @@ impl RunStream {
                 conversation.history = history.to_vec();
                 conversation.path = state.walk.path().to_vec();
                 conversation.question = None;
+                conversation.approved = None;
                 conversation.interrupted = Some(error.to_string());
             }
             return Err(RunError::Prompt(error));
         };
         let path = state.walk.path().to_vec();
-        let mut response = PromptResponse::new(question.clone(), Usage::default());
+        let mut response = PromptResponse::new(question.text.clone(), Usage::default());
         response.messages = chat_history
             .get(self.history_len..)
             .unwrap_or_default()
@@ -306,8 +344,9 @@ impl RunStream {
         conversation.path.clone_from(&path);
         conversation.question = Some(question.clone());
         conversation.interrupted = None;
+        conversation.approved = state.approved.clone();
         Ok(RunOutput {
-            answer: question.clone(),
+            answer: question.text.clone(),
             question: Some(question.clone()),
             path,
             reentered: state.reentered.clone(),

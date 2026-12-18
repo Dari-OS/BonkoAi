@@ -1,4 +1,6 @@
 {
+  "title": "Geschäfte mit der EU: Umsatzsteuer",
+  "description": "Waren oder Leistungen an Kundschaft in anderen EU-Ländern verkaufen oder dort einkaufen: UID-Nummer, Reverse Charge, Zusammenfassende Meldung, innergemeinschaftliche Lieferungen und Erwerbe, Onlinehandel an Private (OSS), Intrastat, Importe aus Drittländern.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -150,16 +152,20 @@
     },
     "s1_uid_antrag": {
       "title": "UID beim Finanzamt beantragen (Formular U15)",
-      "instructions": "Rechtsgrundlage: Art. 28 Abs. 1 UStG-BMR. Der Antrag ist schriftlich zu stellen und muss Name, Anschrift und Steuernummer enthalten. Formular: U15 „Antrag auf Erteilung einer Umsatzsteuer-Identifikationsnummer“ (USP: „Wird die UID nicht von Amts wegen erteilt, ist sie beim Finanzamt mit dem Formular U15 zu beantragen“).\n\nSonderfall noch keine Steuernummer: Dann zuerst Verf24 (steuerliche Erfassung) einreichen und dort die UID mitbeantragen; bei Regelbesteuerung wird sie von Amts wegen vergeben. Das ist Teil der Gründung (Graph gruendung_einzelunternehmen) – kurz darauf verweisen und die Wartezeit für die Steuernummer (Schätzung 2–4 Wochen) einplanen.\n\nWege für den U15-Antrag (aktuellen Menüpfad per Browser/Websuche auf bmf.gv.at bzw. in der FinanzOnline-Hilfe prüfen, nicht verifiziert):\n- FinanzOnline (Einstieg über usp.gv.at mit ID Austria oder direkt): unter „Eingaben“ → „Anträge“ den UID-Antrag wählen, falls angeboten; sonst eine formlose Eingabe/Anbringen an das Finanzamt mit dem ausgefüllten Formular U15 als Beilage.\n- Papier: Formular U15 von bmf.gv.at (Formulare) ausfüllen, unterschreiben und an das Finanzamt Österreich schicken.\nInhalt: Name, Anschrift, Steuernummer, Begründung. Kleinunternehmer begründen konkret, wofür die UID gebraucht wird (z. B. „Bezug von Werbeleistungen von Google Ireland Ltd. – Steuerschuld nach § 19 Abs. 1 UStG“ oder „Erbringung von Dienstleistungen an Unternehmer in Deutschland“). Kosten: keine Gebühr bekannt (Schätzung; prüfen).\n\nDas Finanzamt prüft, ob eine echte unternehmerische Tätigkeit vorliegt, und kann ein Ergänzungsersuchen schicken (Tätigkeitsbeschreibung, Aufträge, Website, Verträge). Innerhalb der dort gesetzten Frist antworten oder vor Ablauf Fristverlängerung (§ 110 BAO) beantragen.\n\nFolgen für Kleinunternehmer, vor dem Antrag erklären: Die UID ändert den Kleinunternehmerstatus nicht. Wer aber Reverse-Charge-Leistungen bezieht, schuldet 20 % USt ohne Vorsteuerabzug und muss diese melden/zahlen (Details Abschnitt 2 und 4). Wird die UID beim Einkauf von WAREN gegenüber einem EU-Lieferanten verwendet, gilt das als Verzicht auf die Erwerbsschwelle und bindet mindestens zwei Kalenderjahre (Art. 1 Abs. 5 UStG-BMR, ris.bka.gv.at).\n\nFür den Zeitplan festhalten:\n- Wartezeit auf den UID-Bescheid (Zustellung in die FinanzOnline-Databox bzw. per Post): keine amtliche Frist; Schätzung 1–4 Wochen (wie im Gründungsgraph), mit Ergänzungsersuchen länger.\n- Parallel möglich: Kundenstammdaten und deren UIDs sammeln, Rechnungsvorlagen vorbereiten (Abschnitt 2), Umsätze und EU-Einkäufe der letzten 12 Monate zusammenstellen (Abschnitt 3/4).\n- Auslöser für den nächsten Schritt: UID-Bescheid in der Databox.\n- Verzögerung: nach etwa 6 Wochen ohne Bescheid beim Finanzamt nachfragen (Schätzung).\n\nQuellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer.html (Stand 1.1.2026); Art. 28 und Art. 1 Abs. 5 UStG-BMR (ris.bka.gv.at, Gesetzesnummer 10004929).",
+      "instructions": "Rechtsgrundlage: Art. 28 Abs. 1 UStG-BMR. Der Antrag ist schriftlich zu stellen und muss Name, Anschrift und Steuernummer enthalten. Formular: U15 „Antrag auf Erteilung einer Umsatzsteuer-Identifikationsnummer“ (USP: „Wird die UID nicht von Amts wegen erteilt, ist sie beim Finanzamt mit dem Formular U15 zu beantragen“).\n\nSonderfall noch keine Steuernummer: Dann zuerst Verf24 (steuerliche Erfassung) einreichen und dort die UID mitbeantragen; bei Regelbesteuerung wird sie von Amts wegen vergeben. Das ist Teil der Gründung (Graph gruendung_einzelunternehmen) – kurz darauf verweisen und die Wartezeit für die Steuernummer (Schätzung 2–4 Wochen) einplanen.\n\nWege für den U15-Antrag (aktuellen Menüpfad per Browser/Websuche auf bmf.gv.at bzw. in der FinanzOnline-Hilfe prüfen, nicht verifiziert):\n- FinanzOnline (Einstieg über usp.gv.at mit ID Austria oder direkt): unter „Eingaben“ → „Anträge“ den UID-Antrag wählen, falls angeboten; sonst eine formlose Eingabe/Anbringen an das Finanzamt mit dem ausgefüllten Formular U15 als Beilage.\n- Papier: Formular U15 von bmf.gv.at (Formulare) ausfüllen, unterschreiben und an das Finanzamt Österreich schicken.\nInhalt: Name, Anschrift, Steuernummer, Begründung. Kleinunternehmer begründen konkret, wofür die UID gebraucht wird (z. B. „Bezug von Werbeleistungen von Google Ireland Ltd. – Steuerschuld nach § 19 Abs. 1 UStG“ oder „Erbringung von Dienstleistungen an Unternehmer in Deutschland“). Kosten: keine Gebühr bekannt (Schätzung; prüfen).\n\nDas Finanzamt prüft, ob eine echte unternehmerische Tätigkeit vorliegt, und kann ein Ergänzungsersuchen schicken (Tätigkeitsbeschreibung, Aufträge, Website, Verträge). Innerhalb der dort gesetzten Frist antworten oder vor Ablauf Fristverlängerung (§ 110 BAO) beantragen.\n\nFolgen für Kleinunternehmer, vor dem Antrag erklären: Die UID ändert den Kleinunternehmerstatus nicht. Wer aber Reverse-Charge-Leistungen bezieht, schuldet 20 % USt ohne Vorsteuerabzug und muss diese melden/zahlen (Details Abschnitt 2 und 4). Wird die UID beim Einkauf von WAREN gegenüber einem EU-Lieferanten verwendet, gilt das als Verzicht auf die Erwerbsschwelle und bindet mindestens zwei Kalenderjahre (Art. 1 Abs. 5 UStG-BMR, ris.bka.gv.at).\n\nFür den Zeitplan festhalten:\n- Wartezeit auf den UID-Bescheid (Zustellung in die FinanzOnline-Databox bzw. per Post): keine amtliche Frist; Schätzung 1–4 Wochen (wie im Gründungsgraph), mit Ergänzungsersuchen länger.\n- Parallel möglich: Kundenstammdaten und deren UIDs sammeln, Rechnungsvorlagen vorbereiten (Abschnitt 2), Umsätze und EU-Einkäufe der letzten 12 Monate zusammenstellen (Abschnitt 3/4).\n- Auslöser für den nächsten Schritt: UID-Bescheid in der Databox.\n- Verzögerung: nach etwa 6 Wochen ohne Bescheid beim Finanzamt nachfragen (Schätzung).\n\nQuellen: https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/weitere-informationen-zur-umsatzsteuer/umsaetze-mit-auslandsbezug/umsatzsteuer-identifikationsnummer.html (Stand 1.1.2026); Art. 28 und Art. 1 Abs. 5 UStG-BMR (ris.bka.gv.at, Gesetzesnummer 10004929).\n\nAusfüllen im Browser anbieten: Nur wenn die Person schon eine Steuernummer hat (sonst Verf24 im Gründungsgraph) und den Antrag selbst stellt (nicht über die Steuerberatung). Kleinunternehmern vorher die Folgen der UID erklären (siehe oben). Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie den UID-Antrag (Formular U15) einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s1_u15_ausfuellen` bzw. `s1_u15_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "web_search",
         "browser"
       ],
-      "max_turns": 6,
+      "max_turns": 8,
       "next": [
         {
+          "to": "s1_u15_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den UID-Antrag (Formular U15) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s1_uid_warten",
-          "when": "Der U15-Antrag (oder der Verf24 mit UID) ist eingereicht oder die Person hat zugesagt, ihn einzureichen"
+          "when": "Der U15-Antrag (oder der Verf24 mit UID) ist eingereicht, oder die Person hat zugesagt, ihn selbst mit Anleitung einzureichen"
         }
       ]
     },
@@ -476,18 +482,22 @@
     },
     "s3_oss_registrierung": {
       "title": "Registrierung für den EU-OSS (Unionsregelung) in FinanzOnline",
-      "instructions": "Voraussetzung: österreichische UID-Nummer (sonst zuerst Abschnitt 1, Antrag U15; Kleinunternehmer brauchen ebenfalls eine UID). Ablauf: In FinanzOnline (über usp.gv.at mit ID Austria) die Registrierung für den One-Stop-Shop 'EU-Regelung'/'Unionsregelung' (§ 25a UStG bzw. Art 25a UStG-BMR) elektronisch beantragen – den genauen Menüpfad mit web_search auf bmf.gv.at bzw. usp.gv.at ('One-Stop-Shop Registrierung FinanzOnline') prüfen; angegeben werden u. a. UID, Kontaktdaten, Bankverbindung, Webseiten/Shop-URLs, Beginn der Teilnahme. Zuständig ist in Österreich das Finanzamt Österreich (mit web_search bestätigen). Wirksamkeit (Art 57d MwSt-DVO 282/2011, bestätigt durch die EU-Kommission auf vat-one-stop-shop.ec.europa.eu 'Register OSS'): Normalfall ab dem ersten Tag des Kalenderquartals, das auf die Anzeige folgt (Beispiel: Anzeige am 15. Februar → Beginn 1. April). Ausnahme: Wurde der erste OSS-Umsatz schon vorher ausgeführt, gilt die Registrierung ab diesem ersten Umsatz, wenn sie spätestens bis zum 10. Tag des Folgemonats angezeigt wird (z. B. Schwelle reißt am 20. März → Anzeige bis 10. April). Wird diese Frist versäumt, muss sich die Person bis zum Wirksamwerden in JEDEM betroffenen Land direkt für die USt registrieren – deshalb die Frist im Zeitplan rot markieren. Wartezeit: Bestätigung meist binnen weniger Tage in der Databox (SCHÄTZUNG, keine offizielle Frist); verkaufen darf die Person sofort weiter – die Registrierung wirkt rückwirkend ab dem ersten Umsatz, die Rechnungen sind ab diesem Umsatz mit dem Steuersatz des Bestimmungslandes zu stellen. Verzögert sich die Bestätigung über 2 Wochen, beim Finanzamt Österreich nachfragen und den fristgerechten Antrag (Screenshot/Protokoll) aufbewahren. Abmeldung: spätestens 15 Tage vor Quartalsende für das Folgequartal (mit web_search bestätigen); Ausschluss bei 2 Jahren ohne OSS-Umsätze oder wiederholten Verstößen (Erinnerungen für 3 aufeinanderfolgende Zeiträume ohne Abgabe/Zahlung binnen 10 Tagen), danach 2 Jahre Sperre (Quarantäne). Halte für den Zeitplan fest: Datum des ersten OSS-Umsatzes, späteste Registrierungsfrist, Antragsdatum, erwartete Bestätigung (Schätzung), erstes OSS-Quartal.",
+      "instructions": "Voraussetzung: österreichische UID-Nummer (sonst zuerst Abschnitt 1, Antrag U15; Kleinunternehmer brauchen ebenfalls eine UID). Ablauf: In FinanzOnline (über usp.gv.at mit ID Austria) die Registrierung für den One-Stop-Shop 'EU-Regelung'/'Unionsregelung' (§ 25a UStG bzw. Art 25a UStG-BMR) elektronisch beantragen – den genauen Menüpfad mit web_search auf bmf.gv.at bzw. usp.gv.at ('One-Stop-Shop Registrierung FinanzOnline') prüfen; angegeben werden u. a. UID, Kontaktdaten, Bankverbindung, Webseiten/Shop-URLs, Beginn der Teilnahme. Zuständig ist in Österreich das Finanzamt Österreich (mit web_search bestätigen). Wirksamkeit (Art 57d MwSt-DVO 282/2011, bestätigt durch die EU-Kommission auf vat-one-stop-shop.ec.europa.eu 'Register OSS'): Normalfall ab dem ersten Tag des Kalenderquartals, das auf die Anzeige folgt (Beispiel: Anzeige am 15. Februar → Beginn 1. April). Ausnahme: Wurde der erste OSS-Umsatz schon vorher ausgeführt, gilt die Registrierung ab diesem ersten Umsatz, wenn sie spätestens bis zum 10. Tag des Folgemonats angezeigt wird (z. B. Schwelle reißt am 20. März → Anzeige bis 10. April). Wird diese Frist versäumt, muss sich die Person bis zum Wirksamwerden in JEDEM betroffenen Land direkt für die USt registrieren – deshalb die Frist im Zeitplan rot markieren. Wartezeit: Bestätigung meist binnen weniger Tage in der Databox (SCHÄTZUNG, keine offizielle Frist); verkaufen darf die Person sofort weiter – die Registrierung wirkt rückwirkend ab dem ersten Umsatz, die Rechnungen sind ab diesem Umsatz mit dem Steuersatz des Bestimmungslandes zu stellen. Verzögert sich die Bestätigung über 2 Wochen, beim Finanzamt Österreich nachfragen und den fristgerechten Antrag (Screenshot/Protokoll) aufbewahren. Abmeldung: spätestens 15 Tage vor Quartalsende für das Folgequartal (mit web_search bestätigen); Ausschluss bei 2 Jahren ohne OSS-Umsätze oder wiederholten Verstößen (Erinnerungen für 3 aufeinanderfolgende Zeiträume ohne Abgabe/Zahlung binnen 10 Tagen), danach 2 Jahre Sperre (Quarantäne). Halte für den Zeitplan fest: Datum des ersten OSS-Umsatzes, späteste Registrierungsfrist, Antragsdatum, erwartete Bestätigung (Schätzung), erstes OSS-Quartal.\n\nAusfüllen im Browser anbieten: Nur wenn die Person bereits eine österreichische UID hat und sich selbst registriert (nicht über die Steuerberatung). Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie die Registrierung zum EU-OSS (Unionsregelung) einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s3_oss_ausfuellen` bzw. `s3_oss_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "web_search",
         "browser"
       ],
       "next": [
         {
+          "to": "s3_oss_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Registrierung zum EU-OSS (Unionsregelung) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s3_oss_erklaerung",
-          "when": "Registrierung ist beantragt oder der Termin dafür ist fixiert"
+          "when": "Registrierung ist beantragt (selbst mit Anleitung oder durch die Steuerberatung) oder der Termin dafür ist fixiert"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s3_oss_erklaerung": {
       "title": "Quartalsweise OSS-Erklärung, Zahlung, Korrekturen, Aufzeichnungen",
@@ -715,6 +725,88 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s1_u15_ausfuellen": {
+      "title": "UID-Antrag U15 im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst den UID-Antrag (Formular U15) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Steuernummer; Name; Anschrift; Begründung, wofür die UID gebraucht wird (z. B. „Erbringung von Dienstleistungen an Unternehmer in Deutschland“ oder „Bezug von Werbeleistungen von Google Ireland Ltd. – Steuerschuld nach § 19 Abs. 1 UStG“); Umsatzsteuerstatus (Kleinunternehmer oder regelbesteuert); Kontakt für Rückfragen (Telefon, E-Mail).\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Beim Weg über ein Anbringen: ein von der Person angehängtes, ausgefülltes U15-PDF hochladen; sonst den U15-Inhalt in das Textfeld schreiben. Für ein mögliches Ergänzungsersuchen passen Tätigkeitsbeschreibung oder Aufträge, wenn angehängt.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den UID-Antrag (Formular U15) auf FinanzOnline (finanzonline.bmf.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s1_uid_antrag).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Eingaben > Anträge > Antrag auf Vergabe einer UID (U15), falls angeboten; sonst Eingaben > Sonstige Anbringen mit dem Inhalt des U15 als Text; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Ab 1.1.2027 gilt die FinanzOnline-Verordnung 2027: Gibt es für den Antrag eine eigene Funktion, muss sie verwendet werden; „Sonstige Anbringen“ nur, wenn es keine eigene Funktion gibt (per `web_search` prüfen, falls unklar).\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s1_u15_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s1_uid_antrag).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s1_u15_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s1_uid_antrag",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s1_u15_absenden": {
+      "title": "UID-Antrag U15 nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich den UID-Antrag (Formular U15) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der UID-Antrag ist beim Finanzamt Österreich eingebracht; das Finanzamt prüft und schickt den UID-Bescheid in die Databox (Schätzung 1 bis 4 Wochen), eventuell vorher ein Ergänzungsersuchen. Zurückziehen ginge nur mit einem eigenen Anbringen.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline: Databox bzw. „Abfragen“/Übermittlungsprotokoll);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s1_u15_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s1_uid_antrag).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s1_uid_warten",
+          "when": "Der U15-Antrag ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s1_u15_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s1_uid_antrag",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s3_oss_ausfuellen": {
+      "title": "EU-OSS-Registrierung im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Registrierung zum EU-OSS (Unionsregelung) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: UID (ATU…); Name bzw. Firmenwortlaut; Kontaktperson, Telefon, E-Mail; Bankverbindung (IBAN, BIC, Kontoinhaber); Webseiten bzw. Shop-URLs; Beginn der Teilnahme (Datum des ersten OSS-Umsatzes, wenn binnen der 10-Tage-Frist gemeldet, sonst Beginn des Folgequartals); feste Niederlassungen oder Lager in anderen EU-Staaten (falls ja); frühere oder bestehende OSS-Registrierungen in anderen Staaten.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Die Registrierung nimmt in der Regel keine Uploads; nur hochladen, wenn das Formular es verlangt.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Registrierung zum EU-OSS (Unionsregelung) auf FinanzOnline (finanzonline.bmf.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s3_oss_registrierung).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Eingaben > Anträge > One-Stop-Shop / EU-OSS Registrierung (Unionsregelung); Weg laut usp.gv.at „Registrierung zum EU-OSS“; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Ab 1.1.2027 gilt die FinanzOnline-Verordnung 2027: Gibt es für den Antrag eine eigene Funktion, muss sie verwendet werden; „Sonstige Anbringen“ nur, wenn es keine eigene Funktion gibt (per `web_search` prüfen, falls unklar).\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s3_oss_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s3_oss_registrierung).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_oss_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s3_oss_registrierung",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s3_oss_absenden": {
+      "title": "EU-OSS-Registrierung nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die Registrierung zum EU-OSS (Unionsregelung) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die OSS-Registrierung ist beim Finanzamt Österreich beantragt; ab dem Wirkungsbeginn muss die Person quartalsweise OSS-Erklärungen abgeben und zahlen. Das Antragsdatum entscheidet über die rückwirkende Wirkung ab dem ersten Umsatz; eine Abmeldung geht nur für ein späteres Quartal.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline: Databox bzw. „Abfragen“/Übermittlungsprotokoll; die Bestätigung der Registrierung kommt in die Databox);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s3_oss_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s3_oss_registrierung).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_oss_erklaerung",
+          "when": "Die Registrierung ist abgesendet und die Bestätigung (Antragsdatum, Screenshot) festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s3_oss_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s3_oss_registrierung",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
     }
   }
 }

@@ -1,4 +1,6 @@
 {
+  "title": "Stammdaten ändern: Name, Adresse, Konto",
+  "description": "Wenn sich Name (z. B. durch Heirat), Wohnadresse, Betriebsadresse, Bankkonto, E-Mail oder Telefonnummer ändern: was bei GISA, Finanzamt, SVS, WKO, Firmenbuch und anderen Stellen gemeldet werden muss, mit Fristen.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -262,7 +264,7 @@
     },
     "s2_standort": {
       "title": "Gewerbestandort verlegen oder weitere Betriebsstätte anzeigen",
-      "instructions": "Gilt nur für Gewerbetreibende; Neue Selbständige und freie Berufe ohne Gewerbe haben keine Gewerbeanzeige (für sie sofort weiter zum nächsten Schritt; Kammerberufe melden die Adressänderung ihrer Kammer bzw. Berufsliste – mit web_search die Frist der jeweiligen Kammer prüfen).\n1) Rechtslage (§ 46 Abs. 2 GewO, ris.bka.gv.at): ANZUZEIGEN sind (Z 1) Beginn/Einstellung der Ausübung in einer weiteren Betriebsstätte, (Z 2) die Verlegung des Betriebes in einen anderen Standort und (Z 3) die Verlegung einer weiteren Betriebsstätte. Die Anzeige muss rechtzeitig, spätestens am Tag des Beginns der Ausübung am neuen Standort erstattet werden – NICHT erst nachträglich. Es gibt keine Unterscheidung 'gleiche Gemeinde / andere Gewerbebehörde'; zuständig ist bei Verlegung IMMER die Bezirksverwaltungsbehörde (BH/Magistrat) des NEUEN Standorts, bei einer weiteren Betriebsstätte die Behörde dieser Betriebsstätte (§ 345 Abs. 2 GewO); die Behörde verständigt die bisherige Behörde selbst (§ 46 Abs. 4 GewO). Keine Anzeigepflicht für reine Lager oder bloße Ausfolgestellen (§ 46 Abs. 3 GewO). Eine weitere Betriebsstätte statt Verlegung, wenn der alte Standort weiterläuft; dann ist für jede Betriebsstätte ein eigener Ort im GISA eingetragen.\n2) Weg: Für Einzelunternehmen am einfachsten die elektronische Standortverlegung im USP (usp.gv.at, Login nur mit ID Austria, kostenlos): Sie meldet die neue Adresse in einem Schritt an Gewerbebehörde, Finanzamt und Gemeinde (usp.gv.at, Stand 23.3.2026); Firmenbuch, ÖGK, Lehrlingsstelle, Kfz-Zulassung und Förderstellen erfasst sie NICHT. Für eine weitere Betriebsstätte die Online-Gewerbeanzeige über GISA/usp.gv.at; alternativ formlos schriftlich bei der Gewerbebehörde des neuen Standorts. Kosten: mit web_search auf usp.gv.at prüfen (Gewerbeanzeigen online in der Regel gebührenfrei, Papierweg ggf. Bundesgebühren). Erfüllt die Anzeige die Voraussetzungen, trägt die Behörde den neuen Standort im GISA ein und verständigt die Person (§ 345 Abs. 4 GewO); sonst Untersagung per Bescheid (§ 345 Abs. 5). Die Tätigkeit darf am neuen Standort mit rechtzeitiger Anzeige aufgenommen werden; die GISA-Eintragung ist keine Bewilligung. Dauer bis zur GISA-Aktualisierung nicht veröffentlicht (Schätzung: wenige Tage bis 2 Wochen) – danach den GISA-Auszug prüfen; fehlt die Eintragung nach 3 Wochen, bei der Behörde nachfragen.\n3) Folgewirkungen über GISA: Die WKO erhält GISA-Daten (§ 365e GewO); liegt der neue Standort in einem anderen Bundesland, wechselt die Mitgliedschaft zur dortigen Landeskammer (Grundumlage nach deren Sätzen) – Dauer nicht veröffentlicht (Schätzung 2–4 Wochen), Mitgliedsdaten im WKO-Mitgliederportal prüfen. Die SVS erhält gewerberechtliche Daten aus dem GISA (§ 18 Abs. 4 GSVG; Betriebsadresse dennoch im SVS-Portal kontrollieren). Finanzamt, Firmenbuch, ÖGK und Gemeinde (Kommunalsteuer) erhalten den Standort NICHT automatisch – siehe Folgeschritt.\n4) Prüfe, ob am neuen Standort eine Betriebsanlagengenehmigung nötig ist (Art der Räume aus dem Einstieg in Abschnitt 2 übernehmen; ist sie unklar, gilt die Genehmigung als unklar): Eine Genehmigung gilt nur für die konkrete Anlage am konkreten Ort und wandert nicht mit. Genehmigungspflichtig ist eine Anlage, wenn sie Nachbarn, Kunden oder Arbeitnehmer gefährden oder belästigen kann (§ 74 Abs. 2 GewO) – typisch: Gastronomie, Werkstatt, Produktion, Lager mit Lärm/Lieferverkehr, Kosmetik/Friseur mit Geräten. Genehmigungsfrei sind laut Genehmigungsfreistellungsverordnung u. a. Büros, Handel und Dienstleistungsbetriebe bis zu bestimmten Flächen und Betriebszeiten (aktuelle Liste mit web_search auf ris.bka.gv.at bzw. wko.at 'Genehmigungsfreistellungsverordnung' prüfen). Reines Büro/Homeoffice ohne Kundenverkehr: in der Regel keine Genehmigung. Zusätzlich bei der Wohnung als Standort: Zustimmung von Vermieter:in bzw. Wohnungseigentümergemeinschaft und Flächenwidmung beachten.\nFür den Zeitplan festhalten: Gewerbeanzeige spätestens am Tag des Beginns am neuen Standort (§ 46 Abs. 2 GewO); GISA-Eintragung (Schätzung wenige Tage bis 2 Wochen); WKO-Landeskammerwechsel (Schätzung 2–4 Wochen, läuft automatisch parallel).",
+      "instructions": "Gilt nur für Gewerbetreibende; Neue Selbständige und freie Berufe ohne Gewerbe haben keine Gewerbeanzeige (für sie sofort weiter zum nächsten Schritt; Kammerberufe melden die Adressänderung ihrer Kammer bzw. Berufsliste – mit web_search die Frist der jeweiligen Kammer prüfen).\n1) Rechtslage (§ 46 Abs. 2 GewO, ris.bka.gv.at): ANZUZEIGEN sind (Z 1) Beginn/Einstellung der Ausübung in einer weiteren Betriebsstätte, (Z 2) die Verlegung des Betriebes in einen anderen Standort und (Z 3) die Verlegung einer weiteren Betriebsstätte. Die Anzeige muss rechtzeitig, spätestens am Tag des Beginns der Ausübung am neuen Standort erstattet werden – NICHT erst nachträglich. Es gibt keine Unterscheidung 'gleiche Gemeinde / andere Gewerbebehörde'; zuständig ist bei Verlegung IMMER die Bezirksverwaltungsbehörde (BH/Magistrat) des NEUEN Standorts, bei einer weiteren Betriebsstätte die Behörde dieser Betriebsstätte (§ 345 Abs. 2 GewO); die Behörde verständigt die bisherige Behörde selbst (§ 46 Abs. 4 GewO). Keine Anzeigepflicht für reine Lager oder bloße Ausfolgestellen (§ 46 Abs. 3 GewO). Eine weitere Betriebsstätte statt Verlegung, wenn der alte Standort weiterläuft; dann ist für jede Betriebsstätte ein eigener Ort im GISA eingetragen.\n2) Weg: Für Einzelunternehmen am einfachsten die elektronische Standortverlegung im USP (usp.gv.at, Login nur mit ID Austria, kostenlos): Sie meldet die neue Adresse in einem Schritt an Gewerbebehörde, Finanzamt und Gemeinde (usp.gv.at, Stand 23.3.2026); Firmenbuch, ÖGK, Lehrlingsstelle, Kfz-Zulassung und Förderstellen erfasst sie NICHT. Für eine weitere Betriebsstätte die Online-Gewerbeanzeige über GISA/usp.gv.at; alternativ formlos schriftlich bei der Gewerbebehörde des neuen Standorts. Kosten: mit web_search auf usp.gv.at prüfen (Gewerbeanzeigen online in der Regel gebührenfrei, Papierweg ggf. Bundesgebühren). Erfüllt die Anzeige die Voraussetzungen, trägt die Behörde den neuen Standort im GISA ein und verständigt die Person (§ 345 Abs. 4 GewO); sonst Untersagung per Bescheid (§ 345 Abs. 5). Die Tätigkeit darf am neuen Standort mit rechtzeitiger Anzeige aufgenommen werden; die GISA-Eintragung ist keine Bewilligung. Dauer bis zur GISA-Aktualisierung nicht veröffentlicht (Schätzung: wenige Tage bis 2 Wochen) – danach den GISA-Auszug prüfen; fehlt die Eintragung nach 3 Wochen, bei der Behörde nachfragen.\n3) Folgewirkungen über GISA: Die WKO erhält GISA-Daten (§ 365e GewO); liegt der neue Standort in einem anderen Bundesland, wechselt die Mitgliedschaft zur dortigen Landeskammer (Grundumlage nach deren Sätzen) – Dauer nicht veröffentlicht (Schätzung 2–4 Wochen), Mitgliedsdaten im WKO-Mitgliederportal prüfen. Die SVS erhält gewerberechtliche Daten aus dem GISA (§ 18 Abs. 4 GSVG; Betriebsadresse dennoch im SVS-Portal kontrollieren). Finanzamt, Firmenbuch, ÖGK und Gemeinde (Kommunalsteuer) erhalten den Standort NICHT automatisch – siehe Folgeschritt.\n4) Prüfe, ob am neuen Standort eine Betriebsanlagengenehmigung nötig ist (Art der Räume aus dem Einstieg in Abschnitt 2 übernehmen; ist sie unklar, gilt die Genehmigung als unklar): Eine Genehmigung gilt nur für die konkrete Anlage am konkreten Ort und wandert nicht mit. Genehmigungspflichtig ist eine Anlage, wenn sie Nachbarn, Kunden oder Arbeitnehmer gefährden oder belästigen kann (§ 74 Abs. 2 GewO) – typisch: Gastronomie, Werkstatt, Produktion, Lager mit Lärm/Lieferverkehr, Kosmetik/Friseur mit Geräten. Genehmigungsfrei sind laut Genehmigungsfreistellungsverordnung u. a. Büros, Handel und Dienstleistungsbetriebe bis zu bestimmten Flächen und Betriebszeiten (aktuelle Liste mit web_search auf ris.bka.gv.at bzw. wko.at 'Genehmigungsfreistellungsverordnung' prüfen). Reines Büro/Homeoffice ohne Kundenverkehr: in der Regel keine Genehmigung. Zusätzlich bei der Wohnung als Standort: Zustimmung von Vermieter:in bzw. Wohnungseigentümergemeinschaft und Flächenwidmung beachten.\nFür den Zeitplan festhalten: Gewerbeanzeige spätestens am Tag des Beginns am neuen Standort (§ 46 Abs. 2 GewO); GISA-Eintragung (Schätzung wenige Tage bis 2 Wochen); WKO-Landeskammerwechsel (Schätzung 2–4 Wochen, läuft automatisch parallel).\n\nBrowser-Angebot (Standortverlegung im USP): Steht noch nicht fest, wie die Person die elektronische Standortverlegung (bzw. die Anzeige einer weiteren Betriebsstätte) im USP erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s2_standortverlegung_ausfuellen`.",
       "tools": [
         "web_search",
         "browser"
@@ -270,14 +272,18 @@
       "next": [
         {
           "to": "s2_betriebsanlage",
-          "when": "Am neuen Standort ist eine Betriebsanlagengenehmigung nötig oder unklar"
+          "when": "Am neuen Standort ist eine Betriebsanlagengenehmigung nötig oder unklar, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
         },
         {
           "to": "s2_standort_meldungen",
-          "when": "Keine Betriebsanlagengenehmigung nötig oder kein Gewerbe"
+          "when": "Keine Betriebsanlagengenehmigung nötig oder kein Gewerbe, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s2_standortverlegung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Standortverlegung bzw. Betriebsstätten-Anzeige im USP im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s2_betriebsanlage": {
       "title": "Betriebsanlagengenehmigung am neuen Standort",
@@ -349,16 +355,20 @@
     },
     "s3_bank_finanzamt": {
       "title": "Neues Konto beim Finanzamt (FinanzOnline)",
-      "instructions": "Rechtslage: Für ein neues Bankkonto gibt es keine Anzeigepflicht nach §§ 120, 121 BAO (§ 120 betrifft Umstände der Abgabepflicht und Beginn/Ende der Tätigkeit, § 121: 1 Monat – gilt hier nicht; RIS). Die Änderung ist trotzdem praktisch nötig: (1) Rückzahlungskonto: In FinanzOnline (Login mit ID Austria) die hinterlegte Bankverbindung prüfen und ändern – die Funktion liegt unter 'Eingaben' (Anträge, Bankverbindung bzw. Rückzahlung); genaue Menübezeichnung per browser/web_search auf bmf.gv.at prüfen, nicht raten. Guthaben am Abgabenkonto werden grundsätzlich auf Antrag zurückgezahlt (§ 239 BAO, FinanzOnline 'Rückzahlung'); bei jedem Rückzahlungsantrag die NEUE IBAN angeben; ob Gutschriften aus der Veranlagung automatisch auf die hinterlegte IBAN überwiesen werden, per web_search auf bmf.gv.at prüfen. Das Konto muss auf die Person lauten oder sie muss verfügungsberechtigt sein. (2) SEPA-Lastschrift: Laut BMF (bmf.gv.at/themen/steuern/fristen-verfahren/steuerzahlungen.html, abgerufen 12/2026) können Einkommensteuervorauszahlungen mittels SEPA-Lastschrift entrichtet werden (Mandat über Webformular 'SEPA-Lastschriftmandat' oder direkt in FinanzOnline). Ob ein Mandat besteht, übernimm aus der Antwort im Einstieg in Abschnitt 3 (Standard, wenn unbekannt: nein; dann in der Antwort vermerken und sagen, dass ein Mandat an Abbuchungen des Finanzamts auf den Kontoauszügen zu erkennen ist). Falls ja: neues Mandat für die neue IBAN erteilen und das alte widerrufen – ein Mandat gilt immer nur für ein Konto. Vorlaufzeit vor dem nächsten Vorauszahlungstermin (15.2., 15.5., 15.8., 15.11.) ist nicht veröffentlicht -> Schätzung: mindestens 2 Wochen vorher einrichten; ist der nächste Termin näher, diesmal selbst überweisen. (3) Eigene Zahlungen (UVA-Zahllast, Vorauszahlungen, Lohnabgaben L/DB/DZ am 15. des Folgemonats bei Mitarbeiter:innen): Daueraufträge und gespeicherte 'Finanzamtszahlung'-Vorlagen im neuen Online-Banking neu anlegen; Empfänger-IBAN des Finanzamts nur aus aktuellen Finanzamt-Unterlagen bzw. bmf.gv.at nehmen (BIC BUNDATWW; die BMF-Tabelle der Finanzamtskonten wird zum 1.1.2027 neu gefasst – per web_search prüfen). Kommunalsteuer (Gemeinde) analog. Waits für den Zeitplan: FinanzOnline-Änderung sofort; neues Lastschriftmandat Schätzung 2 Wochen Vorlauf; nächste Fälligkeiten notieren.",
+      "instructions": "Rechtslage: Für ein neues Bankkonto gibt es keine Anzeigepflicht nach §§ 120, 121 BAO (§ 120 betrifft Umstände der Abgabepflicht und Beginn/Ende der Tätigkeit, § 121: 1 Monat – gilt hier nicht; RIS). Die Änderung ist trotzdem praktisch nötig: (1) Rückzahlungskonto: In FinanzOnline (Login mit ID Austria) die hinterlegte Bankverbindung prüfen und ändern – die Funktion liegt unter 'Eingaben' (Anträge, Bankverbindung bzw. Rückzahlung); genaue Menübezeichnung per browser/web_search auf bmf.gv.at prüfen, nicht raten. Guthaben am Abgabenkonto werden grundsätzlich auf Antrag zurückgezahlt (§ 239 BAO, FinanzOnline 'Rückzahlung'); bei jedem Rückzahlungsantrag die NEUE IBAN angeben; ob Gutschriften aus der Veranlagung automatisch auf die hinterlegte IBAN überwiesen werden, per web_search auf bmf.gv.at prüfen. Das Konto muss auf die Person lauten oder sie muss verfügungsberechtigt sein. (2) SEPA-Lastschrift: Laut BMF (bmf.gv.at/themen/steuern/fristen-verfahren/steuerzahlungen.html, abgerufen 12/2026) können Einkommensteuervorauszahlungen mittels SEPA-Lastschrift entrichtet werden (Mandat über Webformular 'SEPA-Lastschriftmandat' oder direkt in FinanzOnline). Ob ein Mandat besteht, übernimm aus der Antwort im Einstieg in Abschnitt 3 (Standard, wenn unbekannt: nein; dann in der Antwort vermerken und sagen, dass ein Mandat an Abbuchungen des Finanzamts auf den Kontoauszügen zu erkennen ist). Falls ja: neues Mandat für die neue IBAN erteilen und das alte widerrufen – ein Mandat gilt immer nur für ein Konto. Vorlaufzeit vor dem nächsten Vorauszahlungstermin (15.2., 15.5., 15.8., 15.11.) ist nicht veröffentlicht -> Schätzung: mindestens 2 Wochen vorher einrichten; ist der nächste Termin näher, diesmal selbst überweisen. (3) Eigene Zahlungen (UVA-Zahllast, Vorauszahlungen, Lohnabgaben L/DB/DZ am 15. des Folgemonats bei Mitarbeiter:innen): Daueraufträge und gespeicherte 'Finanzamtszahlung'-Vorlagen im neuen Online-Banking neu anlegen; Empfänger-IBAN des Finanzamts nur aus aktuellen Finanzamt-Unterlagen bzw. bmf.gv.at nehmen (BIC BUNDATWW; die BMF-Tabelle der Finanzamtskonten wird zum 1.1.2027 neu gefasst – per web_search prüfen). Kommunalsteuer (Gemeinde) analog. Waits für den Zeitplan: FinanzOnline-Änderung sofort; neues Lastschriftmandat Schätzung 2 Wochen Vorlauf; nächste Fälligkeiten notieren.\n\nBrowser-Angebot (Bankverbindung in FinanzOnline): Steht noch nicht fest, wie die Person die Änderung der Bankverbindung in FinanzOnline erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s3_fon_bank_ausfuellen`.",
       "tools": [
         "web_search",
         "browser"
       ],
-      "max_turns": 5,
+      "max_turns": 7,
       "next": [
         {
           "to": "s3_bank_sv",
-          "when": "Immer (Finanzamt-Teil erledigt oder erklärt)"
+          "when": "Finanzamt-Teil erledigt oder erklärt, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s3_fon_bank_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die neue Bankverbindung in FinanzOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ]
     },
@@ -552,6 +562,88 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s2_standortverlegung_ausfuellen": {
+      "title": "Standortverlegung im USP im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko die elektronische Standortverlegung (bzw. die Anzeige einer weiteren Betriebsstätte) im USP im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: Art der Änderung (Verlegung des Betriebs, weitere Betriebsstätte, Verlegung einer weiteren Betriebsstätte), GISA-Zahl und Wortlaut jedes betroffenen Gewerbes, bisherige Standortadresse, neue Standortadresse, Datum des Beginns am neuen Standort (Anzeige spätestens an diesem Tag), Kontaktdaten.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. GISA-Auszug, falls angehängt; meist keine nötig).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Standortverlegung auf dem Unternehmensserviceportal (USP, usp.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular (nach der Anmeldung im USP das Verfahren „Standortverlegung“ wählen; für eine weitere Betriebsstätte die Gewerbeanzeige für eine weitere Betriebsstätte über GISA/USP; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s2_standortverlegung_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_standortverlegung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s2_betriebsanlage",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (am neuen Standort ist eine Betriebsanlagengenehmigung nötig oder unklar)"
+        },
+        {
+          "to": "s2_standort_meldungen",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (keine Betriebsanlagengenehmigung nötig)"
+        }
+      ]
+    },
+    "s2_standortverlegung_absenden": {
+      "title": "Standortverlegung im USP nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich die Standortverlegung jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Anzeige ist bei der Gewerbebehörde des neuen Standorts eingebracht und geht laut USP auch an Finanzamt und Gemeinde; sie wahrt die Frist nach § 46 Abs. 2 GewO und lässt sich nicht einfach zurücknehmen.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (Bestätigung bzw. Postfach im USP, später Verständigung der Behörde und GISA-Auszug);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s2_standortverlegung_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_betriebsanlage",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (am neuen Standort ist eine Betriebsanlagengenehmigung nötig oder unklar)"
+        },
+        {
+          "to": "s2_standort_meldungen",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (keine Betriebsanlagengenehmigung nötig)"
+        },
+        {
+          "to": "s2_standortverlegung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s3_fon_bank_ausfuellen": {
+      "title": "Bankverbindung in FinanzOnline im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko die Änderung der Bankverbindung in FinanzOnline im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: neue IBAN, BIC, Kontoinhaber:in (muss die Person sein oder sie muss verfügungsberechtigt sein), gültig ab; ein neues SEPA-Lastschriftmandat nur, wenn die Person es ausdrücklich will.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (meist keine nötig).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n   - Rückzahlungsanträge für ein bestehendes Guthaben gehören nicht dazu, außer die Person nennt sie ausdrücklich mit Betrag.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die neue Bankverbindung auf FinanzOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria oder FinanzOnline-Zugangsdaten mit Zwei-Faktor-Code): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular (unter „Eingaben“ bzw. „Weitere Services“ die Funktion für Bankverbindung bzw. Rückzahlung suchen; gibt es keine eigene Funktion zum Ändern der Bankverbindung, das sagen und zum manuellen Weg gehen; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s3_fon_bank_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_fon_bank_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s3_bank_sv",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt"
+        }
+      ]
+    },
+    "s3_fon_bank_absenden": {
+      "title": "Bankverbindung in FinanzOnline nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich die neue Bankverbindung jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Das Finanzamt speichert die neue Bankverbindung; Rückzahlungen (und ein allfälliges Lastschriftmandat) laufen künftig über dieses Konto.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (FinanzOnline, Databox bzw. die Grunddaten in FinanzOnline);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s3_fon_bank_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_bank_sv",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt)"
+        },
+        {
+          "to": "s3_fon_bank_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

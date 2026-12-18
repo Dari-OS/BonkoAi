@@ -1,4 +1,6 @@
 {
+  "title": "Betrieb übergeben oder übernehmen",
+  "description": "Einen Betrieb verkaufen, verschenken, verpachten oder in der Familie übergeben, einen Betrieb übernehmen oder nach einem Todesfall weiterführen: Ablauf, Gewerbe, Steuern, SVS, NeuFöG-Befreiung, Haftung, Mitarbeitende. Für Übergeber und Übernehmer.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -462,11 +464,15 @@
     },
     "s3_gewerbe_zuruecklegen": {
       "title": "Übergeber: Gewerbe zurücklegen (§ 86 GewO)",
-      "instructions": "Prüfe Weg und Formular per web_search auf usp.gv.at („Gewerbeberechtigung – Zurücklegung“) und gisa.gv.at. Rechtslage (§ 86 GewO; USP, Stand Dezember 2026):\n- Die Zurücklegung wird mit dem Tag wirksam, an dem die Anzeige bei der Gewerbebehörde einlangt, außer die Person nennt einen späteren Tag oder knüpft sie an eine Bedingung. Rückwirkend geht es nicht. Nach dem Einlangen ist die Anzeige unwiderruflich.\n- Bedingung nach § 86 Abs. 2 GewO: Die Zurücklegung kann daran geknüpft werden, dass eine bestimmte Person (der Übernehmer) dasselbe Gewerbe erlangt. Das ist bei einer Übergabe der sicherste Weg, wenn der Übernehmer noch auf einen Bescheid wartet (reglementiertes Gewerbe mit individueller Befähigung, § 95-Gewerbe). Sonst: Zurücklegung mit Wirkung zum Übergabestichtag, eingereicht 1 bis 2 Wochen vorher.\n- Zuständig: Gewerbebehörde des Standorts (Bezirkshauptmannschaft, Magistrat der Statutarstadt, in Wien MA 63 bzw. Magistratisches Bezirksamt). Mit dem Hauptstandort enden auch alle weiteren Betriebsstätten.\n- Wege: (a) online mit ID Austria über USP/GISA (Angaben: GISA-Zahl, Firmenbuchnummer oder Sozialversicherungsnummer, Wirksamkeitsdatum bzw. Bedingung). Laut einem BMWET-Hinweis läuft die Zurücklegung seit 25.02.2026 über GISA-Express ohne manuelle Bearbeitung (nicht verifiziert; auf bmwet.gv.at „GISA-Express“ prüfen). (b) formlos schriftlich oder persönlich: Name, Gewerbewortlaut, Standort, GISA-Zahl, „Ich lege die Gewerbeberechtigung mit Wirkung zum [Datum] zurück“, Unterschrift; amtlicher Lichtbildausweis; bei E-Mail Eingangsbestätigung verlangen. Den alten Gewerbeschein (falls vorhanden) zurückgeben.\n- Kosten: keine Gebühren und Abgaben (USP).\n- Hindernis: Bei einer Verfügungsbeschränkung (z. B. Pfändung des Unternehmens) ist die Zurücklegung nicht möglich (USP); dann Anwalt bzw. Notar einschalten.\n- Mehrere Gewerbeberechtigungen: jede muss zurückgelegt werden, sonst bleiben WKO-Mitgliedschaft und GSVG-Versicherung bestehen.\n- Gewerberechtlicher Geschäftsführer (§ 39 GewO) des Übergebers: Bestellung endet mit der Berechtigung; der Übernehmer muss ihn ggf. selbst neu bestellen (siehe s3_uebernehmer_gewerbe).\n- Bis einschließlich zum Stichtag darf der Übergeber noch tätig sein, ab dem Folgetag nicht mehr (sonst § 366 GewO). Abwicklungshandlungen (Forderungen eintreiben) sind keine Gewerbeausübung (Fachmeinung).\n\nWartezeiten für den Zeitplan: keine Genehmigung nötig, wirksam mit Einlangen bzw. Wunschdatum. GISA-Bestätigung bzw. aktualisierter GISA-Auszug: bei GISA-Express sofort, sonst SCHÄTZUNG 1 bis 4 Wochen (keine amtliche Frist). Kommt nach 4 Wochen nichts, im öffentlichen GISA nachsehen und bei der Behörde mit der Eingangsbestätigung nachfragen. Parallel: alle übrigen Schritte dieses Abschnitts.",
+      "instructions": "Prüfe Weg und Formular per web_search auf usp.gv.at („Gewerbeberechtigung – Zurücklegung“) und gisa.gv.at. Rechtslage (§ 86 GewO; USP, Stand Dezember 2026):\n- Die Zurücklegung wird mit dem Tag wirksam, an dem die Anzeige bei der Gewerbebehörde einlangt, außer die Person nennt einen späteren Tag oder knüpft sie an eine Bedingung. Rückwirkend geht es nicht. Nach dem Einlangen ist die Anzeige unwiderruflich.\n- Bedingung nach § 86 Abs. 2 GewO: Die Zurücklegung kann daran geknüpft werden, dass eine bestimmte Person (der Übernehmer) dasselbe Gewerbe erlangt. Das ist bei einer Übergabe der sicherste Weg, wenn der Übernehmer noch auf einen Bescheid wartet (reglementiertes Gewerbe mit individueller Befähigung, § 95-Gewerbe). Sonst: Zurücklegung mit Wirkung zum Übergabestichtag, eingereicht 1 bis 2 Wochen vorher.\n- Zuständig: Gewerbebehörde des Standorts (Bezirkshauptmannschaft, Magistrat der Statutarstadt, in Wien MA 63 bzw. Magistratisches Bezirksamt). Mit dem Hauptstandort enden auch alle weiteren Betriebsstätten.\n- Wege: (a) online mit ID Austria über USP/GISA (Angaben: GISA-Zahl, Firmenbuchnummer oder Sozialversicherungsnummer, Wirksamkeitsdatum bzw. Bedingung). Laut einem BMWET-Hinweis läuft die Zurücklegung seit 25.02.2026 über GISA-Express ohne manuelle Bearbeitung (nicht verifiziert; auf bmwet.gv.at „GISA-Express“ prüfen). (b) formlos schriftlich oder persönlich: Name, Gewerbewortlaut, Standort, GISA-Zahl, „Ich lege die Gewerbeberechtigung mit Wirkung zum [Datum] zurück“, Unterschrift; amtlicher Lichtbildausweis; bei E-Mail Eingangsbestätigung verlangen. Den alten Gewerbeschein (falls vorhanden) zurückgeben.\n- Kosten: keine Gebühren und Abgaben (USP).\n- Hindernis: Bei einer Verfügungsbeschränkung (z. B. Pfändung des Unternehmens) ist die Zurücklegung nicht möglich (USP); dann Anwalt bzw. Notar einschalten.\n- Mehrere Gewerbeberechtigungen: jede muss zurückgelegt werden, sonst bleiben WKO-Mitgliedschaft und GSVG-Versicherung bestehen.\n- Gewerberechtlicher Geschäftsführer (§ 39 GewO) des Übergebers: Bestellung endet mit der Berechtigung; der Übernehmer muss ihn ggf. selbst neu bestellen (siehe s3_uebernehmer_gewerbe).\n- Bis einschließlich zum Stichtag darf der Übergeber noch tätig sein, ab dem Folgetag nicht mehr (sonst § 366 GewO). Abwicklungshandlungen (Forderungen eintreiben) sind keine Gewerbeausübung (Fachmeinung).\n\nWartezeiten für den Zeitplan: keine Genehmigung nötig, wirksam mit Einlangen bzw. Wunschdatum. GISA-Bestätigung bzw. aktualisierter GISA-Auszug: bei GISA-Express sofort, sonst SCHÄTZUNG 1 bis 4 Wochen (keine amtliche Frist). Kommt nach 4 Wochen nichts, im öffentlichen GISA nachsehen und bei der Behörde mit der Eingangsbestätigung nachfragen. Parallel: alle übrigen Schritte dieses Abschnitts.\n\nAusfüllen durch Bonko (optional, die Gewerbe-Zurücklegung (GISA)): Hat die Person noch nicht gesagt, wie sie es einbringen will, frag mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Option (b) nicht anbieten, wenn laut Beschreibung des browser-Tools der Browser verborgen läuft; dann nur die Anleitung geben. Bei (b) weiter zu `s3_gisa_zuruecklegung_ausfuellen`. Bei (a) die Anleitung oben geben und wie bisher weiter.",
       "next": [
         {
           "to": "s3_svs_wko",
-          "when": "Immer, sobald Datum und Weg der Zurücklegung feststehen"
+          "when": "Immer, sobald Datum und Weg der Zurücklegung feststehen (auch wenn die Person sie selbst mit Anleitung einbringt)"
+        },
+        {
+          "to": "s3_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Gewerbe-Zurücklegung (GISA) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
       "tools": [
@@ -563,15 +569,20 @@
     },
     "s3_uebernehmer_gewerbe": {
       "title": "Übernehmer: eigenes Gewerbe anmelden",
-      "instructions": "Der Übernehmer (auch Pächter oder Erbe, der dauerhaft weiterführt) meldet ein EIGENES Gewerbe an; die Berechtigung des Übergebers ist persönlich und nicht übertragbar. Ablauf genau wie in graphs/gruendung_einzelunternehmen.json (s1_anmeldung, s1_uebergabe) beschrieben: Gewerbebehörde des Standorts, online über USP-eGründung bzw. GISA mit ID Austria (GISA-Express seit 2026, wenn keine Beilagen nötig), sonst schriftlich, persönlich oder über das WKO-Gründerservice; gebührenfrei.\nDarf-arbeiten-ab (§ 5 Abs. 1, § 340 GewO; laut Gründungsgraph):\n- Freies Gewerbe sowie reglementiertes Gewerbe mit vollständigem Befähigungsnachweis oder bestelltem gewerberechtlichem Geschäftsführer (§ 39 GewO: mindestens zur Hälfte der Normalarbeitszeit beschäftigt und ÖGK-versichert): ab dem Tag, an dem die vollständige Anmeldung einlangt.\n- Individuelle Befähigung (§ 19), Anerkennung bzw. Nachsicht, Zuverlässigkeitsgewerbe nach § 95 GewO (Liste im RIS bzw. auf usp.gv.at prüfen): erst ab Rechtskraft des Bescheids, Entscheidungsfrist bis 3 Monate. In diesem Fall die Zurücklegung des Übergebers an die Bedingung nach § 86 Abs. 2 GewO knüpfen (s3_gewerbe_zuruecklegen) und den Übergabestichtag entsprechend legen; einen bisherigen Geschäftsführer des Übergebers kann der Übernehmer neu bestellen.\n- Betriebsanlage: Eine bestehende Betriebsanlagengenehmigung ist anlagenbezogen und bleibt grundsätzlich bei einem Inhaberwechsel aufrecht (Fachpraxis, auf usp.gv.at prüfen); Änderungen der Anlage brauchen eine eigene Genehmigung. Für Gastronomie siehe graphs/gastronomie_eroeffnung.json.\nEmpfehlung: Anmeldung so einreichen, dass sie spätestens am Tag nach dem Übergabestichtag einlangt (bei freien Gewerben einige Tage vorher mit diesem Beginn), damit es keine Lücke gibt. NeuFö-2-Formular VOR der Anmeldung besorgen (nächster Schritt), weil die Anmeldung selbst zwar gebührenfrei ist, aber andere Befreiungen an das Formular gebunden sind.\nDer Übernehmer wird mit der Gewerbeberechtigung WKO-Mitglied (Grundumlage seiner Fachgruppe) und GSVG-pflichtversichert.\n\nWartezeiten für den Zeitplan: freies Gewerbe: keine (ab Einlangen); GISA-Auszug sofort (GISA-Express) bzw. SCHÄTZUNG 1 bis 3 Wochen, Eintragung binnen höchstens 3 Monaten; Bescheidverfahren bis 3 Monate plus Rechtskraft (4 Wochen Beschwerdefrist). Während der Wartezeit darf der Übernehmer vorbereiten (SVS, Finanzamt, Beitragskontonummer), aber keine gewerblichen Leistungen erbringen.",
+      "instructions": "Der Übernehmer (auch Pächter oder Erbe, der dauerhaft weiterführt) meldet ein EIGENES Gewerbe an; die Berechtigung des Übergebers ist persönlich und nicht übertragbar. Ablauf genau wie in graphs/gruendung_einzelunternehmen.json (s1_anmeldung, s1_uebergabe) beschrieben: Gewerbebehörde des Standorts, online über USP-eGründung bzw. GISA mit ID Austria (GISA-Express seit 2026, wenn keine Beilagen nötig), sonst schriftlich, persönlich oder über das WKO-Gründerservice; gebührenfrei.\nDarf-arbeiten-ab (§ 5 Abs. 1, § 340 GewO; laut Gründungsgraph):\n- Freies Gewerbe sowie reglementiertes Gewerbe mit vollständigem Befähigungsnachweis oder bestelltem gewerberechtlichem Geschäftsführer (§ 39 GewO: mindestens zur Hälfte der Normalarbeitszeit beschäftigt und ÖGK-versichert): ab dem Tag, an dem die vollständige Anmeldung einlangt.\n- Individuelle Befähigung (§ 19), Anerkennung bzw. Nachsicht, Zuverlässigkeitsgewerbe nach § 95 GewO (Liste im RIS bzw. auf usp.gv.at prüfen): erst ab Rechtskraft des Bescheids, Entscheidungsfrist bis 3 Monate. In diesem Fall die Zurücklegung des Übergebers an die Bedingung nach § 86 Abs. 2 GewO knüpfen (s3_gewerbe_zuruecklegen) und den Übergabestichtag entsprechend legen; einen bisherigen Geschäftsführer des Übergebers kann der Übernehmer neu bestellen.\n- Betriebsanlage: Eine bestehende Betriebsanlagengenehmigung ist anlagenbezogen und bleibt grundsätzlich bei einem Inhaberwechsel aufrecht (Fachpraxis, auf usp.gv.at prüfen); Änderungen der Anlage brauchen eine eigene Genehmigung. Für Gastronomie siehe graphs/gastronomie_eroeffnung.json.\nEmpfehlung: Anmeldung so einreichen, dass sie spätestens am Tag nach dem Übergabestichtag einlangt (bei freien Gewerben einige Tage vorher mit diesem Beginn), damit es keine Lücke gibt. NeuFö-2-Formular VOR der Anmeldung besorgen (nächster Schritt), weil die Anmeldung selbst zwar gebührenfrei ist, aber andere Befreiungen an das Formular gebunden sind.\nDer Übernehmer wird mit der Gewerbeberechtigung WKO-Mitglied (Grundumlage seiner Fachgruppe) und GSVG-pflichtversichert.\n\nWartezeiten für den Zeitplan: freies Gewerbe: keine (ab Einlangen); GISA-Auszug sofort (GISA-Express) bzw. SCHÄTZUNG 1 bis 3 Wochen, Eintragung binnen höchstens 3 Monaten; Bescheidverfahren bis 3 Monate plus Rechtskraft (4 Wochen Beschwerdefrist). Während der Wartezeit darf der Übernehmer vorbereiten (SVS, Finanzamt, Beitragskontonummer), aber keine gewerblichen Leistungen erbringen.\n\nAusfüllen durch Bonko (optional, die Gewerbeanmeldung (GISA)): Hat die Person noch nicht gesagt, wie sie es einbringen will, frag mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Option (b) nicht anbieten, wenn laut Beschreibung des browser-Tools der Browser verborgen läuft; dann nur die Anleitung geben. Bei (b) weiter zu `s3_gisa_gewerbeanmeldung_ausfuellen`. Bei (a) die Anleitung oben geben und wie bisher weiter.",
       "next": [
         {
           "to": "s3_uebernehmer_neufoe",
-          "when": "Immer"
+          "when": "Immer (auch wenn die Person die Anmeldung selbst mit Anleitung einbringt)"
+        },
+        {
+          "to": "s3_gisa_gewerbeanmeldung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Gewerbeanmeldung (GISA) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
       "tools": [
-        "web_search"
+        "web_search",
+        "browser"
       ]
     },
     "s3_uebernehmer_neufoe": {
@@ -728,6 +739,80 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s3_gisa_zuruecklegung_ausfuellen": {
+      "title": "Gewerbe-Zurücklegung (GISA) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Gilt für die übergebende Person (Rechtslage und Wege aus s3_gewerbe_zuruecklegen). Sie meldet sich selbst an. Bei einer Verfügungsbeschränkung (z. B. Pfändung des Unternehmens) ist die Zurücklegung nicht möglich: dann zurück zum manuellen Weg.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du in die Gewerbe-Zurücklegung (GISA) eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Erwartete Felder (im Portal prüfen): GISA-Zahl(en) aller zurückzulegenden Gewerbe; Firmenbuchnummer (e.U.) oder Sozialversicherungsnummer zur Identifikation; Wirksamkeitsdatum (Übergabestichtag, nicht rückwirkend) bzw. Bedingung nach § 86 Abs 2 GewO, dass die übernehmende Person dasselbe Gewerbe erlangt (Name der Person).\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (bei der Zurücklegung meist keine).\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Gewerbe-Zurücklegung (GISA) auf dem Unternehmensserviceportal (USP) bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (Anleitung aus `s3_gewerbe_zuruecklegen` kurz wiederholen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Sagt die Beschreibung des browser-Tools, dass der Browser verborgen läuft, kann sich die Person nicht anmelden: erkläre das und geh zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (nach der Anmeldung im USP das GISA-Verfahren „Gewerbeberechtigung – Zurücklegung“ wählen, NICHT „Gewerberechtlicher Geschäftsführer – Abmeldung“; Einstieg auch über https://www.gisa.gv.at; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s3_gisa_zuruecklegung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_gisa_zuruecklegung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, noch nichts abgeschickt"
+        },
+        {
+          "to": "s3_svs_wko",
+          "when": "Die Person macht es doch selbst, der Browser läuft verborgen oder das Portal scheitert (Stand erklärt, manueller Weg erklärt)"
+        }
+      ]
+    },
+    "s3_gisa_zuruecklegung_absenden": {
+      "title": "Gewerbe-Zurücklegung (GISA) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die Gewerbe-Zurücklegung (GISA) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Anzeige langt bei der Gewerbebehörde ein; die Zurücklegung wird mit dem Einlangen bzw. am angegebenen Tag oder bei Eintritt der Bedingung wirksam (§ 86 GewO) und ist danach unwiderruflich. Mit ihr enden WKO-Mitgliedschaft und GSVG-Versicherung aus diesem Gewerbe.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung im USP bzw. GISA, E-Mail-Bestätigung; später aktualisierter Auszug im öffentlichen GISA auf gisa.gv.at);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s3_gisa_zuruecklegung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_svs_wko",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s3_gisa_zuruecklegung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s3_gisa_gewerbeanmeldung_ausfuellen": {
+      "title": "Gewerbeanmeldung (GISA) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Gilt für die übernehmende Person (Ablauf wie in s3_uebernehmer_gewerbe). Sie meldet sich selbst an. Das NeuFö-2-Formular sollte vorher bestätigt vorliegen (s3_uebernehmer_neufoe); fehlt es, darauf hinweisen und fragen, ob trotzdem angemeldet werden soll.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du in die Gewerbeanmeldung (GISA) eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Erwartete Felder (im Portal prüfen): persönliche Daten der übernehmenden Person (Name, Geburtsdatum, Staatsangehörigkeit, Wohnadresse, Sozialversicherungsnummer); Gewerbewortlaut je Gewerbe (wie beim Übergeber bzw. laut WKO); Standort; Beginn (spätestens der Tag nach dem Übergabestichtag); bei reglementierten Gewerben Befähigungsnachweis oder gewerberechtliche:r Geschäftsführer:in; Hinweis auf Betriebsübernahme; Kontaktdaten.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. Befähigungsnachweis, Zustimmungserklärung der Geschäftsführerin bzw. des Geschäftsführers, bestätigtes NeuFö 2, Strafregisterbescheinigung, falls verlangt).\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Gewerbeanmeldung (GISA) auf dem Unternehmensserviceportal (USP) bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (Anleitung aus `s3_uebernehmer_gewerbe` kurz wiederholen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Sagt die Beschreibung des browser-Tools, dass der Browser verborgen läuft, kann sich die Person nicht anmelden: erkläre das und geh zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (nach der Anmeldung im USP das Verfahren „Gewerbe anmelden“ (GISA) wählen; Einstieg auch über https://www.gisa.gv.at; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s3_gisa_gewerbeanmeldung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_gisa_gewerbeanmeldung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, noch nichts abgeschickt"
+        },
+        {
+          "to": "s3_uebernehmer_neufoe",
+          "when": "Die Person macht es doch selbst, der Browser läuft verborgen oder das Portal scheitert (Stand erklärt, manueller Weg erklärt)"
+        }
+      ]
+    },
+    "s3_gisa_gewerbeanmeldung_absenden": {
+      "title": "Gewerbeanmeldung (GISA) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die Gewerbeanmeldung (GISA) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Anmeldung langt bei der Gewerbebehörde ein. Bei freien Gewerben (bzw. mit vollständigem Befähigungsnachweis) darf die Person ab dem Einlangen arbeiten; WKO-Mitgliedschaft und GSVG-Pflichtversicherung beginnen. Bei Bescheidgewerben startet das Verfahren. Einmal abgeschickt ist sie nicht einfach rückgängig zu machen.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung im USP bzw. GISA, E-Mail-Bestätigung; GISA-Auszug per E-Mail bzw. Post, später im öffentlichen GISA auf gisa.gv.at);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s3_gisa_gewerbeanmeldung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_uebernehmer_neufoe",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s3_gisa_gewerbeanmeldung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

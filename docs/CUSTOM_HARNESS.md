@@ -36,6 +36,8 @@ rig model works too.
 
 ```json
 {
+  "title": "Research",
+  "description": "Answer a question from web sources, with citations.",
   "start": "search",
   "steps": {
     "search": {
@@ -56,6 +58,9 @@ rig model works too.
 }
 ```
 
+- `title`, `description` (optional): what the whole graph is for and when it fits. `GraphRouter`
+  shows them to the model that picks a graph for a message; without a `title`, the start
+  step's title stands in.
 - `tools`: tools allowed at this step. Leave it out to allow every registered tool; `[]` allows none.
 - `next`: steps that may follow, each with a plain-language `when`. A step without `next` is final.
 - `max_turns` (optional): most model calls at this step before the run stops.
@@ -90,6 +95,12 @@ nach …"); `ask_user` is built in, so it isn't listed in a step's `tools`. One 
 pause: a second call in the same run is refused, as is a call at a final step or from a
 resting follow-up. If the answer's run fails, the question stays pending.
 
+`ask_user { "question": "...", "confirm": true }` asks the user to approve what the question
+lists. `Session::approve(prompt)` answers it with an approval; `Session::send` answers it in
+words, which declines. Tool calls registered with `GraphAgentBuilder::needs_confirmation` run
+only while the user's approval holds at the current step; others are refused, and the model
+is told to ask first. See "Filling in forms for the user" below.
+
 ### Follow-ups
 
 `GraphAgent::session()` keeps a conversation. Its first message walks the graph as above.
@@ -102,6 +113,14 @@ which it chose. A run that fails or is cancelled is not kept in the conversation
 
 `Session::pending_question()` returns the question the session waits on, and
 `is_follow_up()` is false while one is pending.
+
+### Picking a graph
+
+`GraphRouter::new(model, &graphs)` picks the graph for a message with one model call (rig's
+extractor, a forced `submit` tool call). `route(&RouteRequest { message, documents, current,
+exclude })` returns `Route::Graph { id, reason }`, `Route::Stay` (only when `current` names a
+graph) or `Route::Reply { text }` when nothing fits. A choice that is not on offer is asked
+again once, then fails with `RouteError::Unknown`. The server uses it for auto mode.
 
 `Session::send` returns a `RunStream` of `RunItem::Event(RunEvent)` (`step`, `text_delta`,
 `tool_start`, `tool_end`, `retry`) ending with `RunItem::Done(result)`; dropping it cancels
@@ -202,6 +221,8 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 | `BONKO_MAX_SESSIONS` | `8` | Most open connections. |
 | `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Most text a document may hold (a PDF's extracted text). |
 | `BONKO_MAX_UPLOAD_BYTES` | `16777216` | Largest upload, such as a PDF or an image. |
+| `BONKO_BROWSER` | `headless` | `window` opens a visible browser window, where the user logs in to portals, so the agent can fill in forms for them (see below). |
+| `BONKO_BROWSER_PROFILE` | temporary | Chromium profile folder kept between conversations (logins, cookies). Only one conversation can use a shared profile at a time. |
 | `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
 
 Each connection gets its own agent and browser tab, closed with the connection.
@@ -241,6 +262,66 @@ without text), `507` the server holds 32 MiB of
 documents, `403` a browser origin that may not open the WebSocket either.
 `DELETE /documents/{id}` removes one early.
 
+Documents attached in a conversation are also written to a folder of that conversation, under
+their names, so the agent's browser can upload them to a form; the folder is removed when the
+conversation ends. A PDF is kept as uploaded for this, too, and counts toward the 32 MiB.
+
+### Filling in forms for the user
+
+With `BONKO_BROWSER=window`, the agent can fill in an online form (FinanzOnline, USP, SVS, …)
+in a browser window on the user's computer, so run the server there. It always goes:
+
+1. **Show and confirm.** The agent lists every value it will enter and every file it will
+   upload, and asks with `ask_user { "confirm": true }`. The run pauses with a `run_paused`
+   whose `confirm` is `true`. Only a `message` with `"approve": true` approves it; a client
+   shows it as an explicit approve control (the CLI takes a plain `ja`). An answer in words
+   declines, for example a correction, and the agent shows the corrected list and asks again.
+2. **Log in.** When the portal shows its login (ID Austria), the agent pauses with a plain
+   question and the user logs in in the window themselves. The browser never types into
+   password or one-time-code fields and changes nothing on the ID Austria and Handy-Signatur
+   sites, so the agent can't log in for them.
+3. **Fill in.** The agent fills the confirmed values (`fields`, `fill`) and uploads the
+   confirmed files (`upload`, from the documents attached in this conversation), then reads
+   the form back.
+4. **Submit.** Graphs keep submitting in a step of its own, so it needs a second approval:
+   the agent shows what the form now holds and asks to submit; only after that does it click
+   submit and record the confirmation.
+
+The server enforces the approval: a `browser` call that changes a page (`click`, `type`,
+`fill`, `upload`) is refused unless the user approved a confirmation at the current step.
+The approval lasts across pauses at that step, such as the login, and ends when the run moves
+to another step or the agent asks for a new confirmation. In the library this is
+`GraphAgentBuilder::needs_confirmation(Browser::NAME, Browser::changes_page)` with
+`Session::approve`.
+
+The approval is per step, not per click: inside an approved step the agent could press a
+button it didn't list. Keeping submit in its own step is what puts a second approval in
+front of it.
+
+### Picking the graph (auto mode)
+
+A client may leave the graph choice to the server: `start` without a `graph`.
+
+- **A user with no company saved** goes straight into the founding graph
+  (`BONKO_CREATION_GRAPH`), without asking the model. The founding is the one flow that is
+  started, not picked.
+- **Otherwise** the first message, and every new question after a run has finished, goes to a
+  router first: one model call that sees each graph's `title` and `description` (see the graph
+  files), the message, the names of attached documents and the conversation's last exchange.
+  It answers in one of three ways:
+  - **A graph** (`graph_chosen` frame): the server opens it, closing the earlier conversation,
+    and the run walks it from the start. The new graph is shown the last exchange too, since a
+    short message ("und was kostet das?") may refer to it.
+  - **`stay`**: the message is a follow-up in the open conversation (as without auto mode).
+  - **`none`**: nothing fits (a greeting, an off-topic question, too vague to tell). The router's
+    reply comes as the run's `run_finished` answer, often a question that narrows it down.
+- **Never routed:** answers to the agent's own questions (`run_paused`), approvals, and the
+  first message of the founding conversation the server opened.
+- **The founding graph as a pick:** the router may choose it only while the company's `stage`
+  is unset or `planned`. Once it is `active`, `dormant` or `closed`, it is not offered.
+
+`start` with a `graph` works as before: that graph, no routing.
+
 ### Protocol
 
 JSON text frames with a `type` field; at most 64 kB from the client. One run at a time per
@@ -250,34 +331,36 @@ Client → server:
 
 | `type` | Fields | |
 |---|---|---|
-| `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
-| `message` | `text`, `documents`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. |
+| `start` | `graph`? | Open a conversation on a graph (replaces an open one); without `graph`, in auto mode (see above). Answered by `ready`. |
+| `message` | `text`, `documents`?, `approve`? | The first task, the answer to a `run_paused` question, or a follow-up once a run has finished. `documents`: ids from `POST /documents`. `approve: true` approves a `run_paused` with `confirm` (send it only on the user's explicit approval). |
 | `cancel` | | Stop the run in progress. |
 
 Server → client:
 
 | `type` | Fields | |
 |---|---|---|
-| `ready` | `graph`, `spec`, `protocol` (`3`) | The conversation is open; `spec` is the graph. |
+| `ready` | `graph`, `spec`, `auto`, `protocol` (`4`), `company` | The conversation is open; `spec` is the graph. In auto mode `graph` and `spec` are `null` until a `graph_chosen`, except for a user who starts on the founding graph. |
 | `run_started` | `run`, `follow_up`, `answer` | `run` numbers the connection's runs from 1. `answer`: the message answers a `run_paused` question. |
+| `graph_chosen` | `run`, `graph`, `title`, `spec`, `reason` | Auto mode: the run opened this graph for the message and walks it from the start; `reason` is one sentence for the user. |
 | `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
 | `text_delta` | `run`, `text` | Streamed model text. |
 | `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step`, `reenter_step` and `ask_user` included). |
 | `tool_end` | `run`, `id`, `name`, `ok`, `output`, `truncated` | Its result, cut to 4 kB. |
 | `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
-| `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
-| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
-| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
+| `run_paused` | `run`, `question`, `confirm`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. With `confirm`, the question asks the user to approve an action: offer to approve (`approve: true`) or to answer in words, which declines. |
+| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`, `routing` (auto mode: no graph could be picked). The message is not kept; send it again to retry. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`, `nothing_to_approve`, `auto_unavailable`. The connection stays open. |
 
 From a web page:
 
 ```js
 const ws = new WebSocket("ws://127.0.0.1:8787/ws");
-ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
+ws.onopen = () => ws.send(JSON.stringify({ type: "start" })); // the server picks the graph
 ws.onmessage = ({ data }) => {
   const f = JSON.parse(data);
   if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
+  if (f.type === "graph_chosen") showGraph(f.spec, f.reason);
   if (f.type === "text_delta") answerEl.textContent += f.text;
   if (f.type === "step") highlightStep(f.id);
   if (f.type === "run_paused") showQuestion(f.question); // answer with a `message`
@@ -288,15 +371,16 @@ ws.onmessage = ({ data }) => {
 
 ```sh
 cargo run -p bonko-cli -- graphs
+cargo run -p bonko-cli -- "Ich will meine erste Mitarbeiterin einstellen."   # the server picks the graph
 cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
 cargo run -p bonko-cli -- -g gruendung_einzelunternehmen -f businessplan.md "Prüf meinen Plan."
 ```
 
 Steps and tool calls go to stderr, the answer to stdout. When the agent asks something
-(`? …`), type the answer at the `>` prompt and the run continues; after an answer, type
-follow-ups there; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
-`--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
-server has one graph. `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
+(`? …`), type the answer at the `>` prompt and the run continues; to a confirmation, a plain
+`ja` approves and anything else declines; after an answer, type follow-ups there; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
+`--url` (or `BONKO_URL`) points at another server, and without `--graph` the server picks the
+graph for each question (auto mode). `--file` (`-f`, repeatable) attaches a text file, PDF or PNG/JPEG image to the first message;
 at the prompt, `/attach PATH` attaches one to the next message.
 
 ## Tools
@@ -306,8 +390,14 @@ at the prompt, `/attach PATH` attaches one to the next message.
 - **web_search**: Tavily Search API by default (`TAVILY_API_KEY`, via `WebSearch::from_env`).
   Brave is built in too (`WebSearch::brave_from_env`, `BRAVE_SEARCH_API_KEY`). Implement
   `SearchBackend` for another provider.
-- **browser**: one Chromium tab kept across calls. Actions: `open`, `text`, `links`, `click`,
-  `type`, `screenshot` (saved as PNG; the path is returned). Needs Chromium or Chrome installed.
+- **browser**: one Chromium tab kept across calls. Actions: `open`, `text`, `links`, `fields`
+  (a page's form controls and buttons, each with a selector), `fill` (several controls at once,
+  all or nothing), `click`, `type`, `upload` (a file from `BrowserConfig::upload_dir` into a
+  file input), `screenshot` (saved as PNG; the path is returned). It never types into password
+  or one-time-code fields and changes nothing on `login_hosts` (default: the ID Austria and
+  Handy-Signatur sites). `Browser::changes_page` tells which calls change a page. Each browser
+  gets its own temporary profile unless `profile_dir` is set. Needs Chromium or Chrome
+  installed.
 - **run_js**: QuickJS with built-ins only (no fs, network, timers or modules), a fresh runtime
   per call, 5 s / 64 MiB limits, captured `console.log`, and promises awaited.
 

@@ -103,6 +103,17 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS gmail_links (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    credential BLOB NOT NULL
+);
+CREATE TABLE IF NOT EXISTS gmail_oauth (
+    state TEXT PRIMARY KEY,
+    session TEXT NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+    browser TEXT NOT NULL,
+    verifier TEXT NOT NULL,
+    expires INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS companies (
     user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     profile    TEXT    NOT NULL,
@@ -138,7 +149,7 @@ impl Accounts {
         self
     }
 
-    fn conn(&self) -> MutexGuard<'_, Connection> {
+    pub(crate) fn conn(&self) -> MutexGuard<'_, Connection> {
         self.conn.lock().unwrap_or_else(|e| e.into_inner())
     }
 
@@ -373,7 +384,7 @@ fn random_token() -> Result<String, AccountError> {
     Ok(hex(&bytes))
 }
 
-fn token_hash(token: &str) -> String {
+pub(crate) fn token_hash(token: &str) -> String {
     hex(&Sha256::digest(token.as_bytes()))
 }
 

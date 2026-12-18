@@ -333,6 +333,12 @@ fn repository_graphs_are_valid() {
         if path.extension().is_some_and(|e| e == "json") {
             let graph =
                 Graph::from_path(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            // The router picks graphs by their description.
+            assert!(
+                graph.spec().title.is_some() && graph.description().is_some(),
+                "{}: needs a title and a description",
+                path.display()
+            );
             GraphAgent::builder(Scripted::default().model(), graph)
                 .tool(ReadFile::new(".").unwrap())
                 .tool(WebSearch::new(bonko_tools::BraveSearch::new("unused")))
@@ -610,12 +616,18 @@ async fn ask_user_pauses_and_the_answer_resumes_the_step() {
 
     let (events, result) = collect(session.send("Plan my trip.")).await;
     let paused = result.unwrap();
-    assert_eq!(paused.question.as_deref(), Some("Which city?"));
+    assert_eq!(
+        paused.question.as_ref().map(|q| q.text.as_str()),
+        Some("Which city?")
+    );
     assert_eq!(paused.answer, "Which city?");
     assert_eq!(paused.path, ["gather"]);
     assert_eq!(step_ids(&events), ["gather"]);
     assert_eq!(model.seen().len(), 2, "no model call after the question");
-    assert_eq!(session.pending_question().as_deref(), Some("Which city?"));
+    assert_eq!(
+        session.pending_question().map(|q| q.text).as_deref(),
+        Some("Which city?")
+    );
     assert!(!session.is_follow_up());
     assert_eq!(session.path(), ["gather"]);
     assert!(
@@ -661,7 +673,10 @@ async fn a_failed_answer_run_keeps_the_question_pending() {
     session.send("Plan my trip.").finish().await.unwrap();
     // The script is out of replies, so the answer's run fails.
     session.send("Vienna").finish().await.unwrap_err();
-    assert_eq!(session.pending_question().as_deref(), Some("Which city?"));
+    assert_eq!(
+        session.pending_question().map(|q| q.text).as_deref(),
+        Some("Which city?")
+    );
     assert_eq!(session.path(), ["gather"]);
 }
 
@@ -669,23 +684,26 @@ async fn a_failed_answer_run_keeps_the_question_pending() {
 fn ask_user_refuses_outside_a_walk_and_a_second_question() {
     let walk = graph(None).walk();
     let ask = AskUser::new(Arc::new(Mutex::new(RunState::walking(walk.clone()))));
-    ask.ask("First?").unwrap();
+    ask.ask("First?", false).unwrap();
     assert!(matches!(
-        ask.ask("Second?"),
+        ask.ask("Second?", false),
         Err(ask_user::AskError::AlreadyAsked)
     ));
-    assert!(matches!(ask.ask("  "), Err(ask_user::AskError::Empty)));
+    assert!(matches!(
+        ask.ask("  ", false),
+        Err(ask_user::AskError::Empty)
+    ));
 
     let mut done = walk.clone();
     done.advance("answer").unwrap();
     let at_final = AskUser::new(Arc::new(Mutex::new(RunState::walking(done.clone()))));
     assert!(matches!(
-        at_final.ask("Why?"),
+        at_final.ask("Why?", false),
         Err(ask_user::AskError::Final)
     ));
     let resting = AskUser::new(Arc::new(Mutex::new(RunState::resting(done))));
     assert!(matches!(
-        resting.ask("Why?"),
+        resting.ask("Why?", false),
         Err(ask_user::AskError::Resting)
     ));
 }
@@ -762,4 +780,341 @@ async fn context_is_read_before_every_call() {
         assert!(context < step);
     }
     assert_eq!(*calls.lock().unwrap(), 2);
+}
+
+/// A fill → submit → done graph whose `echo` calls with `"write": true`
+/// need the user's confirmation.
+fn filing_agent(model: &Scripted) -> GraphAgent {
+    let spec = json!({
+        "start": "fill",
+        "steps": {
+            "fill": {
+                "title": "Fill", "instructions": "Fill the form.", "tools": ["echo"],
+                "next": [{ "to": "submit", "when": "filled" }]
+            },
+            "submit": {
+                "title": "Submit", "instructions": "Submit it.", "tools": ["echo"],
+                "next": [{ "to": "done", "when": "submitted" }]
+            },
+            "done": { "title": "Done", "instructions": "Report.", "tools": [] }
+        }
+    });
+    GraphAgent::builder(model.model(), Graph::from_json(&spec.to_string()).unwrap())
+        .tool(Echo)
+        .needs_confirmation("echo", |args| args["write"] == true)
+        .build()
+        .unwrap()
+}
+
+/// The text of the tool result for call `id` in `history`.
+fn result_of(history: &[Message], id: &str) -> String {
+    history
+        .iter()
+        .find_map(|m| match m {
+            Message::User { content } => content.iter().find_map(|c| match c {
+                UserContent::ToolResult(r) if r.call.to_string() == id => Some(format!("{r:?}")),
+                _ => None,
+            }),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no result for call {id}"))
+}
+
+const REFUSED: &str = "needs their approval";
+
+#[tokio::test]
+async fn changes_wait_for_approval_at_each_step() {
+    let model = Scripted::new(vec![
+        // fill: a write before approval is refused; reading is fine.
+        call("w1", "echo", json!({ "write": true, "a": 1 })),
+        call("r1", "echo", json!({ "read": true })),
+        call(
+            "c1",
+            "ask_user",
+            json!({ "question": "Enter a = 1?", "confirm": true }),
+        ),
+        // approved: the write runs, then a login pause keeps the approval.
+        call("w2", "echo", json!({ "write": true, "a": 1 })),
+        call("l1", "ask_user", json!({ "question": "Please log in." })),
+        call("w3", "echo", json!({ "write": true, "b": 2 })),
+        call("n1", "next_step", json!({ "to": "submit" })),
+        // submit: a new step needs a new approval.
+        call("w4", "echo", json!({ "write": true, "submit": true })),
+        call(
+            "c2",
+            "ask_user",
+            json!({ "question": "Submit now?", "confirm": true }),
+        ),
+        // declined in words: still refused.
+        call("w5", "echo", json!({ "write": true, "submit": true })),
+        call(
+            "c3",
+            "ask_user",
+            json!({ "question": "Submit with b = 3?", "confirm": true }),
+        ),
+        // approved: submit, move on, finish.
+        call("w6", "echo", json!({ "write": true, "submit": true })),
+        call("n2", "next_step", json!({ "to": "done" })),
+        text("Submitted."),
+    ]);
+    let session = filing_agent(&model).session();
+
+    let out = session.send("File it.").finish().await.unwrap();
+    assert!(out.question.as_ref().is_some_and(|q| q.confirm));
+    let history = session.history();
+    assert!(result_of(&history, "w1").contains(REFUSED));
+    assert!(!result_of(&history, "r1").contains(REFUSED));
+
+    let out = session.approve("Yes.").unwrap().finish().await.unwrap();
+    assert_eq!(out.question.as_ref().map(|q| q.confirm), Some(false));
+    assert!(!result_of(&session.history(), "w2").contains(REFUSED));
+    assert!(model.seen()[3].system.contains("## The user approved"));
+    assert_eq!(
+        session.approve("Done.").err(),
+        Some(ApproveError::NothingToApprove),
+        "a plain question can't be approved"
+    );
+
+    let out = session.send("Logged in.").finish().await.unwrap();
+    assert_eq!(out.path, ["fill", "submit"]);
+    let history = session.history();
+    assert!(
+        !result_of(&history, "w3").contains(REFUSED),
+        "the approval outlasts a pause at the same step"
+    );
+    assert!(
+        result_of(&history, "w4").contains(REFUSED),
+        "moving on ends the approval"
+    );
+
+    let out = session.send("No, b is 3.").finish().await.unwrap();
+    assert!(out.question.as_ref().is_some_and(|q| q.confirm));
+    assert!(result_of(&session.history(), "w5").contains(REFUSED));
+    let seen = model.seen();
+    assert!(
+        seen.iter()
+            .any(|s| s.system.contains("## The user did not approve")),
+        "the model is told it was declined"
+    );
+
+    let out = session.approve("Yes.").unwrap().finish().await.unwrap();
+    assert_eq!(out.answer, "Submitted.");
+    assert!(!result_of(&session.history(), "w6").contains(REFUSED));
+    assert_eq!(session.pending_question(), None);
+}
+
+#[tokio::test]
+async fn approval_is_not_carried_into_a_new_confirmation() {
+    let model = Scripted::new(vec![
+        call(
+            "c1",
+            "ask_user",
+            json!({ "question": "Enter a?", "confirm": true }),
+        ),
+        call(
+            "c2",
+            "ask_user",
+            json!({ "question": "Also b?", "confirm": true }),
+        ),
+        call("w1", "echo", json!({ "write": true })),
+        call(
+            "c3",
+            "ask_user",
+            json!({ "question": "Enter b?", "confirm": true }),
+        ),
+    ]);
+    let session = filing_agent(&model).session();
+    session.send("go").finish().await.unwrap();
+    session.approve("ok").unwrap().finish().await.unwrap();
+    // Answering the second confirmation in words declines it, and asking it
+    // dropped the first approval.
+    session.send("hm").finish().await.unwrap();
+    assert!(result_of(&session.history(), "w1").contains(REFUSED));
+}
+
+#[tokio::test]
+async fn approve_needs_a_pending_confirmation() {
+    let model = Scripted::new(vec![]);
+    let session = filing_agent(&model).session();
+    assert_eq!(
+        session.approve("yes").err(),
+        Some(ApproveError::NothingToApprove)
+    );
+}
+
+/// The browser fills a form only after the user approved it.
+#[cfg(feature = "all-tools")]
+#[tokio::test]
+#[ignore = "starts a local Chromium"]
+async fn browser_fills_a_form_only_after_approval() {
+    use bonko_tools::Browser;
+
+    let page = "data:text/html,<form><label for=n>Name</label><input id=n></form>";
+    let fill = json!({ "action": "fill", "fields": [{ "selector": "#n", "value": "Ada" }] });
+    let model = Scripted::new(vec![
+        call("o", "browser", json!({ "action": "open", "url": page })),
+        call("f1", "browser", fill.clone()),
+        call(
+            "c",
+            "ask_user",
+            json!({ "question": "Name = Ada?", "confirm": true }),
+        ),
+        call("f2", "browser", fill),
+        call("r", "browser", json!({ "action": "fields" })),
+        call("n", "next_step", json!({ "to": "answer" })),
+        text("Filled."),
+    ]);
+    let browser = Browser::default();
+    let spec = json!({
+        "start": "gather",
+        "steps": {
+            "gather": { "title": "G", "instructions": "Fill.", "tools": ["browser"],
+                        "next": [{ "to": "answer", "when": "done" }] },
+            "answer": { "title": "A", "instructions": "Report.", "tools": [] }
+        }
+    });
+    let agent = GraphAgent::builder(model.model(), Graph::from_json(&spec.to_string()).unwrap())
+        .tool(browser.clone())
+        .needs_confirmation(Browser::NAME, Browser::changes_page)
+        .build()
+        .unwrap();
+    let session = agent.session();
+    session.send("Fill it in.").finish().await.unwrap();
+    let history = session.history();
+    assert!(
+        !result_of(&history, "o").contains(REFUSED),
+        "opening needs no approval"
+    );
+    assert!(result_of(&history, "f1").contains(REFUSED));
+
+    let out = session.approve("ja").unwrap().finish().await.unwrap();
+    assert_eq!(out.answer, "Filled.");
+    let history = session.history();
+    assert!(result_of(&history, "f2").contains("Ada"));
+    assert!(result_of(&history, "r").contains("\\\"Ada\\\""));
+    browser.close().await;
+}
+
+fn router_graphs() -> Vec<(String, Graph)> {
+    let step = json!({ "s": { "title": "Parental leave", "instructions": "Do it." } });
+    let hiring = json!({
+        "title": "Hire someone",
+        "description": "The first employee: registration, payroll.",
+        "start": "s", "steps": step
+    });
+    let founding = json!({ "title": "Found a business", "start": "s", "steps": step });
+    // No graph title: the start step's title stands in.
+    let leave = json!({ "start": "s", "steps": step });
+    [("hiring", hiring), ("leave", leave), ("founding", founding)]
+        .into_iter()
+        .map(|(id, spec)| (id.to_owned(), Graph::from_json(&spec.to_string()).unwrap()))
+        .collect()
+}
+
+fn submit(choice: &str, message: &str) -> AssistantContent {
+    call(
+        "r",
+        "submit",
+        json!({ "choice": choice, "message": message }),
+    )
+}
+
+fn router(model: &Scripted) -> GraphRouter {
+    let graphs = router_graphs();
+    GraphRouter::new(model.model(), graphs.iter().map(|(id, g)| (id, g)))
+}
+
+#[tokio::test]
+async fn router_picks_a_graph_from_the_offered_ones() {
+    let model = Scripted::new(vec![submit("hiring", "Let's register your employee.")]);
+    let routed = router(&model)
+        .route(&RouteRequest {
+            exclude: &["founding"],
+            ..RouteRequest::new("I want to hire my first employee")
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        routed.route,
+        Route::Graph {
+            id: "hiring".into(),
+            reason: "Let's register your employee.".into()
+        }
+    );
+    let seen = &model.seen()[0];
+    assert_eq!(seen.tools, ["submit"]);
+    let prompt = format!("{:?}", seen.history);
+    // Graphs are shown with title and description; the start step's title
+    // stands in for a missing graph title; excluded graphs are not shown.
+    assert!(
+        prompt.contains("`hiring`: Hire someone. The first employee"),
+        "{prompt}"
+    );
+    assert!(prompt.contains("`leave`: Parental leave"), "{prompt}");
+    assert!(!prompt.contains("`founding`"), "{prompt}");
+    assert!(
+        prompt.contains("I want to hire my first employee"),
+        "{prompt}"
+    );
+}
+
+#[tokio::test]
+async fn router_replies_when_nothing_fits_and_stays_on_follow_ups() {
+    let model = Scripted::new(vec![
+        submit("none", "Hi! I can help with hiring or parental leave."),
+        submit("stay", "More on that."),
+    ]);
+    let router = router(&model);
+    let routed = router.route(&RouteRequest::new("Hello")).await.unwrap();
+    assert_eq!(
+        routed.route,
+        Route::Reply {
+            text: "Hi! I can help with hiring or parental leave.".into()
+        }
+    );
+
+    let current = router::Current {
+        graph: Some("hiring"),
+        message: "I want to hire someone",
+        answer: "First, register with ELDA.",
+    };
+    let routed = router
+        .route(&RouteRequest {
+            current: Some(current),
+            ..RouteRequest::new("How long does that take?")
+        })
+        .await
+        .unwrap();
+    assert_eq!(routed.route, Route::Stay);
+    let prompt = format!("{:?}", model.seen()[1].history);
+    assert!(
+        prompt.contains("It walks graph `hiring` (Hire someone)"),
+        "{prompt}"
+    );
+    assert!(prompt.contains("First, register with ELDA."), "{prompt}");
+}
+
+#[tokio::test]
+async fn router_asks_again_once_when_the_choice_is_not_on_offer() {
+    // `stay` without a current graph and an excluded graph are not on offer.
+    let model = Scripted::new(vec![submit("stay", "?"), submit("leave", "Leave it is.")]);
+    let routed = router(&model)
+        .route(&RouteRequest::new("I'm pregnant"))
+        .await
+        .unwrap();
+    assert!(matches!(routed.route, Route::Graph { ref id, .. } if id == "leave"));
+    assert!(format!("{:?}", model.seen()[1].history).contains("`stay` is not on offer"));
+
+    let model = Scripted::new(vec![submit("founding", "?"), submit("nope", "?")]);
+    let err = router(&model)
+        .route(&RouteRequest {
+            exclude: &["founding"],
+            ..RouteRequest::new("I want to found a business")
+        })
+        .await
+        .unwrap_err();
+    assert!(
+        matches!(err, RouteError::Unknown(ref c) if c == "nope"),
+        "{err}"
+    );
 }

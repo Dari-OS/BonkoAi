@@ -1,4 +1,6 @@
 {
+  "title": "Gastronomiebetrieb eröffnen",
+  "description": "Ein Lokal, Café, Imbiss, Bar oder anderen Gastronomiebetrieb eröffnen: Gastgewerbe (reglementiert, Befähigung), Betriebsanlagengenehmigung, Lebensmittelrecht und Hygiene, Allergene, Registrierkasse (RKSV), Gastgarten, Getränkesteuer, Personal.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -314,7 +316,7 @@
     },
     "s1_anmeldung": {
       "title": "Gastgewerbe anmelden (USP/GISA)",
-      "instructions": "Erkläre die Anmeldung bei der Gewerbebehörde des Standorts (BH bzw. Magistrat; in Wien Magistratisches Bezirksamt), konsistent mit graphs/gruendung_einzelunternehmen.json. Wege: (1) mit ID Austria über usp.gv.at (eGründung, inkl. Finanzamt-Meldung im selben Durchgang) oder direkt im GISA (gisa.gv.at, Formular 'Gewerbe – Anmeldung'); (2) GISA-Formular ohne Login, schriftlich/persönlich bei der Behörde oder über das WKO-Gründerservice. GISA-Express (automatische Freigabe, Auszug sofort) gibt es nur, wenn keine Beilagen hochgeladen werden müssen – beim reglementierten Gastgewerbe mit Befähigungsnachweis/Geschäftsführer wird daher in der Regel manuell bearbeitet; beim freien Gastgewerbe nach § 111 Abs. 2 ist GISA-Express möglich (per web_search auf usp.gv.at 'GISA-Express' prüfen). Angaben: genauer Gewerbewortlaut ('Gastgewerbe' bzw. Wortlaut des freien Gastgewerbes) UND die Betriebsart, in der das Gastgewerbe ausgeübt wird (§ 111 Abs. 5 GewO, z. B. Café, Restaurant, Gasthaus, Bar, Imbissstube, Foodtruck – Änderungen der Betriebsart später anzeigen), Standort (Lokaladresse; beim Foodtruck Hauptstandort), Beginn. Beilagen: Ausweis bzw. Staatsbürgerschaftsnachweis, ggf. Aufenthaltstitel, Erklärung über Ausschlussgründe (§ 13), Strafregisterbescheinigung des Herkunftsstaats nur bei Auslandswohnsitz bzw. weniger als 5 Jahren in Österreich (nicht älter als 3 Monate), Befähigungsnachweis bzw. § 19-Antrag/Anerkennungsbescheid, ggf. GF-Unterlagen (Zustimmung, Befähigung, SV-Anmeldung), NeuFö 2 falls vorhanden (spart andere Abgaben). Kosten: Gewerbeanmeldung und GISA-Auszug gebührenfrei – keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at 'Gewerbe – Anmeldung', Stand 20.03.2026; gebührenfrei seit 18.07.2017). Kosten entstehen indirekt: WKO-Grundumlage der Fachgruppe Gastronomie bzw. Beherbergung (Höhe je Bundesland per web_search prüfen), SVS-Beiträge (graphs/gruendung_einzelunternehmen.json). Weitere Betriebsstätte oder späterer Standortwechsel: anzeigepflichtig nach § 46 Abs. 2 GewO spätestens am Tag der Aufnahme bzw. Nutzung. Wartezeit: GISA-Express sofort; sonst Eintragung ins GISA binnen höchstens 3 Monaten (§ 340 Abs. 1), Auszug per Post, SCHÄTZUNG 1 bis 3 Wochen. Halte Einreichdatum, Weg und erwarteten GISA-Auszug fest.",
+      "instructions": "Erkläre die Anmeldung bei der Gewerbebehörde des Standorts (BH bzw. Magistrat; in Wien Magistratisches Bezirksamt), konsistent mit graphs/gruendung_einzelunternehmen.json. Wege: (1) mit ID Austria über usp.gv.at (eGründung, inkl. Finanzamt-Meldung im selben Durchgang) oder direkt im GISA (gisa.gv.at, Formular 'Gewerbe – Anmeldung'); (2) GISA-Formular ohne Login, schriftlich/persönlich bei der Behörde oder über das WKO-Gründerservice. GISA-Express (automatische Freigabe, Auszug sofort) gibt es nur, wenn keine Beilagen hochgeladen werden müssen – beim reglementierten Gastgewerbe mit Befähigungsnachweis/Geschäftsführer wird daher in der Regel manuell bearbeitet; beim freien Gastgewerbe nach § 111 Abs. 2 ist GISA-Express möglich (per web_search auf usp.gv.at 'GISA-Express' prüfen). Angaben: genauer Gewerbewortlaut ('Gastgewerbe' bzw. Wortlaut des freien Gastgewerbes) UND die Betriebsart, in der das Gastgewerbe ausgeübt wird (§ 111 Abs. 5 GewO, z. B. Café, Restaurant, Gasthaus, Bar, Imbissstube, Foodtruck – Änderungen der Betriebsart später anzeigen), Standort (Lokaladresse; beim Foodtruck Hauptstandort), Beginn. Beilagen: Ausweis bzw. Staatsbürgerschaftsnachweis, ggf. Aufenthaltstitel, Erklärung über Ausschlussgründe (§ 13), Strafregisterbescheinigung des Herkunftsstaats nur bei Auslandswohnsitz bzw. weniger als 5 Jahren in Österreich (nicht älter als 3 Monate), Befähigungsnachweis bzw. § 19-Antrag/Anerkennungsbescheid, ggf. GF-Unterlagen (Zustimmung, Befähigung, SV-Anmeldung), NeuFö 2 falls vorhanden (spart andere Abgaben). Kosten: Gewerbeanmeldung und GISA-Auszug gebührenfrei – keine Stempelgebühren und Bundesverwaltungsabgaben (usp.gv.at 'Gewerbe – Anmeldung', Stand 20.03.2026; gebührenfrei seit 18.07.2017). Kosten entstehen indirekt: WKO-Grundumlage der Fachgruppe Gastronomie bzw. Beherbergung (Höhe je Bundesland per web_search prüfen), SVS-Beiträge (graphs/gruendung_einzelunternehmen.json). Weitere Betriebsstätte oder späterer Standortwechsel: anzeigepflichtig nach § 46 Abs. 2 GewO spätestens am Tag der Aufnahme bzw. Nutzung. Wartezeit: GISA-Express sofort; sonst Eintragung ins GISA binnen höchstens 3 Monaten (§ 340 Abs. 1), Auszug per Post, SCHÄTZUNG 1 bis 3 Wochen. Halte Einreichdatum, Weg und erwarteten GISA-Auszug fest.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Gewerbeanmeldung für das Gastgewerbe („Gewerbe – Anmeldung“, GISA) auf dem USP bzw. GISA im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person ID Austria hat, die Lokaladresse fix ist und Wortlaut, Betriebsart sowie Befähigungsnachweis bzw. Geschäftsführer feststehen. Ist das Unternehmen noch gar nicht gegründet, läuft die Anmeldung als eGründung im USP (graphs/gruendung_einzelunternehmen.json); dann gilt dasselbe Vorgehen für das eGründungsformular. Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s1_gastgewerbe_anmeldung_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -322,10 +324,14 @@
       "next": [
         {
           "to": "s1_uebergabe",
-          "when": "Immer (Anmeldung vorbereitet bzw. eingebracht)"
+          "when": "Die Person macht die Anmeldung selbst mit Anleitung oder auf anderem Weg (Anmeldung vorbereitet bzw. eingebracht)"
+        },
+        {
+          "to": "s1_gastgewerbe_anmeldung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Gewerbeanmeldung für das Gastgewerbe im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s1_uebergabe": {
       "title": "Ab wann darf das Gastgewerbe ausgeübt werden – und warum das Lokal trotzdem noch nicht öffnen darf",
@@ -675,7 +681,7 @@
     },
     "s4_rksv": {
       "title": "RKSV-Kasse einrichten: Signatur, FinanzOnline, Startbeleg",
-      "instructions": "Ablauf nach Registrierkassensicherheitsverordnung (RKSV); Details im BMF-Handbuch Registrierkassen bzw. per web_search auf bmf.gv.at/usp.gv.at verifizieren (Fristen können geändert worden sein):\n1. RKSV-fähiges Kassensystem wählen (Hersteller muss RKSV-Konformität und Datenerfassungsprotokoll DEP-Export bestätigen). Für Gastronomie: Tisch-/Bonierfunktion, getrennte Steuersätze 10/20 %, ggf. elektronischer Beleg (seit 01.10.2026 zulässig), Trinkgeld-Erfassung. Kosten (Schätzung): Tablet-/Cloud-Kasse ab ca. 30–80 €/Monat, Hardware-Kasse einmalig ab ca. 1.000 €; Angebote vergleichen.\n2. Signaturerstellungseinheit beschaffen: Signaturkarte oder Cloud-/HSM-Signatur bei einem österreichischen Vertrauensdiensteanbieter (z. B. A-Trust, GlobalTrust – Anbieter und Preise per web_search prüfen; Schätzung ca. 20–100 € einmalig bzw. pro Jahr). Wartezeit Signaturkarte per Post: Schätzung 3–10 Werktage; Cloud-Signatur meist am selben Tag – oft über den Kassenhersteller.\n3. Registrierung in FinanzOnline (Eingabe 'Registrierkassen' → Signaturerstellungseinheit, dann Kasse mit Kassen-ID und AES-Schlüssel). Kann selbst oder durch die Steuerberatung erfolgen; Zugang zu FinanzOnline mit ID Austria. Frist laut BMF-Handbuch prüfen; Faustregel: vor dem ersten Umsatz erledigen.\n4. Startbeleg (Nullbeleg) erstellen, mit der BMF-Belegcheck-App prüfen und aufbewahren (7 Jahre). Erst dann gilt die Kasse als in Betrieb. Frist für die Prüfung per web_search prüfen; Ziel: vor Eröffnung.\n5. Laufend: Monatsbeleg (Nullbeleg) jeden Monat; Jahresbeleg = Dezember-Monatsbeleg, bis 15.02. des Folgejahres mit der Belegcheck-App prüfen; Datenerfassungsprotokoll quartalsweise extern sichern; jeder Mitarbeiter mit eigenem Bedienerkonto (Empfehlung).\n6. Ausfall: Fällt die Sicherheitseinrichtung bis 48 Stunden aus, weiter kassieren, Belege tragen den Hinweis 'Sicherheitseinrichtung ausgefallen'; nach Behebung Sammelbeleg mit Betrag 0. Dauert der Ausfall länger als 48 Stunden, binnen einer Woche über FinanzOnline melden (BMF-Handbuch). Fällt die ganze Kasse aus: Handbelege (Paragon-Block) und Nacherfassung in der Kasse nach Wiederinbetriebnahme. Außerbetriebnahme (z. B. Schließung, Kassentausch) ebenfalls in FinanzOnline melden.\nWartezeiten für den Zeitplan: Kassenauswahl und Lieferung (Schätzung 1–3 Wochen), Signaturkarte (Schätzung 3–10 Werktage), Registrierung und Startbeleg (wenige Stunden, Schätzung). Parallel zu Betriebsanlage und Lebensmittelregistrierung möglich; spätestens 2 Wochen vor Eröffnung beginnen.",
+      "instructions": "Ablauf nach Registrierkassensicherheitsverordnung (RKSV); Details im BMF-Handbuch Registrierkassen bzw. per web_search auf bmf.gv.at/usp.gv.at verifizieren (Fristen können geändert worden sein):\n1. RKSV-fähiges Kassensystem wählen (Hersteller muss RKSV-Konformität und Datenerfassungsprotokoll DEP-Export bestätigen). Für Gastronomie: Tisch-/Bonierfunktion, getrennte Steuersätze 10/20 %, ggf. elektronischer Beleg (seit 01.10.2026 zulässig), Trinkgeld-Erfassung. Kosten (Schätzung): Tablet-/Cloud-Kasse ab ca. 30–80 €/Monat, Hardware-Kasse einmalig ab ca. 1.000 €; Angebote vergleichen.\n2. Signaturerstellungseinheit beschaffen: Signaturkarte oder Cloud-/HSM-Signatur bei einem österreichischen Vertrauensdiensteanbieter (z. B. A-Trust, GlobalTrust – Anbieter und Preise per web_search prüfen; Schätzung ca. 20–100 € einmalig bzw. pro Jahr). Wartezeit Signaturkarte per Post: Schätzung 3–10 Werktage; Cloud-Signatur meist am selben Tag – oft über den Kassenhersteller.\n3. Registrierung in FinanzOnline (Eingabe 'Registrierkassen' → Signaturerstellungseinheit, dann Kasse mit Kassen-ID und AES-Schlüssel). Kann selbst oder durch die Steuerberatung erfolgen; Zugang zu FinanzOnline mit ID Austria. Frist laut BMF-Handbuch prüfen; Faustregel: vor dem ersten Umsatz erledigen.\n4. Startbeleg (Nullbeleg) erstellen, mit der BMF-Belegcheck-App prüfen und aufbewahren (7 Jahre). Erst dann gilt die Kasse als in Betrieb. Frist für die Prüfung per web_search prüfen; Ziel: vor Eröffnung.\n5. Laufend: Monatsbeleg (Nullbeleg) jeden Monat; Jahresbeleg = Dezember-Monatsbeleg, bis 15.02. des Folgejahres mit der Belegcheck-App prüfen; Datenerfassungsprotokoll quartalsweise extern sichern; jeder Mitarbeiter mit eigenem Bedienerkonto (Empfehlung).\n6. Ausfall: Fällt die Sicherheitseinrichtung bis 48 Stunden aus, weiter kassieren, Belege tragen den Hinweis 'Sicherheitseinrichtung ausgefallen'; nach Behebung Sammelbeleg mit Betrag 0. Dauert der Ausfall länger als 48 Stunden, binnen einer Woche über FinanzOnline melden (BMF-Handbuch). Fällt die ganze Kasse aus: Handbelege (Paragon-Block) und Nacherfassung in der Kasse nach Wiederinbetriebnahme. Außerbetriebnahme (z. B. Schließung, Kassentausch) ebenfalls in FinanzOnline melden.\nWartezeiten für den Zeitplan: Kassenauswahl und Lieferung (Schätzung 1–3 Wochen), Signaturkarte (Schätzung 3–10 Werktage), Registrierung und Startbeleg (wenige Stunden, Schätzung). Parallel zu Betriebsanlage und Lebensmittelregistrierung möglich; spätestens 2 Wochen vor Eröffnung beginnen.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Registrierung von Signaturerstellungseinheit und Kasse auf FinanzOnline im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Biete das nur an, wenn die Person die Registrierung selbst macht (nicht der Kassenhersteller über seine Schnittstelle oder die Steuerberatung) und die Daten vom Kassenhersteller bzw. Vertrauensdiensteanbieter schon hat. Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s4_rksv_registrierung_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "web_search",
         "browser"
@@ -683,10 +689,14 @@
       "next": [
         {
           "to": "s4_umsatzsteuer",
-          "when": "Immer, sobald der Kassenablauf geklärt ist"
+          "when": "Immer, sobald der Kassenablauf geklärt ist (auch wenn die Person die Registrierung selbst mit Anleitung macht oder der Kassenhersteller bzw. die Steuerberatung sie übernimmt)"
+        },
+        {
+          "to": "s4_rksv_registrierung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Registrierkassen-Registrierung in FinanzOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 4
+      "max_turns": 6
     },
     "s4_umsatzsteuer": {
       "title": "Umsatzsteuer, Kleinunternehmer und Gaststättenpauschalierung",
@@ -772,6 +782,88 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s1_gastgewerbe_anmeldung_ausfuellen": {
+      "title": "Gastgewerbe-Anmeldung im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Gewerbeanmeldung für das Gastgewerbe („Gewerbe – Anmeldung“, GISA) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: genauer Gewerbewortlaut („Gastgewerbe“ bzw. Wortlaut des freien Gastgewerbes nach § 111 Abs. 2), Betriebsart (§ 111 Abs. 5, z. B. Café, Restaurant, Bar, Imbissstube, Foodtruck), Standort (Lokaladresse; beim Foodtruck der Hauptstandort), gewünschter Beginn, Personendaten der Inhaberin/des Inhabers bzw. GISA-Zahl, gegebenenfalls gewerberechtliche:r Geschäftsführer:in.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Typisch: Befähigungsnachweis bzw. § 19-Antrag oder Anerkennungsbescheid, gegebenenfalls Unterlagen der Geschäftsführerin/des Geschäftsführers, Ausweis bzw. Staatsbürgerschaftsnachweis oder Aufenthaltstitel, Strafregisterbescheinigung nur in den in s1_anmeldung genannten Fällen, NeuFö 2 falls vorhanden.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Gewerbeanmeldung für das Gastgewerbe („Gewerbe – Anmeldung“, GISA) auf dem USP bzw. GISA eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s1_anmeldung`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://www.usp.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n- Gibt es kein ID Austria-Login: Das GISA-Formular ohne Login reicht nur zur Vorbereitung; dann zurück zum manuellen Weg.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Mein USP → Gewerbe-Services bzw. GISA → „Gewerbe – Anmeldung“ (bei Neugründung eGründung); alternativ direkt https://www.gisa.gv.at; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s1_gastgewerbe_anmeldung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s1_anmeldung`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s1_gastgewerbe_anmeldung_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s1_gastgewerbe_anmeldung_absenden": {
+      "title": "Gastgewerbe-Anmeldung nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich die Gewerbeanmeldung für das Gastgewerbe jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Anmeldung ist damit bei der Gewerbebehörde des Standorts eingebracht; die Behörde meldet an WKO (Fachgruppe Gastronomie, Grundumlage) und SVS. Das Lokal darf deswegen noch nicht öffnen (Betriebsanlage, Abschnitt 2). Rückgängig nur durch Zurücklegung bei der Behörde.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Absenden“, „Einbringen“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Bestätigung im USP bzw. GISA, bei GISA-Express sofort der GISA-Auszug, sonst Post der Behörde);\n- eine `screenshot`-Datei als Beleg.\nHalte Einreichdatum, Weg und erwarteten GISA-Auszug für den Zeitplan fest.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s1_gastgewerbe_anmeldung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Die Anmeldung ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s1_gastgewerbe_anmeldung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
+    },
+    "s4_rksv_registrierung_ausfuellen": {
+      "title": "Registrierkassen-Registrierung (FinanzOnline) im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Registrierung der Signaturerstellungseinheit und danach der Registrierkasse in FinanzOnline (je ein eigenes Formular) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Signaturerstellungseinheit: Art (Signaturkarte oder Hardware-Sicherheitsmodul/Cloud), Seriennummer des Zertifikats, Vertrauensdiensteanbieter. Kasse: Kassenidentifikationsnummer, AES-Schlüssel (Benutzerschlüssel) und die zugeordnete Signaturerstellungseinheit, alles aus den Unterlagen des Kassenherstellers. Zeig den AES-Schlüssel in der Tabelle nur gekürzt (erste und letzte 4 Zeichen), trag ihn aber vollständig ein. Fülle pro Durchgang nur EIN Formular aus: erst die Signaturerstellungseinheit; ist sie registriert, im nächsten Durchgang die Kasse.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Normalerweise keine Datei-Uploads.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Registrierung der Signaturerstellungseinheit und danach der Registrierkasse in FinanzOnline (je ein eigenes Formular) auf FinanzOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s4_rksv`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (FinanzOnline → Eingaben → Registrierkassen → zuerst Signaturerstellungseinheit registrieren, danach Registrierkasse registrieren; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s4_rksv_registrierung_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s4_rksv`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s4_rksv_registrierung_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s4_rksv",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s4_rksv_registrierung_absenden": {
+      "title": "Registrierkassen-Registrierung (FinanzOnline) nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich diese Registrierung in FinanzOnline jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Die Daten gehen ans Finanzamt; die Signaturerstellungseinheit bzw. Kasse ist damit gemeldet. Falsche Angaben lassen sich nur über eine Außerbetriebnahme bzw. neue Registrierung in FinanzOnline beheben.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Senden“, „Registrieren“ oder gleichwertig) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline → Registrierkassen → Abfrage bzw. Databox);\n- eine `screenshot`-Datei als Beleg.\nNach der Kassen-Registrierung erinnern: Startbeleg erstellen und mit der BMF-Belegcheck-App prüfen.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s4_rksv_registrierung_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s4_umsatzsteuer",
+          "when": "Signaturerstellungseinheit und Kasse sind registriert und die Bestätigungen festgehalten, oder die Person sendet selbst ab; erinnert an Startbeleg und Prüfung mit der BMF-Belegcheck-App"
+        },
+        {
+          "to": "s4_rksv_registrierung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern, oder die Signaturerstellungseinheit ist registriert und jetzt ist die Kasse dran"
+        },
+        {
+          "to": "s4_rksv",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
     }
   }
 }

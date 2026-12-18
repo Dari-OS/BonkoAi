@@ -189,7 +189,7 @@ export function MockDevToolsDrawer({
 
   return (
     <>
-      <div className="fixed bottom-24 right-4 z-40">
+      <div className="fixed bottom-3 right-3 z-40 hidden sm:block">
         <Button
           type="button"
           variant="outline"

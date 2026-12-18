@@ -1,13 +1,14 @@
-import { ChatText, Microphone, SlidersHorizontal, Sparkle } from '@phosphor-icons/react';
+import { ArrowRight, Buildings, ChatText, Microphone, SlidersHorizontal } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '@/stores/uiStore';
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, cn } from '@/components/ui';
+import { Badge, Button, cn } from '@/components/ui';
 
 export interface FirstRunEmptyStateProps {
   readonly onStartVoiceSession?: () => void;
   readonly onFocusComposer?: () => void;
   readonly onSendStarterPrompt?: (promptText: string) => void;
   readonly onOpenCaseProfile?: () => void;
+  readonly onOpenImportCompany?: () => void;
   readonly className?: string;
 }
 
@@ -16,9 +17,18 @@ export function FirstRunEmptyState({
   onFocusComposer,
   onSendStarterPrompt,
   onOpenCaseProfile,
+  onOpenImportCompany,
   className,
 }: FirstRunEmptyStateProps) {
   const { t } = useTranslation(['workspace', 'workflow']);
+
+  const handleOpenProfile = () => {
+    if (onOpenCaseProfile) {
+      onOpenCaseProfile();
+      return;
+    }
+    useUiStore.getState().setCaseProfileOpen(true);
+  };
 
   const handleFocusComposer = () => {
     if (onFocusComposer) {
@@ -31,14 +41,6 @@ export function FirstRunEmptyState({
       );
       input?.focus();
     }
-  };
-
-  const handleOpenProfile = () => {
-    if (onOpenCaseProfile) {
-      onOpenCaseProfile();
-      return;
-    }
-    useUiStore.getState().setCaseProfileOpen(true);
   };
 
   const handleStarterPrompt = (promptText: string) => {
@@ -69,82 +71,97 @@ export function FirstRunEmptyState({
   ] as const;
 
   return (
-    <Card
+    <section
       data-testid="first-run-empty"
-      className={cn('mx-auto w-full max-w-[68ch] border-border-subtle bg-surface-card', className)}
+      className={cn('mx-auto flex w-full max-w-[60ch] flex-col gap-6 py-6 sm:py-10', className)}
     >
-      <CardHeader className="gap-2">
-        <CardTitle className="text-lg font-semibold leading-snug text-text-primary de-compound-wrap">
+      <div className="space-y-2">
+        <h2 className="text-xl font-semibold leading-snug tracking-tight text-text-primary sm:text-2xl de-compound-wrap">
           {t('workspace:transcript.emptyTitle')}
-        </CardTitle>
-        <CardDescription className="max-w-[65ch] text-sm leading-relaxed text-text-secondary de-compound-wrap">
+        </h2>
+        <p className="max-w-[58ch] text-sm leading-relaxed text-text-secondary sm:text-[15px] de-compound-wrap">
           {t('workspace:transcript.emptyDescription')}
-        </CardDescription>
-      </CardHeader>
+        </p>
+      </div>
 
-      <CardContent className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          variant="primary"
+          size="sm"
+          data-testid="empty-start-voice-btn"
+          onClick={() => onStartVoiceSession?.()}
+          className="min-h-11 rounded-lg px-3 sm:min-h-9"
+        >
+          <Microphone size={15} weight="bold" aria-hidden="true" />
+          <span>{t('workspace:transcript.emptyActionSpeak')}</span>
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          data-testid="empty-type-activity-btn"
+          onClick={handleFocusComposer}
+          className="min-h-11 rounded-lg border-border-subtle bg-surface-canvas px-3 sm:min-h-9"
+        >
+          <ChatText size={15} weight="regular" aria-hidden="true" />
+          <span>{t('workspace:transcript.emptyActionType')}</span>
+        </Button>
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          data-testid="empty-open-profile-btn"
+          onClick={handleOpenProfile}
+          className="min-h-11 rounded-lg px-2.5 text-text-secondary hover:text-text-primary sm:min-h-9"
+        >
+          <SlidersHorizontal size={15} weight="regular" aria-hidden="true" />
+          <span>{t('workspace:transcript.emptyActionProfile')}</span>
+        </Button>
+
+        {onOpenImportCompany ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            data-testid="empty-open-import-btn"
+            onClick={onOpenImportCompany}
+            className="min-h-11 rounded-lg px-2.5 text-text-secondary hover:text-text-primary sm:min-h-9"
+          >
+            <Buildings size={15} weight="regular" aria-hidden="true" />
+            <span>{t('workspace:companies.importCompany')}</span>
+          </Button>
+        ) : null}
+      </div>
+
+      <div className="border-t border-border-subtle pt-5">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-text-secondary">
+          <Badge variant="neutral" className="font-mono tabular-nums">
+            {t('workflow:phases.0.index')}
+          </Badge>
+          <span className="font-medium text-text-primary">{t('workflow:phases.0.title')}</span>
+          <span className="de-compound-wrap">{t('workflow:phases.0.summary')}</span>
+        </div>
+
         <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="primary"
-            size="md"
-            data-testid="empty-start-voice-btn"
-            onClick={() => onStartVoiceSession?.()}
-          >
-            <Microphone size={16} weight="bold" aria-hidden="true" />
-            <span>{t('workspace:transcript.emptyActionSpeak')}</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            data-testid="empty-type-activity-btn"
-            onClick={handleFocusComposer}
-          >
-            <ChatText size={16} weight="regular" aria-hidden="true" />
-            <span>{t('workspace:transcript.emptyActionType')}</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="secondary"
-            size="md"
-            data-testid="empty-open-profile-btn"
-            onClick={handleOpenProfile}
-          >
-            <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
-            <span>{t('workspace:transcript.emptyActionProfile')}</span>
-          </Button>
+          {starterTopics.map((topic) => (
+            <Button
+              key={topic.id}
+              type="button"
+              variant="outline"
+              size="sm"
+              data-testid={`starter-prompt-${topic.id}`}
+              onClick={() => handleStarterPrompt(topic.prompt)}
+              className="h-auto whitespace-normal rounded-full border-border-subtle bg-surface-canvas px-3.5 py-1.5 text-left text-xs font-medium text-text-primary hover:border-border-control hover:bg-surface-rail"
+            >
+              <ArrowRight size={13} weight="regular" className="shrink-0 text-text-secondary" aria-hidden="true" />
+              <span className="de-compound-wrap">{topic.label}</span>
+            </Button>
+          ))}
         </div>
-
-        <div className="border-t border-border-subtle pt-3">
-          <div className="mb-2 flex items-center gap-2 text-xs text-text-secondary">
-            <Badge variant="accent" className="font-mono">
-              {t('workflow:phases.0.index')}
-            </Badge>
-            <span className="font-medium text-text-primary">{t('workflow:phases.0.title')}</span>
-            <span className="de-compound-wrap">{t('workflow:phases.0.summary')}</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {starterTopics.map((topic) => (
-              <Button
-                key={topic.id}
-                type="button"
-                variant="outline"
-                size="sm"
-                data-testid={`starter-prompt-${topic.id}`}
-                onClick={() => handleStarterPrompt(topic.prompt)}
-                className="h-auto whitespace-normal py-1.5 text-left"
-              >
-                <Sparkle size={14} weight="regular" className="shrink-0 text-accent-primary" aria-hidden="true" />
-                <span className="de-compound-wrap">{topic.label}</span>
-              </Button>
-            ))}
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

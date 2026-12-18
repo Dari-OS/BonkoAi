@@ -124,13 +124,81 @@ async function injectFault(
   await closeMockDevTools(page);
 }
 
+test.describe('Austrian Financial Folio landing, persistent companies, and workspace flow', () => {
+  let errors: RuntimeErrorCollector;
+
+  test.beforeEach(async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'tablet', 'Run workspace onboarding flow on desktop and mobile');
+    errors = attachRuntimeErrorCollector(page);
+  });
+
+  test.afterEach(async ({}, testInfo) => {
+    if (testInfo.status !== 'skipped') {
+      errors.assertClean();
+    }
+  });
+
+  test('opens direct AI workspace from landing, imports persistent company, checks audit and documents, and returns home', async ({
+    page,
+  }, testInfo) => {
+    await page.goto('/');
+    await expect(page.getByTestId('landing-page')).toBeVisible();
+
+    const landingOverflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(landingOverflow.scrollWidth).toBeLessThanOrEqual(landingOverflow.innerWidth);
+
+    await page.getByTestId('landing-open-workspace-btn').click();
+    await expect(page.getByTestId('workspace-shell')).toBeVisible();
+    await expect(page).toHaveURL(/\?view=workspace/);
+
+    if (testInfo.project.name === 'mobile') {
+      await page.getByTestId('mobile-tab-workflow').click();
+    }
+
+    await expect(page.getByTestId('company-switcher')).toBeVisible();
+    await page.getByTestId('import-company-btn').click();
+    await expect(page.getByTestId('import-company-sheet')).toBeVisible();
+
+    await page.getByTestId('import-sample-btn').click();
+    await expect(page.getByTestId('import-company-name')).toHaveValue('Atelier Donau e.U.');
+    await page.getByTestId('import-submit-btn').click();
+    await expect(page.getByTestId('import-company-sheet')).toBeHidden();
+
+    await expect(page.getByTestId('company-switcher')).toContainText('Atelier Donau e.U.');
+    if (testInfo.project.name === 'desktop') {
+      await expect(page.getByTestId('topbar-active-company')).toHaveText('Atelier Donau e.U.');
+    }
+
+    await page.getByTestId('rail-tab-audit').click();
+    await expect(page.getByTestId('financial-audit-card')).toBeVisible();
+    await expect(page.getByTestId('financial-audit-card')).toContainText('92');
+
+    await page.getByTestId('rail-tab-documents').click();
+    await expect(page.getByTestId('company-documents-panel')).toBeVisible();
+    await expect(page.getByTestId('company-documents-panel')).toContainText('34981204');
+
+    await page.reload();
+    await expect(page.getByTestId('workspace-shell')).toBeVisible();
+    if (testInfo.project.name === 'mobile') {
+      await page.getByTestId('mobile-tab-workflow').click();
+    }
+    await expect(page.getByTestId('company-switcher')).toContainText('Atelier Donau e.U.');
+
+    await page.getByTestId('topbar-brand-home-btn').click();
+    await expect(page.getByTestId('landing-page')).toBeVisible();
+  });
+});
+
 test.describe('Desktop workspace (1440x900)', () => {
   let errors: RuntimeErrorCollector;
 
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 
@@ -423,7 +491,7 @@ test.describe('Tablet workspace (900x1024)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'tablet', 'Tablet-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 
@@ -462,7 +530,7 @@ test.describe('Mobile workspace (390x844)', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'Mobile-only workspace suite');
     errors = attachRuntimeErrorCollector(page);
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
   });
 

@@ -1,13 +1,14 @@
 //! The WebSocket API against a scripted model.
 
 use std::collections::{BTreeMap, VecDeque};
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use bonko_agent::GraphAgent;
 use bonko_agent::bonko_graph::Graph;
-use bonko_server::Server;
+use bonko_agent::{GraphAgent, GraphRouter};
 use bonko_server::accounts::Accounts;
+use bonko_server::{ConversationEnv, Server};
 use futures::{SinkExt, StreamExt, stream};
 use rig_agent::completion::{CompletionRequest, CompletionResponse, Usage};
 use rig_core::driver::{Exchange, Model, Opened, Opening, Transport};
@@ -97,19 +98,32 @@ async fn serve(replies: Vec<Reply>, origins: Vec<String>) -> String {
 /// Serves graphs `demo` (which founds the company) and `other`, both
 /// [`graph`].
 async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
+    serve_full(script, origins).await.0
+}
+
+/// As [`serve_scripted`], also returning each conversation's file folder.
+async fn serve_full(script: Scripted, origins: Vec<String>) -> (String, Arc<Mutex<Vec<PathBuf>>>) {
     let graphs = BTreeMap::from([("demo".to_owned(), graph()), ("other".to_owned(), graph())]);
     let accounts = Accounts::in_memory().unwrap();
-    let app = Server::new(graphs, accounts, move |g: &Graph| {
+    let dirs: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    let seen = dirs.clone();
+    let router = GraphRouter::new(
+        Model::new(MockScript::new("scripted"), script.clone()),
+        &graphs,
+    );
+    let app = Server::new(graphs, accounts, move |g: &Graph, env: &ConversationEnv| {
+        seen.lock().unwrap().push(env.files.clone());
         let model = Model::new(MockScript::new("scripted"), script.clone());
         Ok(GraphAgent::builder(model, g.clone()).into())
     })
     .creation_graph("demo")
+    .graph_router(router)
     .allowed_origins(origins)
     .router();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-    format!("127.0.0.1:{}", addr.port())
+    (format!("127.0.0.1:{}", addr.port()), dirs)
 }
 
 struct Client(WebSocketStream<MaybeTlsStream<TcpStream>>);
@@ -200,7 +214,7 @@ async fn run_then_follow_ups() {
     let ready = c.recv().await;
     assert_eq!(ready["type"], "ready");
     assert_eq!(ready["spec"]["start"], "gather");
-    assert_eq!(ready["protocol"], 3);
+    assert_eq!(ready["protocol"], 5);
     assert_eq!(ready["company"]["name"], Value::Null);
 
     // A first run walks the graph.
@@ -300,6 +314,77 @@ async fn a_question_pauses_the_run_and_the_answer_resumes_it() {
     let done = frames.last().unwrap();
     assert_eq!(done["answer"], "Vienna.");
     assert_eq!(done["path"], json!(["gather", "answer"]));
+}
+
+#[tokio::test]
+async fn confirmations_are_approved_explicitly_and_files_wait_for_upload() {
+    let script = Scripted::new(vec![
+        call(
+            "1",
+            "ask_user",
+            json!({ "question": "Upload vertrag.pdf?", "confirm": true }),
+        ),
+        call("2", "ask_user", json!({ "question": "Please log in." })),
+        call("3", "next_step", json!({ "to": "answer" })),
+        text("Uploaded."),
+    ]);
+    let (addr, dirs) = serve_full(script, Vec::new()).await;
+    let token = register(&addr, "ada").await;
+    let up = http(
+        &addr,
+        "POST",
+        "/documents?name=vertrag.txt",
+        &auth(&token),
+        b"Vertrag",
+    )
+    .await;
+    let id = body_json(&up)["id"].as_str().unwrap().to_owned();
+
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.until("ready").await;
+    let dir = dirs.lock().unwrap().last().unwrap().clone();
+    assert!(dir.is_dir());
+
+    // Nothing to approve yet.
+    c.send(json!({ "type": "message", "text": "ja", "approve": true }))
+        .await;
+    assert_eq!(c.recv().await["code"], "nothing_to_approve");
+
+    c.send(json!({ "type": "message", "text": "Lade den Vertrag hoch.", "documents": [id] }))
+        .await;
+    let paused = c.until("run_paused").await.pop().unwrap();
+    assert_eq!(paused["confirm"], true);
+    assert_eq!(
+        std::fs::read(dir.join("vertrag.txt")).unwrap(),
+        b"Vertrag",
+        "attached files wait in the conversation's folder"
+    );
+
+    c.send(json!({ "type": "message", "text": "Ja.", "approve": true }))
+        .await;
+    let frames = c.until("run_paused").await;
+    assert_eq!(frames[0]["answer"], true);
+    assert_eq!(frames.last().unwrap()["confirm"], false);
+
+    // A plain question can't be approved.
+    c.send(json!({ "type": "message", "text": "fertig", "approve": true }))
+        .await;
+    assert_eq!(c.recv().await["code"], "nothing_to_approve");
+    c.send(json!({ "type": "message", "text": "fertig" })).await;
+    let done = c.until("run_finished").await.pop().unwrap();
+    assert_eq!(done["answer"], "Uploaded.");
+
+    // Another conversation gets a new folder; the old one goes.
+    c.send(json!({ "type": "start", "graph": "other" })).await;
+    c.until("ready").await;
+    for _ in 0..50 {
+        if !dir.exists() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    assert!(!dir.exists(), "the folder is removed with its conversation");
 }
 
 #[tokio::test]
@@ -831,6 +916,178 @@ async fn agent_saves_the_company_and_other_graphs_see_it() {
     assert_eq!(c.recv().await["company"]["name"], Value::Null);
 }
 
+/// The router's decision: `choice` is a graph id, `stay` or `none`.
+fn route(choice: &str, message: &str) -> Reply {
+    call(
+        "r",
+        "submit",
+        json!({ "choice": choice, "message": message }),
+    )
+}
+
+#[tokio::test]
+async fn auto_mode_founds_first_then_routes_each_new_question() {
+    let script = Scripted::new(vec![
+        // The founding graph runs without routing.
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("Founded."),
+        // A new matter: the router opens `other`.
+        route("other", "Let's look at the other matter."),
+        call("2", "next_step", json!({ "to": "answer" })),
+        text("Other done."),
+        // More on the same matter.
+        route("stay", "More on that."),
+        text("From context."),
+        // Nothing fits.
+        route("none", "I can only help with your business."),
+        // A choice not on offer, twice.
+        route("weather", "?"),
+        route("weather", "?"),
+    ]);
+    let seen = script.seen.clone();
+    let addr = serve_scripted(script, Vec::new()).await;
+    let token = register(&addr, "ada").await;
+    let mut c = Client::connect(&addr, &token).await;
+
+    // No company yet: auto mode opens the founding graph at once.
+    c.send(json!({ "type": "start" })).await;
+    let ready = c.recv().await;
+    assert_eq!(ready["type"], "ready");
+    assert_eq!(ready["graph"], "demo");
+    assert_eq!(ready["auto"], true);
+    c.send(json!({ "type": "message", "text": "I want to found a business" }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(types(&frames)[..2], ["run_started", "step"]);
+    assert_eq!(frames.last().unwrap()["answer"], "Founded.");
+    assert_eq!(seen.lock().unwrap().len(), 2, "no routing call");
+
+    // A new question is routed and opens another graph.
+    c.send(json!({ "type": "message", "text": "Now the other thing" }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(
+        types(&frames),
+        [
+            "run_started",
+            "graph_chosen",
+            "step",
+            "tool_start",
+            "tool_end",
+            "step",
+            "run_finished"
+        ]
+    );
+    let chosen = &frames[1];
+    assert_eq!(chosen["graph"], "other");
+    assert_eq!(chosen["title"], "Gather");
+    assert_eq!(chosen["spec"]["start"], "gather");
+    assert_eq!(chosen["reason"], "Let's look at the other matter.");
+    let done = frames.last().unwrap();
+    assert_eq!(done["answer"], "Other done.");
+    assert_eq!(done["path"], json!(["gather", "answer"]));
+    {
+        let seen = seen.lock().unwrap();
+        // The router saw the graphs and the last exchange; the new graph
+        // was shown it too.
+        assert!(seen[2].contains("`demo`: Gather"), "{}", seen[2]);
+        assert!(seen[2].contains("It walks graph `demo`"), "{}", seen[2]);
+        assert!(seen[2].contains("Founded."), "{}", seen[2]);
+        assert!(
+            seen[3].contains("Earlier in this conversation"),
+            "{}",
+            seen[3]
+        );
+        assert!(seen[3].contains("Now the other thing"), "{}", seen[3]);
+    }
+
+    // A follow-up on the same matter stays.
+    c.send(json!({ "type": "message", "text": "Why?" })).await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(types(&frames), ["run_started", "run_finished"]);
+    assert_eq!(frames[0]["follow_up"], true);
+    assert_eq!(frames.last().unwrap()["answer"], "From context.");
+    assert!(seen.lock().unwrap()[5].contains("It walks graph `other`"));
+
+    // Nothing fits: the router answers itself.
+    c.send(json!({ "type": "message", "text": "What's the weather?" }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(types(&frames), ["run_started", "run_finished"]);
+    assert_eq!(
+        frames.last().unwrap()["answer"],
+        "I can only help with your business."
+    );
+    assert_eq!(frames.last().unwrap()["path"], json!(["gather", "answer"]));
+
+    // No usable choice: the run fails, the connection stays.
+    c.send(json!({ "type": "message", "text": "Weather!" }))
+        .await;
+    let frames = c.until("run_failed").await;
+    assert_eq!(frames.last().unwrap()["code"], "routing");
+    assert!(
+        frames.last().unwrap()["message"]
+            .as_str()
+            .unwrap()
+            .contains("weather")
+    );
+}
+
+#[tokio::test]
+async fn auto_mode_with_a_company_routes_the_first_message_without_founding() {
+    let script = Scripted::new(vec![
+        route("other", "On it."),
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
+    let seen = script.seen.clone();
+    let addr = serve_scripted(script, Vec::new()).await;
+    let token = register(&addr, "ada").await;
+    let resp = http(
+        &addr,
+        "PATCH",
+        "/me/company",
+        &auth(&token),
+        br#"{"name": "Alpha", "stage": "active"}"#,
+    )
+    .await;
+    assert_eq!(status(&resp), 200, "{resp}");
+    let mut c = Client::connect(&addr, &token).await;
+
+    c.send(json!({ "type": "start" })).await;
+    let ready = c.recv().await;
+    assert_eq!(ready["graph"], Value::Null);
+    assert_eq!(ready["spec"], Value::Null);
+    assert_eq!(ready["auto"], true);
+    assert_eq!(ready["company"]["name"], "Alpha");
+
+    // Approving needs a pending confirmation, which a routed message has not.
+    c.send(json!({ "type": "message", "text": "ja", "approve": true }))
+        .await;
+    assert_eq!(c.recv().await["code"], "nothing_to_approve");
+
+    c.send(json!({ "type": "message", "text": "Help me hire" }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(frames[0]["follow_up"], false);
+    assert_eq!(frames[1]["graph"], "other");
+    assert_eq!(frames.last().unwrap()["answer"], "Done.");
+    // The company is founded, so the founding graph is not offered; the
+    // first graph gets the message as it is.
+    {
+        let seen = seen.lock().unwrap();
+        assert!(!seen[0].contains("`demo`"), "{}", seen[0]);
+        assert!(seen[0].contains("`other`"), "{}", seen[0]);
+        assert!(!seen[1].contains("Earlier in this conversation"));
+    }
+
+    // A `start` with a graph still opens it, outside auto mode.
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    let ready = c.recv().await;
+    assert_eq!(ready["graph"], "demo");
+    assert_eq!(ready["auto"], false);
+}
+
 #[tokio::test]
 async fn a_run_out_of_budget_is_resumed() {
     let script = Scripted::new(vec![
@@ -841,10 +1098,14 @@ async fn a_run_out_of_budget_is_resumed() {
     ]);
     let graphs = BTreeMap::from([("demo".to_owned(), graph())]);
     let model_script = script.clone();
-    let app = Server::new(graphs, Accounts::in_memory().unwrap(), move |g: &Graph| {
-        let model = Model::new(MockScript::new("scripted"), model_script.clone());
-        Ok(GraphAgent::builder(model, g.clone()).max_turns(1).into())
-    })
+    let app = Server::new(
+        graphs,
+        Accounts::in_memory().unwrap(),
+        move |g: &Graph, _: &ConversationEnv| {
+            let model = Model::new(MockScript::new("scripted"), model_script.clone());
+            Ok(GraphAgent::builder(model, g.clone()).max_turns(1).into())
+        },
+    )
     .router();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = format!("127.0.0.1:{}", listener.local_addr().unwrap().port());

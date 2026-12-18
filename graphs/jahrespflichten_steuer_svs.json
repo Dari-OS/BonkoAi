@@ -1,4 +1,6 @@
 {
+  "title": "Jährliche Pflichten: Steuern und SVS",
+  "description": "Die wiederkehrenden Pflichten eines laufenden Einzelunternehmens: Einkommensteuer- und Umsatzsteuererklärung, UVA, Vorauszahlungen, SVS-Beiträge und Nachbemessung, Grundumlage, Fristen und Termine im Jahr. Für „Was muss ich jedes Jahr erledigen?“, Fristen und Beitragsfragen. Wer konkret die E1 aus Belegen erstellen will: e1_aus_belegen.",
   "start": "s0_start",
   "steps": {
     "s0_start": {
@@ -484,22 +486,26 @@
     },
     "s3_einreichen": {
       "title": "E1 mit Beilage E1a bzw. E1a-K fristgerecht einreichen",
-      "instructions": "Fristen (§ 134 Abs. 1 BAO, RIS, Fassung ab 20.07.2024): Die Einkommensteuererklärung 2026 ist bis 30.04.2027 einzureichen, bei elektronischer Übermittlung über FinanzOnline bis 30.06.2027. Für Unternehmer ist die elektronische Abgabe Pflicht, wenn sie zumutbar ist (E-Erklärungspflicht; verifizieren), praktisch also 30.06.2027.\n\nVariante 1: Die Person reicht selbst ein.\n1. Mit ID Austria in FinanzOnline einloggen (finanzonline.bmf.gv.at).\n2. Eingaben > Erklärungen > Einkommensteuererklärung (E1) für 2026 auswählen.\n3. E1 ausfüllen: Personendaten, Sonderausgaben, Absetzbeträge, andere Einkünfte; im Punkt „Einkünfte aus Gewerbebetrieb“ bzw. „selbständiger Arbeit“ die Beilage anlegen: E1a (EAR mit tatsächlichen Ausgaben oder Basispauschalierung; das Kreuz für die Basispauschalierung setzen) oder E1a-K (Kleinunternehmerpauschalierung).\n4. Kennzahlen aus den vorigen Schritten übernehmen, Gewinnfreibetrag eintragen, Berechnung prüfen (FinanzOnline zeigt eine vorläufige Steuerberechnung).\n5. Absenden und Übermittlungsbestätigung speichern. Wenn eine U1 nötig ist (Abschnitt 2), gleich mit abgeben.\nFormulare und Ausfüllhilfe E1a / E1a-K 2026 auf bmf.gv.at (Formulare) öffnen und Kennzahlen prüfen.\n\nVariante 2: Steuerberatung reicht ein (Quotenregelung). Bei Vertretung durch eine Steuerberatung mit FinanzOnline-Vollmacht verlängert sich die Frist im Rahmen der Quotenregelung. Die Erklärungen 2026 müssen dann in der Regel spätestens bis 31.03.2028 eingereicht sein, mit Zwischenquoten für die Kanzlei (nicht recherchiert: aktuelle Quotenregelung und Daten für das Jahr 2026 auf bmf.gv.at/findok.bmf.gv.at oder ksw.or.at verifizieren). Das Finanzamt kann die Erklärung trotzdem früher anfordern (vorzeitige Abberufung). Hinweis: Bei späterer Abgabe laufen ab 01.10.2027 Anspruchszinsen auf Nachzahlungen (Anzahlung siehe vorigen Schritt).\n\nFristverlängerung ohne Steuerberatung (§ 134 Abs. 2 BAO): vor Fristablauf in FinanzOnline (Eingaben > Anträge > Fristverlängerung) mit Begründung beantragen (z. B. Krankheit, fehlende Unterlagen). Bei Abweisung gibt es eine Nachfrist von mindestens einer Woche.\n\nVerspätungszuschlag (§ 135 BAO): Bei nicht entschuldbarer Verspätung bis zu 10 % der festgesetzten Steuer; Beträge unter 50 € werden nicht festgesetzt. Zusätzlich kann das Finanzamt eine Zwangsstrafe androhen oder die Besteuerungsgrundlagen schätzen (§ 184 BAO).\n\nWelche Variante gilt, ergibt sich aus Abschnitt 0 (Steuerberatung ja/nein); frag nicht erneut. Standardannahme: Variante 1.\n\nZeitplan-Eintrag: Frist 30.06.2027 (selbst) bzw. laut Quotenregelung, voraussichtlich 31.03.2028 (Steuerberatung, verifizieren). Parallel: U1 2026 (gleiche Frist, Abschnitt 2), SVS-Vorschreibungen (Abschnitt 4).",
+      "instructions": "Fristen (§ 134 Abs. 1 BAO, RIS, Fassung ab 20.07.2024): Die Einkommensteuererklärung 2026 ist bis 30.04.2027 einzureichen, bei elektronischer Übermittlung über FinanzOnline bis 30.06.2027. Für Unternehmer ist die elektronische Abgabe Pflicht, wenn sie zumutbar ist (E-Erklärungspflicht; verifizieren), praktisch also 30.06.2027.\n\nVariante 1: Die Person reicht selbst ein.\n1. Mit ID Austria in FinanzOnline einloggen (finanzonline.bmf.gv.at).\n2. Eingaben > Erklärungen > Einkommensteuererklärung (E1) für 2026 auswählen.\n3. E1 ausfüllen: Personendaten, Sonderausgaben, Absetzbeträge, andere Einkünfte; im Punkt „Einkünfte aus Gewerbebetrieb“ bzw. „selbständiger Arbeit“ die Beilage anlegen: E1a (EAR mit tatsächlichen Ausgaben oder Basispauschalierung; das Kreuz für die Basispauschalierung setzen) oder E1a-K (Kleinunternehmerpauschalierung).\n4. Kennzahlen aus den vorigen Schritten übernehmen, Gewinnfreibetrag eintragen, Berechnung prüfen (FinanzOnline zeigt eine vorläufige Steuerberechnung).\n5. Absenden und Übermittlungsbestätigung speichern. Wenn eine U1 nötig ist (Abschnitt 2), gleich mit abgeben.\nFormulare und Ausfüllhilfe E1a / E1a-K 2026 auf bmf.gv.at (Formulare) öffnen und Kennzahlen prüfen.\n\nVariante 2: Steuerberatung reicht ein (Quotenregelung). Bei Vertretung durch eine Steuerberatung mit FinanzOnline-Vollmacht verlängert sich die Frist im Rahmen der Quotenregelung. Die Erklärungen 2026 müssen dann in der Regel spätestens bis 31.03.2028 eingereicht sein, mit Zwischenquoten für die Kanzlei (nicht recherchiert: aktuelle Quotenregelung und Daten für das Jahr 2026 auf bmf.gv.at/findok.bmf.gv.at oder ksw.or.at verifizieren). Das Finanzamt kann die Erklärung trotzdem früher anfordern (vorzeitige Abberufung). Hinweis: Bei späterer Abgabe laufen ab 01.10.2027 Anspruchszinsen auf Nachzahlungen (Anzahlung siehe vorigen Schritt).\n\nFristverlängerung ohne Steuerberatung (§ 134 Abs. 2 BAO): vor Fristablauf in FinanzOnline (Eingaben > Anträge > Fristverlängerung) mit Begründung beantragen (z. B. Krankheit, fehlende Unterlagen). Bei Abweisung gibt es eine Nachfrist von mindestens einer Woche.\n\nVerspätungszuschlag (§ 135 BAO): Bei nicht entschuldbarer Verspätung bis zu 10 % der festgesetzten Steuer; Beträge unter 50 € werden nicht festgesetzt. Zusätzlich kann das Finanzamt eine Zwangsstrafe androhen oder die Besteuerungsgrundlagen schätzen (§ 184 BAO).\n\nWelche Variante gilt, ergibt sich aus Abschnitt 0 (Steuerberatung ja/nein); frag nicht erneut. Standardannahme: Variante 1.\n\nZeitplan-Eintrag: Frist 30.06.2027 (selbst) bzw. laut Quotenregelung, voraussichtlich 31.03.2028 (Steuerberatung, verifizieren). Parallel: U1 2026 (gleiche Frist, Abschnitt 2), SVS-Vorschreibungen (Abschnitt 4).\n\nAusfüllen im Browser anbieten: Nur bei Variante 1 (die Person reicht selbst ein) und nur, wenn die Erklärung 2026 jetzt eingereicht werden kann (Jahr 2026 abgeschlossen, EAR-Zahlen final, E1 2026 in FinanzOnline verfügbar). Sonst nur Anleitung und Zeitplan-Eintrag. Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie die Einkommensteuererklärung 2026 (E1 mit Beilage E1a bzw. E1a-K) einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s3_e1_ausfuellen` bzw. `s3_e1_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "web_search",
         "browser"
       ],
       "next": [
         {
+          "to": "s3_e1_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Einkommensteuererklärung 2026 (E1 mit Beilage E1a bzw. E1a-K) im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s3_warten_bescheid",
-          "when": "Die Erklärung ist übermittelt (selbst oder durch die Steuerberatung)"
+          "when": "Die Erklärung ist übermittelt (selbst mit Anleitung oder durch die Steuerberatung), oder die Person reicht sie selbst mit der Anleitung ein"
         },
         {
           "to": "s3_einreichen",
           "when": "Eine Fristverlängerung wurde beantragt oder die Unterlagen fehlen noch; nach Klärung erneut einreichen"
         }
       ],
-      "max_turns": 8
+      "max_turns": 10
     },
     "s3_warten_bescheid": {
       "title": "Auf den Einkommensteuerbescheid warten und ihn prüfen",
@@ -665,7 +671,7 @@
     },
     "s4_svs_anpassung": {
       "title": "SVS: Herabsetzung oder Hinaufsetzung der vorläufigen Beitragsgrundlage",
-      "instructions": "Antrag 'Anpassung (Herabsetzung, Hinaufsetzung) der vorläufigen Beitragsgrundlage' als E-Formular auf sozialversicherung.gv.at (Link auf https://www.svs.at/cdscontent/?contentid=10007.816648&portal=svsportal bzw. contentid=10007.816650; mit ID Austria signieren oder über svsGO/Post einbringen). Angabe: voraussichtliche endgültige Beitragsgrundlage des laufenden Jahres (Einkünfte + vorgeschriebene SV-Beiträge); die Abweichung vom drittvorangegangenen Jahr muss glaubhaft gemacht werden (Prognose, Umsatzrückgang, Auftragslage; § 25a Abs. 5 GSVG). Frist: bis zum Ende des jeweiligen Beitragsjahres; neuer Antrag bei geänderter Schätzung zulässig. Achtung heute 18.12.2026: für 2026 muss der Antrag bis 31.12.2026 einlangen, sonst nur noch für 2027 möglich. Herabsetzung: höchstens bis zur Mindestbeitragsgrundlage (Ausnahme Mehrfachversicherung); ist der Antrag zu optimistisch, kommt nach dem ESt-Bescheid eine entsprechend hohe Nachbelastung; vorläufige (auch herabgesetzte) Beitragsgrundlagen gelten im Pensionsfall als endgültig -> weniger Pensionsanspruch, falls die Pension vor der Nachbemessung anfällt; Krankengeld/Zusatzversicherung können sich ändern. Hinaufsetzung: bis zur Höchstbeitragsgrundlage; vermeidet eine hohe Nachbelastung Jahre später und verschiebt den Betriebsausgabenabzug ins Zahlungsjahr (siehe Schritt Betriebsausgabe); bei zu hoher Schätzung entsteht später eine Gutschrift. Selbständigenvorsorge-Beiträge lassen sich nur ändern, solange sie noch nicht an die Vorsorgekasse überwiesen sind. Keine Gebühr. Wartezeit für den Zeitplan: neue Vorschreibung durch die SVS, Bearbeitungsdauer nicht veröffentlicht (Schätzung: 2–6 Wochen); die geänderten Beiträge erscheinen in der nächsten Quartalsvorschreibung bzw. im Beitragskonto in svsGO. Bis dahin die bisherige Vorschreibung zahlen; kommt nach 6 Wochen nichts, SVS (050 808 808) kontaktieren.",
+      "instructions": "Antrag 'Anpassung (Herabsetzung, Hinaufsetzung) der vorläufigen Beitragsgrundlage' als E-Formular auf sozialversicherung.gv.at (Link auf https://www.svs.at/cdscontent/?contentid=10007.816648&portal=svsportal bzw. contentid=10007.816650; mit ID Austria signieren oder über svsGO/Post einbringen). Angabe: voraussichtliche endgültige Beitragsgrundlage des laufenden Jahres (Einkünfte + vorgeschriebene SV-Beiträge); die Abweichung vom drittvorangegangenen Jahr muss glaubhaft gemacht werden (Prognose, Umsatzrückgang, Auftragslage; § 25a Abs. 5 GSVG). Frist: bis zum Ende des jeweiligen Beitragsjahres; neuer Antrag bei geänderter Schätzung zulässig. Achtung heute 18.12.2026: für 2026 muss der Antrag bis 31.12.2026 einlangen, sonst nur noch für 2027 möglich. Herabsetzung: höchstens bis zur Mindestbeitragsgrundlage (Ausnahme Mehrfachversicherung); ist der Antrag zu optimistisch, kommt nach dem ESt-Bescheid eine entsprechend hohe Nachbelastung; vorläufige (auch herabgesetzte) Beitragsgrundlagen gelten im Pensionsfall als endgültig -> weniger Pensionsanspruch, falls die Pension vor der Nachbemessung anfällt; Krankengeld/Zusatzversicherung können sich ändern. Hinaufsetzung: bis zur Höchstbeitragsgrundlage; vermeidet eine hohe Nachbelastung Jahre später und verschiebt den Betriebsausgabenabzug ins Zahlungsjahr (siehe Schritt Betriebsausgabe); bei zu hoher Schätzung entsteht später eine Gutschrift. Selbständigenvorsorge-Beiträge lassen sich nur ändern, solange sie noch nicht an die Vorsorgekasse überwiesen sind. Keine Gebühr. Wartezeit für den Zeitplan: neue Vorschreibung durch die SVS, Bearbeitungsdauer nicht veröffentlicht (Schätzung: 2–6 Wochen); die geänderten Beiträge erscheinen in der nächsten Quartalsvorschreibung bzw. im Beitragskonto in svsGO. Bis dahin die bisherige Vorschreibung zahlen; kommt nach 6 Wochen nichts, SVS (050 808 808) kontaktieren.\n\nAusfüllen im Browser anbieten: Nur wenn die Person den Antrag stellen will (nicht bei „bewusst verworfen“). Achtung Frist: Antrag für 2026 muss bis 31.12.2026 einlangen. Hat die Person noch nicht gesagt, wie sie es machen will, frag mit `ask_user` (ohne confirm), wie sie den SVS-Antrag auf Anpassung (Herabsetzung bzw. Hinaufsetzung) der vorläufigen Beitragsgrundlage einbringen möchte:\n(a) „ich mache es selbst mit Anleitung“\n(b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“\nOption (b) nicht anbieten, wenn laut Beschreibung des `browser`-Tools der Browser unsichtbar läuft; dann gleich die Anleitung (a). Bei (a) oder wenn du aus `s4_svs_bgl_ausfuellen` bzw. `s4_svs_bgl_absenden` zurückkommst (Abbruch oder Portalfehler): Anleitung wie oben geben und auf dem manuellen Weg weiter; (b) nicht erneut anbieten.",
       "tools": [
         "web_search",
         "browser",
@@ -673,11 +679,15 @@
       ],
       "next": [
         {
+          "to": "s4_svs_bgl_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den SVS-Antrag auf Anpassung (Herabsetzung bzw. Hinaufsetzung) der vorläufigen Beitragsgrundlage im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
+        },
+        {
           "to": "s4_svs_nachbemessung",
-          "when": "Antrag gestellt, geplant oder bewusst verworfen"
+          "when": "Antrag gestellt (selbst mit Anleitung), geplant oder bewusst verworfen"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s4_svs_ku_ausnahme": {
       "title": "SVS bei Kleinunternehmer-Ausnahme: nur Unfallversicherung",
@@ -865,6 +875,88 @@
       "tools": [],
       "next": [],
       "max_turns": 1
+    },
+    "s3_e1_ausfuellen": {
+      "title": "E1 2026 mit E1a/E1a-K im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Einkommensteuererklärung 2026 (E1 mit Beilage E1a bzw. E1a-K) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Veranlagungsjahr 2026; Personendaten (nur prüfen, vorbefüllt); Beilage E1a oder E1a-K und gegebenenfalls Kreuz Basispauschalierung; Betriebseinnahmen und Betriebsausgaben je Kennzahl aus der EAR (s3_ear, s3_pauschalierung); Gewinnfreibetrag (Grundfreibetrag und investitionsbedingter Gewinnfreibetrag aus s3_gewinnfreibetrag); SVS-Beiträge; Sonderausgaben, Absetzbeträge und andere Einkünfte, soweit bekannt.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Die E1 nimmt in der Regel keine Belege als Upload; Belege nicht hochladen, außer das Formular verlangt es ausdrücklich.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Einkommensteuererklärung 2026 (E1 mit Beilage E1a bzw. E1a-K) auf FinanzOnline (finanzonline.bmf.gv.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s3_einreichen).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (Eingaben > Erklärungen > Einkommensteuererklärung (E1), Jahr 2026; darin die Beilage E1a bzw. E1a-K anlegen; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Kennzahlen mit der Ausfüllhilfe E1a/E1a-K 2026 auf bmf.gv.at abgleichen (`web_search`), wenn eine Kennzahl unklar ist.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s3_e1_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s3_einreichen).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_e1_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s3_einreichen",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s3_e1_absenden": {
+      "title": "E1 2026 mit E1a/E1a-K nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich die Einkommensteuererklärung 2026 (E1 mit Beilage E1a bzw. E1a-K) jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Einkommensteuererklärung 2026 ist beim Finanzamt eingebracht und die Frist gewahrt; das Finanzamt erlässt darauf den Bescheid. Bis zum Bescheid ist eine berichtigte Erklärung möglich, danach nur noch über Beschwerde; einfach zurücknehmen lässt es sich nicht.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (FinanzOnline: Databox bzw. „Abfragen“/Übermittlungsprotokoll; der Bescheid kommt später in die Databox);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s3_e1_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s3_einreichen).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_warten_bescheid",
+          "when": "Die Erklärung ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s3_e1_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s3_einreichen",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s4_svs_bgl_ausfuellen": {
+      "title": "SVS-Antrag Anpassung der vorläufigen Beitragsgrundlage im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst den SVS-Antrag auf Anpassung (Herabsetzung bzw. Hinaufsetzung) der vorläufigen Beitragsgrundlage für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Die Anmeldung macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Versicherungsnummer (nur prüfen, vorbefüllt); Beitragsjahr (2026 bzw. 2027); Herabsetzung oder Hinaufsetzung; voraussichtliche Einkünfte bzw. gewünschte Beitragsgrundlage (aus der run_js-Berechnung dieses Schritts); Begründung zur Glaubhaftmachung (Prognose, Umsatzrückgang, Auftragslage); gegebenenfalls Selbständigenvorsorge mitändern.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Als Nachweis passen etwa eine Prognoserechnung, Saldenliste oder EAR-Zwischenstand, wenn die Person sie angehängt hat.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den SVS-Antrag auf Anpassung (Herabsetzung bzw. Hinaufsetzung) der vorläufigen Beitragsgrundlage auf svsGO (svsgo.at) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (s4_svs_anpassung).\n\n3. Anmeldung. Erst nach der Bestätigung: öffne https://svsgo.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (in svsGO den Bereich Beiträge bzw. „Anpassung Beitragshöhe“ / Antrag auf Anpassung der vorläufigen Beitragsgrundlage; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`. Gibt es den Antrag in svsGO nicht (mehr), das E-Formular über den Link auf svs.at bzw. sozialversicherung.gv.at öffnen. Eine Signatur mit ID Austria macht die Person selbst im Fenster; frag dafür wie bei der Anmeldung.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s4_svs_bgl_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (s4_svs_anpassung).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s4_svs_bgl_absenden",
+          "when": "Das Formular ist mit den bestätigten Werten ausgefüllt und zurückgelesen, aber noch nicht abgeschickt"
+        },
+        {
+          "to": "s4_svs_anpassung",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Fehler, geänderte Seiten, Wartung); zurück zum manuellen Weg"
+        }
+      ]
+    },
+    "s4_svs_bgl_absenden": {
+      "title": "SVS-Antrag Anpassung der vorläufigen Beitragsgrundlage nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: \"Soll ich den SVS-Antrag auf Anpassung (Herabsetzung bzw. Hinaufsetzung) der vorläufigen Beitragsgrundlage jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der Antrag ist bei der SVS eingebracht und die Frist (Ende des Beitragsjahres) gewahrt; die SVS schreibt die Beiträge neu vor. Eine geänderte Schätzung braucht einen neuen Antrag; der eingebrachte lässt sich nicht einfach zurücknehmen.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (svsGO: Postfach bzw. Anträge/Beitragskonto, und eine eventuelle Bestätigungs-E-Mail);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s4_svs_bgl_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n- Scheitert das Absenden (Fehlermeldung, Sitzung abgelaufen, Wartung): Stand erklären und zurück zum manuellen Weg (s4_svs_anpassung).",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s4_svs_nachbemessung",
+          "when": "Der Antrag ist abgesendet und die Bestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s4_svs_bgl_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s4_svs_anpassung",
+          "when": "Das Absenden scheitert (Fehler, Sitzung abgelaufen, Wartung) oder die Person bricht ganz ab; zurück zum manuellen Weg"
+        }
+      ]
     }
   }
 }
