@@ -17,3 +17,8 @@ coverage/
 # Local environment overrides
 .env.local
 .env.*.local
+
+# Local account database of bonko-server
+*.db
+*.db-wal
+*.db-shm
