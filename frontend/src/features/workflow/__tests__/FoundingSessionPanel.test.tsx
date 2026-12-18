@@ -73,7 +73,7 @@ it('stops countdown as soon as the founder goes back', () => {
   expect(sendCommand).toHaveBeenCalledExactlyOnceWith({ type: 'back', node_id: 'previous' });
 });
 
-it('renders Protocol v4 confirm approval bar and auto workflow selector in bonko guided panel', async () => {
+it('renders Protocol v4 confirm approval bar and hides workflow selector so auto routing stays internal', async () => {
   const bonkoSession = FoundingSessionSchema.parse({
     session_id: 'bonko-auto',
     engine: 'bonko',
@@ -117,7 +117,7 @@ it('renders Protocol v4 confirm approval bar and auto workflow selector in bonko
 
   render(<FoundingSessionPanel />);
   expect(screen.getByTestId('bonko-confirm-bar')).toBeInTheDocument();
-  expect(screen.getByTestId('bonko-workflow-select')).toHaveValue('auto');
+  expect(screen.queryByTestId('bonko-workflow-select')).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByTestId('bonko-approve-btn'));
   await Promise.resolve();

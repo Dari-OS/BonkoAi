@@ -405,11 +405,9 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       const founding = useFoundingStore.getState();
       if (founding.sendCommand && !get().directWsConnected) {
         const opening = buildOpeningPrompt(get().company, useWorkflowStore.getState().facts);
-        const currentGraph = get().selectedGraphId;
         await founding.sendCommand({
           type: 'auth',
           token: resp.token,
-          ...(currentGraph && currentGraph !== 'auto' ? { graph: currentGraph } : {}),
           initial_prompt: opening,
         });
       }
@@ -447,11 +445,9 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       const founding = useFoundingStore.getState();
       if (founding.sendCommand && !get().directWsConnected) {
         const opening = buildOpeningPrompt(get().company, useWorkflowStore.getState().facts);
-        const currentGraph = get().selectedGraphId;
         await founding.sendCommand({
           type: 'auth',
           token: resp.token,
-          ...(currentGraph && currentGraph !== 'auto' ? { graph: currentGraph } : {}),
           initial_prompt: opening,
         });
       }
@@ -529,7 +525,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   clearPendingUploads: () => set({ pendingUploads: [], uploadError: null }),
 
   startDirectSession: async (graphId, initialPrompt) => {
-    const rawGraph = (graphId ?? get().selectedGraphId ?? 'auto').trim();
+    const rawGraph = (graphId ?? 'auto').trim();
     const targetGraph = rawGraph || 'auto';
     get().disconnectDirectSession();
     set({
@@ -865,7 +861,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
     }
     const effectiveText = cleaned || 'Hier sind die angeforderten Unterlagen.';
     if (!activeWsClient || !activeWsClient.isOpen()) {
-      await get().startDirectSession(get().selectedGraphId, effectiveText);
+      await get().startDirectSession('auto', effectiveText);
       return;
     }
     const uploadNames = get()
