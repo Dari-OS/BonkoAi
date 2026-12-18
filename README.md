@@ -97,6 +97,21 @@ cargo run -p bonko-agent --example research -- "How tall is the Eiffel Tower in 
 
 `BONKO_GRAPH` picks another graph file; `BONKO_MODEL` another Grok model.
 
+### Graphs
+
+`graphs/` holds ready-made graphs; a test checks that each one loads and only uses the four
+bundled tools. Validate any graph file with `cargo run -p bonko-graph --example check -- <file>`.
+
+- `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
+  (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
+  Firmenbuch), researched against official sources as of December 2026. The guiding agent
+  states its assumptions when facts are missing and ends with a personal checklist.
+
+```sh
+BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \
+  "Ich will in Wien als Webdesignerin starten, ca. 30.000 € Umsatz im Jahr, nebenbei angestellt."
+```
+
 ## Tools
 
 - **read_file**: text files under one root folder; `..` and symlinks out of the root are refused.

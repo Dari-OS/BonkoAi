@@ -1,0 +1,657 @@
+{
+  "start": "s0_start",
+  "steps": {
+    "s0_start": {
+      "title": "Ausgangslage und persönliche Voraussetzungen prüfen",
+      "instructions": "Lies aus der Aufgabe die bekannten Fakten der Person heraus und halte sie fest: Alter, Eigenberechtigung (volljährig, keine Erwachsenenvertretung für geschäftliche Angelegenheiten), Staatsbürgerschaft, Aufenthaltsstatus, geplante Tätigkeit, ob schon eine ID Austria vorhanden ist (Basis- oder Vollfunktion), ob es eine Neugründung oder eine Betriebsübernahme ist, ob die Person in den letzten 5 Jahren schon vergleichbar selbständig tätig war und ob Vorstrafen oder Insolvenzen bekannt sind.\n\nStufe die Tätigkeit grob ein: (a) gewerblich (freies oder reglementiertes Gewerbe; Gewerbeanmeldung nötig), (b) Neue Selbständige (z. B. Vortragende, Autorinnen und Autoren, Kunstschaffende; kein Gewerbeschein) oder (c) Freiberuf mit eigener Kammer (z. B. Ärztin/Arzt, Rechtsanwältin/Rechtsanwalt; Zulassung über die Kammer, kein Gewerbeschein). Ist das unklar, nimm (a) an und vermerke die Annahme.\n\nPrüfe die persönlichen Voraussetzungen:\n1. Eigenberechtigung (§ 8 Abs. 1 GewO). Ein Gewerbe darf in der Regel nur ausüben, wer volljährig (18) und nicht in dieser Hinsicht besachwaltet ist. Einzige Ausnahme nach § 8 Abs. 2 GewO: Ein Betrieb wurde zu mehr als der Hälfte geerbt oder durch Schenkung auf den Todesfall übertragen. Dann meldet die gesetzliche Vertretung an und bestellt eine gewerberechtliche Geschäftsführung (§ 39 GewO). Ist das Alter unbekannt, nimm Volljährigkeit an und vermerke das.\n2. Gewerbeausschlussgründe (§ 13 GewO), nur relevant für (a): nicht getilgte Verurteilung zu mehr als 3 Monaten Freiheitsstrafe oder mehr als 180 Tagessätzen; bestimmte Delikte wie betrügerische Krida, Sozialbetrug oder organisierte Schwarzarbeit; Finanzvergehen (Schmuggel, Abgabenhehlerei u. a.) mit Strafe über 726 € in den letzten 5 Jahren; mangels Masse abgewiesener oder aufgehobener Insolvenzantrag, solange er in der Insolvenzdatei steht. Ausländische Verurteilungen zählen auch. Fehlt dazu eine Angabe, nimm an, dass kein Ausschlussgrund vorliegt, und vermerke das. Liegt ein Ausschlussgrund vor, ist das KEIN Abbruch: In Schritt 1 wird zusammen mit der Gewerbeanmeldung eine Nachsicht nach § 26 GewO beantragt (verzögert den Start bis zur Entscheidung); vermerke das für Schritt 1.\n3. Staatsbürgerschaft: EU-, EWR- und Schweizer Staatsangehörige sind Österreicherinnen und Österreichern gleichgestellt, ebenso deren Familienangehörige mit Aufenthaltsrecht. Bei unbekannter Staatsbürgerschaft nimm österreichisch oder EU an und vermerke das.\n\nEin Wohnsitz in Österreich ist für ein Einzelunternehmen nicht zwingend, ein Standort in Österreich bzw. im EWR schon. Erkläre die Ergebnisse kurz.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_abbruch_eigenberechtigung",
+          "when": "Die Person ist nicht eigenberechtigt (unter 18 oder mit Erwachsenenvertretung für Geschäftliches) und will eine gewerbliche Tätigkeit ausüben, ohne dass ein Betrieb geerbt wurde"
+        },
+        {
+          "to": "s0_aufenthalt",
+          "when": "Die Person ist eigenberechtigt (oder erbt einen Betrieb), und die Person ist Drittstaatsangehörige (weder EU, EWR noch Schweiz und nicht Familienangehörige einer solchen Person mit Aufenthaltsrecht)"
+        },
+        {
+          "to": "s0_id_austria",
+          "when": "Die Person ist eigenberechtigt (oder erbt einen Betrieb), und die Person ist Österreicherin/Österreicher, EU-, EWR- oder Schweizer Staatsangehörige bzw. gleichgestellte Familienangehörige, oder die Staatsbürgerschaft ist unbekannt (dann wird EU angenommen)"
+        }
+      ]
+    },
+    "s0_aufenthalt": {
+      "title": "Aufenthaltstitel für Selbständigkeit prüfen (Drittstaatsangehörige)",
+      "instructions": "Prüfe, ob der Aufenthaltsstatus selbständige Erwerbstätigkeit erlaubt. Verifiziere die Details aktuell auf migration.gv.at und wko.at (Seite „Aufenthaltstitel für Selbständige“).\n\nDiese Status erlauben Selbständigkeit:\n- Daueraufenthalt – EU\n- Rot-Weiß-Rot-Karte für selbständige Schlüsselkräfte (mit AMS-Gutachten)\n- Niederlassungsbewilligung, die Selbständigkeit zulässt\n- Aufenthaltsbewilligung Selbständige (für eine befristete Tätigkeit über 6 Monate auf Vertragsbasis)\n- anerkannte Flüchtlinge und Staatenlose mit rechtmäßigem Aufenthalt nach NAG\n- Asylwerbende, deren Antrag mindestens 3 Monate zurückliegt (Gewerbeanmeldung zulässig, wenn die übrigen Voraussetzungen erfüllt sind)\n\nVertriebene aus der Ukraine (Ausweis für Vertriebene): prüfe den aktuellen Stand per Websuche; das ist nicht verifiziert.\n\nEinschränkungen:\n- Eine Rot-Weiß-Rot-Karte plus bzw. Blaue Karte EU ist primär für unselbständige Beschäftigung gedacht. Prüfe vor der Gründung bei der Niederlassungsbehörde, ob Selbständigkeit erlaubt ist.\n- Arbeitskräfteüberlassung, Arbeitsvermittlung und Rauchfangkehrer sind EWR-Bürgerinnen und -Bürgern vorbehalten.\n\nNeu Einreisende ohne Titel: Zuerst bestätigt die Gewerbebehörde, dass die übrigen gewerberechtlichen Voraussetzungen erfüllt sind. Dann wird der Titel bei der österreichischen Vertretungsbehörde im Ausland beantragt (Erstantrag). Erst danach darf gegründet werden.\n\nFür die Gewerbeanmeldung später Reisepass und Aufenthaltstitel bereithalten. Wer weniger als 5 Jahre in Österreich lebt, braucht eine Strafregisterbescheinigung des Herkunfts- bzw. letzten Aufenthaltsstaats (max. 3 Monate alt; ersatzweise teils eidesstattliche Erklärung).\n\nFehlt die Angabe zum Titel, nimm an, dass ein passender Titel vorhanden ist, vermerke die Annahme deutlich und nenne die Liste oben als Prüfpunkt.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_id_austria",
+          "when": "Die Person hat einen Status, der Selbständigkeit erlaubt (inkl. Asylwerbende mit Antrag seit mindestens 3 Monaten), oder der Status ist unbekannt und es wird ein passender Titel angenommen"
+        },
+        {
+          "to": "s0_abbruch_aufenthalt",
+          "when": "Die Person hat nachweislich keinen Aufenthaltsstatus, der Selbständigkeit erlaubt (z. B. nur Touristenvisum, Titel nur für unselbständige Beschäftigung, Asylantrag jünger als 3 Monate)"
+        }
+      ]
+    },
+    "s0_id_austria": {
+      "title": "ID Austria bzw. digitalen Zugang klären",
+      "instructions": "Kläre, wie die Person die späteren Behördenwege elektronisch erledigen kann. Ohne ID Austria ist eine Gründung trotzdem möglich; das ist kein Abbruchgrund.\n\nFall A: ID Austria mit Vollfunktion vorhanden. Kein Handlungsbedarf. Weise darauf hin, dass sie für USP (usp.gv.at, eGründung), FinanzOnline und SVS reicht. Das Signaturzertifikat ist befristet; die Gültigkeit vor der Gründung prüfen.\n\nFall B: nur Basisfunktion, oder die alte Handy-Signatur. Die Handy-Signatur wurde am 5.12.2023 eingestellt; Bestandsnutzende wurden zur ID Austria migriert. Rate zum Upgrade auf die Vollfunktion: einmalige Identitätsprüfung bei einer Registrierungsbehörde, solange das Zertifikat noch gültig ist. Ein abgelaufenes Zertifikat erfordert eine Neuregistrierung.\n\nFall C: keine ID Austria. Empfehle die Registrierung. Wege:\n- Österreichische Staatsangehörige: bei der Passbehörde (Bezirkshauptmannschaft oder Magistrat), vielen Gemeinden als Registrierungsstelle oder bei der Beantragung eines Reisepasses bzw. Personalausweises.\n- Nicht-Österreicherinnen und Nicht-Österreicher: bei der Landespolizeidirektion. Voraussetzung ist ein Inlandsbezug (z. B. Wohnsitz oder Erwerbstätigkeit). Mitzubringen sind ein gültiger amtlicher Lichtbildausweis, bei Drittstaatsangehörigen zusätzlich der Aufenthaltstitel.\n- Ob auch Finanzämter registrieren, prüfe tagesaktuell (siehe bmf.gv.at/id-reg).\n- Zusätzlich das Smartphone mit der ID-Austria-App mitnehmen. Ohne Smartphone ist eine Aktivierung mit Post-TAN bzw. FIDO-Token zu prüfen.\n- Termin meist online buchen. Die Registrierung ist kostenlos. Mindestalter 14. Nach der Identitätsprüfung die Aktivierung zeitnah online abschließen.\n- Aktuelle Registrierungsstellen per Websuche auf oesterreich.gv.at bzw. id-austria.gv.at suchen.\n\nFall D: EU-Bürgerinnen und -Bürger mit notifizierter nationaler eID (eIDAS), vor allem ohne Hauptwohnsitz in Österreich. Login am USP über „EU-Login“ ist möglich; eine ID Austria ist dann nicht zwingend.\n\nAlternativen ohne ID Austria:\n- Die Gewerbeanmeldung geht über GISA online ohne Authentifizierung (Daten werden manuell übernommen), persönlich oder schriftlich bei BH/Magistrat, oder über das WKO-Gründerservice. Die WKO kann die Anmeldung für freie und eindeutig nachgewiesene reglementierte Gewerbe weiterleiten.\n- FinanzOnline mit eigenen Zugangsdaten bzw. Verf24 auf Papier; die SVS-Meldung per Formular.\n- Nachteil: Die eGründung am USP (inkl. elektronischer NeuFö-Erklärung) braucht ID Austria oder EU-Login. Seit 1.10.2025 braucht auch der FinanzOnline-Einstieg über das USP ID Austria oder EU-Login.\n\nIst unbekannt, ob eine ID Austria vorhanden ist, nimm an, dass keine vorhanden ist. Beschreibe beide Wege und vermerke die Annahme.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_neufoe",
+          "when": "Immer, nachdem der Zugangsweg (mit ID Austria/EU-Login oder ohne, also Papier, persönlich oder über WKO) geklärt und erklärt ist"
+        }
+      ]
+    },
+    "s0_neufoe": {
+      "title": "Gebührenbefreiung nach NeuFöG (Formular NeuFö 2) klären",
+      "instructions": "Prüfe, ob eine Befreiung nach dem Neugründungs-Förderungsgesetz möglich ist, und erkläre den Ablauf.\n\n1. Neugründung (Formular NeuFö 2, „Erklärung der Neugründung“). Voraussetzungen:\n- Es entsteht eine bisher nicht vorhandene betriebliche Struktur.\n- Die Person war bisher nicht in vergleichbarer Art beherrschend betrieblich tätig. Laut WKO gilt ein Zeitraum von 5 Jahren, verglichen nach ÖNACE-Klasse. Entscheidend ist also nicht, ob es die allererste Gründung ist.\n- Kein bloßer Rechtsformwechsel und kein bloßer Inhaberwechsel.\n- Keine Erweiterung um bestehende Betriebe im Gründungsmonat und den folgenden 11 Monaten.\n- Wechselt innerhalb von 2 Jahren die Inhaberschaft an eine Person, die vorher vergleichbar tätig war, fällt die Begünstigung rückwirkend weg. Fällt eine Voraussetzung weg, sind die Behörden sofort zu informieren.\n- Gründungsmonat ist der Monat, in dem der Betrieb erstmals nach außen werbend auftritt.\n\n2. Betriebsübernahme (§ 5a NeuFöG, Betriebsübertragung): Seit 1.1.2013 wird auch dafür das Formular NeuFö 2 verwendet (das frühere NeuFö 3 gilt nur für Übertragungen bis 2012; aktuellen Stand auf bmf.gv.at prüfen). Bei einer Übertragung gelten nur eingeschränkte Befreiungen (§ 1 Z 1, 3 und 5 NeuFöG), keine Lohnnebenkosten-Befreiung.\n\n3. Was die Befreiung bringt (§ 1 NeuFöG):\n- Wegfall der durch die Gründung unmittelbar veranlassten Stempelgebühren und Bundesverwaltungsabgaben sowie der Gerichtsgebühren für die Firmenbucheintragung (relevant bei e.U.-Eintragung in Schritt 4) und für Grundbuch bzw. Grunderwerbsteuer bei Einbringung von Grundstücken.\n- Bei Mitarbeitenden (nur Neugründung): Befreiung von DB (FLAF), Zuschlag zum DB (DZ, Kammerumlage 2), Wohnbauförderungsbeitrag und Unfallversicherungsbeitrag. Das gilt innerhalb von 36 Monaten ab dem Gründungsmonat für jeweils höchstens 12 Monate pro Dienstverhältnis; ab dem 12. Kalendermonat nach der Gründung nur noch für die ersten 3 Beschäftigten. NICHT befreit sind Kommunalsteuer sowie Kranken-, Pensions- und Arbeitslosenversicherung. Details in Schritt 4.\n- Die Gewerbeanmeldung selbst ist ohnehin gebührenfrei. Für ein typisches Einzelunternehmen ohne Firmenbuch und ohne Personal ist der Effekt also gering. Das NeuFö 2 trotzdem besorgen, weil späteres Personal oder eine Firmenbucheintragung profitieren.\n\n4. Ablauf (§ 4 NeuFöG):\n- Das Formular muss die Beratung durch die gesetzliche Berufsvertretung bestätigen: WKO-Gründerservice bzw. Fachgruppe/Bezirksstelle bei Gewerben, die eigene Kammer bei kammerangehörigen Freiberufen, die SVS bei Personen ohne Berufsvertretung (z. B. Neue Selbständige).\n- Bei freien Gewerben bestätigt die Kammer auch kaufmännische Grundkenntnisse.\n- Elektronisch: Mit ID Austria bzw. EU-Login über die eGründung am USP (usp.gv.at; möglich für Einzelunternehmen). Die Beratung kann telefonisch oder per Video erfolgen und wird von der Person bestätigt.\n- Ohne ID Austria: Papierformular vom WKO-Gründerservice bzw. der SVS.\n- Das bestätigte Formular jeder betroffenen Stelle (Gewerbebehörde, Finanzamt, ÖGK, Firmenbuchgericht) VOR der Gebührenvorschreibung vorlegen. Eine rückwirkende Erstattung bereits bezahlter Gebühren gibt es nicht.\n\nPrüfe aktuelle Details auf wko.at/gruendung/gebuehrenbefreiung und usp.gv.at. Ist unklar, ob es eine Neugründung ist, nimm eine Neugründung an und vermerke das. War die Person in den letzten 5 Jahren vergleichbar tätig oder ist es nur ein Rechtsformwechsel, erkläre, dass keine Befreiung zusteht.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s0_checkliste",
+          "when": "Immer, nachdem geklärt ist, ob eine Befreiung (Neugründung oder Betriebsübertragung, jeweils Formular NeuFö 2) oder keine gilt und wie das Formular beschafft wird"
+        }
+      ]
+    },
+    "s0_checkliste": {
+      "title": "Unterlagen und Vorabklärungen für die Anmeldung",
+      "instructions": "Stelle eine Checkliste für die folgenden Schritte zusammen, passend zur Tätigkeitsart aus s0_start.\n\n1. Tätigkeit genau einordnen:\n- Gewerbewortlaut im GISA-Gewerbekatalog bzw. in der Gewerbeliste prüfen (frei oder reglementiert). Nicht gelistete Tätigkeiten gelten als freies Gewerbe mit exakt beschriebenem Wortlaut.\n- Neue Selbständige und kammerangehörige Freiberufe brauchen keinen Gewerbeschein. Neue Selbständige melden sich trotzdem bei der SVS (Schritt 2). Kammerberufe brauchen die Zulassung bzw. Eintragung der jeweiligen Kammer.\n- Gemischte Tätigkeiten: für den gewerblichen Teil wird ein Gewerbe benötigt.\n\n2. Reglementiertes Gewerbe:\n- Befähigungsnachweis bereithalten (Meister- oder Befähigungsprüfung, Zeugnisse, Praxiszeiten).\n- Fehlt er: Feststellung der individuellen Befähigung beantragen (Ausübung erst ab Rechtskraft des Bescheids) oder eine qualifizierte gewerberechtliche Geschäftsführung nach § 39 GewO bestellen.\n- Manche Gewerbe brauchen eine Berufshaftpflichtversicherung.\n\n3. Standort:\n- Nutzungsrecht klären (Miete, Eigentum, Wohnung des Vermieters erlaubt?) und Flächenwidmung prüfen.\n- Klären, ob eine Betriebsanlagengenehmigung nötig ist (bei Lärm, Geruch, Kundenverkehr, Maschinen). Das VOR Unterzeichnung eines Mietvertrags klären.\n\n4. Dokumente:\n- Gültiger Reisepass oder Personalausweis; bei veraltetem Dokument Staatsbürgerschaftsnachweis bzw. Geburtsurkunde.\n- Bei Drittstaatsangehörigen der Aufenthaltstitel.\n- Strafregisterbescheinigung des Herkunftsstaats, wenn die Person weniger als 5 Jahre in Österreich lebt.\n- Bei Freiberufen die Kammerunterlagen.\n- NeuFö-Formular (falls zutreffend).\n\n5. Empfehlungen:\n- Kostenlose Erstberatung beim WKO-Gründerservice (wko.at/gruendung/beratung) zu Rechtsform, Sozialversicherung, Steuer und Standort.\n- Separates Geschäftskonto.\n- Grober Businessplan mit Umsatz- und Gewinnschätzung für die ersten zwei Jahre; das wird für SVS und Finanzamt in Schritt 2 und 3 gebraucht.\n- Geplantes Startdatum festlegen. Gewerbe nicht rückwirkend anmelden; erst ab Anmeldung tätig werden.\n\nFasse zusammen, was vorhanden ist, was fehlt und welche Annahmen getroffen wurden, und übergib an Schritt 1.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s1_start",
+          "when": "Immer, nachdem die Checkliste erstellt ist (fehlende Unterlagen werden als offene Punkte mitgegeben)"
+        }
+      ]
+    },
+    "s0_abbruch_eigenberechtigung": {
+      "title": "Abbruch: fehlende Eigenberechtigung",
+      "instructions": "Gib eine abschließende Antwort. Erkläre, dass ein Gewerbe in Österreich nur ausüben darf, wer eigenberechtigt ist (§ 8 Abs. 1 GewO; in der Regel ab 18 Jahren). Eine Gründung eines gewerblichen Einzelunternehmens ist derzeit nicht möglich.\n\nWas die Person tun kann:\n- Bis zur Volljährigkeit warten.\n- Bei Erbschaft eines Betriebs meldet die gesetzliche Vertretung mit gewerberechtlicher Geschäftsführung an (§ 8 Abs. 2 GewO).\n- Bei Erwachsenenvertretung den Umfang mit Vertretung bzw. Gericht klären.\n- Prüfen lassen, ob die Tätigkeit als nicht gewerbliche Tätigkeit (z. B. Neue Selbständige) mit Zustimmung der gesetzlichen Vertretung bzw. des Pflegschaftsgerichts möglich ist. Beratung beim WKO-Gründerservice bzw. bei der Bezirkshauptmannschaft oder dem Magistrat.\n\nNenne alle getroffenen Annahmen.",
+      "tools": [],
+      "max_turns": 2
+    },
+    "s0_abbruch_aufenthalt": {
+      "title": "Abbruch: kein Aufenthaltsrecht für Selbständigkeit",
+      "instructions": "Gib eine abschließende Antwort. Erkläre, dass Drittstaatsangehörige für eine selbständige Tätigkeit in Österreich einen passenden Aufenthaltstitel oder Status brauchen und dass dieser derzeit fehlt.\n\nNächste Schritte:\n- Einen passenden Titel bei der zuständigen Niederlassungsbehörde bzw. der österreichischen Vertretungsbehörde beantragen, z. B. Rot-Weiß-Rot-Karte für selbständige Schlüsselkräfte (mit AMS-Gutachten), Aufenthaltsbewilligung Selbständige oder Niederlassungsbewilligung.\n- Vorher bei der Gewerbebehörde bestätigen lassen, dass die übrigen gewerberechtlichen Voraussetzungen vorliegen.\n- Bei Asylwerbenden: Gewerbeanmeldung frühestens 3 Monate nach Antragstellung.\n\nQuellen zum Nachlesen: migration.gv.at und wko.at „Aufenthaltstitel für Selbständige“. Nenne alle Annahmen.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3
+    },
+    "s1_start": {
+      "title": "Tätigkeit einordnen: Gewerbe ja/nein",
+      "instructions": "Ordne JEDE geplante Tätigkeit der Person einzeln ein (Ausnahmen von der Gewerbeordnung gelten pro Tätigkeit, nicht pro Person). Kategorien: (A) Kammer-/Gesundheitsberuf nach § 2 GewO mit eigenem Berufsrecht und eigener Eintragungspflicht: Ärzt:innen, Zahnärzt:innen, Tierärzt:innen, Apotheker:innen, Rechtsanwält:innen, Notar:innen, Ziviltechniker:innen, Steuerberater:innen/Wirtschaftsprüfer:innen, Psychotherapeut:innen, Klinische/Gesundheitspsycholog:innen, Hebammen, gehobene medizinisch-therapeutische Berufe (z. B. Physio-, Ergotherapie, Diätologie), freiberufliche Pflege. (B) Keine Gewerbeberechtigung und keine Kammer-Eintragung nötig: Künstler:innen (Malerei, Musik, Schauspiel, Tanz, DJ), Schriftsteller:innen, Journalist:innen, literarische Übersetzer:innen, Vortragende/Trainer:innen in Unterricht, Seminaren und Workshops, gerichtlich beeidete Dolmetscher:innen und gerichtlich bestellte Sachverständige (für diese Tätigkeit), periodische Druckwerke, Privatzimmervermietung mit höchstens 10 Gästebetten als häusliche Nebenbeschäftigung, Land- und Forstwirtschaft einschließlich zulässiger Nebengewerbe (Verarbeitung eigener Urprodukte). (C) Gewerbe nötig: alles andere, z. B. Handel/Online-Handel, IT-Dienstleistungen/Softwareentwicklung, Webdesign, Grafik-Design, Werbeagentur/Social-Media-Marketing, Berufsfotografie, Übersetzungsbüro, Personenbetreuung (alles freie Gewerbe) sowie Unternehmensberatung, Lebens- und Sozialberatung (inkl. vieler Coaching-Angebote), Massage, Kosmetik, Friseur, Elektrotechnik, Bau (reglementierte Gewerbe). Graubereiche: Coaching (persönlich = meist Lebens- und Sozialberatung, betrieblich = Unternehmensberatung, reines Seminar/Vortrag = kein Gewerbe), Influencer/Content Creator (bezahlte Werbung/Produktplatzierung = gewerblich, meist Werbeagentur; eigene künstlerische Inhalte allein = Kunst), Fotografie (künstlerische Fotografie vs. gewerbliche Auftrags-/Porträtfotografie), Grafik (künstlerisch vs. Gebrauchsgrafik). Bei Unklarheit: mit web_search die 'Bundeseinheitliche Liste der freien Gewerbe' (BMWET/WKO), die WKO-Seite 'Tätigkeiten ohne Gewerbeberechtigung' (wko.at) und § 2 bzw. § 94 GewO (ris.bka.gv.at) prüfen. Bleibt es unklar, gehe vom SICHEREREN Fall aus (Gewerbe nötig), weise auf die kostenlose Gewerbeauskunft des WKO-Gründerservice bzw. eine formlose Anfrage bei der Gewerbebehörde (BH/Magistrat) hin und halte die Annahme für die Schlussantwort fest. Wichtig: Wer eine Ausnahme-Tätigkeit UND eine gewerbliche Tätigkeit ausübt (z. B. Künstlerin verkauft Merchandise, Trainer macht zusätzlich Unternehmensberatung), braucht für den gewerblichen Teil trotzdem eine Gewerbeberechtigung. Halte das Ergebnis pro Tätigkeit fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 8,
+      "next": [
+        {
+          "to": "s1_kammerberuf",
+          "when": "Mindestens eine Tätigkeit ist ein Kammer- oder Gesundheitsberuf (Kategorie A)"
+        },
+        {
+          "to": "s1_voraussetzungen",
+          "when": "Kein Kammer- oder Gesundheitsberuf, aber mindestens eine Tätigkeit braucht eine Gewerbeberechtigung oder die Einordnung ist unklar (Kategorie C)"
+        },
+        {
+          "to": "s1_kein_gewerbe",
+          "when": "Alle Tätigkeiten fallen eindeutig in Kategorie B (weder Gewerbe noch Kammer-Eintragung nötig)"
+        }
+      ]
+    },
+    "s1_kammerberuf": {
+      "title": "Kammer-/Berufsregister statt Gewerbe",
+      "instructions": "Für Kammer- und Gesundheitsberufe gibt es keinen Gewerbeschein, aber eine eigene, meist VORHER nötige Berufszulassung. Erkläre die passende Stelle und recherchiere bei Bedarf (web_search) Voraussetzungen und Kosten aktuell nach: Ärzt:innen → Eintragung in die Ärzteliste über die Landesärztekammer (Österreichische Ärztekammer); Zahnärzt:innen → Landeszahnärztekammer (Berufshaftpflicht nötig); Tierärzt:innen → Tierärzteliste der Österreichischen Tierärztekammer (usp.gv.at); Rechtsanwält:innen → Liste der Rechtsanwaltskammer; Notar:innen → Notariatskammer (Planstellen); Ziviltechniker:innen → Befugnis und Mitgliedschaft in der Kammer der Ziviltechniker:innen; Steuerberater:innen → Kammer der Steuerberater:innen und Wirtschaftsprüfer:innen; Psychotherapeut:innen, Klinische/Gesundheitspsycholog:innen → Berufsliste beim Gesundheitsministerium; Gesundheitsberufe wie Physiotherapie, Pflege → Gesundheitsberuferegister (Gesundheit Österreich GmbH / Arbeiterkammer). Weise darauf hin, dass die Tätigkeit erst nach dieser Eintragung ausgeübt werden darf und dass Sozialversicherung und Altersvorsorge bei manchen Kammerberufen abweichen (z. B. Wohlfahrtsfonds der Ärztekammer, Versorgungseinrichtungen der Rechtsanwälte); halte das als Hinweis für Schritt 2 fest. Die Meldung beim Finanzamt (Schritt 3) gilt auch hier. Fehlt der Person die Berufsqualifikation selbst, ist das kein Gewerbe-Thema: Erkläre, dass ohne Berufsberechtigung keine Ausübung möglich ist, und halte das für die Schlussantwort fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_voraussetzungen",
+          "when": "Die Person übt zusätzlich eine gewerbliche Tätigkeit aus (z. B. Verkauf von Produkten, Kosmetik, Seminare mit Beratung außerhalb des Berufsrechts)"
+        },
+        {
+          "to": "s2_start",
+          "when": "Es gibt keine zusätzliche gewerbliche Tätigkeit"
+        }
+      ]
+    },
+    "s1_kein_gewerbe": {
+      "title": "Kein Gewerbe nötig – Hinweise",
+      "instructions": "Erkläre, dass für die genannten Tätigkeiten keine Gewerbeanmeldung und keine WKO-Mitgliedschaft nötig sind, die Person aber trotzdem selbständig ist: Sie muss sich (Schritt 2) als 'Neue:r Selbständige:r' bei der SVS melden, sobald die Einkünfte die Versicherungsgrenze (2026: 6.613,20 € pro Jahr; für 2027 aktuell prüfen) übersteigen oder voraussichtlich übersteigen, und (Schritt 3) die Tätigkeit dem Finanzamt melden. Hinweise je Gruppe: Künstler:innen können Zuschüsse zu den SVS-Beiträgen beim Künstler-Sozialversicherungsfonds (KSVF) beantragen. Land- und Forstwirtschaft: zuständig ist die SVS (Bereich Landwirtschaft, BSVG) und die Landwirtschaftskammer, nicht die WKO; Nebengewerbe nur im gesetzlichen Rahmen (§ 2 Abs 4 GewO), darüber hinaus Gewerbe nötig. Privatzimmervermietung: ggf. Meldung bei der Gemeinde (Ortstaxe/Tourismusabgabe nach Landesrecht) – mit web_search für das Bundesland prüfen. Gerichtlich beeidete Dolmetscher:innen/Sachverständige: Eintragung in die jeweilige Gerichtsliste nötig. Weise auf die Grenze hin: Kommt später eine gewerbliche Tätigkeit dazu (z. B. Verkauf von Waren, Beratung), muss dafür ein Gewerbe angemeldet werden. Halte die Einordnung für die Schlussantwort fest.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer (Hinweise gegeben)"
+        }
+      ]
+    },
+    "s1_voraussetzungen": {
+      "title": "Persönliche Voraussetzungen prüfen",
+      "instructions": "Prüfe die allgemeinen Voraussetzungen für eine Gewerbeberechtigung als natürliche Person (§§ 8, 13, 14 GewO; wko.at 'Voraussetzungen Gewerbeanmeldung'): (1) Alter: vollendetes 18. Lebensjahr und keine gerichtliche Erwachsenenvertretung, die das ausschließt. Unter 18 ist eine Anmeldung als Einzelunternehmer:in nicht möglich. (2) Staatsangehörigkeit: Österreich, EU/EWR und Schweiz sowie Familienangehörige von EU/EWR-Bürger:innen mit Aufenthaltsrecht sind gleichgestellt. Drittstaatsangehörige brauchen einen Aufenthaltstitel, der selbständige Erwerbstätigkeit erlaubt (z. B. 'Daueraufenthalt – EU', 'Rot-Weiß-Rot – Karte plus', 'Rot-Weiß-Rot – Karte für Selbständige Schlüsselkräfte' oder 'für Start-up-Gründer', Niederlassungsbewilligung ohne Ausschluss der Erwerbstätigkeit); Asylberechtigte und subsidiär Schutzberechtigte dürfen ein Gewerbe ausüben; bei anderen Titeln (Student, Vertriebene aus der Ukraine, Asylwerber, Familiengemeinschaft) mit web_search auf migration.gv.at bzw. bei der Fremdenbehörde prüfen. Erfüllt jemand alles außer dem Aufenthaltstitel, stellt die Gewerbebehörde eine Bescheinigung nach § 14 Abs 2 GewO für den Aufenthaltsantrag aus. (3) Ausschlussgründe (§ 13 GewO): nicht getilgte gerichtliche Verurteilung zu mehr als 3 Monaten Freiheitsstrafe oder mehr als 180 Tagessätzen, bestimmte Delikte wie betrügerische Krida oder Sozialbetrug, bestimmte Finanzvergehen (Geldstrafe über 726 €, 5 Jahre), mangels Vermögens nicht eröffnetes oder aufgehobenes Insolvenzverfahren (Sperre 3 bzw. 1 Jahr). Bei einem Ausschlussgrund kann eine Nachsicht (§ 26 GewO) gemeinsam mit der Anmeldung bei der Gewerbebehörde beantragt werden; das ist KEIN Abbruchgrund, verzögert aber den Start bis zur Entscheidung. (4) Wohnsitz: Ein Wohnsitz in Österreich ist für EU/EWR- und Schweizer Staatsangehörige mit Wohnsitz im EWR/der Schweiz nicht nötig; wer sonst keinen inländischen Wohnsitz hat, muss einen gewerberechtlichen Geschäftsführer mit Wohnsitz im Inland bestellen (§ 39 GewO) – vormerken für den Befähigungsschritt. Wohnt die Person im Ausland oder seit weniger als 5 Jahren in Österreich, braucht sie eine Strafregisterbescheinigung des Herkunftsstaats (höchstens 3 Monate alt). Fehlen Angaben, gehe vom Normalfall aus (volljährig, österreichische oder EU-Staatsangehörigkeit, Wohnsitz in Österreich, keine Ausschlussgründe) und halte die Annahme fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_abbruch_persoenlich",
+          "when": "Ein Hindernis besteht, das sich jetzt nicht beheben lässt: Person ist unter 18, oder Drittstaatsangehörige:r ohne Aufenthaltstitel, der Selbständigkeit erlaubt"
+        },
+        {
+          "to": "s1_gewerbe_einordnen",
+          "when": "Kein solches Hindernis (allfällige Ausschlussgründe werden über einen Nachsichtsantrag gelöst)"
+        }
+      ]
+    },
+    "s1_abbruch_persoenlich": {
+      "title": "Abbruch: persönliche Voraussetzung fehlt",
+      "instructions": "Gib eine abschließende Antwort: Erkläre konkret, welche Voraussetzung fehlt, warum deshalb derzeit keine Gewerbeberechtigung als Einzelunternehmer:in möglich ist, und welche Optionen es gibt. Unter 18: Gründung ab dem 18. Geburtstag; bis dahin ggf. Tätigkeiten ohne Gewerbe (z. B. künstlerisch) oder Mitarbeit in einem bestehenden Betrieb; beim WKO-Gründerservice beraten lassen. Drittstaatsangehörige ohne passenden Aufenthaltstitel: bei der Gewerbebehörde die Bescheinigung nach § 14 Abs 2 GewO beantragen und damit einen geeigneten Aufenthaltstitel (z. B. Rot-Weiß-Rot – Karte für Selbständige Schlüsselkräfte oder für Start-up-Gründer, migration.gv.at) bei der Niederlassungsbehörde bzw. Botschaft beantragen; erst danach anmelden. Nenne alle getroffenen Annahmen und die Quellen (wko.at, migration.gv.at, ris.bka.gv.at).",
+      "tools": [],
+      "max_turns": 2,
+      "next": []
+    },
+    "s1_gewerbe_einordnen": {
+      "title": "Gewerbewortlaut, Gewerbeart und Standort",
+      "instructions": "Lege für jede gewerbliche Tätigkeit den genauen Gewerbewortlaut fest: bei freien Gewerben exakt aus der 'Bundeseinheitlichen Liste der freien Gewerbe' (aktuelle Fassung auf bmwet.gv.at bzw. wko.at; kursive Erläuterungen gehören nicht zum Wortlaut), bei reglementierten Gewerben den Wortlaut aus § 94 GewO. Achte darauf, dass der Wortlaut nicht in ein reglementiertes Gewerbe hineinreicht (z. B. 'Werbeagentur' statt 'Unternehmensberatung'); mehrere Tätigkeiten können mehrere Gewerbe erfordern. Bestimme die Gewerbeart: (a) freies Gewerbe, (b) reglementiertes Gewerbe nach § 94 GewO (Befähigungsnachweis nötig), (c) reglementiertes Gewerbe mit Zuverlässigkeitsprüfung nach § 95 GewO (u. a. Baumeister, Elektrotechnik, Gas- und Sanitärtechnik, Holzbau-Meister, Pyrotechnik, Sprengungsunternehmen, chemische Laboratorien, Arzneimittel/Gifte, Inkassoinstitute, Reisebüros, Sicherheitsgewerbe/Berufsdetektive/Bewachung, gewerbliche Vermögensberatung, Waffengewerbe – Liste mit web_search auf ris.bka.gv.at prüfen). Teilgewerbe gibt es seit der GewO-Novelle 2017 als eigene Kategorie praktisch nicht mehr (die meisten wurden freie Gewerbe); erwähnt die Person eines, ordne es neu ein. Standort: Ein Standort in Österreich ist nötig (bei EWR-Wohnsitz kann er im EWR liegen); die eigene Wohnung ist als Standort möglich, wenn Widmung, Mietvertrag bzw. Wohnungseigentumsvertrag die gewerbliche Nutzung zulassen – bei Mietwohnung Mietvertrag prüfen und ggf. Zustimmung des Vermieters einholen, bei Eigentumswohnung Widmung/Zustimmung der Miteigentümer beachten. Betriebsanlagengenehmigung (§ 74 GewO): separates Verfahren, nur nötig, wenn Nachbarn, Kund:innen oder Umwelt beeinträchtigt werden könnten (Lärm, Geruch, Kundenverkehr, Maschinen, Werkstatt, Gastronomie); reine Büro- oder Home-Office-Tätigkeit braucht sie in der Regel nicht. Bei Werkstatt/Lokal auf die Genehmigung bei der BH/dem Magistrat hinweisen (vor Betriebsbeginn) und für die Schlussantwort festhalten. Fehlen Angaben zum Standort, gehe von der Wohnadresse als Büro-Standort ohne Kundenverkehr aus und halte die Annahme fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 8,
+      "next": [
+        {
+          "to": "s1_befaehigung",
+          "when": "Mindestens eines der benötigten Gewerbe ist reglementiert (§ 94 GewO, mit oder ohne § 95)"
+        },
+        {
+          "to": "s1_anmeldung",
+          "when": "Alle benötigten Gewerbe sind freie Gewerbe"
+        }
+      ]
+    },
+    "s1_befaehigung": {
+      "title": "Befähigungsnachweis oder Geschäftsführer",
+      "instructions": "Kläre für jedes reglementierte Gewerbe, wie die Befähigung nachgewiesen wird. Die konkreten Nachweise stehen in der Zugangsvoraussetzungen-Verordnung des jeweiligen Gewerbes (mit web_search auf ris.bka.gv.at oder wko.at suchen): z. B. Meister- oder Befähigungsprüfung, Lehrabschluss bzw. Schul-/Studienabschluss plus fachliche Tätigkeit (Praxisjahre), Unternehmerprüfung wo gefordert. Alternativen, wenn die Person die Belege nicht vorlegen kann: (1) Individueller Befähigungsnachweis (§ 19 GewO): Antrag bei der Gewerbebehörde (BH/Magistrat, in Wien Magistratisches Bezirksamt), zusammen mit oder vor der Anmeldung, mit Belegen über Ausbildung und Berufserfahrung; die Behörde entscheidet mit Bescheid, ggf. für einen eingeschränkten Umfang; gebührenfrei; Ausübung erst nach rechtskräftigem Bescheid. (2) Qualifikationen aus EU/EWR/Schweiz: Anerkennung oder Gleichhaltung (§§ 373c ff GewO) beim Landeshauptmann (Dauer ca. 4 Monate); Abschlüsse aus Drittstaaten über den individuellen Befähigungsnachweis. (3) Gewerberechtlicher Geschäftsführer (§ 39 GewO): eine Person mit dem Befähigungsnachweis, volljährig, ohne Ausschlussgründe, mit Wohnsitz im Inland (Ausnahmen EWR/CH), die im Betrieb mindestens zur Hälfte der wöchentlichen Normalarbeitszeit beschäftigt und voll sozialversicherungspflichtig ist und schriftlich zustimmt; Bestellung bei der Anmeldung; Kosten = Gehalt plus Lohnnebenkosten (Hinweis an Schritt 4: dann ist die Person Arbeitgeber:in, ÖGK-Anmeldung VOR Arbeitsantritt). Ein Geschäftsführer ist außerdem Pflicht, wenn die Person keinen Wohnsitz im Inland hat (Ausnahme EWR/CH-Wohnsitz). Fehlen Angaben zur Qualifikation, gehe davon aus, dass KEIN Nachweis vorliegt, nenne alle Wege und halte die Annahme fest. Gibt es zusätzlich freie Gewerbe, können diese unabhängig davon sofort angemeldet werden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 8,
+      "next": [
+        {
+          "to": "s1_anmeldung",
+          "when": "Für jedes reglementierte Gewerbe gibt es einen Weg: eigener Befähigungsnachweis, Antrag auf individuelle Befähigung bzw. Anerkennung, oder ein verfügbarer gewerberechtlicher Geschäftsführer – oder die Person meldet vorerst nur die freien Gewerbe an"
+        },
+        {
+          "to": "s1_abbruch_befaehigung",
+          "when": "Die Person hat keinen Befähigungsnachweis, kann ihre Befähigung auch nicht individuell nachweisen, hat keinen Geschäftsführer und es bleibt kein freies Gewerbe zum Anmelden"
+        }
+      ]
+    },
+    "s1_abbruch_befaehigung": {
+      "title": "Abbruch: Befähigung fehlt",
+      "instructions": "Gib eine abschließende Antwort: Erkläre, dass das gewünschte reglementierte Gewerbe ohne Befähigungsnachweis nicht angemeldet werden darf (Ausübung ohne Berechtigung ist eine Verwaltungsübertretung nach § 366 GewO). Zeige die Optionen: (1) Befähigung erwerben – Meister-/Befähigungsprüfung bei der Meisterprüfungsstelle der WKO, Ausbildung plus Praxiszeiten laut Zugangsvoraussetzungen-Verordnung; (2) individuellen Befähigungsnachweis nach § 19 GewO beantragen, sobald genug Ausbildung/Praxis vorliegt; (3) einen gewerberechtlichen Geschäftsführer mit Befähigung anstellen (mind. halbe Normalarbeitszeit, voll versichert); (4) Tätigkeit auf ein passendes freies Gewerbe beschränken, falls fachlich möglich (z. B. Handel statt Herstellung); (5) Beratung beim WKO-Gründerservice. Nenne getroffene Annahmen und Quellen (usp.gv.at, wko.at, ris.bka.gv.at).",
+      "tools": [],
+      "max_turns": 2,
+      "next": []
+    },
+    "s1_anmeldung": {
+      "title": "Gewerbe anmelden",
+      "instructions": "Erkläre die Anmeldung bei der Gewerbebehörde des Standorts (Bezirkshauptmannschaft bzw. Magistrat; in Wien Magistratisches Bezirksamt). Wege: (1) Mit ID Austria (oder EU-Login): elektronische Gründung (eGründung) über usp.gv.at oder Formular 'Gewerbe – Anmeldung' im GISA (gisa.gv.at); bei rein elektronisch prüfbaren Daten ohne Beilagen ist 'GISA-Express' möglich (Eintragung und GISA-Auszug sofort). (2) Ohne ID Austria: GISA-Online-Formular ohne Login, schriftlich oder persönlich bei der Behörde, oder über das WKO-Gründerservice, das die Anmeldung weiterleitet. Benötigt: genauer Gewerbewortlaut, Standort, Reisepass oder Personalausweis bzw. Geburtsurkunde plus Staatsbürgerschaftsnachweis, ggf. Aufenthaltstitel (Drittstaaten), Nachweis akademischer Grade, ggf. Heirats-/Namensänderungsurkunde, ggf. ausländische Strafregisterbescheinigung (Wohnsitz im Ausland oder weniger als 5 Jahre in Österreich), bei reglementierten Gewerben Befähigungsnachweis bzw. Antrag auf individuelle Befähigung bzw. Anerkennungsbescheid, ggf. Geschäftsführer-Daten mit Zustimmungserklärung, ggf. Nachsichtsantrag. Ein Meldezettel ist meist nicht nötig (ZMR-Abfrage). Beilagen dürfen seit der GewO-Novelle 2026 (BGBl. I Nr. 100/2026) auch auf Englisch eingereicht werden. Kosten: Die Gewerbeanmeldung selbst ist in Österreich gebührenfrei (keine Gebühren, keine Bundesverwaltungsabgaben) – unabhängig vom Weg und auch ohne NeuFöG. Das Formular NeuFö 2 ('Erklärung der Neugründung', vorher Gründungsberatung bei der WKO bzw. Bestätigung bei elektronischer Gründung über das USP) spart vor allem andere Abgaben (z. B. Firmenbuch, Lohnnebenkosten für Mitarbeiter:innen); falls vorhanden, beilegen bzw. für Schritte 3/4 aufheben. Fehlt die Angabe zur ID Austria, nenne beide Wege und empfiehl den elektronischen Weg, sobald ID Austria aktiv ist.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s1_uebergabe",
+          "when": "Immer (Anmeldeweg und Unterlagen erklärt)"
+        }
+      ]
+    },
+    "s1_uebergabe": {
+      "title": "Ausübungsbeginn und Übergabe an SVS/Finanzamt",
+      "instructions": "Erkläre, ab wann die Tätigkeit ausgeübt werden darf: Freie Gewerbe und reglementierte Gewerbe mit vollständigem Befähigungsnachweis ab dem Tag, an dem die vollständige Anmeldung bei der Behörde einlangt (§ 340 GewO); die Behörde trägt binnen 3 Monaten ins GISA ein oder untersagt die Ausübung per Bescheid, wenn Voraussetzungen fehlen. Bei individuellem Befähigungsnachweis, Anerkennung oder Nachsicht erst ab Rechtskraft des jeweiligen Bescheids. Zuverlässigkeitsgewerbe nach § 95 GewO erst nach rechtskräftigem Bescheid (Behörde entscheidet binnen 3 Monaten). Nachweis der Berechtigung ist der GISA-Auszug. Mit der Gewerbeberechtigung entsteht automatisch die Pflichtmitgliedschaft in der Wirtschaftskammer (Fachgruppe je Gewerbe, Grundumlage – Höhe mit web_search für Bundesland und Fachgruppe prüfen). Wichtig für die nächsten Schritte: Die Gewerbebehörde übermittelt die Gewerbeanmeldung automatisch an die SVS (Details und Ausnahmen in Schritt 2); die Meldung beim Finanzamt (binnen 1 Monat, Schritt 3) muss die Person aber selbst erledigen – bei Anmeldung über die USP-eGründung im selben Durchgang möglich. Fasse für die Übergabe zusammen: Gewerbewortlaut(e), Gewerbeart, Standort, Startdatum, Geschäftsführer ja/nein, offene Bescheide oder Genehmigungen (Betriebsanlage, Befähigung, Nachsicht) und alle getroffenen Annahmen.",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s2_start",
+          "when": "Immer (Zusammenfassung erstellt)"
+        }
+      ]
+    },
+    "s2_start": {
+      "title": "Sozialversicherung: Versichertengruppe bestimmen",
+      "instructions": "Bestimme aus den Angaben der Person (und der Einordnung aus Schritt 1), in welches Sozialversicherungsregime die Tätigkeit fällt. (a) Gewerbetreibende mit Gewerbeberechtigung (WKO-Mitglied) -> GSVG-Pflichtversicherung bei der SVS kraft Gewerbeberechtigung, unabhängig von der Höhe des Einkommens. (b) Neue Selbständige (keine Gewerbeberechtigung, keine Kammer-Pflichtmitgliedschaft mit eigenem System, z. B. Vortragende, Autor:innen, Künstler:innen, Trainer:innen, Psychotherapeut:innen) -> GSVG nur bei Überschreiten der Versicherungsgrenze (§ 2 Abs. 1 Z 4 GSVG). (c) Kammer-Freiberufler (Ärzt:innen, Apotheker:innen, Ziviltechniker:innen, Patentanwält:innen -> FSVG/Kammersysteme; Rechtsanwält:innen, Notar:innen, Tierärzt:innen -> eigene Kammer-/Standesversorgung). Wichtig: Die Grenze von 55.000 EUR aus dem Ursprungsablauf ist keine allgemeine SVS-Grenze, sondern nur eine von mehreren Voraussetzungen der Kleinunternehmer-Ausnahme. Erfasse außerdem für spätere Schritte: erwarteter Jahresumsatz, erwartete steuerliche Einkünfte (Gewinn) pro Jahr, Alter, ob in den letzten 60 Monaten bereits GSVG/FSVG-versichert, paralleles Dienstverhältnis (ASVG), Pensionsbezug, Kinderbetreuungsgeld, Mitversicherung bei Eltern/Partner. Fehlt die Tätigkeitsart, nimm Gewerbe an (sichere Annahme: Pflichtversicherung ab Tag 1) und vermerke die Annahme für die Schlussantwort.",
+      "tools": [],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s2_gewerbe",
+          "when": "Die Person übt ein Gewerbe mit Gewerbeberechtigung aus oder die Tätigkeitsart ist unbekannt"
+        },
+        {
+          "to": "s2_neue_selbstaendige",
+          "when": "Die Person ist Neue Selbständige (keine Gewerbeberechtigung, kein Kammerberuf mit eigenem Versicherungssystem)"
+        },
+        {
+          "to": "s2_freie_berufe",
+          "when": "Die Person übt einen verkammerten freien Beruf aus (z. B. Ärztin/Arzt, Apotheke, Ziviltechnik, Patentanwalt, Rechtsanwalt, Notar, Tierarzt)"
+        }
+      ]
+    },
+    "s2_gewerbe": {
+      "title": "Gewerbe: automatische SVS-Pflichtversicherung",
+      "instructions": "Erkläre: Die GSVG-Pflichtversicherung (Kranken-, Pensions-, Unfallversicherung, dazu Selbständigenvorsorge) beginnt mit dem Tag der Erlangung der Gewerbeberechtigung. Die Gewerbebehörde übermittelt die Gewerbeanmeldung automatisch an die SVS; eine eigene 'Versicherungserklärung' ist für Gewerbetreibende in der Regel NICHT nötig (das Ursprungs-'sende(Versicherungserklärung)' trifft auf Neue Selbständige zu). Die SVS schickt innerhalb von ca. 4 Wochen ab Wirksamkeit des Gewerbes ein Begrüßungsschreiben mit Fragebogen; diesen ausfüllen und zurücksenden. Kommt kein Schreiben, selbst bei der SVS melden (svs.at/neuzugang, Tel. 050 808 808), um die Meldepflicht nach § 18 GSVG (1 Monat) sicher zu erfüllen. Prüfe dann mit run_js, ob die Kleinunternehmer-Ausnahme (§ 4 Abs. 1 Z 7 GSVG) möglich ist: Jahresumsatz aus allen unternehmerischen Tätigkeiten <= 55.000 EUR (2026; gekoppelt an die USt-Kleinunternehmergrenze) UND steuerliche Jahreseinkünfte <= 6.613,20 EUR (2026 = 12 x 551,10 EUR; 2027 laut vorläufigen Werten unverändert 551,10 EUR/Monat – per web_search auf svs.at prüfen) UND mindestens eine persönliche Voraussetzung: (i) in den letzten 60 Kalendermonaten höchstens 12 Monate GSVG/FSVG-pflichtversichert (bei Erstgründung meist erfüllt), oder (ii) Regelpensionsalter für Frauen erreicht, oder (iii) 57. Lebensjahr vollendet und in den letzten 5 Kalenderjahren die Grenzen nicht überschritten. Nur natürliche Personen (Einzelunternehmen). Fehlen Umsatz oder Gewinn, nimm an, dass die Grenzen überschritten werden (Vollversicherung), und vermerke das.",
+      "tools": [
+        "web_search",
+        "browser",
+        "run_js"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_kleinunternehmer_ausnahme",
+          "when": "Umsatz und Einkünfte liegen voraussichtlich unter beiden Grenzen und mindestens eine persönliche Voraussetzung ist erfüllt, und die Person will keine Kranken-/Pensionsversicherung zahlen"
+        },
+        {
+          "to": "s2_beitraege_vollversicherung",
+          "when": "Eine Grenze wird überschritten, eine Voraussetzung fehlt, Angaben fehlen oder die Person will voll versichert bleiben"
+        }
+      ]
+    },
+    "s2_kleinunternehmer_ausnahme": {
+      "title": "Antrag Kleinunternehmer-Ausnahme (KV/PV)",
+      "instructions": "Anleitung zum Antrag 'Ausnahme von der Pflichtversicherung nach dem GSVG bzw. FSVG' als E-Formular auf https://www.svs.at/kleinunternehmer (alternativ schriftlich an die SVS). Die Grenzen sind glaubhaft zu machen (Umsatz- und Gewinnschätzung). Frist: keine gesetzliche Antragsfrist, aber die Ausnahme wirkt frühestens ab 1. Jänner des Jahres, in dem der Antrag einlangt (rückwirkend ab 1.1. nur, wenn im Jahr noch keine KV-/PV-Leistungen bezogen wurden, sonst ab dem Monatsersten nach Einlangen); für vergangene Jahre nicht möglich -> daher möglichst gleich bei Gründung, spätestens bis 31.12. des Gründungsjahres stellen. Folgen: Befreiung nur von Kranken- und Pensionsversicherung (und damit kein Krankengeld/keine Pensionszeiten aus dieser Tätigkeit). Unfallversicherung bleibt Pflicht: 12,95 EUR/Monat (2026, 155,40 EUR/Jahr, quartalsweise vorgeschrieben; Wert 2027 per web_search prüfen). Krankenversicherungsschutz muss anderweitig bestehen (z. B. Dienstverhältnis, Mitversicherung, Selbstversicherung) – darauf hinweisen. Risiko: Die SVS prüft nachträglich anhand von Einkommen- und Umsatzsteuerbescheid; wird eine Grenze überschritten, fällt die Ausnahme rückwirkend für das Jahr weg und KV/PV-Beiträge werden nachverrechnet. Empfehle Rücklagen. Sonderfall Kinderbetreuungsgeld: eigene Ausnahme mit Monatsgrenzen (Einkünfte 551,10 EUR, Umsatz 4.583,33 EUR pro Monat), separates E-Formular.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_sonderfaelle",
+          "when": "Immer (Antrag erklärt)"
+        }
+      ]
+    },
+    "s2_neue_selbstaendige": {
+      "title": "Neue Selbständige: Versicherungsgrenze prüfen",
+      "instructions": "Neue Selbständige sind nicht automatisch gemeldet. Pflichtversichert sind sie nur, wenn die steuerlichen Einkünfte aus allen neuen selbständigen Tätigkeiten die Versicherungsgrenze übersteigen: 6.613,20 EUR/Jahr (2026; 2027 voraussichtlich gleich, per web_search auf svs.at prüfen). Vergleiche mit run_js die erwarteten Jahreseinkünfte (Gewinn, nicht Umsatz) mit der Grenze; bei unterjährigem Beginn gilt die Jahresgrenze, nicht anteilig. Die Kleinunternehmer-Ausnahme aus dem Ursprungsablauf ist für Neue Selbständige nicht der richtige Weg (sie richtet sich an Gewerbetreibende und FSVG-Versicherte); unter der Grenze besteht ohnehin keine Pflichtversicherung. Fehlt die Einkommensschätzung oder ist sie unsicher, nimm 'über der Grenze' an (sicherer Fall, vermeidet 9,3 % Zuschlag) und vermerke das.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_ns_versicherungserklaerung",
+          "when": "Erwartete Einkünfte über der Versicherungsgrenze oder unbekannt"
+        },
+        {
+          "to": "s2_ns_unter_grenze",
+          "when": "Erwartete Einkünfte sicher unter oder gleich der Versicherungsgrenze"
+        }
+      ]
+    },
+    "s2_ns_versicherungserklaerung": {
+      "title": "Versicherungserklärung Neue Selbständige",
+      "instructions": "Die Person muss sich selbst innerhalb eines Monats ab Aufnahme der Tätigkeit bei der SVS melden: Online-'Versicherungserklärung' für Neue Selbständige über https://www.svs.at/neuzugang (bzw. E-Formular auf svs.at). Angaben: Beginn, Art der Tätigkeit, Einkommensschätzung. Versicherung beginnt mit Aufnahme der Tätigkeit. Bei verspäteter Meldung bzw. wenn die Pflichtversicherung erst nach dem Einkommensteuerbescheid festgestellt wird: Beiträge plus 9,3 % Zuschlag; vermeidbar, wenn das Überschreiten spätestens 8 Wochen nach Ausstellung des Einkommensteuerbescheids gemeldet wird. Künstler:innen: auf den Zuschuss des Künstler-Sozialversicherungsfonds (KSVF, https://www.ksvf.at) hinweisen – Voraussetzungen u. a. künstlerische Einkünfte mindestens 6.613,20 EUR/Jahr, Gesamteinkünfte höchstens 35.821,50 EUR/Jahr (+3.306,60 EUR je Kind mit Familienbeihilfe); aktuellen Jahreshöchstbetrag per web_search auf ksvf.at prüfen (Quellen widersprüchlich: 1.722 vs. 1.896 EUR).",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s2_beitraege_vollversicherung",
+          "when": "Immer (Meldung erklärt)"
+        }
+      ]
+    },
+    "s2_ns_unter_grenze": {
+      "title": "Neue Selbständige unter der Versicherungsgrenze",
+      "instructions": "Erkläre: Derzeit keine Pflichtversicherung und keine Meldepflicht. Optionen: (1) Opting-in per 'Überschreitungserklärung' an die SVS – dann pflichtversichert (KV/PV/UV) ab Beginn, unabhängig vom tatsächlichen Einkommen, bis zum Widerruf; sinnvoll, wenn kein anderer Krankenversicherungsschutz besteht. (2) Nichts tun, aber Einkommen laufend beobachten: Wird die Grenze doch überschritten, Meldung binnen 8 Wochen nach dem Einkommensteuerbescheid erstatten, sonst 9,3 % Zuschlag auf die nachverrechneten Beiträge. Prüfe, ob Krankenversicherungsschutz anderweitig besteht (Dienstverhältnis, Mitversicherung, Studierenden-Selbstversicherung bei der ÖGK); falls nicht, Opting-in oder Selbstversicherung empfehlen. Entscheidung und Annahmen vermerken.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s2_sonderfaelle",
+          "when": "Immer (Optionen erklärt)"
+        }
+      ]
+    },
+    "s2_freie_berufe": {
+      "title": "Verkammerte freie Berufe",
+      "instructions": "Erkläre, dass diese Berufe nicht dem normalen GSVG-Ablauf folgen. FSVG (SVS): Ärzt:innen, Apotheker:innen, Ziviltechniker:innen und Patentanwält:innen sind nach dem FSVG bei der SVS versichert (Pensionsversicherung, Unfallversicherung; Krankenversicherung je nach Kammer über Opting-out/Gruppenversicherung). Rechtsanwält:innen, Notar:innen und Tierärzt:innen haben eigene Standesversorgungen. Wichtige Kammer-Versorgungseinrichtungen (z. B. Wohlfahrtsfonds der Ärztekammer, Versorgungseinrichtung der Rechtsanwaltskammer) melden und vorschreiben separat. Recherchiere mit web_search für den konkreten Beruf die aktuelle Regelung (svs.at, zuständige Kammer) und nenne die zuständige Stelle und die Meldefrist. FSVG-Versicherte können ebenfalls die Kleinunternehmer-Ausnahme beantragen (gleiche Grenzen wie bei Gewerbe: 55.000 EUR Umsatz, 6.613,20 EUR Einkünfte, 2026) – nur erwähnen, wenn die Zahlen der Person darauf hindeuten. Ist der Beruf unklar, Kammer-Kontakt empfehlen und die Unsicherheit vermerken.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_sonderfaelle",
+          "when": "Immer (Regelung für den Beruf erklärt)"
+        }
+      ]
+    },
+    "s2_beitraege_vollversicherung": {
+      "title": "Beiträge und Vorschreibung erklären",
+      "instructions": "Erkläre die Beiträge (Werte 2026; 2027 per web_search auf svs.at/wko.at prüfen): Krankenversicherung 6,8 %, Pensionsversicherung 18,5 %, Selbständigenvorsorge 1,53 % der Beitragsgrundlage; Unfallversicherung fix 12,95 EUR/Monat. Mindestbeitragsgrundlage 551,10 EUR/Monat (6.613,20 EUR/Jahr), Höchstbeitragsgrundlage 8.085 EUR/Monat (97.020 EUR/Jahr). Mindestbeitrag gesamt ca. 160,81 EUR/Monat. Neugründer:innen: KV in den ersten 2 Jahren fix auf Basis der Mindestbeitragsgrundlage (ca. 37,48 EUR/Monat, keine Nachbemessung); PV in den ersten 3 Jahren vorläufig ca. 101,95 EUR/Monat, später Nachbemessung nach dem Einkommensteuerbescheid; ab dem 3. Jahr auch KV-Nachbemessung. Nachzahlungen können nach Jahren hoch ausfallen -> mit run_js aus dem erwarteten Gewinn grob die endgültigen Jahresbeiträge schätzen (Gewinn + bezahlte SV-Beiträge als Beitragsgrundlage, begrenzt durch Mindest-/Höchstbeitragsgrundlage) und Rücklage empfehlen; optional freiwillig höhere Vorauszahlung bzw. Antrag auf Anpassung der vorläufigen Beitragsgrundlage bei der SVS. Vorschreibung quartalsweise (fällig jeweils Ende Feb., Mai, Aug., Nov.). SV-Beiträge sind steuerlich Betriebsausgaben (Übergabe an Schritt 3).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s2_sonderfaelle",
+          "when": "Immer (Beiträge erklärt)"
+        }
+      ]
+    },
+    "s2_sonderfaelle": {
+      "title": "Sonderfälle prüfen und Übergabe an Finanzamt",
+      "instructions": "Prüfe nur die zutreffenden Sonderfälle und erkläre sie kurz: (1) Paralleles Dienstverhältnis (ASVG): Mehrfachversicherung, beide Versicherungen bestehen; liegt das ASVG-Einkommen über der GSVG-Mindestbeitragsgrundlage, zählt im GSVG nur das tatsächliche Einkommen; Summe über der Höchstbeitragsgrundlage -> Differenzbeitragsvorschreibung bzw. Rückerstattung automatisch durch die SVS (KV voll, PV-Anteil), kein Antrag nötig. (2) Pensionist:innen: Pensionsbezug schließt die Pflichtversicherung nicht aus; die Kleinunternehmer-Ausnahme ist ab Regelpensionsalter für Frauen möglich; Auswirkungen auf Pension (z. B. Zuverdienstgrenzen bei vorzeitiger Pension) mit web_search/PVA prüfen. (3) Mitversicherte (Kinder/Studierende bei Eltern, Partner:innen): Mit eigener Pflichtversicherung endet die Mitversicherung; bei Ausnahme oder unter der Versicherungsgrenze Krankenversicherungsschutz prüfen (z. B. Studierenden-Selbstversicherung ÖGK). (4) Kinderbetreuungsgeld: eigene Ausnahmemöglichkeit (siehe Kleinunternehmer-Ausnahme) und Zuverdienstgrenze beachten. Fasse dann zusammen: Versicherungsstatus, gestellte/zu stellende Anträge mit Frist, monatliche Mindestkosten, getroffene Annahmen. Übergabe an Schritt 3 (Finanzamt): geschätzter Umsatz und Gewinn, geplante SV-Beiträge als Betriebsausgabe.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_start",
+          "when": "Immer (Sozialversicherung abgeschlossen)"
+        }
+      ]
+    },
+    "s3_start": {
+      "title": "Finanzamt: Ausgangslage und USt-Vorentscheidung",
+      "instructions": "Ziel von Schritt 3: Die Betriebseröffnung binnen 1 Monat ab Beginn der Tätigkeit beim Finanzamt Österreich anzeigen (§ 120 Abs 2 iVm § 121 BAO; gilt auch, wenn (noch) keine Steuer anfällt; vorsätzlich verspätete Anzeige kann als Finanzordnungswidrigkeit bis 5.000 EUR bestraft werden) und die umsatzsteuerliche Behandlung festlegen. Kläre aus den Angaben der Person: (1) Hat sie schon eine Steuernummer (z. B. aus früherer Arbeitnehmerveranlagung, Vermietung, früherer Selbstständigkeit)? (2) Hat sie ID Austria bzw. FinanzOnline-Zugang (aus Schritt 0)? (3) Wurde in Schritt 1 die eGründung im USP genutzt (dort kann die Anzeige beim Finanzamt bereits mitgemacht werden; dann nur prüfen, ob die Steuernummer kommt, nicht doppelt einreichen)? (4) Erwarteter Jahresumsatz im Gründungsjahr und Folgejahr und erwarteter Gewinn. (5) Art der Umsätze: nur unecht steuerbefreite Umsätze wie Heilbehandlung durch Ärzt:innen, Heilmasseur:innen, Tagesmütter, Versicherungsvermittlung? (6) Will die Person freiwillig Umsatzsteuer verrechnen (z. B. hohe Anfangsinvestitionen mit Vorsteuer, fast nur vorsteuerabzugsberechtigte B2B-Kund:innen)? (7) Bezieht sie Leistungen/Waren von ausländischen Unternehmen (Google/Meta-Werbung, Software-Abos, Amazon, EU-Wareneinkauf) oder verkauft sie ins EU-Ausland? (8) Nimmt sie Bargeld/Karte vor Ort ein? USt-Vorentscheidung mit run_js rechnen: Kleinunternehmergrenze (§ 6 Abs 1 Z 27 UStG, seit 1.1.2025) = 55.000 EUR BRUTTO pro Kalenderjahr; maßgeblich sind Vorjahr UND laufendes Jahr; gezählt werden steuerbare Inlandsumsätze; NICHT gezählt: Hilfsgeschäfte (z. B. Anlagenverkauf), unecht steuerfreie Umsätze nach § 6 UStG (z. B. Ärzt:innen), Reverse-Charge-Bezüge, ig. Erwerbe. Ist der Umsatz netto angegeben und würde die Person USt verrechnen, ×1,2 (bzw. passender Steuersatz) für den Vergleich. Keine Hochrechnung eines Rumpfjahres. Toleranz: bis 60.500 EUR (≤10 % darüber) bleibt die Befreiung für das ganze Jahr, im Folgejahr fällt sie weg; über 60.500 EUR ist ab dem Umsatz, mit dem die Grenze überschritten wird, USt zu verrechnen. Fehlende Angaben: Ohne Umsatzangabe annehmen, dass die Person unter 55.000 EUR bleibt und die (automatische) Kleinunternehmerregelung gilt; ohne Angabe zu bestehender Steuernummer annehmen, dass sie keine hat, aber im Plan darauf hinweisen, bei vorhandener Steuernummer diese im Fragebogen anzugeben. Jede Annahme für die Endantwort festhalten. Quellen bei Bedarf mit web_search prüfen (usp.gv.at, bmf.gv.at, wko.at).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_anzeige_neu",
+          "when": "Die Person hat (laut Angaben oder Annahme) noch keine Steuernummer"
+        },
+        {
+          "to": "s3_anzeige_bestehend",
+          "when": "Die Person hat bereits eine Steuernummer"
+        }
+      ]
+    },
+    "s3_anzeige_neu": {
+      "title": "Betriebseröffnung anzeigen und Steuernummer beantragen",
+      "instructions": "Erkläre die Anzeige der Betriebseröffnung mit dem Fragebogen Verf24 (für natürliche Personen/Einzelunternehmen; Verf16 wäre für Personengesellschaften, Verf15 für Körperschaften – hier nicht relevant). Wege: (a) USP eGründung (usp.gv.at, Login mit ID Austria) – wenn Schritt 1 schon dort lief, ist die Finanzamt-Anzeige oft schon Teil davon; (b) FinanzOnline (finanzonline.bmf.gv.at): Fragebogen Verf24/Betriebseröffnung online ausfüllen (genaue Menübezeichnung bei Bedarf per browser prüfen); (c) PDF Verf24 von bmf.gv.at/formulare ausfüllen und per Post/persönlich an das Finanzamt Österreich (bundesweit zuständig für Einzelunternehmer). FinanzOnline-Zugang ohne ID Austria: Online-Erstanmeldung auf finanzonline.bmf.gv.at, die Zugangscodes kommen per RSa-Brief (einige Tage); oder persönlich mit Lichtbildausweis bei einem Finanzamt (Codes sofort). Seit 1.10.2025 ist beim Login ein zweiter Faktor nötig (ID Austria oder Authenticator-App). Inhalte Verf24: persönliche Daten, Beginn der Tätigkeit (Startdatum), voraussichtlicher Umsatz und Gewinn für Eröffnungsjahr UND Folgejahr (Schätzung reicht; beeinflusst Vorauszahlungen), Kleinunternehmer ja/nein bzw. Option zur Regelbesteuerung, UID-Antrag, Wirtschaftsjahr/Gewinnermittlung; ggf. Beilagen (Ausweis-/Meldezettelkopie, Miet-/Kaufverträge). Fehlen Zahlen, eine nachvollziehbare vorsichtige Schätzung empfehlen und die Annahme festhalten. Warten: Die Steuernummer kommt per Post bzw. in die FinanzOnline-DataBox; eine verbindliche Bearbeitungsdauer gibt es nicht. Während des Wartens darf die Person bereits tätig sein und Rechnungen schreiben (die Steuernummer ist auf Rechnungen nicht Pflicht; die UID nur bei USt-Pflicht/ab 10.000 EUR). Bei längerem Ausbleiben (mehrere Wochen) beim Finanzamt nachfragen (Kontakt über bmf.gv.at). Nach Erhalt: Steuernummer und ggf. UID notieren, an SVS/Steuerberatung weitergeben und FinanzOnline-Zugang für das Unternehmen nutzen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_kleinunternehmer",
+          "when": "Laut Vorentscheidung muss bzw. will die Person keine Umsatzsteuer verrechnen (Kleinunternehmerregelung oder ausschließlich unecht steuerfreie Umsätze)"
+        },
+        {
+          "to": "s3_regelbesteuerung",
+          "when": "Laut Vorentscheidung ist die Person umsatzsteuerpflichtig oder optiert freiwillig zur Regelbesteuerung"
+        }
+      ]
+    },
+    "s3_anzeige_bestehend": {
+      "title": "Neue Tätigkeit unter bestehender Steuernummer melden",
+      "instructions": "Eine bestehende Steuernummer (z. B. aus der Arbeitnehmerveranlagung) wird grundsätzlich weiterverwendet; es gibt keine eigene Steuernummer nur für die Umsatzsteuer. Trotzdem muss die Eröffnung der betrieblichen/selbstständigen Tätigkeit binnen 1 Monat angezeigt werden (§ 120 Abs 2, § 121 BAO): Fragebogen Verf24 mit Angabe der bestehenden Steuernummer über FinanzOnline (Login mit ID Austria oder bestehendem Zugang), über die USP eGründung oder als PDF/Post an das Finanzamt Österreich. Gleiche Inhalte wie bei Neugründung: Startdatum, Umsatz- und Gewinnschätzung für Eröffnungs- und Folgejahr, Kleinunternehmer/Option, UID-Antrag. Hinweis für Dienstnehmer:innen mit Nebengewerbe: ab Einkünften aus dem Betrieb über 730 EUR/Jahr besteht in der Regel Pflicht zur Einkommensteuererklärung statt nur Arbeitnehmerveranlagung (bei Unsicherheit per web_search auf bmf.gv.at prüfen). Ohne Zugang zu FinanzOnline: Zugangscodes wie bei Neugründung (Online-Erstanmeldung mit RSa-Brief oder persönlich beim Finanzamt). Während auf Bestätigung/UID gewartet wird, darf die Tätigkeit bereits laufen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_kleinunternehmer",
+          "when": "Laut Vorentscheidung muss bzw. will die Person keine Umsatzsteuer verrechnen (Kleinunternehmerregelung oder ausschließlich unecht steuerfreie Umsätze)"
+        },
+        {
+          "to": "s3_regelbesteuerung",
+          "when": "Laut Vorentscheidung ist die Person umsatzsteuerpflichtig oder optiert freiwillig zur Regelbesteuerung"
+        }
+      ]
+    },
+    "s3_kleinunternehmer": {
+      "title": "Ohne Umsatzsteuer: Kleinunternehmerregelung",
+      "instructions": "Die Kleinunternehmerregelung gilt automatisch, kein Antrag nötig (sie ist der Normalfall, wenn die 55.000-EUR-Bruttogrenze in Vorjahr und laufendem Jahr eingehalten wird). Folgen: keine USt auf Rechnungen, kein Vorsteuerabzug; keine UVA und keine USt-Jahreserklärung, außer das Finanzamt fordert sie an oder es fällt Steuer an (siehe Reverse Charge). Rechnungen: Hinweis auf die Befreiung, z. B. 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung'; wird USt trotzdem ausgewiesen, schuldet man sie (bis zur Rechnungsberichtigung). Seit 2025 dürfen Kleinunternehmer vereinfachte Rechnungen ausstellen; Kleinbetragsrechnungen bis 400 EUR brutto. Umsätze laufend mitrechnen: bei Überschreiten von 55.000 EUR gilt die Toleranz bis 60.500 EUR nur für das laufende Jahr; über 60.500 EUR sofort ab diesem Umsatz USt verrechnen, UID beantragen, UVA abgeben. Reverse Charge (wichtiger Sonderfall): Bezieht die Person Dienstleistungen ausländischer Unternehmen mit Leistungsort Österreich (z. B. Google Ads, Meta-Werbung, viele Software-Abos aus der EU), geht die Steuerschuld auf sie über: 20 % USt selbst berechnen und abführen, KEIN Vorsteuerabzug; dafür braucht sie eine UID-Nummer (Formular U15 beim Finanzamt, Kleinunternehmerstatus bleibt) und muss eine USt-Jahreserklärung (U1) abgeben. Bei EU-Wareneinkäufen ab 11.000 EUR Erwerbsschwelle bzw. bei Verwendung der UID gegenüber dem Lieferanten fällt Erwerbsteuer an. Option zur Regelbesteuerung (Verzicht, Formular U12) nur erwähnen: möglich bis zur Rechtskraft des USt-Bescheids, bindet 5 Kalenderjahre. Grenzüberschreitend (EU-Kleinunternehmerregelung seit 1.1.2025): Wer die Befreiung auch in anderen EU-Staaten nutzen will, braucht EU-weit ≤100.000 EUR Umsatz und die Grenze des Ziellandes, Vorabmitteilung über FinanzOnline, erhält eine KU-Identifikationsnummer (Suffix EX, keine UID) und meldet quartalsweise. Unecht steuerbefreite Tätigkeiten (z. B. Ärzt:innen): keine USt unabhängig vom Umsatz, kein Vorsteuerabzug; Reverse-Charge-Regeln gelten trotzdem.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s3_e_zustellung",
+          "when": "Immer, nachdem die Kleinunternehmer-Hinweise erklärt sind"
+        }
+      ]
+    },
+    "s3_regelbesteuerung": {
+      "title": "Regelbesteuerung: USt, UID und UVA",
+      "instructions": "Fall A – Pflicht: erwarteter (Brutto-)Umsatz über 55.000 EUR (bzw. über 60.500 EUR im Jahr oder bereits im Vorjahr über 55.000 EUR): Regelbesteuerung zwingend. Fall B – freiwillig unter der Grenze: Option zur Steuerpflicht mit Formular U12 schriftlich beim Finanzamt (kann auch im Verf24 angekreuzt werden), bindet 5 Kalenderjahre; nur sinnvoll bei hohen Vorsteuern oder fast nur vorsteuerabzugsberechtigten Kund:innen – mit run_js grob vergleichen und Ergebnis erklären. Folgen: USt auf Rechnungen (20 % Normalsatz, ermäßigte Sätze 10 %/13 % prüfen), Vorsteuerabzug, Rechnungsmerkmale nach § 11 UStG inkl. eigener UID. UID-Nummer: wird bei Regelbesteuerung im Zuge des Verf24 grundsätzlich automatisch vergeben; sonst Formular U15. UVA: über FinanzOnline; vierteljährlich, wenn der Vorjahresumsatz ≤100.000 EUR (im Gründungsjahr: erwarteter Umsatz), sonst monatlich; Abgabe und Zahlung jeweils bis zum 15. des zweitfolgenden Monats (Quartale: 15.2., 15.5., 15.8., 15.11.). Bei Vorjahresumsatz ≤55.000 EUR entfällt die Einreichung der UVA, wenn die Zahllast pünktlich bezahlt wird (berechnen muss man sie trotzdem). Jährlich USt-Erklärung (U1) über FinanzOnline bis 30.6. des Folgejahres (Papier 30.4.). EU-B2B-Dienstleistungen/Lieferungen: Zusammenfassende Meldung (U13) und UID-Prüfung der Kund:innen. Reverse Charge bei Bezug ausländischer Leistungen: USt schulden und gleichzeitig als Vorsteuer abziehen. Die e-Zustellung ist für USt-Pflichtige nicht abwählbar (nächster Schritt).",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_e_zustellung",
+          "when": "Immer, nachdem die Regelbesteuerung erklärt ist"
+        }
+      ]
+    },
+    "s3_e_zustellung": {
+      "title": "Elektronische Zustellung (FinanzOnline und USP)",
+      "instructions": "Korrigiere die Annahme 'e-Zustellung nur bei USt-Pflicht': Seit 1.1.2020 müssen grundsätzlich ALLE Unternehmen (auch Einzelunternehmer:innen, Freiberufler:innen) an der elektronischen Zustellung teilnehmen (§ 1b E-GovG). Ausnahme: Wer wegen Unterschreitens der Umsatzgrenze keine UVA abgeben muss (typisch: Kleinunternehmer), kann widersprechen; wer zur Regelbesteuerung optiert hat oder USt-pflichtig ist, nicht. Zwei getrennte Kanäle erklären: (1) FinanzOnline-DataBox: Bescheide des Finanzamts (Steuernummer, Vorauszahlungen, Steuerbescheide) gelten mit Einlangen in der DataBox als zugestellt, auch ungelesen – Fristen laufen! Seit 3.9.2025 ist für Unternehmer, die eine USt-Jahreserklärung abgeben müssen, kein Verzicht auf die elektronische Zustellung mehr möglich. Empfehlung für alle: in FinanzOnline E-Mail-Benachrichtigung aktivieren und E-Mail-Adresse aktuell halten. (2) USP 'Mein Postkorb' für Zustellungen anderer Behörden: Im USP (usp.gv.at) einloggen (ID Austria oder über FinanzOnline-Zugang), Postbevollmächtigte:n festlegen, E-Mail für Benachrichtigungen hinterlegen und bestätigen; nachweisliche (RSb/RSa-artige) Zustellungen brauchen zum Abholen ID Austria. Kostenlos. Kleinunternehmer ohne UVA-Pflicht: Teilnahme trotzdem empfehlen; Abmeldung wäre über Löschen des Zustellprofils im Postkorb möglich.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s3_ertragsteuer",
+          "when": "Immer, nachdem die e-Zustellung erklärt ist"
+        }
+      ]
+    },
+    "s3_ertragsteuer": {
+      "title": "Einkommensteuer, Gewinnermittlung und Vorauszahlungen",
+      "instructions": "Erkläre kompakt: Gewinnermittlung meist Einnahmen-Ausgaben-Rechnung (Zufluss-/Abflussprinzip); doppelte Buchhaltung erst bei UGB-Rechnungslegungspflicht (Gewerbetreibende mit Umsatz >700.000 EUR in zwei Folgejahren bzw. >1 Mio EUR in einem Jahr; Freiberufler:innen nie) – Firmenbuch-Thema in Schritt 4. Pauschalierungen (Werte 2026, per web_search auf usp.gv.at prüfen): Kleinunternehmerpauschalierung bei Umsatz ≤55.000 EUR: Betriebsausgaben pauschal 45 % (Dienstleistungsbetriebe 20 %) der Einnahmen, max. 24.750 bzw. 11.000 EUR (Beilage E1a-K); Basispauschalierung bei Vorjahresumsatz ≤420.000 EUR: 15 % (max. 63.000 EUR), 6 % für beratende, schriftstellerische, wissenschaftliche, unterrichtende Tätigkeiten. Gewinnfreibetrag: Grundfreibetrag 15 % von bis zu 33.000 EUR Gewinn (max. 4.950 EUR) automatisch. Mit run_js eine grobe ESt-Schätzung aus dem erwarteten Gewinn rechnen (Tarif 2026: bis 13.539 EUR 0 %, bis 21.992 20 %, bis 36.458 30 %, bis 70.365 40 %, bis 104.859 48 %, bis 1 Mio 50 %, darüber 55 %; andere Einkünfte wie Gehalt einrechnen; Ergebnis als Richtwert kennzeichnen). Vorauszahlungen: werden per Bescheid festgesetzt (im Gründungsjahr ggf. auf Basis der Gewinnschätzung im Verf24, sonst nach der ersten Veranlagung), fällig 15.2., 15.5., 15.8., 15.11.; Herabsetzungsantrag bis 30.9. möglich. Wichtig: Wenn im ersten Jahr keine Vorauszahlungen festgesetzt sind, kommt die Steuer als Nachzahlung plus erhöhte Vorauszahlungen gleichzeitig – Rücklage von ca. 25–35 % des Gewinns empfehlen (zusammen mit SVS-Nachbemessung aus Schritt 2). Einkommensteuererklärung (E1 + E1a bzw. E1a-K) bis 30.4. (Papier) bzw. 30.6. (FinanzOnline) des Folgejahres. Belege 7 Jahre aufbewahren. Steuerberatung bei Unsicherheit empfehlen.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s3_registrierkasse",
+          "when": "Die Person nimmt Zahlungen vor Ort bar, mit Bankomat-/Kreditkarte oder Gutscheinen entgegen (oder das ist unklar)"
+        },
+        {
+          "to": "s4_start",
+          "when": "Die Person erhält Zahlungen ausschließlich per Überweisung, Online-Zahlung (z. B. PayPal, Onlineshop) oder Lastschrift"
+        }
+      ]
+    },
+    "s3_registrierkasse": {
+      "title": "Belegerteilungs- und Registrierkassenpflicht",
+      "instructions": "Belegerteilungspflicht (§ 132a BAO): ab der ersten Barzahlung (bar, Bankomat-/Kreditkarte vor Ort, Gutscheine) muss ein Beleg ausgestellt werden – unabhängig von Umsatzgrenzen; Inhalt: Name des Unternehmens, fortlaufende Nummer, Datum, Menge und handelsübliche Bezeichnung, Betrag; Durchschrift 7 Jahre aufbewahren. Registrierkassenpflicht (§ 131b BAO): erst wenn je Betrieb der Jahresumsatz 15.000 EUR UND die Barumsätze 7.500 EUR (netto) übersteigen; Beginn mit dem 4. Monat nach Ablauf des UVA-Zeitraums der Überschreitung (Kleinunternehmer ohne UVA: Kalendervierteljahr). Mit run_js aus den Angaben prüfen, ob/wann die Pflicht voraussichtlich eintritt; bei fehlendem Baranteil annehmen, dass er unter 7.500 EUR liegt, und das festhalten. Keine Barumsätze: Überweisung, PayPal, Onlinebanking. Ausnahmen u. a. 'Kalte-Hände-Regelung' für Umsätze im Freien bis 45.000 EUR netto/Jahr (bis 2025: 30.000 EUR) und Onlineshops ohne Barzahlung. Wenn Pflicht: Registrierkasse mit Sicherheitseinrichtung (Signatur) anschaffen, Kasse und Signaturerstellungseinheit in FinanzOnline registrieren, Startbeleg erstellen und prüfen (BMF-Belegcheck-App) – Details per web_search auf usp.gv.at verifizieren. Seit 1.10.2026 sind elektronische Belege zulässig, auf Verlangen Papier. Verstöße: bis 5.000 EUR Strafe.",
+      "tools": [
+        "run_js",
+        "web_search"
+      ],
+      "max_turns": 4,
+      "next": [
+        {
+          "to": "s4_start",
+          "when": "Immer, nachdem Beleg- und Registrierkassenpflicht geklärt sind"
+        }
+      ]
+    },
+    "s4_start": {
+      "title": "Optionale Module: Ausgangslage klären",
+      "instructions": "Prüfe anhand der Angaben der Person zwei voneinander UNABHÄNGIGE Fragen (es können beide, eine oder keine zutreffen): (A) Beschäftigt die Person ab Start oder in absehbarer Zeit jemanden, der bei der ÖGK anzumelden ist? Dazu zählen echte Dienstnehmer (Voll-/Teilzeit), geringfügig Beschäftigte (Grenze 2026: 551,10 € brutto/Monat), Lehrlinge, freie Dienstnehmer sowie Familienangehörige, die regelmäßig, weisungsgebunden und gegen Entgelt mitarbeiten (Ehepartner/Kinder sind dann ganz normale Dienstnehmer; gelegentliche, unentgeltliche familienhafte Mithilfe ist keine Beschäftigung). NICHT dazu zählen echte Werkverträge mit anderen Selbstständigen. (B) Wird eine Firmenbucheintragung (e.U.) nötig oder gewünscht? Das wird erst im Firmenbuch-Schritt geprüft. Fehlt die Angabe zu (A), nimm an: keine Mitarbeiter zum Start. Halte diese Annahme für die Schlussantwort fest und weise darauf hin, dass die Anmeldung bei der ÖGK spätestens VOR dem ersten Arbeitstag nachgeholt werden muss, sobald jemand eingestellt wird.",
+      "tools": [],
+      "max_turns": 2,
+      "next": [
+        {
+          "to": "s4_mitarbeiter_anmeldung",
+          "when": "Die Person beschäftigt oder plant konkret mindestens eine bei der ÖGK anzumeldende Person (Dienstnehmer, geringfügig Beschäftigte, Lehrling, freier Dienstnehmer oder entgeltlich mitarbeitender Familienangehöriger)"
+        },
+        {
+          "to": "s4_firmenbuch_pruefen",
+          "when": "Die Person beschäftigt niemanden oder hat dazu nichts angegeben (Annahme: keine Mitarbeiter)"
+        }
+      ]
+    },
+    "s4_mitarbeiter_anmeldung": {
+      "title": "Erste Mitarbeiter: ÖGK-Anmeldung und Arbeitsvertrag",
+      "instructions": "Erkläre die Reihenfolge für die erste Einstellung. Prüfe aktuelle Werte und Formulare per web_search auf gesundheitskasse.at, usp.gv.at und wko.at. 1) Beitragskontonummer (Dienstgeberkontonummer) bei der ÖGK beantragen: einmalig und kostenlos, online über das ÖGK-Formular (oegk.at/bknr) oder über USP (usp.gv.at, Login mit ID Austria). Ohne diese Nummer ist keine Anmeldung möglich, deshalb einige Tage Vorlauf einplanen. 2) Anmeldung jeder Person VOR Arbeitsantritt (auch am selben Tag, aber vor Beginn), elektronisch über ELDA (elda.at, auch über USP oder die Lohnsoftware). Seit 2026 ist das vereinbarte Stundenausmaß ein Pflichtfeld. Papier, E-Mail und Telefon gelten als nicht erstattet. Ausnahme bei technischem Ausfall: Vor-Ort-Anmeldung per Fax 05 0766 1461 oder Telefon 05 0766 1460 mit Mindestangaben. Die vollständige elektronische Anmeldung muss dann binnen 7 Tagen ab Versicherungsbeginn folgen. Danach jeden Monat die mBGM (monatliche Beitragsgrundlagenmeldung) bis zum 15. des Folgemonats übermitteln. Strafen bei fehlender Anmeldung: 730 bis 2.180 € pro Person, im Wiederholungsfall bis 5.000 €, dazu Beitragszuschläge. 3) Neugründungsförderung: Gibt es ein NeuFö-2-Formular, dieses mit der ersten Anmeldung bei ÖGK UND Finanzamt vorlegen. Dann entfallen DB zum FLAF, DZ, Wohnbauförderungsbeitrag und UV-Beitrag, und zwar innerhalb von 36 Monaten ab der Gründung (Gründungsmonat plus 35 Monate) für jeweils höchstens 12 Monate pro Dienstverhältnis. Ab dem 12. Kalendermonat nach der Gründung gilt das nur noch für die ersten drei Dienstnehmer. Die SV-Beiträge (KV, PV, AV) und die Kommunalsteuer bleiben. 4) Dienstzettel nach § 2 AVRAG unverzüglich nach Beginn aushändigen (Papier oder auf Wunsch elektronisch). Das gilt auch für kurze Dienstverhältnisse; entfällt nur, wenn ein schriftlicher Arbeitsvertrag alle Pflichtangaben enthält. 5) Kollektivvertrag ermitteln: Bei WKO-Mitgliedschaft gilt der KV des Fachverbands (kollektivvertrag.at oder wko.at), inklusive Mindestlohn und Einstufung. Freiberufler ohne WKO-Mitgliedschaft prüfen ihren Berufs-KV oder einen Mindestlohntarif. 6) Sonderfälle nur nennen, wenn sie zutreffen: Bei geringfügig Beschäftigten zahlt der Dienstgeber 1,1 % UV-Beitrag. Liegt die Summe aller geringfügigen Entgelte über 826,65 € pro Monat, kommt die pauschale Dienstgeberabgabe dazu, abzuführen bis 15. Jänner des Folgejahres. Lehrlinge: Lehrvertrag bei der Lehrlingsstelle der WKO anmelden. Drittstaatsangehörige: vorher eine Beschäftigungsbewilligung beim AMS bzw. eine Rot-Weiß-Rot-Karte klären. Fehlt eine Angabe (z. B. Beschäftigungsausmaß, Bundesland, Branche), triff eine plausible Annahme und halte sie fest.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 6,
+      "next": [
+        {
+          "to": "s4_mitarbeiter_lohnverrechnung",
+          "when": "Immer (nach der Anmeldung folgen Lohnverrechnung und Arbeitnehmerschutz)"
+        }
+      ]
+    },
+    "s4_mitarbeiter_lohnverrechnung": {
+      "title": "Lohnverrechnung, Lohnabgaben und Arbeitnehmerschutz",
+      "instructions": "Erkläre die laufenden Arbeitgeberpflichten und prüfe aktuelle Sätze per web_search (wko.at, 'Aktuelle Werte Lohnverrechnung'). 1) Lohnabgaben ans Finanzamt, jeweils bis 15. des Folgemonats: Lohnsteuer (einbehalten), Dienstgeberbeitrag DB 3,7 % und Zuschlag DZ (2026 je nach Bundesland ca. 0,31 bis 0,40 %; aktuellen Wert für das Bundesland nachschlagen). An die Gemeinde: Kommunalsteuer 3 %, ebenfalls bis 15. des Folgemonats, Jahreserklärung bis Ende März. Bei NeuFö-2-Befreiung entfallen DB, DZ, WF und UV wie im vorigen Schritt beschrieben; Lohnsteuer, Kommunalsteuer und die übrigen SV-Beiträge bleiben. 2) Betriebliche Vorsorgekasse (BV-Kasse, 'Abfertigung neu'): 1,53 % des Entgelts ab dem 2. Monat. Eine BV-Kasse auswählen und den Beitrittsvertrag rechtzeitig abschließen; sonst weist die ÖGK nach Fristsetzung eine Kasse zu. 3) Lohnverrechnung über eine Steuerberatung, Lohnverrechnungs-Software oder selbst; dazu gehören Lohnkonto, Lohnzettel (L16) bis Ende Februar und Sonderzahlungen laut KV. 4) Arbeitnehmerschutz ab der ersten Arbeitskraft: Arbeitsplatzevaluierung mit Sicherheits- und Gesundheitsschutzdokument (vereinfacht bei bis zu 10 Arbeitnehmern), Präventivdienste (sicherheitstechnische und arbeitsmedizinische Betreuung). Kleinbetriebe bis 50 Arbeitnehmer bekommen diese Betreuung kostenlos über die AUVA; schriftlich anfordern. Arbeitszeitaufzeichnungen führen. Nenne konkrete Kostenschätzungen nur, wenn die Angaben der Person dafür reichen; sonst als Annahme kennzeichnen.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_firmenbuch_pruefen",
+          "when": "Immer (danach unabhängig davon die Firmenbuchfrage prüfen)"
+        }
+      ]
+    },
+    "s4_firmenbuch_pruefen": {
+      "title": "Firmenbuch (e.U.): Pflicht oder Wunsch?",
+      "instructions": "Prüfe, ob eine Eintragung als e.U. Pflicht oder gewünscht ist. Prüfe den Gesetzesstand per web_search im RIS (§ 189 UGB). Stand Dezember 2026 gilt: Schwelle 700.000 € Umsatzerlöse; eine angekündigte Anhebung auf 1 Mio. € war noch nicht in Kraft. PFLICHT (§ 8 UGB i. V. m. § 189 UGB) besteht nur, wenn die Person rechnungslegungspflichtig wird: mehr als 700.000 € Umsatzerlöse je Betrieb in ZWEI aufeinanderfolgenden Geschäftsjahren, dann ab dem zweitfolgenden Geschäftsjahr. Oder: Überschreitung um mindestens 300.000 €, also mindestens 1.000.000 € in EINEM Jahr; dann schon ab dem folgenden Geschäftsjahr. Das Gleiche gilt bei Übernahme eines bereits rechnungslegungspflichtigen Betriebs. Ein einmaliger Umsatz über 700.000 € reicht also NICHT. Für Neugründer ist die Pflicht praktisch erst nach dem ersten Geschäftsjahr relevant. AUSGENOMMEN sind Freiberufler (freie Berufe), Land- und Forstwirte und Überschussrechner, auch über der Schwelle. Freiwillige Eintragung (§ 8 Abs. 1 UGB) ist jederzeit möglich. Sie lohnt sich etwa für einen Fantasie- oder Sachnamen als Firma, höhere Glaubwürdigkeit oder eine Prokura. Ohne Eintragung muss der Unternehmer im Geschäftsverkehr unter seinem Vor- und Zunamen auftreten; eine zusätzliche Geschäftsbezeichnung darf nicht wie eine Firma wirken. Fehlen Umsatzangaben, nimm an: keine Pflicht im Gründungsjahr. Halte als offenen Punkt fest, dass die Schwelle jährlich zu prüfen ist.",
+      "tools": [
+        "web_search"
+      ],
+      "max_turns": 3,
+      "next": [
+        {
+          "to": "s4_firmenbuch_eintragung",
+          "when": "Eintragung ist Pflicht (Rechnungslegungspflicht nach § 189 UGB tritt ein und die Person ist kein Freiberufler/Land- und Forstwirt) ODER die Person wünscht ausdrücklich eine Eintragung, einen Fantasienamen oder den Zusatz e.U."
+        },
+        {
+          "to": "s4_rechnungen_start",
+          "when": "Keine Pflicht und kein Wunsch nach Eintragung (inklusive fehlender Angaben, dann mit festgehaltener Annahme)"
+        }
+      ]
+    },
+    "s4_firmenbuch_eintragung": {
+      "title": "Eintragung als e.U. ins Firmenbuch",
+      "instructions": "Erkläre die Eintragung und prüfe aktuelle Gebühren per web_search (justiz.gv.at, usp.gv.at, wko.at). 1) Firmenwortlaut: Er muss den Zusatz 'eingetragener Unternehmer'/'eingetragene Unternehmerin' oder 'e.U.' enthalten (§ 19 UGB). Ein Fantasie-, Sach- oder Personenname ist erlaubt, muss aber unterscheidungskräftig und nicht irreführend sein. Vorab im Firmenbuch und Markenregister nach Kollisionen suchen. 2) Antrag beim zuständigen Firmenbuchgericht (Landesgericht am Unternehmenssitz; in Wien das Handelsgericht Wien). Unterschrift und Musterzeichnung beim Notar oder bei Gericht beglaubigen lassen. Alternativ, wie von der WKO beschrieben, elektronisch über JustizOnline mit ID Austria; dann entfällt die Beglaubigung. Muster gibt es bei den WKO-Gründerservices. 3) Kosten: Gerichtliche Eintragungsgebühr (aktuellen Betrag laut GGG recherchieren); bei Gründung mit NeuFö-2-Formular ist sie befreit, Beglaubigungs- und Notarkosten aber nicht. 4) Folgen: Ab Eintragung gehören Firma, Rechtsform, Sitz, Firmenbuchnummer und Firmenbuchgericht auf Geschäftsbriefe, Bestellscheine, Rechnungen und Website (§ 14 UGB). Ist die Eintragung Folge der Rechnungslegungspflicht, gilt doppelte Buchführung mit Bilanz statt Einnahmen-Ausgaben-Rechnung; Steuerberatung empfehlen. Eine Offenlegung des Jahresabschlusses ist für Einzelunternehmer nicht vorgesehen. Bei freiwilliger Eintragung ohne Überschreiten der Schwelle bleibt die Einnahmen-Ausgaben-Rechnung grundsätzlich möglich; das mit der Steuerberatung verifizieren. Die Eintragung ändert die Rechtsform nicht: weiterhin unbeschränkte persönliche Haftung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_rechnungen_start",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_rechnungen_start": {
+      "title": "Ab wann Rechnungen – und was darauf stehen muss",
+      "instructions": "Korrigiere die pauschale Aussage 'jetzt dürfen Rechnungen geschrieben werden'. Die Tätigkeit (und damit das Verrechnen) ist ab rechtmäßigem Beginn erlaubt. Bei freien und den meisten reglementierten Gewerben ist das der Tag der Gewerbeanmeldung. Bei bewilligungspflichtigen Gewerben (§ 95 GewO) erst nach rechtskräftigem Bescheid. Bei Kammerberufen (z. B. Ärzte, Ziviltechniker) erst nach Eintragung in die Kammerliste. Auf Steuernummer oder UID muss nicht gewartet werden; sie werden nachgetragen, sobald sie vergeben sind. Die SVS- und Finanzamt-Fristen aus den Schritten 2 und 3 laufen trotzdem. Rechnungsmerkmale (§ 11 UStG, usp.gv.at): Name und Anschrift von Leistendem und Empfänger, Menge und Art der Lieferung bzw. Art und Umfang der Leistung, Leistungsdatum oder -zeitraum, Entgelt mit Steuersatz und Steuerbetrag, Ausstellungsdatum, fortlaufende Rechnungsnummer, eigene UID (falls vorhanden). Über 10.000 € brutto zusätzlich die UID des unternehmerischen Empfängers. Kleinbetragsrechnung bis 400 € brutto mit vereinfachten Angaben. Kleinunternehmer: keine USt ausweisen, Hinweis wie 'Umsatzsteuerbefreit – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG'. Ein ausgewiesener USt-Betrag wird trotzdem geschuldet. Nach Firmenbucheintragung kommen die § 14 UGB-Angaben dazu. Rechnungen an den Bund nur als E-Rechnung (USP/PEPPOL); eine allgemeine B2B-E-Rechnungspflicht gibt es 2026 nicht. Registrierkasse und Belege: Belegerteilungspflicht bei Barzahlung (inklusive Karte) ab dem ersten Euro; elektronischer Beleg seit 1.10.2026 ohne Betragsgrenze zulässig. Registrierkassenpflicht ab mehr als 15.000 € Jahresumsatz netto UND mehr als 7.500 € davon bar. Sie gilt ab dem viertfolgenden Monat nach dem UVA-Zeitraum der Überschreitung; die Sicherheitseinrichtung über FinanzOnline registrieren. Prüfe Änderungen per web_search (bmf.gv.at, usp.gv.at). Fehlen Angaben zu Barumsätzen, nimm an: keine Registrierkassenpflicht im Gründungsjahr, mit Hinweis auf die laufende Überwachung.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_nachgruendung",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_nachgruendung": {
+      "title": "Nach der Gründung: laufende Pflichten und Empfehlungen",
+      "instructions": "Stelle die laufenden Pflichten zusammen, passend zu den Angaben der Person; verifiziere Beträge per web_search (usp.gv.at, wko.at, svs.at). Steuer: ESt-Vorauszahlungen am 15.2./15.5./15.8./15.11. (sobald vorgeschrieben). ESt-Erklärung bis 30.4. auf Papier bzw. 30.6. über FinanzOnline, mit Steuerberatung länger. Bei USt-Pflicht UVA bis zum 15. des zweitfolgenden Monats: quartalsweise bei Vorjahresumsatz bis 100.000 €, sonst monatlich. Belege 7 Jahre aufbewahren. SVS (Gewerbetreibende): Vorschreibung quartalsweise. In den ersten zwei Jahren fixer KV-Beitrag auf Basis der Mindestbeitragsgrundlage (2026: 551,10 €/Monat). PV und SV werden nach dem Steuerbescheid nachbemessen; Rücklage für Nachzahlungen empfehlen. UV 2026: 12,95 €/Monat. Selbständigenvorsorge 1,53 %. WKO (nur bei Gewerbe): Mitgliedschaft automatisch. Grundumlage ist im auf die Gründung folgenden Kalenderjahr befreit; Gründungsjahr anteilig, entfällt bei höchstens 31 Tagen Mitgliedschaft. Kammerumlage 1 erst ab 150.000 € Nettoumsatz. Website und Impressum: ECG § 5 verlangt Name bzw. Firma, Anschrift, E-Mail, ggf. UID, Firmenbuchnummer und -gericht, Gewerbebehörde, Kammer und anwendbare Rechtsvorschriften. Dazu Offenlegung nach § 25 MedienG; bei e.U. die Angaben nach § 14 UGB. Empfehlungen (keine Pflicht, außer manche reglementierte Gewerbe verlangen eine Berufshaftpflicht): eigenes Betriebskonto, Betriebshaftpflicht- und Rechtsschutzversicherung, Buchhaltungssoftware oder Steuerberatung, WKO-Gründerservice. Halte fest, welche Punkte nur angenommen wurden.",
+      "tools": [
+        "web_search",
+        "browser"
+      ],
+      "max_turns": 5,
+      "next": [
+        {
+          "to": "s4_fertig",
+          "when": "Immer"
+        }
+      ]
+    },
+    "s4_fertig": {
+      "title": "Abschluss: persönliche Checkliste",
+      "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen bisherigen Schritten (0–4) zusammengeführt: 1) Kurzfazit: Rechtsform Einzelunternehmen, Gewerbe bzw. freiberuflich, Kleinunternehmer oder Regelbesteuerung, SVS-Status, Mitarbeiter ja/nein, Firmenbuch ja/nein. 2) Personalisierte, chronologische Checkliste. Jede Aufgabe mit Stelle bzw. Portal (z. B. usp.gv.at, svs.at, FinanzOnline, ELDA, Firmenbuchgericht), benötigten Unterlagen, Kosten (falls bekannt) und konkreter Frist. Fristen relativ zum Gründungsdatum, z. B. 'vor Arbeitsantritt', 'binnen 1 Monat', '15. des Folgemonats', und als Datum, wenn ein Startdatum bekannt ist. Erledigtes und Übersprungenes kennzeichnen, mit Grund (z. B. 'kein Gewerbeschein nötig, da Neuer Selbständiger'). 3) Ab wann Leistungen erbracht und verrechnet werden dürfen, mit Pflichtangaben auf der Rechnung. 4) Laufende Termine im Jahresverlauf (Vorauszahlungen, UVA, SVS, Erklärungen). 5) Liste aller getroffenen Annahmen: jede Angabe, die gefehlt hat, und was angenommen wurde. 6) Offene Punkte und Unsicherheiten, z. B. Beträge, die nicht verifiziert werden konnten, oder Schwellen, die jährlich zu prüfen sind; dazu Empfehlung, wann Steuerberatung oder WKO-Gründerservice hinzugezogen werden sollte. 7) Quellen-Links (offizielle Seiten). Schließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
+      "tools": [],
+      "max_turns": 1
+    }
+  }
+}
