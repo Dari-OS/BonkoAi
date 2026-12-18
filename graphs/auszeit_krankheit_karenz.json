@@ -355,33 +355,41 @@
     },
     "s3_beitragsgrundlage": {
       "title": "Aktiv bleiben: SVS-Beitragsgrundlage herabsetzen, Zahlungserleichterung",
-      "instructions": "Quelle: WKO 'Gewerbliche Sozialversicherungsbeiträge – Grundlage', https://www.wko.at/sozialversicherung/gewerbliche-sozialversicherungsbeitraege-grundlage. Die SVS schreibt die Beiträge zunächst von einer vorläufigen Beitragsgrundlage vor (Einkünfte des drittvorangegangenen Jahres × Aktualisierungsfaktor). Sind die laufenden Einkünfte voraussichtlich geringer, kann die Person die Herabsetzung der vorläufigen Beitragsgrundlage beantragen (Online-Formular auf svs.at bzw. in meineSVS; die geringeren Einkünfte glaubhaft machen, z. B. mit Prognose, Einnahmen-Ausgaben-Übersicht, Bestätigung des Steuerberaters). Der Antrag ist innerhalb eines Kalenderjahres auch rückwirkend möglich. Untergrenze ist die Mindestbeitragsgrundlage (2026: 551,10 EUR pro Monat in der Kranken- und Pensionsversicherung; Wert 2027 per web_search prüfen) – Mindestbeiträge bleiben also, solange die Pflichtversicherung besteht. Achtung: Nach dem Einkommensteuerbescheid wird die endgültige Beitragsgrundlage festgestellt; ist das Einkommen höher als angegeben, folgt eine Nachbelastung (fällig im Folgejahr in 4 Quartalsraten). Laufende Beiträge sind quartalsweise fällig (Ende Feber, Mai, August, November – per web_search prüfen). Zahlungserleichterung: Stundung oder Ratenzahlung bei der SVS beantragen (formlos/Formular; Verzugszinsen beachten). Bei längeren Zahlungsrückständen in der KV (mehr als 3 Monate) kann die Zusatzversicherung enden. Für die Berechnung frag mit `ask_user` in EINER Frage, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht: (1) die aktuelle monatliche vorläufige Beitragsgrundlage bzw. die Quartalsvorschreibung der SVS (steht auf der Beitragsvorschreibung oder in meineSVS; als PDF oder Foto hochladbar), (2) die erwarteten Einkünfte (Gewinn) im laufenden Jahr mit der Auszeit, grob geschätzt, (3) die Höhe der Einkommensteuer-Vorauszahlungen laut letztem Vorauszahlungsbescheid (für den nächsten Schritt). Weiß die Person die Zahlen nicht, rechne mit einem gekennzeichneten Beispiel und erkläre, wo sie die Werte findet. Mit run_js die Beitragsersparnis grob berechnen (Beitragssätze 2026 per web_search: KV 6,8 %, PV 18,5 %, UV fix 12,95 EUR/Monat, Selbständigenvorsorge 1,53 % – prüfen). Wartezeit: Bearbeitung der Herabsetzung bzw. neue Vorschreibung (Schätzung: 2 bis 6 Wochen); wirkt auf die nächste Quartalsvorschreibung.",
+      "instructions": "Quelle: WKO 'Gewerbliche Sozialversicherungsbeiträge – Grundlage', https://www.wko.at/sozialversicherung/gewerbliche-sozialversicherungsbeitraege-grundlage. Die SVS schreibt die Beiträge zunächst von einer vorläufigen Beitragsgrundlage vor (Einkünfte des drittvorangegangenen Jahres × Aktualisierungsfaktor). Sind die laufenden Einkünfte voraussichtlich geringer, kann die Person die Herabsetzung der vorläufigen Beitragsgrundlage beantragen (Online-Formular auf svs.at bzw. in meineSVS; die geringeren Einkünfte glaubhaft machen, z. B. mit Prognose, Einnahmen-Ausgaben-Übersicht, Bestätigung des Steuerberaters). Der Antrag ist innerhalb eines Kalenderjahres auch rückwirkend möglich. Untergrenze ist die Mindestbeitragsgrundlage (2026: 551,10 EUR pro Monat in der Kranken- und Pensionsversicherung; Wert 2027 per web_search prüfen) – Mindestbeiträge bleiben also, solange die Pflichtversicherung besteht. Achtung: Nach dem Einkommensteuerbescheid wird die endgültige Beitragsgrundlage festgestellt; ist das Einkommen höher als angegeben, folgt eine Nachbelastung (fällig im Folgejahr in 4 Quartalsraten). Laufende Beiträge sind quartalsweise fällig (Ende Feber, Mai, August, November – per web_search prüfen). Zahlungserleichterung: Stundung oder Ratenzahlung bei der SVS beantragen (formlos/Formular; Verzugszinsen beachten). Bei längeren Zahlungsrückständen in der KV (mehr als 3 Monate) kann die Zusatzversicherung enden. Für die Berechnung frag mit `ask_user` in EINER Frage, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht: (1) die aktuelle monatliche vorläufige Beitragsgrundlage bzw. die Quartalsvorschreibung der SVS (steht auf der Beitragsvorschreibung oder in meineSVS; als PDF oder Foto hochladbar), (2) die erwarteten Einkünfte (Gewinn) im laufenden Jahr mit der Auszeit, grob geschätzt, (3) die Höhe der Einkommensteuer-Vorauszahlungen laut letztem Vorauszahlungsbescheid (für den nächsten Schritt). Weiß die Person die Zahlen nicht, rechne mit einem gekennzeichneten Beispiel und erkläre, wo sie die Werte findet. Mit run_js die Beitragsersparnis grob berechnen (Beitragssätze 2026 per web_search: KV 6,8 %, PV 18,5 %, UV fix 12,95 EUR/Monat, Selbständigenvorsorge 1,53 % – prüfen). Wartezeit: Bearbeitung der Herabsetzung bzw. neue Vorschreibung (Schätzung: 2 bis 6 Wochen); wirkt auf die nächste Quartalsvorschreibung.\n\nBrowser-Angebot (Herabsetzung der SVS-Beitragsgrundlage): Steht noch nicht fest, wie die Person den Antrag auf Herabsetzung der vorläufigen Beitragsgrundlage bei der SVS erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s3_svs_herabsetzung_ausfuellen`.",
       "tools": [
         "web_search",
         "browser",
         "run_js"
       ],
-      "max_turns": 5,
+      "max_turns": 7,
       "next": [
         {
           "to": "s3_steuer",
-          "when": "Immer"
+          "when": "Beitragsgrundlage besprochen, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s3_svs_herabsetzung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den Antrag auf Herabsetzung der SVS-Beitragsgrundlage in svsGO im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ]
     },
     "s3_steuer": {
       "title": "Steuer: Vorauszahlungen herabsetzen, Umsatzsteuer, Leistungen",
-      "instructions": "1) Einkommensteuer-Vorauszahlungen: fällig zu je einem Viertel am 15. Februar, 15. Mai, 15. August und 15. November (§ 45 Abs. 2 EStG). Antrag auf Herabsetzung (Anpassung, § 45 Abs. 4 EStG) in FinanzOnline (Eingaben -> Anträge -> 'Herabsetzung der Vorauszahlungen' bzw. Antrag auf Änderung der Einkommensteuer-Vorauszahlung; Prognoserechnung für das laufende Jahr beilegen). Frist: Antrag bis 30. September des laufenden Jahres (§ 45 Abs. 3 EStG); danach ändert das Finanzamt die Vorauszahlungen für das laufende Jahr nicht mehr – dann bleibt nur die Gutschrift mit dem Jahresbescheid. Für das Folgejahr kann ein neuer Antrag gestellt werden. Steuerberater kann den Antrag per Vollmacht stellen. Wartezeit: Bescheid über die Vorauszahlungen in der Databox (Schätzung: 1 bis 4 Wochen).\n2) Umsatzsteuer: Kleinunternehmer (Umsatz bis 55.000 EUR, Wert prüfen) haben keine UVA. Sonst laufen die UVA-Pflichten auch während einer Auszeit weiter: Voranmeldungszeitraum Monat (Vorjahresumsatz über 100.000 EUR) bzw. Quartal; die Pflicht zur Abgabe entfällt nach der UVA-Verordnung, wenn der Vorjahresumsatz 100.000 EUR nicht überstiegen hat und die Vorauszahlung rechtzeitig entrichtet wird bzw. sich keine ergibt (per web_search auf bmf.gv.at bzw. usp.gv.at bestätigen). Vorsteuerüberschüsse (z. B. aus Fixkosten) kann man weiterhin per UVA geltend machen. Fälligkeit: 15. des zweitfolgenden Monats. Jahreserklärungen bleiben Pflicht. Bei Ruhendmeldung bleibt die Steuernummer bestehen; eine Meldung an das Finanzamt ist bei vorübergehendem Ruhen nicht vorgesehen (prüfen); bei Aufgabe Meldung binnen 1 Monat (§ 120 BAO).\n3) Steuerliche Behandlung der Leistungen: Unterstützungsleistung und Zusatz-Krankengeld der SVS sind als Betriebseinnahme steuerpflichtig (WKO); Wochengeld ist steuerfrei (§ 3 Abs. 1 Z 4 lit. a EStG), Kinderbetreuungsgeld ebenfalls (§ 3 Abs. 1 Z 5 lit. b EStG) – ob ein Progressionsvorbehalt gilt, per web_search prüfen (Annahme: nein). Fixkosten während der Auszeit (Miete, Versicherungen, SVS-Beiträge) bleiben grundsätzlich Betriebsausgaben, solange der Betrieb nicht aufgegeben ist.\n4) Registrierkasse: siehe Ruhendmeldung (Außerbetriebnahme bei längerer Unterbrechung, prüfen).\nWartezeiten für den Zeitplan: Antrag Vorauszahlungen bis 30.9.; nächste Vorauszahlungstermine 15.2./15.5./15.8./15.11.; UVA-Termine je Zeitraum; Jahreserklärung (Frist per web_search prüfen: Ende April Papier bzw. Ende Juni elektronisch des Folgejahres, mit Steuerberater länger).",
+      "instructions": "1) Einkommensteuer-Vorauszahlungen: fällig zu je einem Viertel am 15. Februar, 15. Mai, 15. August und 15. November (§ 45 Abs. 2 EStG). Antrag auf Herabsetzung (Anpassung, § 45 Abs. 4 EStG) in FinanzOnline (Eingaben -> Anträge -> 'Herabsetzung der Vorauszahlungen' bzw. Antrag auf Änderung der Einkommensteuer-Vorauszahlung; Prognoserechnung für das laufende Jahr beilegen). Frist: Antrag bis 30. September des laufenden Jahres (§ 45 Abs. 3 EStG); danach ändert das Finanzamt die Vorauszahlungen für das laufende Jahr nicht mehr – dann bleibt nur die Gutschrift mit dem Jahresbescheid. Für das Folgejahr kann ein neuer Antrag gestellt werden. Steuerberater kann den Antrag per Vollmacht stellen. Wartezeit: Bescheid über die Vorauszahlungen in der Databox (Schätzung: 1 bis 4 Wochen).\n2) Umsatzsteuer: Kleinunternehmer (Umsatz bis 55.000 EUR, Wert prüfen) haben keine UVA. Sonst laufen die UVA-Pflichten auch während einer Auszeit weiter: Voranmeldungszeitraum Monat (Vorjahresumsatz über 100.000 EUR) bzw. Quartal; die Pflicht zur Abgabe entfällt nach der UVA-Verordnung, wenn der Vorjahresumsatz 100.000 EUR nicht überstiegen hat und die Vorauszahlung rechtzeitig entrichtet wird bzw. sich keine ergibt (per web_search auf bmf.gv.at bzw. usp.gv.at bestätigen). Vorsteuerüberschüsse (z. B. aus Fixkosten) kann man weiterhin per UVA geltend machen. Fälligkeit: 15. des zweitfolgenden Monats. Jahreserklärungen bleiben Pflicht. Bei Ruhendmeldung bleibt die Steuernummer bestehen; eine Meldung an das Finanzamt ist bei vorübergehendem Ruhen nicht vorgesehen (prüfen); bei Aufgabe Meldung binnen 1 Monat (§ 120 BAO).\n3) Steuerliche Behandlung der Leistungen: Unterstützungsleistung und Zusatz-Krankengeld der SVS sind als Betriebseinnahme steuerpflichtig (WKO); Wochengeld ist steuerfrei (§ 3 Abs. 1 Z 4 lit. a EStG), Kinderbetreuungsgeld ebenfalls (§ 3 Abs. 1 Z 5 lit. b EStG) – ob ein Progressionsvorbehalt gilt, per web_search prüfen (Annahme: nein). Fixkosten während der Auszeit (Miete, Versicherungen, SVS-Beiträge) bleiben grundsätzlich Betriebsausgaben, solange der Betrieb nicht aufgegeben ist.\n4) Registrierkasse: siehe Ruhendmeldung (Außerbetriebnahme bei längerer Unterbrechung, prüfen).\nWartezeiten für den Zeitplan: Antrag Vorauszahlungen bis 30.9.; nächste Vorauszahlungstermine 15.2./15.5./15.8./15.11.; UVA-Termine je Zeitraum; Jahreserklärung (Frist per web_search prüfen: Ende April Papier bzw. Ende Juni elektronisch des Folgejahres, mit Steuerberater länger).\n\nBrowser-Angebot (Herabsetzung der ESt-Vorauszahlungen in FinanzOnline): Steht noch nicht fest, wie die Person den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s3_fon_vorauszahlung_ausfuellen`.",
       "tools": [
         "web_search",
         "browser",
         "run_js"
       ],
-      "max_turns": 5,
+      "max_turns": 7,
       "next": [
         {
           "to": "s3_uebergabe",
-          "when": "Immer"
+          "when": "Steuerteil besprochen, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s3_fon_vorauszahlung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ]
     },
@@ -516,6 +524,80 @@
       "tools": [],
       "max_turns": 1,
       "next": []
+    },
+    "s3_svs_herabsetzung_ausfuellen": {
+      "title": "Herabsetzung der SVS-Beitragsgrundlage im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko den Antrag auf Herabsetzung der vorläufigen Beitragsgrundlage bei der SVS im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: Kalenderjahr, voraussichtliche Einkünfte (Gewinn) im Jahr mit der Auszeit, gewünschte monatliche Beitragsgrundlage (nicht unter der Mindestbeitragsgrundlage), Begründung (Auszeit wegen …, ab Datum).\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. Prognose, Einnahmen-Ausgaben-Übersicht oder Bestätigung des Steuerberaters, falls angehängt).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den Herabsetzungsantrag auf svsGO (SVS-Kundenportal) eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://svsgo.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular (in svsGO bzw. meineSVS unter Beiträge bzw. Anträge „Herabsetzung der vorläufigen Beitragsgrundlage“; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s3_svs_herabsetzung_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_svs_herabsetzung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s3_steuer",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt"
+        }
+      ]
+    },
+    "s3_svs_herabsetzung_absenden": {
+      "title": "Herabsetzung der SVS-Beitragsgrundlage nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich den Herabsetzungsantrag jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der Antrag ist bei der SVS eingebracht; die nächste Vorschreibung wird angepasst. Ist das Einkommen später höher, folgt eine Nachbelastung.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (svsGO, Nachrichten bzw. Postfach, später die neue Beitragsvorschreibung);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s3_svs_herabsetzung_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_steuer",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt)"
+        },
+        {
+          "to": "s3_svs_herabsetzung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s3_fon_vorauszahlung_ausfuellen": {
+      "title": "Herabsetzung der ESt-Vorauszahlungen in FinanzOnline im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: Jahr, für das herabgesetzt wird (für das laufende Jahr nur bis 30. September; im Dezember 2026 also für 2027), gewünschte Höhe der Vorauszahlung, Begründung mit kurzer Prognose des voraussichtlichen Einkommens.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. Prognoserechnung, falls angehängt).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den Antrag auf Herabsetzung der Vorauszahlungen auf FinanzOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria oder FinanzOnline-Zugangsdaten mit Zwei-Faktor-Code): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular („Weitere Services“ → „Vorauszahlungen“, in manchen Beschreibungen „Weitere Services“ → „Zahlungsoptionen“ → „Vorauszahlung“; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s3_fon_vorauszahlung_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_fon_vorauszahlung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s3_uebergabe",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt"
+        }
+      ]
+    },
+    "s3_fon_vorauszahlung_absenden": {
+      "title": "Herabsetzung der ESt-Vorauszahlungen in FinanzOnline nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich den Antrag auf Herabsetzung der Vorauszahlungen jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der Antrag ist beim Finanzamt eingebracht; das Finanzamt entscheidet mit einem neuen Vorauszahlungsbescheid. Bis dahin bleiben fällige Raten zu zahlen.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (FinanzOnline, Databox (dort kommt auch der Bescheid));\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s3_fon_vorauszahlung_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_uebergabe",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt)"
+        },
+        {
+          "to": "s3_fon_vorauszahlung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

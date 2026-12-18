@@ -119,6 +119,12 @@ Replay mode never joins a call or requests camera/microphone access.
   - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
   - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
   - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
+- Where a graph tells the person to file something online (Gewerbeanmeldung, Verf24, U15, U12,
+  E1/U1, OSS, SVS changes, ELDA, GISA Zurücklegung, AMS, funding applications, …), it offers
+  to fill the form in for them instead, with steps `…_ausfuellen` and `…_absenden`: the
+  person approves the values, logs in themselves, and approves again before submitting
+  (see "Filling in forms for the user" below). 35 filings across the 20 graphs; portal menu
+  paths are marked "im Portal prüfen", since the agent reads the live page.
 - `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
   photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
   ready to type into FinanzOnline; it files nothing. When documents are missing it asks for

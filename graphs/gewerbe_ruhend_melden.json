@@ -179,7 +179,7 @@
     },
     "s1_einreichen": {
       "title": "Ruhendmeldung bei der Landeskammer einbringen",
-      "instructions": "Bringe die Ruhendmeldung bei der WKO-Landeskammer des Standort-Bundeslandes ein (Mitgliederservice bzw. Mitgliederverwaltung). Prüfe den aktuellen Meldeweg mit web_search auf wko.at (Suchbegriffe: „Ruhendmeldung“, „Ruhend- und Wiederaufnahmemeldung“ + Bundesland) und nenne der Person den konkreten Link.\n\nWege (laut WKO-Praxis, im Einzelfall auf wko.at prüfen):\n1. Online: über das WKO-Mitgliederservice bzw. den Online-Service „Ruhend-/Wiederaufnahmemeldung“ mit Login (ID Austria bzw. WKO-Benutzerkonto). Teilweise ist er auch über das USP erreichbar.\n2. Formular „Ruhendmeldung“ bzw. „Ruhend- und Wiederaufnahmemeldung“ der Landeskammer: ausfüllen, unterschreiben und per E-Mail (Scan), Post oder persönlich an das Mitgliederservice der Landeskammer schicken.\n3. Formlos schriftlich mit allen Pflichtangaben, falls das Formular nicht greifbar ist.\n\nPflichtangaben: Name, Geburtsdatum, Standortadresse, GISA-Zahl und genauer Wortlaut JEDES ruhend zu meldenden Gewerbes (jede Berechtigung bzw. jeder Standort einzeln), Stichtag des Ruhens, Unterschrift. Optional: WKO-Mitgliedsnummer, voraussichtliches Ende.\n\nKosten: Die Meldung ist laut WKO-Praxis gebührenfrei. Das auf wko.at prüfen.\n\nHilf beim Ausfüllen bzw. formuliere eine kurze E-Mail. Die Person soll einen Nachweis aufbewahren: Sendebestätigung, Kopie und Datum der E-Mail.\n\nHinweis: Neue Selbständige und Freiberufler ohne Gewerbe sind nicht WKO-Mitglied und melden keine Ruhendmeldung nach § 93 GewO. Das wurde in Abschnitt 0 abgefangen. Kommt das Thema hier dennoch auf, direkt zu Abschnitt 2 (SVS) wechseln.\n\nWartezeiten für den Zeitplan: Bearbeitung durch die Landeskammer, Schätzung wenige Tage bis 2 Wochen. Frist: Eingang binnen 3 Wochen ab Stichtag.",
+      "instructions": "Bringe die Ruhendmeldung bei der WKO-Landeskammer des Standort-Bundeslandes ein (Mitgliederservice bzw. Mitgliederverwaltung). Prüfe den aktuellen Meldeweg mit web_search auf wko.at (Suchbegriffe: „Ruhendmeldung“, „Ruhend- und Wiederaufnahmemeldung“ + Bundesland) und nenne der Person den konkreten Link.\n\nWege (laut WKO-Praxis, im Einzelfall auf wko.at prüfen):\n1. Online: über das WKO-Mitgliederservice bzw. den Online-Service „Ruhend-/Wiederaufnahmemeldung“ mit Login (ID Austria bzw. WKO-Benutzerkonto). Teilweise ist er auch über das USP erreichbar.\n2. Formular „Ruhendmeldung“ bzw. „Ruhend- und Wiederaufnahmemeldung“ der Landeskammer: ausfüllen, unterschreiben und per E-Mail (Scan), Post oder persönlich an das Mitgliederservice der Landeskammer schicken.\n3. Formlos schriftlich mit allen Pflichtangaben, falls das Formular nicht greifbar ist.\n\nPflichtangaben: Name, Geburtsdatum, Standortadresse, GISA-Zahl und genauer Wortlaut JEDES ruhend zu meldenden Gewerbes (jede Berechtigung bzw. jeder Standort einzeln), Stichtag des Ruhens, Unterschrift. Optional: WKO-Mitgliedsnummer, voraussichtliches Ende.\n\nKosten: Die Meldung ist laut WKO-Praxis gebührenfrei. Das auf wko.at prüfen.\n\nHilf beim Ausfüllen bzw. formuliere eine kurze E-Mail. Die Person soll einen Nachweis aufbewahren: Sendebestätigung, Kopie und Datum der E-Mail.\n\nHinweis: Neue Selbständige und Freiberufler ohne Gewerbe sind nicht WKO-Mitglied und melden keine Ruhendmeldung nach § 93 GewO. Das wurde in Abschnitt 0 abgefangen. Kommt das Thema hier dennoch auf, direkt zu Abschnitt 2 (SVS) wechseln.\n\nWartezeiten für den Zeitplan: Bearbeitung durch die Landeskammer, Schätzung wenige Tage bis 2 Wochen. Frist: Eingang binnen 3 Wochen ab Stichtag.\n\nBrowser-Angebot (Ruhendmeldung in den WKO-eServices): Steht noch nicht fest, wie die Person die Ruhendmeldung in den WKO-Mitglieder-eServices erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s1_wko_ruhend_ausfuellen`.",
       "tools": [
         "web_search",
         "browser"
@@ -187,14 +187,18 @@
       "next": [
         {
           "to": "s1_bestaetigung",
-          "when": "Ruhendmeldung ist eingebracht"
+          "when": "Ruhendmeldung ist eingebracht oder die Person bringt sie selbst mit der Anleitung ein, und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
         },
         {
           "to": "s2_start",
           "when": "Person ist doch kein Kammermitglied (kein Gewerbe), daher direkt zur SVS-Meldung"
+        },
+        {
+          "to": "s1_wko_ruhend_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Ruhendmeldung in den WKO-eServices im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 5
+      "max_turns": 7
     },
     "s1_bestaetigung": {
       "title": "Bestätigung abwarten, Weiterleitung an die SVS",
@@ -394,7 +398,7 @@
     },
     "s3_vorauszahlungen": {
       "title": "ESt-Vorauszahlungen herabsetzen (§ 45 Abs 4 EStG)",
-      "instructions": "Wenn ein Vorauszahlungsbescheid besteht (Betrag > 0): Die Vorauszahlungen beruhen auf dem letzten Einkommensteuerbescheid und laufen trotz Ruhen weiter (fällig 15.2., 15.5., 15.8., 15.11.; § 45 Abs 2 EStG). Antrag auf Herabsetzung (§ 45 Abs 4 EStG): über FinanzOnline ('Eingaben' -> 'Anträge' -> 'Herabsetzung der Einkommensteuervorauszahlungen' – Menüpfad per browser/web_search prüfen) oder formlos schriftlich an das Finanzamt Österreich; mit einer kurzen Prognoserechnung des voraussichtlichen Einkommens im laufenden Jahr (Gewinn bis zur Einstellung + andere Einkünfte, z. B. Gehalt, Kinderbetreuungsgeld ist steuerfrei) und Begründung ('Gewerbe seit … ruhend'). Mit run_js die voraussichtliche ESt des Jahres grob schätzen (Tarif 2026: bis 13.539 EUR 0 %, bis 21.992 20 %, bis 36.458 30 %, bis 70.365 40 %, bis 104.859 48 %, bis 1 Mio 50 %, darüber 55 %; Lohnsteuer aus Anstellung abziehen; Tarifstufen 2027 per web_search auf bmf.gv.at prüfen) und die gewünschte Vorauszahlung ableiten. Frist: Herabsetzung für das laufende Jahr nur, wenn der Antrag bis 30. September eingebracht wird; danach erfolgt der Ausgleich erst mit der Veranlagung (Gutschrift nach dem Bescheid). Heute ist 18.12.2026: für 2026 ist die Frist abgelaufen – den Antrag für 2027 sofort stellen (der nächste Termin ist der 15.2.2027). Bereits fällige Raten bis zur Entscheidung zahlen, sonst Säumniszuschlag (2 %); bei Zahlungsschwierigkeit Zahlungserleichterung (Stundung/Raten, § 212 BAO) über FinanzOnline beantragen. Wartezeit: neuer Vorauszahlungsbescheid – keine amtliche Frist, Schätzung 2–6 Wochen; ASYNC, blockiert nichts anderes. Bei mehr als ca. 6 Wochen ohne Bescheid in FinanzOnline nachsehen bzw. beim Finanzamt nachfragen. Hinweis: Wird im Ruhejahr ein höherer ESt-Bescheid für ein Vorjahr erlassen, setzt das Finanzamt die Vorauszahlungen automatisch wieder hinauf – dann erneut Herabsetzung beantragen. Bei Wiederaufnahme (Schritt 5) die Vorauszahlungen an den neuen Gewinn anpassen (Hinaufsetzung beantragen, um Nachzahlungen zu vermeiden). Wenn keine Vorauszahlungen vorgeschrieben sind: kurz bestätigen und weiter. Für den Zeitplan: Antragsdatum, erwarteter Bescheid (Schätzung), nächste Fälligkeiten 15.2./15.5./15.8./15.11., Antragsfrist 30.9.",
+      "instructions": "Wenn ein Vorauszahlungsbescheid besteht (Betrag > 0): Die Vorauszahlungen beruhen auf dem letzten Einkommensteuerbescheid und laufen trotz Ruhen weiter (fällig 15.2., 15.5., 15.8., 15.11.; § 45 Abs 2 EStG). Antrag auf Herabsetzung (§ 45 Abs 4 EStG): über FinanzOnline ('Eingaben' -> 'Anträge' -> 'Herabsetzung der Einkommensteuervorauszahlungen' – Menüpfad per browser/web_search prüfen) oder formlos schriftlich an das Finanzamt Österreich; mit einer kurzen Prognoserechnung des voraussichtlichen Einkommens im laufenden Jahr (Gewinn bis zur Einstellung + andere Einkünfte, z. B. Gehalt, Kinderbetreuungsgeld ist steuerfrei) und Begründung ('Gewerbe seit … ruhend'). Mit run_js die voraussichtliche ESt des Jahres grob schätzen (Tarif 2026: bis 13.539 EUR 0 %, bis 21.992 20 %, bis 36.458 30 %, bis 70.365 40 %, bis 104.859 48 %, bis 1 Mio 50 %, darüber 55 %; Lohnsteuer aus Anstellung abziehen; Tarifstufen 2027 per web_search auf bmf.gv.at prüfen) und die gewünschte Vorauszahlung ableiten. Frist: Herabsetzung für das laufende Jahr nur, wenn der Antrag bis 30. September eingebracht wird; danach erfolgt der Ausgleich erst mit der Veranlagung (Gutschrift nach dem Bescheid). Heute ist 18.12.2026: für 2026 ist die Frist abgelaufen – den Antrag für 2027 sofort stellen (der nächste Termin ist der 15.2.2027). Bereits fällige Raten bis zur Entscheidung zahlen, sonst Säumniszuschlag (2 %); bei Zahlungsschwierigkeit Zahlungserleichterung (Stundung/Raten, § 212 BAO) über FinanzOnline beantragen. Wartezeit: neuer Vorauszahlungsbescheid – keine amtliche Frist, Schätzung 2–6 Wochen; ASYNC, blockiert nichts anderes. Bei mehr als ca. 6 Wochen ohne Bescheid in FinanzOnline nachsehen bzw. beim Finanzamt nachfragen. Hinweis: Wird im Ruhejahr ein höherer ESt-Bescheid für ein Vorjahr erlassen, setzt das Finanzamt die Vorauszahlungen automatisch wieder hinauf – dann erneut Herabsetzung beantragen. Bei Wiederaufnahme (Schritt 5) die Vorauszahlungen an den neuen Gewinn anpassen (Hinaufsetzung beantragen, um Nachzahlungen zu vermeiden). Wenn keine Vorauszahlungen vorgeschrieben sind: kurz bestätigen und weiter. Für den Zeitplan: Antragsdatum, erwarteter Bescheid (Schätzung), nächste Fälligkeiten 15.2./15.5./15.8./15.11., Antragsfrist 30.9.\n\nBrowser-Angebot (Herabsetzung der ESt-Vorauszahlungen in FinanzOnline): Steht noch nicht fest, wie die Person den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline erledigen will, biete ihr mit `ask_user` (ohne confirm) die Wahl an, in derselben Frage, falls du in diesem Schritt ohnehin fragst: (a) „ich mache es selbst mit Anleitung“, (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Biete (b) nicht an, wenn das `browser`-Werkzeug laut seiner Beschreibung verborgen läuft (kein sichtbares Fenster). Bei (a) gilt die Anleitung dieses Schritts. Bei (b) schließe die Erklärungen dieses Schritts ab und wechsle dann zu `s3_fon_vorauszahlung_ausfuellen`.",
       "tools": [
         "run_js",
         "web_search",
@@ -403,14 +407,18 @@
       "next": [
         {
           "to": "s3_ust_regel",
-          "when": "Die Person ist umsatzsteuerlich regelbesteuert (verrechnet USt, gibt UVAs ab)"
+          "when": "Die Person ist umsatzsteuerlich regelbesteuert (verrechnet USt, gibt UVAs ab), und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
         },
         {
           "to": "s3_ust_klein",
-          "when": "Die Person ist Kleinunternehmer:in (keine USt auf Rechnungen) oder hat nur unecht steuerbefreite Umsätze, oder es ist unklar (Default)"
+          "when": "Die Person ist Kleinunternehmer:in (keine USt auf Rechnungen) oder hat nur unecht steuerbefreite Umsätze, oder es ist unklar (Default), und Bonko füllt es nicht im Browser aus (die Person macht es selbst, es ist nicht nötig oder das Browserfenster ist nicht sichtbar)"
+        },
+        {
+          "to": "s3_fon_vorauszahlung_ausfuellen",
+          "when": "Die Person möchte, dass Bonko den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ],
-      "max_turns": 6
+      "max_turns": 8
     },
     "s3_ust_regel": {
       "title": "Umsatzsteuer während des Ruhens (regelbesteuert)",
@@ -716,6 +724,88 @@
       "instructions": "Recherchiere nicht weiter. Gib jetzt die endgültige Antwort auf Deutsch, aus allen Abschnitten (0 bis 5) zusammengeführt. Behaupte NICHT „alles erledigt“, solange Bestätigungen oder Bescheide ausständig sind (z. B. Bestätigung der Landeskammer, SVS-Verständigung bzw. Abrechnung, Vorauszahlungsbescheid, GISA-Eintragung oder -Löschung bei Sondergewerben, neue SVS-Vorschreibung nach Wiederaufnahme). Formuliere z. B.: „Das Gewerbe ruht ab [Datum]; die Ruhendmeldung ist eingebracht bzw. bis [Fristende] einzubringen. Offen sind noch: …“.\n\nAufbau:\n1) Kurzfazit: welche Gewerbe ruhen seit wann; Stand der Ruhendmeldung; SVS-Status (Ende der Pflichtversicherung, wie die Krankenversicherung während des Ruhens gesichert ist); Finanzamt (keine Abmeldung, Vorauszahlungen, USt-Status); Grundumlage (voll oder Ruhendsatz); Dienstnehmer:innen; Wiederaufnahme (Datum bzw. „offen“ bzw. „dauerhaft, daher Zurücklegung“). Bei Sondergewerben ausdrücklich: Anzeige im Voraus bei der Gewerbebehörde.\n2) ZEITPLAN als Tabelle aus dem vorigen Schritt, chronologisch ab Tag 0 (echte Daten, wenn bekannt). Spalten: Zeitpunkt/Zeitraum, Aufgabe oder Ereignis, Stelle/Portal, Art (Aktion / Wartezeit / gesetzliche Frist / Freigabe), Dauer mit Quelle bzw. „Schätzung“, Status. Danach zwei bis drei Sätze: was parallel läuft, was kritisch ist, was bei Verzögerung zu tun ist.\n3) Checkliste: jede Aufgabe mit Stelle (WKO-Landeskammer, Gewerbebehörde/GISA, SVS/svsGO, FinanzOnline, ÖGK/ELDA, Gemeinde, Firmenbuchgericht), Unterlagen, Kosten, Frist; Erledigtes und Übersprungenes mit Grund kennzeichnen.\n4) Wiederaufnahme-Anleitung (Kurzfassung aus Abschnitt 5), auch wenn sie erst später kommt: Wiederaufnahmemeldung binnen 3 Wochen, SVS ab dem Tag der Wiederaufnahme (Sonderfall Mutterschaft: ab dem 1. des Monats), Sondergewerbe im Voraus, ÖGK über ELDA vor Arbeitsantritt, volle Grundumlage im Jahr der Wiederaufnahme.\n5) Noch offen: alle ausstehenden Bestätigungen, Bescheide und Entscheidungen mit erwartetem Eingang und nächstem Schritt.\n6) Laufende Termine während des Ruhens: E1/U1 bis 30.6. des Folgejahres, ggf. UVA, Grundumlage, SVS-Nachbemessung für Jahre vor dem Ruhen, Krankenversicherung.\n7) Annahmen: jede fehlende Angabe und was angenommen wurde.\n8) Unsicherheiten: Werte, die für 2027 nicht bestätigt werden konnten (Mindestbeitragsgrundlage, Geringfügigkeitsgrenze, Ruhendsatz der Grundumlage, UVA-Grenzen), nur geschätzte Wartezeiten, offene Auslegungsfragen (Wiederaufnahmemeldung vorab, automatische Weiterleitung WKO an SVS, alte Beitragskontonummer). Empfehlung, wann Steuerberatung, SVS-Beratung oder das WKO-Mitgliederservice hinzugezogen werden sollte (z. B. lange Pause mit Betriebsaufgabe-Risiko, Kleinunternehmer-Ausnahme, Vorsteuerberichtigung).\n9) Quellen: wko.at „Ruhendmeldung und Wiederaufnahme der Gewerbeausübung“; ris.bka.gv.at (GewO §§ 39, 80, 86, 93, 368; GSVG §§ 4, 6, 7, 35; EStG §§ 24, 45; WKG § 123); svs.at; usp.gv.at; bmf.gv.at; gesundheitskasse.at; elda.at.\nSchließe mit dem Hinweis, dass dies keine Rechts- oder Steuerberatung ersetzt.",
       "next": [],
       "max_turns": 1
+    },
+    "s1_wko_ruhend_ausfuellen": {
+      "title": "Ruhendmeldung in den WKO-eServices im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko die Ruhendmeldung in den WKO-Mitglieder-eServices im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: jede ruhend zu meldende Gewerbeberechtigung mit GISA-Zahl und Wortlaut und Standort, Stichtag des Ruhens (höchstens 3 Wochen zurück), optional voraussichtliches Ende und WKO-Mitgliedsnummer.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (meist keine nötig).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n   - Sondergewerbe nach § 93 Abs. 2 bis 5 GewO (Versicherungsvermittlung, Immobilientreuhänder, Baumeister, Gewerbliche Vermögensberatung) meldet die Person VORHER bei der Gewerbebehörde, nicht hier.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Ruhendmeldung auf den WKO-eServices der Landeskammer eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://www.wko.at/gewerberecht/ruhendmeldung-wiederaufnahme-gewerbeausuebung mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (WKO-Benutzerkonto, ID Austria): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular (von der WKO-Seite zur Ruhendmeldung zu den Mitglieder-eServices (Gewerbeberechtigungen → „ruhend melden“) wechseln; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s1_wko_ruhend_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s1_wko_ruhend_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s1_bestaetigung",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt"
+        }
+      ]
+    },
+    "s1_wko_ruhend_absenden": {
+      "title": "Ruhendmeldung in den WKO-eServices nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich die Ruhendmeldung jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Die Ruhendmeldung ist bei der Landeskammer eingebracht; ab dem Stichtag darf das Gewerbe nicht ausgeübt werden, und die SVS-Pflichtversicherung endet entsprechend. Das lässt sich nur mit einer Wiederaufnahmemeldung umkehren.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (WKO-eServices (Verlauf der Ruhendmeldungen), Bestätigung der Landeskammer per Post bzw. E-Mail);\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s1_wko_ruhend_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s1_bestaetigung",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt)"
+        },
+        {
+          "to": "s1_wko_ruhend_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
+    },
+    "s3_fon_vorauszahlung_ausfuellen": {
+      "title": "Herabsetzung der ESt-Vorauszahlungen in FinanzOnline im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Die Person hat gewählt, dass Bonko den Antrag auf Herabsetzung der Einkommensteuer-Vorauszahlungen in FinanzOnline im Browserfenster ausfüllt. Sie meldet sich selbst an und bestätigt vorher alles. Läuft das `browser`-Werkzeug laut seiner Beschreibung verborgen (kein sichtbares Fenster), fülle nichts aus: erkläre das und geh zum manuellen Weg.\n\n1. **Werte zusammenstellen.** Stelle alle Werte zusammen, die du eintragen wirst:\n   - Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme). Voraussichtlich gebraucht: Jahr, für das herabgesetzt wird (für das laufende Jahr nur bis 30. September; im Dezember 2026 also für 2027), gewünschte Höhe der Vorauszahlung, Begründung mit kurzer Prognose des voraussichtlichen Einkommens.\n   - Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente (z. B. Prognoserechnung, falls angehängt).\n   - Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n2. **Bestätigen lassen.** Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in den Antrag auf Herabsetzung der Vorauszahlungen auf FinanzOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n   - Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n   - Will sie es doch selbst machen: zurück zum manuellen Weg.\n3. **Anmeldung.** Erst nach der Bestätigung: öffne https://finanzonline.bmf.gv.at mit `browser` `open`.\n   - Zeigt die Seite eine Anmeldung (ID Austria oder FinanzOnline-Zugangsdaten mit Zwei-Faktor-Code): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n   - Danach die Seite neu lesen.\n   - Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n4. **Ausfüllen.**\n   - Navigiere zum Formular („Weitere Services“ → „Vorauszahlungen“, in manchen Beschreibungen „Weitere Services“ → „Zahlungsoptionen“ → „Vorauszahlung“; laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n   - Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n   - **Nichts abschicken** („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n   - Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n5. **Kontrollieren.** Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n   - Weiter zu `s3_fon_vorauszahlung_absenden`, wenn alles eingetragen ist.\n   - Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg: sag der Person, wie sie mit der Anleitung aus dem vorigen Schritt selbst fertig wird.",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s3_fon_vorauszahlung_absenden",
+          "when": "Alle bestätigten Werte sind eingetragen und zurückgelesen, nichts ist abgeschickt"
+        },
+        {
+          "to": "s3_ust_regel",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (die Person ist umsatzsteuerlich regelbesteuert)"
+        },
+        {
+          "to": "s3_ust_klein",
+          "when": "Die Person will es doch selbst machen, bricht ab, oder das Portal scheitert; Stand und manueller Weg sind erklärt (Kleinunternehmer:in, nur unecht steuerbefreite Umsätze oder unklar)"
+        }
+      ]
+    },
+    "s3_fon_vorauszahlung_absenden": {
+      "title": "Herabsetzung der ESt-Vorauszahlungen in FinanzOnline nach erneuter Bestätigung absenden",
+      "instructions": "1. **Endgültig bestätigen lassen.**\n   - Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n   - Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n   - Frag mit `ask_user` und `confirm: true`: \"Soll ich den Antrag auf Herabsetzung der Vorauszahlungen jetzt verbindlich absenden?\" Sag dazu, was das Absenden bewirkt: Der Antrag ist beim Finanzamt eingebracht; das Finanzamt entscheidet mit einem neuen Vorauszahlungsbescheid. Bis dahin bleiben fällige Raten zu zahlen.\n2. **Absenden.** Erst nach der Bestätigung: den Absende-Button klicken und die Bestätigungsseite lesen. Halte fest:\n   - Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n   - wo die Person die Übermittlung später findet (FinanzOnline, Databox (dort kommt auch der Bescheid));\n   - eine `screenshot`-Datei als Beleg.\n3. **Wenn sie nicht bestätigt:**\n   - bei einer Korrektur zurück zu `s3_fon_vorauszahlung_ausfuellen`;\n   - wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.\n   - Scheitert das Portal beim Absenden: Stand erklären (was ist sicher übermittelt, was nicht) und den manuellen Weg nennen.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s3_ust_regel",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (die Person ist umsatzsteuerlich regelbesteuert)"
+        },
+        {
+          "to": "s3_ust_klein",
+          "when": "Abgesendet und Bestätigung festgehalten, oder die Person sendet selbst ab, bricht ab bzw. das Portal scheitert (Stand und manueller Weg erklärt) (Kleinunternehmer:in, nur unecht steuerbefreite Umsätze oder unklar)"
+        },
+        {
+          "to": "s3_fon_vorauszahlung_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        }
+      ]
     }
   }
 }

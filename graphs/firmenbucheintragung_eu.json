@@ -307,20 +307,24 @@
     },
     "s2_online": {
       "title": "Online-Antrag über JustizOnline einbringen",
-      "instructions": "Führe die Person durch die Online-Anmeldung. Prüfe den aktuellen Ablauf per browser oder web_search auf justiz.gv.at ('Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch') und justizonline.gv.at.\n\n1) justizonline.gv.at öffnen und mit ID Austria bzw. EU-Login anmelden (alternativ Login über das USP). Nur die Person selbst darf das Formular nutzen; ein Bevollmächtigter darf es nicht.\n2) Formular für Einzelunternehmer:innen wählen, Antragsart 'Gründung' (freiwillig oder verpflichtend). Das Formular gibt es in Deutsch und Englisch, rechtsverbindlich ist nur die deutsche Fassung.\n3) Daten aus s2_unterlagen eintragen. Die Musterzeichnungserklärung hochladen, unbeglaubigt. Das NeuFö 2 hochladen und die Gebührenbefreiung nach NeuFöG ausdrücklich geltend machen.\n4) Vor dem Absenden die technische Prüfung des Formulars ausführen. Laut justiz.gv.at kann dadurch 'unter Umständen ein gerichtlicher Verbesserungsauftrag vermieden werden'.\n5) Absenden. Das zuständige Firmenbuchgericht wird automatisch aus den Daten zugeordnet (Landesgericht am Sitz bzw. in Wien das Handelsgericht Wien, in Graz das Landesgericht für Zivilrechtssachen Graz).\n6) Per E-Mail kommt eine Eingangsbestätigung mit einer Übersicht der Daten. Diese aufbewahren; der Eingang ist Tag X für den Zeitplan.\n\nZahlung: Wie die Gerichtsgebühren beim Online-Antrag eingehoben werden (Zahlungsauftrag nach dem Antrag oder Zahlung im Formular), ist nicht bestätigt; im Formular bzw. auf justiz.gv.at nachsehen und der Person sagen, dass eine Zahlungsaufforderung des Gerichts kommen kann. Beträge siehe s2_gebuehren.\n\nProbleme:\n- Login klappt nicht oder die ID Austria hat keine Vollfunktion: Abschnitt 0 (ID Austria aktivieren) oder Weg B/C.\n- Technische Prüfung meldet Fehler: Felder korrigieren, nicht absenden, bis die Prüfung durchläuft.\n- Keine Eingangsbestätigung innerhalb eines Tages (Schätzung): Spam-Ordner prüfen, dann beim JustizOnline-Support oder beim Justiz-Servicecenter des Gerichts nachfragen.\n- Spätere Nachträge (Folgeantrag, z. B. auf einen Verbesserungsauftrag) brauchen die Aktenzahl aus dem Schreiben des Gerichts.\n\nWartezeit: Einreichen dauert etwa 30 bis 60 Minuten (Schätzung), die Eingangsbestätigung kommt sofort bis wenige Stunden (Schätzung). Die Entscheidung des Gerichts kommt in Abschnitt 3.",
+      "instructions": "Führe die Person durch die Online-Anmeldung. Prüfe den aktuellen Ablauf per browser oder web_search auf justiz.gv.at ('Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch') und justizonline.gv.at.\n\n1) justizonline.gv.at öffnen und mit ID Austria bzw. EU-Login anmelden (alternativ Login über das USP). Nur die Person selbst darf das Formular nutzen; ein Bevollmächtigter darf es nicht.\n2) Formular für Einzelunternehmer:innen wählen, Antragsart 'Gründung' (freiwillig oder verpflichtend). Das Formular gibt es in Deutsch und Englisch, rechtsverbindlich ist nur die deutsche Fassung.\n3) Daten aus s2_unterlagen eintragen. Die Musterzeichnungserklärung hochladen, unbeglaubigt. Das NeuFö 2 hochladen und die Gebührenbefreiung nach NeuFöG ausdrücklich geltend machen.\n4) Vor dem Absenden die technische Prüfung des Formulars ausführen. Laut justiz.gv.at kann dadurch 'unter Umständen ein gerichtlicher Verbesserungsauftrag vermieden werden'.\n5) Absenden. Das zuständige Firmenbuchgericht wird automatisch aus den Daten zugeordnet (Landesgericht am Sitz bzw. in Wien das Handelsgericht Wien, in Graz das Landesgericht für Zivilrechtssachen Graz).\n6) Per E-Mail kommt eine Eingangsbestätigung mit einer Übersicht der Daten. Diese aufbewahren; der Eingang ist Tag X für den Zeitplan.\n\nZahlung: Wie die Gerichtsgebühren beim Online-Antrag eingehoben werden (Zahlungsauftrag nach dem Antrag oder Zahlung im Formular), ist nicht bestätigt; im Formular bzw. auf justiz.gv.at nachsehen und der Person sagen, dass eine Zahlungsaufforderung des Gerichts kommen kann. Beträge siehe s2_gebuehren.\n\nProbleme:\n- Login klappt nicht oder die ID Austria hat keine Vollfunktion: Abschnitt 0 (ID Austria aktivieren) oder Weg B/C.\n- Technische Prüfung meldet Fehler: Felder korrigieren, nicht absenden, bis die Prüfung durchläuft.\n- Keine Eingangsbestätigung innerhalb eines Tages (Schätzung): Spam-Ordner prüfen, dann beim JustizOnline-Support oder beim Justiz-Servicecenter des Gerichts nachfragen.\n- Spätere Nachträge (Folgeantrag, z. B. auf einen Verbesserungsauftrag) brauchen die Aktenzahl aus dem Schreiben des Gerichts.\n\nWartezeit: Einreichen dauert etwa 30 bis 60 Minuten (Schätzung), die Eingangsbestätigung kommt sofort bis wenige Stunden (Schätzung). Die Entscheidung des Gerichts kommt in Abschnitt 3.\n\nIm Browser ausfüllen lassen (optional): Bonko kann die Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch (JustizOnline) auf JustizOnline (justizonline.gv.at) im sichtbaren Browserfenster ausfüllen. Die Person meldet sich selbst an und bestätigt vorher alle Werte; abgeschickt wird erst nach einer zweiten Bestätigung. Das Formular darf nur die Person selbst nutzen: Sie meldet sich mit ihrer eigenen ID Austria an und bestätigt jeden Wert und das Absenden; Bonko trägt nur in ihrem Fenster ein. Hat die Person noch nicht gesagt, wie sie es machen will, frag am Ende dieses Schritts mit `ask_user` (ohne confirm), ob (a) „ich mache es selbst mit Anleitung“ oder (b) „Bonko füllt es im Browserfenster aus; ich melde mich selbst an und bestätige vorher alles“. Läuft der Browser verborgen (das steht in der Beschreibung des `browser`-Tools), biete (b) nicht an und frag deshalb nicht. Bei (b) weiter zu `s2_jo_antrag_ausfuellen`; bei (a) wie bisher mit der Anleitung weiter.",
       "tools": [
         "browser",
         "web_search"
       ],
-      "max_turns": 6,
+      "max_turns": 8,
       "next": [
         {
           "to": "s2_gebuehren",
-          "when": "Antrag abgeschickt und Eingangsbestätigung erhalten (oder Absenden bestätigt)"
+          "when": "Antrag abgeschickt und Eingangsbestätigung erhalten (oder Absenden bestätigt), auch wenn die Person ihn selbst mit Anleitung einbringt"
         },
         {
           "to": "s2_start",
           "when": "Online-Weg scheitert (kein Login möglich, Person will doch vertreten werden); dann anderen Weg wählen"
+        },
+        {
+          "to": "s2_jo_antrag_ausfuellen",
+          "when": "Die Person möchte, dass Bonko die Online-Anmeldung beim Firmenbuch auf JustizOnline im Browser ausfüllt (Antwort auf die Rückfrage) und das Browserfenster ist sichtbar"
         }
       ]
     },
@@ -647,6 +651,47 @@
       "tools": [],
       "max_turns": 1,
       "next": []
+    },
+    "s2_jo_antrag_ausfuellen": {
+      "title": "JustizOnline-Antrag auf Neueintragung im Browser ausfüllen (nach Bestätigung)",
+      "instructions": "Du füllst die Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch (JustizOnline) für die Person im sichtbaren Browserfenster aus. Nichts wird abgeschickt, bevor die Person es im nächsten Schritt noch einmal bestätigt. Den Login im Portal macht die Person selbst.\n\n1. Werte zusammenstellen. Stelle alle Werte zusammen, die du eintragen wirst:\n- Tabelle Feld → Wert → Quelle (Gespräch, Firmenprofil, hochgeladenes Dokument, Annahme).\n- Typische Felder: Antragsart (Gründung, freiwillig oder verpflichtend), Firmenwortlaut mit Zusatz „e.U.“, Sitz (politische Gemeinde), Geschäftsanschrift, Geschäftszweig, Inhaber (Vor- und Zuname, akademischer Grad, Geburtsdatum, Wohnanschrift), optional Website und Prokura, Gebührenbefreiung nach NeuFöG ja/nein, E-Mail für die Eingangsbestätigung. Werte aus s1_daten_festlegen und s2_unterlagen übernehmen.\n- Dazu die Dateien, die du hochladen wirst, nur aus diesem Gespräch angehängte Dokumente. Typisch: die unterschriebene Musterzeichnungserklärung (unbeglaubigt) und das bestätigte NeuFö 2, falls eine Befreiung besteht; je nach Fall Meldebestätigung, Heiratsurkunde oder Übergabevertrag. Fehlt die Musterzeichnung als Datei, bitte die Person, sie anzuhängen.\n- Fehlt ein Pflichtwert oder ist er nur geschätzt: frag mit `ask_user` nach, nur wenn es aus der Aufgabe oder dem bisherigen Gespräch nicht hervorgeht.\n\n2. Bestätigen lassen. Frag mit `ask_user` und `confirm: true`, ob du genau diese Werte in die Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch (JustizOnline) auf JustizOnline eintragen und diese Dateien hochladen sollst. Sag dazu, dass noch nichts abgeschickt wird.\n- Antwortet die Person mit Korrekturen statt zu bestätigen: Werte anpassen, die neue Tabelle zeigen und erneut mit `confirm: true` fragen.\n- Will sie es doch selbst machen: zurück zum manuellen Weg (`s2_online`).\n\n3. Login im Portal. Erst nach der Bestätigung: öffne https://justizonline.gv.at mit `browser` `open`.\n- Zeigt die Seite eine Anmeldung (ID Austria, Handy-Signatur, Benutzername/Passwort): frag mit `ask_user` (ohne confirm): \"Bitte melde dich im Browserfenster selbst an (z. B. mit ID Austria). Ich gebe keine Zugangsdaten ein. Schreib 'fertig', sobald du angemeldet bist.\"\n- Danach die Seite neu lesen.\n- Gib niemals Passwörter, PINs, TANs oder Codes ein und frag nicht danach.\n\n4. Ausfüllen.\n- Navigiere zum Formular (nach dem Login Formulare → Firmenbuch → „Online-Anmeldung von Einzelunternehmer:innen beim Firmenbuch“, Antragsart „Gründung“ (freiwillig oder verpflichtend), deutsche Fassung; Menüpfad laut Stand Dezember 2026, im Portal prüfen) und lies es mit `fields`.\n- Trag nur die bestätigten Werte mit `fill` ein, Dateien mit `upload`. Bei mehrseitigen Formularen mit „Weiter“ blättern.\n- Nichts abschicken („Absenden“, „Senden“, „Einreichen“ oder gleichwertige Buttons nicht klicken).\n- Verlangt das Formular etwas, das nicht in der bestätigten Liste steht, oder passt ein Wert nicht (andere Auswahlmöglichkeiten, Format): nicht raten. Zeig die Ergänzung und frag erneut mit `confirm: true`.\n- Die technische Prüfung des Formulars (Prüf-Button, kein Absenden) darfst du ausführen; meldet sie Fehler, zeig sie der Person und korrigiere nur nach erneuter Bestätigung mit `confirm: true`.\n\n5. Kontrollieren. Lies das ausgefüllte Formular mit `fields` zurück und vergleiche es mit der bestätigten Liste.\n- Weiter zu `s2_jo_antrag_absenden`, wenn alles eingetragen ist.\n- Scheitert das Portal (Fehler, geänderte Seiten, Wartung), erkläre den Stand und geh zum manuellen Weg (`s2_online`).",
+      "tools": [
+        "browser",
+        "web_search"
+      ],
+      "max_turns": 30,
+      "next": [
+        {
+          "to": "s2_jo_antrag_absenden",
+          "when": "Alle bestätigten Werte und Dateien sind im Formular eingetragen und zurückgelesen; noch nichts abgeschickt"
+        },
+        {
+          "to": "s2_online",
+          "when": "Die Person will es doch selbst machen oder bricht ab, oder das Portal scheitert (Anmeldung nicht möglich, Fehler, Wartung, geänderte Seiten); der Stand ist erklärt"
+        }
+      ]
+    },
+    "s2_jo_antrag_absenden": {
+      "title": "JustizOnline-Antrag auf Neueintragung nach erneuter Bestätigung absenden",
+      "instructions": "1. Endgültig bestätigen lassen.\n- Lies die Formular- bzw. Zusammenfassungsseite mit `text` oder `fields`.\n- Zeig der Person, was jetzt im Formular steht: Abweichungen zur Bestätigung hervorheben, hochgeladene Dateien nennen.\n- Frag mit `ask_user` und `confirm: true`: „Soll ich den Antrag auf Neueintragung beim Firmenbuchgericht jetzt verbindlich absenden?“ Sag dazu, was das Absenden bewirkt: Der Antrag ist damit beim zuständigen Firmenbuchgericht eingebracht (Tag X für den Zeitplan); die Gerichtsgebühren werden fällig, außer die NeuFöG-Befreiung greift (s2_gebuehren); zurücknehmen geht nur mit einer eigenen Eingabe an das Gericht.\n\n2. Absenden. Erst nach der Bestätigung: den Absende-Button („Absenden“, „Einbringen“ oder gleichwertig; vorher muss die technische Prüfung ohne Fehler durchgelaufen sein) klicken und die Bestätigungsseite lesen. Halte fest:\n- Bestätigungs- oder Geschäftszahl, Datum und Uhrzeit;\n- wo die Person die Übermittlung später findet (Eingangsbestätigung per E-Mail und die eigenen Eingaben in JustizOnline);\n- eine `screenshot`-Datei als Beleg.\n\n3. Wenn sie nicht bestätigt:\n- bei einer Korrektur zurück zu `s2_jo_antrag_ausfuellen`;\n- wenn sie selbst absenden will: sag ihr, dass das Formular ausgefüllt im Fenster bereitsteht und welchen Button sie drücken muss, und geh weiter.",
+      "tools": [
+        "browser"
+      ],
+      "max_turns": 15,
+      "next": [
+        {
+          "to": "s2_gebuehren",
+          "when": "Der Antrag ist abgesendet und die Eingangsbestätigung festgehalten, oder die Person sendet selbst ab"
+        },
+        {
+          "to": "s2_jo_antrag_ausfuellen",
+          "when": "Die Person will vor dem Absenden noch Werte ändern"
+        },
+        {
+          "to": "s2_online",
+          "when": "Die Person bricht ab, ohne dass abgesendet wurde und ohne selbst abzusenden, oder das Portal scheitert beim Absenden; zurück zur Anleitung für den manuellen Weg"
+        }
+      ]
     }
   }
 }
