@@ -14,7 +14,9 @@ rig model works too.
 |---|---|
 | `bonko-graph` | Step-graph types, JSON loading and validation, and `Walk` (position + path). No LLM code. |
 | `bonko-tools` | Four rig tools, each behind a feature: `read_file` (`fs`), `web_search` (`web-search`, Tavily by default, or Brave), `browser` (`browser`, Chromium via DevTools), `run_js` (`js`, QuickJS sandbox). |
-| `bonko-agent` | `GraphAgent`: a graph, tools and a rig model in one runnable agent. |
+| `bonko-agent` | `GraphAgent`: a graph, tools and a rig model in one runnable agent; `Session` for streamed runs and follow-ups. |
+| `bonko-server` | WebSocket API (axum) for web applications: one connection is one conversation. |
+| `bonko-cli` | `bonko`, a terminal client for the WebSocket API. |
 
 ## Graph file
 
@@ -60,6 +62,20 @@ that was not registered.
    reminder to continue.
 4. The run ends when the model answers at a final step. `RunOutput` holds the answer, the
    path of steps, and rig's full response (transcript, usage).
+
+### Follow-ups
+
+`GraphAgent::session()` keeps a conversation. Its first message walks the graph as above.
+Every later message is a follow-up that starts *resting* at the final step the last run
+ended at: the model sees the conversation, a list of all steps, and one tool,
+`reenter_step { "to": "<id>" }`. It either answers from the conversation (a question about
+the result, a clarification), or calls `reenter_step` with the earliest step that has to be
+redone, from where it walks the graph to a final step again. `RunOutput::reentered` says
+which it chose. A run that fails or is cancelled is not kept in the conversation.
+
+`Session::send` returns a `RunStream` of `RunItem::Event(RunEvent)` (`step`, `text_delta`,
+`tool_start`, `tool_end`, `retry`) ending with `RunItem::Done(result)`; dropping it cancels
+the run. `RunStream::finish()` waits for the result alone.
 
 ## Usage
 
@@ -111,6 +127,83 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
 BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \
   "Ich will in Wien als Webdesignerin starten, ca. 30.000 € Umsatz im Jahr, nebenbei angestellt."
 ```
+
+## Server
+
+`bonko-server` serves every graph in a folder over a WebSocket. It has no authentication, so
+it binds to loopback only.
+
+```sh
+export XAI_API_KEY=... TAVILY_API_KEY=...
+cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
+```
+
+| Variable | Default | |
+|---|---|---|
+| `BONKO_ADDR` | `127.0.0.1:8787` | Non-loopback addresses are refused unless `BONKO_ALLOW_REMOTE=1`. |
+| `BONKO_GRAPHS` | `graphs` | Folder of graph files; the file stem is the graph id. |
+| `BONKO_FILES` | `.` | Root folder for `read_file`. |
+| `BONKO_ALLOWED_ORIGINS` | loopback | Comma-separated browser origins, e.g. `http://localhost:5173`. Clients without `Origin` (non-browser) are always allowed. |
+| `BONKO_MAX_SESSIONS` | `8` | Most open connections. |
+| `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
+
+Each connection gets its own agent and browser tab, closed with the connection.
+
+HTTP: `GET /health`, `GET /graphs` (`[{id, start, title, steps}]`, title of the start step),
+`GET /graphs/{id}` (the graph JSON, for drawing it), `GET /ws` (WebSocket upgrade).
+
+### Protocol
+
+JSON text frames with a `type` field; at most 64 kB from the client. One run at a time per
+connection.
+
+Client → server:
+
+| `type` | Fields | |
+|---|---|---|
+| `start` | `graph` | Open a conversation on a graph (replaces an open one). Answered by `ready`. |
+| `message` | `text` | The first task, or a follow-up once a run has finished. |
+| `cancel` | | Stop the run in progress. |
+
+Server → client:
+
+| `type` | Fields | |
+|---|---|---|
+| `ready` | `graph`, `spec`, `protocol` (`1`) | The conversation is open; `spec` is the graph. |
+| `run_started` | `run`, `follow_up` | `run` numbers the connection's runs from 1. |
+| `step` | `run`, `id`, `title`, `path` | The run is at a new step (also at the start of a first run). |
+| `text_delta` | `run`, `text` | Streamed model text. |
+| `tool_start` | `run`, `id`, `name`, `args` | A tool call starts (`next_step` and `reenter_step` included). |
+| `tool_end` | `run`, `id`, `name`, `ok`, `output`, `truncated` | Its result, cut to 4 kB. |
+| `retry` | `run`, `turn` | The model's turn was sent back; discard its streamed text. |
+| `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
+| `run_failed` | `run`, `code`, `message` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. The message is not kept; send it again to retry. |
+| `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
+
+From a web page:
+
+```js
+const ws = new WebSocket("ws://127.0.0.1:8787/ws");
+ws.onopen = () => ws.send(JSON.stringify({ type: "start", graph: "gruendung_einzelunternehmen" }));
+ws.onmessage = ({ data }) => {
+  const f = JSON.parse(data);
+  if (f.type === "ready") ws.send(JSON.stringify({ type: "message", text: "Ich will ... gründen." }));
+  if (f.type === "text_delta") answerEl.textContent += f.text;
+  if (f.type === "step") highlightStep(f.id);
+};
+```
+
+### CLI
+
+```sh
+cargo run -p bonko-cli -- graphs
+cargo run -p bonko-cli -- --graph gruendung_einzelunternehmen "Ich will in Wien als Webdesignerin starten."
+```
+
+Steps and tool calls go to stderr, the answer to stdout. After an answer, type follow-ups at
+the `>` prompt; Ctrl-C cancels a run, Ctrl-D quits. `--json` prints the raw frames,
+`--url` (or `BONKO_URL`) points at another server, and `--graph` may be left out when the
+server has one graph.
 
 ## Tools
 
