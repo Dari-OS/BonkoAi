@@ -10,12 +10,18 @@
 //! - `BONKO_MAX_SESSIONS`: most open connections, default 8.
 //! - `BONKO_MAX_DOCUMENT_BYTES`: most text a document may hold, default 1 MiB.
 //! - `BONKO_MAX_UPLOAD_BYTES`: largest upload (such as a PDF), default 16 MiB.
+//! - `BONKO_DB`: the SQLite file with user accounts and company profiles,
+//!   default `bonko.db`.
+//! - `BONKO_CREATION_GRAPH`: the graph that founds a company, default
+//!   `gruendung_einzelunternehmen` when that graph is loaded. `none` turns
+//!   it off.
 
 use std::net::SocketAddr;
 
 use anyhow::{Context, bail};
 use bonko_agent::GraphAgent;
 use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
+use bonko_server::accounts::Accounts;
 use bonko_server::documents::Limits;
 use bonko_server::{Server, SessionAgent, load_graphs};
 use futures::FutureExt;
@@ -38,8 +44,9 @@ async fn main() -> anyhow::Result<()> {
         .context("BONKO_ADDR must be host:port with an IP host")?;
     if !addr.ip().is_loopback() && env("BONKO_ALLOW_REMOTE").as_deref() != Some("1") {
         bail!(
-            "{addr} is reachable from other machines and the API has no authentication; \
-             set BONKO_ALLOW_REMOTE=1 to allow it"
+            "{addr} is reachable from other machines, and the server has no TLS: passwords \
+             and session tokens would cross the network in clear text; set \
+             BONKO_ALLOW_REMOTE=1 to allow it (behind a TLS proxy)"
         );
     }
 
@@ -48,6 +55,16 @@ async fn main() -> anyhow::Result<()> {
     if graphs.is_empty() {
         bail!("no graph files (*.json) in {graphs_dir}");
     }
+
+    let creation_graph = match env("BONKO_CREATION_GRAPH").as_deref() {
+        Some("none") => None,
+        Some(id) if graphs.contains_key(id) => Some(id.to_owned()),
+        Some(id) => bail!("BONKO_CREATION_GRAPH: no graph `{id}` in {graphs_dir}"),
+        None => Some("gruendung_einzelunternehmen".to_owned()).filter(|id| graphs.contains_key(id)),
+    };
+
+    let db = env("BONKO_DB").unwrap_or_else(|| "bonko.db".to_owned());
+    let accounts = Accounts::open(&db).with_context(|| format!("opening {db}"))?;
 
     let model = bonko_agent::default_model().context("XAI_API_KEY")?;
     let search = WebSearch::from_env().context("TAVILY_API_KEY")?;
@@ -61,8 +78,7 @@ async fn main() -> anyhow::Result<()> {
             .tool(files.clone())
             .tool(search.clone())
             .tool(browser.clone())
-            .tool(RunJs::new())
-            .build()?;
+            .tool(RunJs::new());
         Ok(SessionAgent {
             agent,
             close: Some(async move { browser.close().await }.boxed()),
@@ -87,7 +103,12 @@ async fn main() -> anyhow::Result<()> {
 
     let ids: Vec<&String> = graphs.keys().collect();
     tracing::info!("graphs: {ids:?}");
-    let app = Server::new(graphs, factory)
+    tracing::info!("accounts in {db}; company creation graph: {creation_graph:?}");
+    let mut server = Server::new(graphs, accounts, factory);
+    if let Some(id) = creation_graph {
+        server = server.creation_graph(id);
+    }
+    let app = server
         .allowed_origins(origins)
         .max_sessions(max_sessions)
         .document_limits(limits)
