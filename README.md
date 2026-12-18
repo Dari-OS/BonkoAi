@@ -88,6 +88,49 @@ Set `LIVEKIT_URL=ws://127.0.0.1:7880`, `LIVEKIT_API_KEY=devkey`, and `LIVEKIT_AP
 The token server reloads credentials on each request and can also read them from `agent/.env.local`. After changing agent credentials, restart the voice worker.
 Replay mode never joins a call or requests camera/microphone access.
 
+## Workflow graphs
+
+- `graphs/gruendung_einzelunternehmen.json`: founding a sole proprietorship in Austria
+  (ID Austria, NeuFö, trade licence or chamber registration, SVS, Finanzamt, employees,
+  Firmenbuch), researched against official sources as of December 2026. The guiding agent
+  states its assumptions when facts are missing and ends with a personal checklist.
+- Follow-up workflows for a running sole proprietorship, same structure (sections `s0`… ending
+  in a `…_zeitplan` and `…_fertig` step). Their research rests mostly on statute texts (RIS)
+  and a few official pages; unverified values are marked "prüfen" or "Schätzung" in the step
+  text so the guiding agent checks them at run time:
+  - `erster_mitarbeiter.json`: hiring the first employee
+  - `jahrespflichten_steuer_svs.json`: yearly tax, VAT and SVS duties
+  - `eu_geschaefte_umsatzsteuer.json`: selling to or buying from other EU countries
+  - `firmenbucheintragung_eu.json`: entering (or leaving) the Firmenbuch as e.U.
+  - `gewerbe_erweitern_standort.json`: adding a trade, moving or opening a branch
+  - `foerderungen_gruendung.json`: start-up funding (aws, AMS, regional programmes)
+  - `auszeit_krankheit_karenz.json`: illness, maternity, care or a planned break
+  - `aenderung_name_adresse.json`: name, address, bank or delivery address changes
+  - `gewerbe_ruhend_melden.json`: suspending the trade and resuming it
+  - `einbringung_in_gmbh.json`: converting into a GmbH or FlexCo
+  - `partneraufnahme_og_kg.json`: taking in a partner (OG or KG)
+  - `betriebsschliessung.json`: closing the business for good
+- Further workflows researched with the full parallel web search (sections and search agents):
+  - `vorpruefung_taetigkeit_besteuerung.json`: before founding, which activity type, tax regime
+    and legal form fits (entry point that hands over to the founding graph)
+  - `gruendung_aus_anstellung_oder_arbeitslosigkeit.json`: founding while employed or unemployed
+  - `kleinunternehmergrenze_ueberschritten.json`: crossing or giving up the small-business VAT limit
+  - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
+  - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
+  - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
+- `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
+  photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
+  ready to type into FinanzOnline; it files nothing. When documents are missing it ends at an
+  `…_unterlagen_anfordern` step that lists them and names the step to re-enter on the
+  follow-up. Kennzahlen are from the 2025 forms until the 2026 ones are published.
+
+```sh
+# with bonko-server running:
+cargo run -p bonko-cli -- --graph e1_aus_belegen \
+  -f rechnungen_2026.pdf -f konto_2026.csv -f beleg_laptop.jpg \
+  "Bitte E1a für 2026 vorbereiten, Webdesign in Wien, Kleinunternehmer."
+```
+
 ## Hackathon
 
 Grok Build Hackathon Vienna, 18 Dec 2026. The submission needs a public GitHub repo plus a demo of at most 2 minutes.
