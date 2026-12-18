@@ -4,10 +4,16 @@
 //! tool's lifetime, so pages, cookies and form state carry over between
 //! calls. Clones of the tool share the same session. Call
 //! [`Browser::close`] to shut it down; dropping the last clone kills it.
+//!
+//! Each browser gets its own temporary profile folder, removed when it
+//! closes, so several tools (one per conversation) can run at once. A page
+//! that does not finish loading within [`BrowserConfig::page_timeout`] is
+//! read as far as it got.
 
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::Duration;
 
 use chromiumoxide::Browser as Chrome;
 use chromiumoxide::BrowserConfig as ChromeConfig;
@@ -33,6 +39,9 @@ pub struct BrowserConfig {
     pub screenshot_dir: PathBuf,
     /// Cap on page text returned per call, in bytes. Default 30 000.
     pub max_text: usize,
+    /// How long loading a page, or any other DevTools call, may take. A
+    /// page still loading after it is read as far as it got. Default 20 s.
+    pub page_timeout: Duration,
 }
 
 impl Default for BrowserConfig {
@@ -43,6 +52,7 @@ impl Default for BrowserConfig {
             no_sandbox: false,
             screenshot_dir: std::env::temp_dir(),
             max_text: 30_000,
+            page_timeout: Duration::from_secs(20),
         }
     }
 }
@@ -51,6 +61,9 @@ struct Session {
     chrome: Chrome,
     page: Page,
     handler: JoinHandle<()>,
+    /// The browser's own profile folder; removed when dropped, after the
+    /// browser has closed.
+    _profile: tempfile::TempDir,
 }
 
 /// The `browser` tool. See the [module docs](self).
@@ -155,7 +168,15 @@ impl Browser {
         if let Some(exe) = &self.config.executable {
             builder = builder.chrome_executable(exe);
         }
-        let config = builder.build().map_err(BrowserError::Launch)?;
+        let profile = tempfile::Builder::new()
+            .prefix("bonko-browser-")
+            .tempdir()
+            .map_err(|e| BrowserError::Launch(format!("creating a profile folder: {e}")))?;
+        let config = builder
+            .user_data_dir(profile.path())
+            .request_timeout(self.config.page_timeout)
+            .build()
+            .map_err(BrowserError::Launch)?;
         let (chrome, mut events) = Chrome::launch(config)
             .await
             .map_err(|e| BrowserError::Launch(e.to_string()))?;
@@ -165,6 +186,7 @@ impl Browser {
             chrome,
             page,
             handler,
+            _profile: profile,
         })
     }
 
@@ -180,11 +202,22 @@ impl Browser {
     async fn act(&self, page: &Page, args: BrowserArgs) -> Result<String, BrowserError> {
         match args {
             BrowserArgs::Open { url } => {
-                page.goto(url.as_str()).await?;
+                // A slow page (ads, trackers) may never report it has
+                // loaded; read what is there instead of failing.
+                // (chromiumoxide waits 30 s for a navigation whatever its
+                // request timeout, so the limit is applied here.)
+                let loading = page.goto(url.as_str());
+                let note = match tokio::time::timeout(self.config.page_timeout, loading).await {
+                    Ok(Ok(_)) => "",
+                    Ok(Err(chromiumoxide::error::CdpError::Timeout)) | Err(_) => {
+                        "(The page did not finish loading in time; this is what had loaded.)\n"
+                    }
+                    Ok(Err(e)) => return Err(e.into()),
+                };
                 let title = page.get_title().await?.unwrap_or_default();
                 let at = page.url().await?.unwrap_or(url);
                 Ok(format!(
-                    "Title: {title}\nURL: {at}\n\n{}",
+                    "{note}Title: {title}\nURL: {at}\n\n{}",
                     self.page_text(page).await?
                 ))
             }
@@ -335,6 +368,74 @@ mod tests {
             })
             .await
             .unwrap();
+        browser.close().await;
+    }
+
+    #[tokio::test]
+    #[ignore = "starts a local Chromium"]
+    async fn two_browsers_run_at_once() {
+        let (a, b) = (Browser::default(), Browser::default());
+        let (ra, rb) = tokio::join!(
+            a.perform(BrowserArgs::Open {
+                url: "data:text/html,<title>A</title>".into()
+            }),
+            b.perform(BrowserArgs::Open {
+                url: "data:text/html,<title>B</title>".into()
+            }),
+        );
+        assert!(ra.unwrap().contains("Title: A"));
+        assert!(rb.unwrap().contains("Title: B"));
+        let profiles: Vec<PathBuf> = [&a, &b]
+            .iter()
+            .map(|br| {
+                br.session
+                    .try_lock()
+                    .unwrap()
+                    .as_ref()
+                    .unwrap()
+                    ._profile
+                    .path()
+                    .to_owned()
+            })
+            .collect();
+        assert_ne!(profiles[0], profiles[1]);
+        a.close().await;
+        b.close().await;
+        assert!(!profiles[0].exists(), "the profile is removed on close");
+    }
+
+    #[tokio::test]
+    #[ignore = "starts a local Chromium"]
+    async fn a_slow_page_is_read_as_far_as_it_got() {
+        // A server that sends the start of a page, then never finishes it.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            use tokio::io::AsyncWriteExt;
+            while let Ok((mut sock, _)) = listener.accept().await {
+                tokio::spawn(async move {
+                    let _ = sock
+                        .write_all(
+                            b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n\
+                              <title>Slow</title><p>first part</p>",
+                        )
+                        .await;
+                    tokio::time::sleep(Duration::from_secs(60)).await;
+                });
+            }
+        });
+        let browser = Browser::new(BrowserConfig {
+            page_timeout: Duration::from_secs(3),
+            ..BrowserConfig::default()
+        });
+        let out = browser
+            .perform(BrowserArgs::Open {
+                url: format!("http://{addr}/"),
+            })
+            .await
+            .unwrap();
+        assert!(out.contains("did not finish loading"), "{out}");
+        assert!(out.contains("first part"), "{out}");
         browser.close().await;
     }
 }

@@ -9,7 +9,7 @@ license.workspace = true
 default = ["fs", "web-search", "browser", "js"]
 fs = ["dep:tokio"]
 web-search = ["dep:reqwest"]
-browser = ["dep:chromiumoxide", "dep:futures", "dep:tokio"]
+browser = ["dep:chromiumoxide", "dep:futures", "dep:tokio", "dep:tempfile"]
 js = ["dep:rquickjs", "dep:tokio"]
 
 [dependencies]
@@ -22,6 +22,7 @@ reqwest = { workspace = true, optional = true }
 chromiumoxide = { workspace = true, optional = true }
 futures = { workspace = true, optional = true }
 rquickjs = { workspace = true, optional = true }
+tempfile = { workspace = true, optional = true }
 
 [dev-dependencies]
 tokio.workspace = true
