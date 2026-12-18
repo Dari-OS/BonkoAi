@@ -69,6 +69,23 @@ pub fn render_answer(question: &str) -> String {
     )
 }
 
+/// The note shown once a step has used its `max` model calls.
+pub fn render_overrun(max: usize, terminal: bool) -> String {
+    if terminal {
+        format!(
+            "## Time to finish\n\nThis step has used its {max} model calls. Give your final answer \
+             now, as plain text, with what you have.\n"
+        )
+    } else {
+        format!(
+            "## Time to move on\n\nThis step has used its {max} model calls. Stop researching: \
+             call `{NEXT_STEP}` now with the step that fits best on what you know, noting any \
+             open point for later. Only if the choice depends on something only the user can \
+             say, call `{ASK_USER}` instead.\n"
+        )
+    }
+}
+
 /// The note shown at a step an earlier run stopped at before it was done.
 pub fn render_resumed(reason: &str) -> String {
     format!(

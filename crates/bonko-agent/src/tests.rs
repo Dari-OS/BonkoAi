@@ -245,7 +245,9 @@ async fn step_max_turns_stops_the_run() {
     let model = Scripted::new(vec![
         call("1", "echo", json!({})),
         call("2", "echo", json!({})),
-        call("3", "echo", json!({})),
+        // Past the limit: two more calls, told to move on.
+        text("Still thinking."),
+        text("Still thinking."),
     ]);
     let err = agent(&model, graph(Some(2))).run("go").await.unwrap_err();
     assert!(
@@ -253,7 +255,25 @@ async fn step_max_turns_stops_the_run() {
             .contains("step `gather` used its 2 model calls"),
         "{err}"
     );
-    assert_eq!(model.seen().len(), 2, "the third call is never sent");
+    let seen = model.seen();
+    assert_eq!(seen.len(), 4, "the fifth call is never sent");
+    assert!(!seen[1].system.contains("Time to move on"));
+    for over in &seen[2..] {
+        assert!(over.system.contains("Time to move on"), "{}", over.system);
+        assert_eq!(over.tools, ["next_step", "ask_user"]);
+    }
+}
+
+#[tokio::test]
+async fn a_step_past_its_limit_can_still_move_on() {
+    let model = Scripted::new(vec![
+        call("1", "echo", json!({})),
+        call("2", "next_step", json!({ "to": "answer" })),
+        text("Done."),
+    ]);
+    let out = agent(&model, graph(Some(1))).run("go").await.unwrap();
+    assert_eq!(out.path, ["gather", "answer"]);
+    assert_eq!(model.seen()[1].tools, ["next_step", "ask_user"]);
 }
 
 #[test]
@@ -477,7 +497,10 @@ async fn reenter_to_unknown_step_is_refused() {
 async fn run_stopped_at_a_step_limit_is_kept_and_resumed() {
     let model = Scripted::new(vec![
         call("1", "echo", json!({ "found": "fact one" })),
-        // The step's one call is spent: the run stops before this one.
+        // The step's one call is spent; two more pass without moving on.
+        text("Hmm."),
+        text("Hmm."),
+        // The run stopped; the next message continues here.
         call("2", "next_step", json!({ "to": "answer" })),
         text("Done."),
     ]);
@@ -500,7 +523,7 @@ async fn run_stopped_at_a_step_limit_is_kept_and_resumed() {
     assert_eq!(out.answer, "Done.");
     assert_eq!(step_ids(&events), ["gather", "answer"]);
     assert_eq!(out.path, ["gather", "answer"]);
-    let resumed = &model.seen()[1];
+    let resumed = &model.seen()[3];
     assert!(
         resumed.system.contains("Continuing after an interruption"),
         "{}",
@@ -508,7 +531,7 @@ async fn run_stopped_at_a_step_limit_is_kept_and_resumed() {
     );
     assert!(resumed.system.contains("used its 1 model calls"));
     assert!(has_feedback(&resumed.history, "fact one"));
-    assert!(!model.seen()[2].system.contains("Continuing after"));
+    assert!(!model.seen()[4].system.contains("Continuing after"));
     assert!(!session.is_resuming());
     assert!(session.is_follow_up());
     assert_eq!(mentions(session.history()), kept, "nothing is stored twice");

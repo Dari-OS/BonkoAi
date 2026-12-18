@@ -67,6 +67,10 @@ pub use state::{RunState, SharedState};
 #[cfg(feature = "all-tools")]
 pub use bonko_tools;
 
+/// Most model calls in one run unless [`GraphAgentBuilder::max_turns`] says
+/// otherwise. A long graph makes several per step (searches, reading pages).
+pub const DEFAULT_MAX_TURNS: usize = 150;
+
 /// Name of the tool that moves the run to the next step.
 pub const NEXT_STEP: &str = "next_step";
 
@@ -199,7 +203,9 @@ impl GraphAgentBuilder {
         self
     }
 
-    /// Most model calls in one run, across all steps. Default 50.
+    /// Most model calls in one run, across all steps. Default
+    /// [`DEFAULT_MAX_TURNS`]. A run that reaches it keeps its work in a
+    /// [`Session`], and the next message continues it.
     pub fn max_turns(mut self, max_turns: usize) -> Self {
         self.max_turns = max_turns;
         self
@@ -253,7 +259,7 @@ impl GraphAgent {
             tool_names: Vec::new(),
             global_tools: Vec::new(),
             context: None,
-            max_turns: 50,
+            max_turns: DEFAULT_MAX_TURNS,
         }
     }
 

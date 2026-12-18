@@ -151,6 +151,7 @@ cargo run -p bonko-server                     # ws://127.0.0.1:8787/ws
 | `BONKO_FILES` | `.` | Root folder for `read_file`. |
 | `BONKO_ALLOWED_ORIGINS` | loopback | Comma-separated browser origins, e.g. `http://localhost:5173`. Clients without `Origin` (non-browser) are always allowed. |
 | `BONKO_MAX_SESSIONS` | `8` | Most open connections. |
+| `BONKO_MAX_TURNS` | `150` | Most model calls in one run. A run that reaches it keeps its work (`run_failed` with `resumable`). |
 | `BONKO_MAX_DOCUMENT_BYTES` | `1048576` | Most text a document may hold (a PDF's extracted text). |
 | `BONKO_MAX_UPLOAD_BYTES` | `16777216` | Largest upload, such as a PDF or an image. |
 | `BONKO_MODEL`, `RUST_LOG` | | Grok model id; log filter. |
@@ -279,7 +280,7 @@ Server → client:
 | `company_updated` | `run`, `company` | The agent saved company facts; `company` is the whole profile now. Follows the tool's `tool_end`. |
 | `run_finished` | `run`, `answer`, `path`, `reentered`, `usage` | `reentered` is the step a follow-up went back to, or `null`. |
 | `run_paused` | `run`, `question`, `path` | The run asks the user something; the next `message` is the answer and continues at `path`'s last step. |
-| `run_failed` | `run`, `code`, `message`, `resumable` | `code`: `cancelled`, `stopped` (a step's `max_turns`), `max_turns`, `unfinished`, `model`. `resumable: true` (after `stopped`, `max_turns`, `unfinished`): the run's work is kept, and the next message (such as "weiter") continues at the step it stopped at. Otherwise (`cancelled`, `model`) the message is not kept; send it again to retry. |
+| `run_failed` | `run`, `code`, `message`, `resumable` | `code`: `cancelled`, `stopped` (a step's `max_turns` plus two calls to move on), `max_turns`, `unfinished`, `model`. `resumable: true` (after `stopped`, `max_turns`, `unfinished`): the run's work is kept, and the next message (such as "weiter") continues at the step it stopped at. Otherwise (`cancelled`, `model`) the message is not kept; send it again to retry. |
 | `error` | `code`, `message` | A refused frame: `bad_message`, `unknown_graph`, `unknown_document`, `not_started`, `busy`, `idle`, `agent_unavailable`. The connection stays open. |
 
 From a web page on the same site, after logging in (the cookie goes along):

@@ -8,6 +8,7 @@
 //! - `BONKO_FILES`: root folder for `read_file`, default `.`.
 //! - `BONKO_ALLOWED_ORIGINS`: comma-separated browser origins; default loopback only.
 //! - `BONKO_MAX_SESSIONS`: most open connections, default 8.
+//! - `BONKO_MAX_TURNS`: most model calls in one run, default 150.
 //! - `BONKO_MAX_DOCUMENT_BYTES`: most text a document may hold, default 1 MiB.
 //! - `BONKO_MAX_UPLOAD_BYTES`: largest upload (such as a PDF), default 16 MiB.
 //! - `BONKO_DB`: the SQLite file with user accounts and company profiles,
@@ -71,10 +72,16 @@ async fn main() -> anyhow::Result<()> {
     let files = ReadFile::new(env("BONKO_FILES").unwrap_or_else(|| ".".to_owned()))
         .context("BONKO_FILES")?;
 
+    let max_turns = match env("BONKO_MAX_TURNS") {
+        Some(v) => v.parse().context("BONKO_MAX_TURNS")?,
+        None => bonko_agent::DEFAULT_MAX_TURNS,
+    };
+
     let factory = move |graph: &bonko_agent::bonko_graph::Graph| {
         // One browser tab per conversation, closed when it ends.
         let browser = Browser::default();
         let agent = GraphAgent::builder(model.clone(), graph.clone())
+            .max_turns(max_turns)
             .tool(files.clone())
             .tool(search.clone())
             .tool(browser.clone())

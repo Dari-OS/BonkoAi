@@ -39,6 +39,10 @@ pub struct StepHook {
     context: Option<ContextFn>,
 }
 
+/// Model calls a step gets past its `max_turns`, with only the tools that
+/// end the step, before the run stops.
+pub const STEP_GRACE_TURNS: usize = 2;
+
 impl StepHook {
     /// A hook over `state` with `preamble` and the registered `tools`.
     pub fn new(state: SharedState, preamble: String, tools: Vec<String>) -> Self {
@@ -106,13 +110,27 @@ impl StepHook {
         let walk = &mut state.walk;
         let turns = walk.record_turn();
         let step = walk.current();
-        if let Some(max) = step.max_turns
-            && turns > max
+        // Past a step's `max_turns`, the model gets `STEP_GRACE_TURNS` more
+        // calls with only the tools that end the step, then the run stops.
+        let over = step.max_turns.filter(|max| turns > *max);
+        if let Some(max) = over
+            && turns > max + STEP_GRACE_TURNS
         {
             return Err(format!(
                 "step `{}` used its {max} model calls without moving on",
                 walk.current_id()
             ));
+        }
+        if let Some(max) = over {
+            let active = if step.is_terminal() {
+                Vec::new()
+            } else {
+                vec![NEXT_STEP.to_owned(), ASK_USER.to_owned()]
+            };
+            let mut system = self.system(context, &prompt::render_step(walk));
+            system.push('\n');
+            system.push_str(&prompt::render_overrun(max, step.is_terminal()));
+            return Ok(RequestPatch::new().preamble(system).active_tools(active));
         }
 
         let active: Vec<String> = match &step.tools {

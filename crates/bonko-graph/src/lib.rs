@@ -64,8 +64,9 @@ pub struct Step {
     /// Steps that may follow this one. Empty means the step is terminal.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub next: Vec<Transition>,
-    /// Most model calls the agent may spend at this step before the run
-    /// stops. `None` means no per-step limit.
+    /// Model calls the agent should need at this step. Past them it is told
+    /// to move on and offered only the tools that leave the step; two calls
+    /// later the run stops. `None` means no per-step limit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_turns: Option<usize>,
 }
