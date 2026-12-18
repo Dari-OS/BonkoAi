@@ -47,9 +47,28 @@ export function CallColumn({ onState, onConnected, registerSend }: CallColumnPro
       target.searchParams.set('identity', identity)
       if (choices.username.trim()) target.searchParams.set('name', choices.username.trim())
       const response = await fetch(target.toString(), { method: 'POST' })
-      const body = (await response.json()) as { token?: string; url?: string; error?: string }
+      const raw = await response.text()
+      let body: { token?: string; url?: string; error?: string } = {}
+      if (raw.trim()) {
+        try {
+          body = JSON.parse(raw) as { token?: string; url?: string; error?: string }
+        } catch {
+          throw new Error(
+            `Token server returned non-JSON (HTTP ${response.status}). Use Replay sample, or set LIVEKIT_* in web/.env.local.`,
+          )
+        }
+      } else if (!response.ok) {
+        throw new Error(
+          response.status === 503 || response.status === 404
+            ? 'LiveKit is not configured. Copy web/.env.example to web/.env.local, or use Replay sample.'
+            : `Token server error (HTTP ${response.status}). Use Replay sample without joining.`,
+        )
+      }
       if (!response.ok || !body.token || !body.url) {
-        throw new Error(body.error || 'The token server did not return a token.')
+        throw new Error(
+          body.error ||
+            'LiveKit keys missing. Copy web/.env.example to web/.env.local, or use Replay sample on the path.',
+        )
       }
       setConnection({
         url: body.url,

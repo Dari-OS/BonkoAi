@@ -6,7 +6,9 @@ import type { SessionState } from './types'
 
 export function App() {
   const [liveState, setLiveState] = useState<SessionState | null>(null)
-  const [replay, setReplay] = useState(false)
+  const [replay, setReplay] = useState(
+    () => new URLSearchParams(window.location.search).get('replay') === '1',
+  )
   const [connected, setConnected] = useState(false)
   const [status, setStatus] = useState<string | null>(null)
   const sendRef = useRef<((nodeId: string) => Promise<void>) | null>(null)
