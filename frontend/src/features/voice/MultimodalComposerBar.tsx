@@ -43,6 +43,7 @@ export interface MultimodalComposerBarProps {
   readonly visionTriggerSlot?: React.ReactNode;
   readonly analyserService?: AudioAnalyserService | null;
   readonly modalOpen?: boolean;
+  readonly onHold?: (pressed: boolean) => void;
   readonly onMicToggle?: (muted: boolean) => void;
   readonly className?: string;
 }
@@ -57,6 +58,7 @@ export function MultimodalComposerBar({
   visionTriggerSlot,
   analyserService,
   modalOpen,
+  onHold,
   onMicToggle,
   className,
 }: MultimodalComposerBarProps) {
@@ -96,7 +98,7 @@ export function MultimodalComposerBar({
             micMuted={micMuted}
             className="min-w-[96px] flex-1 basis-28 sm:max-w-[180px]"
           />
-          <VoiceControls modalOpen={modalOpen} onMicToggle={onMicToggle} />
+          <VoiceControls onHold={onHold} modalOpen={modalOpen} onMicToggle={onMicToggle} />
           {visionTriggerSlot ? (
             <div className="flex shrink-0 flex-wrap items-center gap-2">
               {visionTriggerSlot}

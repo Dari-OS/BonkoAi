@@ -210,6 +210,7 @@ function WorkspaceController() {
     })),
   );
 
+  const [speakerStatus, setSpeakerStatus] = React.useState("");
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
 
@@ -549,6 +550,11 @@ function WorkspaceController() {
     [isConnected, realtimeAdapter, selectedDeviceIds.audioinput],
   );
 
+  const handleHold = React.useCallback((pressed: boolean) => {
+    void realtimeAdapter.holdSpeech?.(pressed, selectedDeviceIds.audioinput ?? undefined)
+      .catch(() => useMediaStore.getState().setHardwareWarning('voice:status.hardwareLost'));
+  }, [realtimeAdapter, selectedDeviceIds.audioinput]);
+
   const sessionBlockingModalOpen =
     connectionStatus === 'requestingPermissions' ||
     connectionStatus === 'error' ||
@@ -610,11 +616,20 @@ function WorkspaceController() {
         <MultimodalComposerBar
           analyserService={audioAnalyser}
           modalOpen={anyModalOpen}
+          onHold={useMocks ? undefined : handleHold}
           onMicToggle={handleMicToggle}
           textInputSlot={
             useMocks ? <TextComposerInput
               attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
-            /> : null
+            /> : <div className="flex items-center gap-3 text-xs">
+              <button type="button" className="rounded border px-3 py-2" onClick={() => {
+                void remoteAudioPlayer.testSpeaker().then(
+                  () => setSpeakerStatus('System audio active · Systemausgabe aktiv'),
+                  () => setSpeakerStatus('Audio blocked · Audio blockiert'),
+                );
+              }}>Test sound / Ton testen</button>
+              <span role="status">{speakerStatus}</span>
+            </div>
           }
           visionTriggerSlot={
             <VisionTriggerControl

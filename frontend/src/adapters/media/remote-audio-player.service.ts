@@ -46,6 +46,36 @@ export class RemoteAudioPlayerService {
   private readonly audioEl: SinkCapableAudioElement | null;
   private readonly onPlaybackBlockedChange?: (blocked: boolean) => void;
 
+  private speakerContext?: AudioContext;
+  private speakerSource?: MediaStreamAudioSourceNode;
+
+  private routeSpeaker() {
+    this.speakerSource?.disconnect();
+    this.speakerSource = undefined;
+    if (!this.audioEl) return;
+    if (this.speakerContext?.state === 'running' && this.attachedStream) {
+      this.speakerSource = this.speakerContext.createMediaStreamSource(this.attachedStream);
+      this.speakerSource.connect(this.speakerContext.destination);
+      this.audioEl.muted = true;
+    } else {
+      this.audioEl.muted = this.bargeInMuted;
+    }
+  }
+
+  async testSpeaker() {
+    const ctx = this.speakerContext ??= new AudioContext();
+    await ctx.resume();
+    this.routeSpeaker();
+    const tone = ctx.createOscillator();
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.055, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    tone.connect(gain).connect(ctx.destination);
+    tone.start();
+    tone.stop(ctx.currentTime + 0.36);
+    this.setPlaybackBlocked(false);
+  }
+
   private attachedStream: MediaStream | null = null;
   private playbackBlocked = false;
   private bargeInMuted = false;
@@ -91,6 +121,7 @@ export class RemoteAudioPlayerService {
       return false;
     }
 
+    this.speakerSource?.disconnect();
     if (stream === null) {
       this.attachedStream = null;
       this.audioEl.srcObject = null;
@@ -103,7 +134,7 @@ export class RemoteAudioPlayerService {
 
     this.attachedStream = stream;
     this.audioEl.srcObject = stream;
-    this.audioEl.muted = this.bargeInMuted;
+    this.routeSpeaker();
     return this.attemptPlay();
   }
 
@@ -136,7 +167,7 @@ export class RemoteAudioPlayerService {
       return;
     }
     this.bargeInMuted = false;
-    this.audioEl.muted = false;
+    this.audioEl.muted = Boolean(this.speakerSource);
   }
 
   isMuted(): boolean {
@@ -194,6 +225,11 @@ export class RemoteAudioPlayerService {
     }
     try {
       await this.audioEl.setSinkId(deviceId);
+      this.speakerSource?.disconnect();
+      this.speakerSource = undefined;
+      void this.speakerContext?.close();
+      this.speakerContext = undefined;
+      this.audioEl.muted = this.bargeInMuted;
       this.currentSinkId = deviceId;
       return true;
     } catch {
@@ -235,6 +271,8 @@ export class RemoteAudioPlayerService {
       return;
     }
     this.disposed = true;
+    this.speakerSource?.disconnect();
+    void this.speakerContext?.close();
     this.attachedStream = null;
     this.playAttemptSucceeded = false;
     this.bargeInMuted = false;

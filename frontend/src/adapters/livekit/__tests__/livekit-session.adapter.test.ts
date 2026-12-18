@@ -296,6 +296,14 @@ describe('LiveKitSessionAdapter', () => {
     fakeRoom.emit(RoomEvent.TrackSubscribed, remoteTrack, {}, {});
     expect(adapter.getRemoteAudioStream()).not.toBeNull();
     expect(remoteStreams).toHaveLength(1);
+    const ambience = {
+      kind: Track.Kind.Audio,
+      mediaStreamTrack: new FakeMediaTrack('audio', 'background') as unknown as MediaStreamTrack,
+    };
+    fakeRoom.emit(RoomEvent.TrackSubscribed, ambience, { trackName: 'background_audio' }, {});
+    fakeRoom.emit(RoomEvent.TrackUnsubscribed, ambience, {}, {});
+    expect(adapter.getRemoteAudioStream()?.getTracks()).toContain(remoteTrack.mediaStreamTrack);
+    expect(remoteStreams).toHaveLength(1);
 
     const replacement = {
       kind: Track.Kind.Audio,

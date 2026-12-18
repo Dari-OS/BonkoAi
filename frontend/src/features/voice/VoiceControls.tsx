@@ -86,6 +86,7 @@ function shouldIgnoreSpaceShortcut(
 
 export interface VoiceControlsProps {
   readonly modalOpen?: boolean;
+  readonly onHold?: (pressed: boolean) => void;
   readonly onMicToggle?: (muted: boolean) => void;
   readonly className?: string;
 }
@@ -99,6 +100,7 @@ export interface VoiceControlsProps {
  */
 export function VoiceControls({
   modalOpen,
+  onHold,
   onMicToggle,
   className,
 }: VoiceControlsProps) {
@@ -136,8 +138,9 @@ export function VoiceControls({
     setIsPttPressed(true);
     setMicMuted(false);
     sessionActor.send({ type: 'LOCAL_USER_ACTIVITY' });
+    if (onHold) { onHold(true); return; }
     sessionActor.send({ type: 'PTT_START', clientTurnId });
-  }, [isConnected, sessionActor, setMicMuted, turnState]);
+  }, [isConnected, onHold, sessionActor, setMicMuted, turnState]);
 
   const stopPtt = React.useCallback(() => {
     const active = pttActiveRef.current;
@@ -147,13 +150,14 @@ export function VoiceControls({
     pttActiveRef.current = null;
     setIsPttPressed(false);
     setMicMuted(true);
+    if (onHold) { onHold(false); return; }
     const holdDurationMs = Math.max(0, Date.now() - active.startedAtMs);
     sessionActor.send({
       type: 'PTT_END',
       clientTurnId: active.clientTurnId,
       holdDurationMs,
     });
-  }, [sessionActor, setMicMuted]);
+  }, [onHold, sessionActor, setMicMuted]);
 
   const handleToggleMute = React.useCallback(() => {
     const nextMuted = !micMuted;
@@ -335,6 +339,7 @@ export function VoiceControls({
 
       {isPttMode ? (
         <Button
+          style={{ touchAction: "none", userSelect: "none" }}
           ref={pttButtonRef}
           type="button"
           size="sm"

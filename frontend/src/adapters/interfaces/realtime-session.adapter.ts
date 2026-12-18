@@ -92,6 +92,7 @@ export interface RealtimeSessionAdapter {
   canPlaybackAudio(): boolean;
   unlockAudioPlayback(): Promise<boolean>;
 
+  holdSpeech?(pressed: boolean, deviceId?: string): Promise<void>;
   setMicEnabled(enabled: boolean, deviceId?: string): Promise<void>;
   setCameraEnabled(enabled: boolean, deviceId?: string): Promise<void>;
   setScreenShareEnabled(enabled: boolean, options?: ScreenShareOptions): Promise<void>;

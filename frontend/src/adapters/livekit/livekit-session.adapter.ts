@@ -1,3 +1,4 @@
+import { HeldSpeech } from './held-speech';
 import {
   ConnectionState,
   createLocalAudioTrack,
@@ -138,6 +139,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
   private emittedDisconnectForRoom = false;
   private programmaticVideoStop = false;
   private reconnectAttempt = 0;
+  private held?: HeldSpeech;
   private micOperation: Promise<void> = Promise.resolve();
 
   constructor(deps: LiveKitSessionAdapterDeps = {}) {
@@ -291,8 +293,26 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     }
   }
 
+  async holdSpeech(pressed: boolean, deviceId?: string): Promise<void> {
+    if (!pressed) { this.held?.release(); return; }
+    const room = this.requireRoom();
+    this.held?.cancel();
+    const held = this.held = new HeldSpeech();
+    void room.localParticipant.sendText('{"type":"interrupt"}', { topic: 'bonkoai.command' }).catch(() => {});
+    // A second muted microphone publication can steal the agent subscription.
+    const previous = this.localAudioTrack;
+    if (previous) {
+      this.clearLocalAudioState();
+      previous.stop();
+      void room.localParticipant.unpublishTrack(previous).catch(() => {});
+    }
+    try { await held.run(room, deviceId); }
+    finally { if (this.held === held) this.held = undefined; }
+  }
+
   async setMicEnabled(enabled: boolean, deviceId?: string): Promise<void> {
     const room = this.requireRoom();
+    if (enabled) this.held?.cancel();
     const operation = this.micOperation.then(async () => {
       if (this.room !== room || this.expectedDisconnect) return;
       await this.applyMicEnabled(room, enabled, deviceId);
@@ -770,9 +790,12 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
 
     const handleTrackSubscribed = (
       track: RemoteTrack,
-      _publication: RemoteTrackPublication,
+      publication: RemoteTrackPublication,
       _participant: RemoteParticipant,
     ): void => {
+      // Percept publishes ambience separately, often after its speech track.
+      // Never replace roomio_audio with the near-silent background stream.
+      if (publication.trackName === 'background_audio') return;
       if (track.kind === Track.Kind.Audio) {
         this.remoteAudioStream = wrapTrackInMediaStream(track.mediaStreamTrack);
         this.emit('remoteAudioTrackChanged', { stream: this.remoteAudioStream });
@@ -1047,6 +1070,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
   }
 
   private async teardownLocalMedia(): Promise<void> {
+    this.held?.cancel();
     this.programmaticVideoStop = true;
     try {
       const audioTrack = this.localAudioTrack;
