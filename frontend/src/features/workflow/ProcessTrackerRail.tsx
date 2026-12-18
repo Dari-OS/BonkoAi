@@ -180,13 +180,13 @@ function BaseProcessTrackerRail({
       data-testid="process-tracker"
       aria-label={t('workflow:tracker.title')}
       className={cn(
-        'flex flex-col gap-3.5 bg-surface-rail p-3.5 text-text-primary',
+        'flex flex-col gap-3.5 text-text-primary',
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold leading-snug text-text-primary de-compound-wrap">
+          <h2 className="text-sm font-semibold leading-snug text-text-primary de-compound-wrap">
             {t('workflow:tracker.title')}
           </h2>
           <p className="font-mono text-xs tabular-nums text-text-secondary">
@@ -202,9 +202,9 @@ function BaseProcessTrackerRail({
           variant="outline"
           onClick={handleOpenProfile}
           data-testid="tracker-case-profile-btn"
-          className="bg-surface-card"
+          className="border-border-subtle bg-surface-canvas"
         >
-          <SlidersHorizontal size={14} weight="bold" aria-hidden="true" />
+          <SlidersHorizontal size={14} weight="regular" aria-hidden="true" />
           {t('workspace:topBar.caseProfileButton')}
         </Button>
       </div>
@@ -221,7 +221,7 @@ function BaseProcessTrackerRail({
         nowMs={nowMs}
       />
 
-      <div className="flex flex-col gap-2 rounded-[10px] border border-border-subtle bg-surface-card p-3">
+      <div className="flex flex-col gap-2 rounded-xl border border-border-subtle/85 bg-surface-canvas p-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-text-primary de-compound-wrap">
             {t('workspace:caseProfile.exportCalendarIcs')}
@@ -238,7 +238,7 @@ function BaseProcessTrackerRail({
           variant="outline"
           onClick={handleExportIcs}
           data-testid="ics-export-btn"
-          className="justify-center"
+          className="justify-center border-border-subtle bg-surface-canvas"
         >
           <CalendarPlus size={15} weight="bold" aria-hidden="true" />
           {t('workspace:caseProfile.exportCalendarIcs')}

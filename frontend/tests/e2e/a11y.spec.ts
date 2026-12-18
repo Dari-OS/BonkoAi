@@ -214,10 +214,38 @@ test.describe('WCAG 2.2 AA accessibility, keyboard, and reduced-motion suite', (
   });
 
   for (const combo of THEME_LOCALE_MATRIX) {
-    test(`has zero critical or serious axe violations in ${combo.theme} mode with ${combo.locale} locale`, async ({
+    test(`landing and setup have zero critical or serious axe violations in ${combo.theme} mode with ${combo.locale} locale`, async ({
       page,
     }, testInfo) => {
       await page.goto('/');
+      await expect(page.getByTestId('landing-page')).toBeVisible();
+
+      if (combo.locale === 'en') {
+        await page.getByTestId('landing-locale-toggle').click();
+      }
+      if (combo.theme === 'dark') {
+        await page.getByTestId('landing-theme-toggle').click();
+        await expect(page.locator('html')).toHaveClass(/dark/);
+      }
+
+      await expect(page.locator('html')).toHaveAttribute('lang', combo.locale);
+      await assertZeroBlockingAxeViolations(
+        page,
+        `landing / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
+      );
+
+      await page.getByTestId('landing-start-setup-btn').click();
+      await expect(page.getByTestId('setup-wizard')).toBeVisible();
+      await assertZeroBlockingAxeViolations(
+        page,
+        `setup / ${testInfo.project.name} / ${combo.theme} / ${combo.locale}`,
+      );
+    });
+
+    test(`has zero critical or serious axe violations in ${combo.theme} mode with ${combo.locale} locale`, async ({
+      page,
+    }, testInfo) => {
+      await page.goto('/?view=workspace');
       await expect(page.getByTestId('workspace-shell')).toBeVisible();
 
       await startMockSession(page);
@@ -235,7 +263,7 @@ test.describe('WCAG 2.2 AA accessibility, keyboard, and reduced-motion suite', (
   test('supports keyboard Tab reachability and visible focus indicators across controls', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
 
     const focusedControls = new Set<string>();
@@ -295,7 +323,7 @@ test.describe('WCAG 2.2 AA accessibility, keyboard, and reduced-motion suite', (
     page,
   }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/?view=workspace');
     await expect(page.getByTestId('workspace-shell')).toBeVisible();
 
     const matchesReducedMotion = await page.evaluate(

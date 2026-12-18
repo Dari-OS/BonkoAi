@@ -134,10 +134,10 @@ export function PendingAuthoritiesTray({
                 data-testid={`pending-authority-${step.stepId}`}
                 data-wait-kind={isBlocking ? 'wait_for' : 'async_wait'}
                 className={cn(
-                  'flex flex-col gap-2 rounded-[10px] border p-3',
+                  'flex flex-col gap-2 rounded-xl border p-3',
                   isBlocking
-                    ? 'border-status-blocked-fg/50 bg-status-blocked-bg'
-                    : 'border-status-async-wait-fg/40 bg-status-async-wait-bg',
+                    ? 'border-status-blocked-fg/35 bg-status-blocked-bg/45'
+                    : 'border-border-subtle bg-surface-canvas',
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -158,20 +158,10 @@ export function PendingAuthoritiesTray({
                       />
                     )}
                     <div className="min-w-0 flex-1">
-                      <p
-                        className={cn(
-                          'text-sm font-semibold leading-snug de-compound-wrap',
-                          isBlocking ? 'text-status-blocked-fg' : 'text-status-async-wait-fg',
-                        )}
-                      >
+                      <p className="text-sm font-semibold leading-snug text-text-primary de-compound-wrap">
                         {t(`workflow:${def.titleKey}`)}
                       </p>
-                      <p
-                        className={cn(
-                          'mt-0.5 text-xs leading-snug de-compound-wrap',
-                          isBlocking ? 'text-status-blocked-fg' : 'text-status-async-wait-fg',
-                        )}
-                      >
+                      <p className="mt-0.5 text-xs leading-snug text-text-secondary de-compound-wrap">
                         {t(`workflow:${authorityKey}`)}
                       </p>
                     </div>

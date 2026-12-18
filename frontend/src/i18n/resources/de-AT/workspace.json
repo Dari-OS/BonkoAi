@@ -166,5 +166,154 @@
         "regelbesteuerung": "Regelbesteuerung (mit USt & Vorsteuer)"
       }
     }
+  },
+  "railTabs": {
+    "ariaLabel": "Bereiche des Unternehmensakts",
+    "plan": "Plan",
+    "documents": "Dokumente",
+    "audit": "Finanzcheck"
+  },
+  "companies": {
+    "switcherLabel": "Aktive Unternehmen",
+    "defaultName": "Neues Einzelunternehmen",
+    "newCompany": "Neu",
+    "importCompany": "Importieren",
+    "originFounding": "Gründung (KI)",
+    "originImported": "Importiert",
+    "readinessShort": "Audit {{score}}%",
+    "deleteAria": "Unternehmen {{name}} entfernen",
+    "importSheetTitle": "Bestehendes Einzelunternehmen importieren",
+    "importSheetDescription": "Importiere Stammdaten, Behördennummern oder eine Exportdatei. Bestehende Schritte und der erste Finanzcheck werden sofort abgeleitet.",
+    "importFileLabel": "Optional: JSON oder CSV Stammdaten laden",
+    "importSampleButton": "Beispieldaten laden (Atelier Donau e.U.)",
+    "importSubmit": "Unternehmen importieren",
+    "importSubmitting": "Importiert...",
+    "importSuccessNote": "Unternehmen gespeichert und Finanzcheck aktualisiert.",
+    "fields": {
+      "name": "Unternehmensname",
+      "namePlaceholder": "z. B. Atelier Donau e.U.",
+      "gisaNumber": "GISA-Zahl",
+      "gisaPlaceholder": "z. B. 34981204",
+      "taxNumber": "Steuernummer",
+      "taxPlaceholder": "z. B. 09-123/4567",
+      "uidNumber": "UID-Nummer (optional)",
+      "uidPlaceholder": "z. B. ATU12345678",
+      "firmenbuchNumber": "Firmenbuchnummer (optional)",
+      "firmenbuchPlaceholder": "z. B. FN 581240a",
+      "tradeCategory": "Tätigkeitskategorie",
+      "vatRegime": "Umsatzsteuer-Regelung",
+      "expectedRevenue": "Erwarteter Jahresumsatz brutto (EUR)",
+      "expectedProfit": "Erwarteter Jahresgewinn (EUR)"
+    }
+  },
+  "documents": {
+    "sectionTitle": "Dokumenten-Tresor",
+    "sectionSubtitle": "Behördliche Nachweise, hochgeladene Belege und Live-Entwürfe des Assistenten.",
+    "liveDraftsTitle": "Aktuelle Assistent-Entwürfe",
+    "companyFilesTitle": "Unternehmensdokumente ({{count}})",
+    "uploadLabel": "Dokument ablegen",
+    "uploadHint": "PDF, Bild, JSON oder Text lokal für dieses Unternehmen sichern",
+    "emptyState": "Noch keine Dokumente abgelegt. Lade einen Bescheid hoch oder lass den Assistenten Checklisten erstellen.",
+    "statuses": {
+      "verified": "Vorhanden",
+      "draft": "Entwurf",
+      "pending": "Ausstehend"
+    },
+    "sources": {
+      "uploaded": "Hochgeladen",
+      "imported": "Importiert",
+      "agent_draft": "KI-Entwurf"
+    }
+  },
+  "audit": {
+    "title": "Finanzcheck & Compliance",
+    "readinessLabel": "Audit-Bereitschaft",
+    "openObligationsLabel": "Offene Pflichten",
+    "thresholdTitle": "Umsatz vs. Kleinunternehmergrenze (€ 55.000)",
+    "thresholdNoRevenue": "Umsatz noch nicht angegeben (im Gespräch oder Fallprofil ergänzen).",
+    "thresholdRatioLabel": "{{percent}} % ausgeschöpft",
+    "thresholdRuleVatTitle": "Regelbesteuerung aktiv",
+    "thresholdRuleVatBody": "Vorsteuerabzug und UVA-Pflicht aktiv; e-Zustellung über USP erforderlich.",
+    "findingsTitle": "Prüfpunkte ({{count}})",
+    "lastAudited": "Geprüft: {{time}}",
+    "severities": {
+      "ok": "Erfüllt",
+      "attention": "Prüfen",
+      "critical": "Handlungsbedarf"
+    },
+    "checks": {
+      "trade_missing": {
+        "title": "Tätigkeit noch nicht eingestuft",
+        "detail": "Klare Einstufung (Freies Gewerbe vs. Neuer Selbstständiger) im Gespräch vornehmen."
+      },
+      "trade_proof_needed": {
+        "title": "Befähigungsnachweis erforderlich",
+        "detail": "Für reglementierte Gewerbe ist ein Nachweis (Meisterprüfung, Praxis oder Studium) nötig."
+      },
+      "trade_verified": {
+        "title": "Tätigkeitsstatus & Gewerbe geklärt",
+        "detail": "Einordnung nach GewO bzw. Selbstständigkeit ist im Akt hinterlegt."
+      },
+      "id_austria_ok": {
+        "title": "ID Austria Vollfunktion aktiv",
+        "detail": "Digitale Einreichung über USP eGründung und FinanzOnline Databox möglich."
+      },
+      "id_austria_pending": {
+        "title": "ID Austria Vollfunktion noch offen",
+        "detail": "Vollfunktion aktivieren oder Termin bei BH, Magistrat bzw. LPD einplanen."
+      },
+      "vat_ku_ok": {
+        "title": "Kleinunternehmerregelung im Rahmen",
+        "detail": "Erwarteter Umsatz liegt unter der gesetzlichen € 55.000 Brutto-Grenze 2026."
+      },
+      "vat_ku_tolerance": {
+        "title": "Im 10 %-Toleranzbereich (€ 55.001 bis € 60.500)",
+        "detail": "Einmalige Überschreitung bis € 60.500 bleibt im laufenden Jahr USt-frei; Folgejahr prüfen."
+      },
+      "vat_ku_exceeded": {
+        "title": "Kleinunternehmergrenze überschritten",
+        "detail": "Umsatz über € 60.500 führt sofort zur Regelbesteuerung mit UID und e-Zustellung."
+      },
+      "vat_regel_ok": {
+        "title": "Regelbesteuerung mit UID erfasst",
+        "detail": "Vorsteuerabzug, USt-Ausweis und laufende UVA-Meldungen sind vorgesehen."
+      },
+      "vat_regel_needs_uid": {
+        "title": "UID-Nummer für Regelbesteuerung offen",
+        "detail": "Über € 400 brutto ist auf Rechnungen die UID erforderlich; im FinanzOnline beantragen."
+      },
+      "vat_unknown": {
+        "title": "Umsatzsteuer-Regime noch offen",
+        "detail": "Kleinunternehmerregelung bis € 55.000 oder Regelbesteuerung mit dem Assistenten festlegen."
+      },
+      "svs_exemption": {
+        "title": "SVS Kleinunternehmer-Ausnahme möglich",
+        "detail": "Bei Gewinn bis € 6.613,20 und Umsatz bis € 55.000 nur Unfallversicherung (~€ 12,95/Monat)."
+      },
+      "svs_filing_open": {
+        "title": "SVS Versicherungserklärung binnen 1 Monat",
+        "detail": "Meldung bei der SVS innerhalb der gesetzlichen Monatsfrist einreichen."
+      },
+      "svs_filed": {
+        "title": "SVS Meldung erfasst",
+        "detail": "Sozialversicherungsstatus und etwaige ASVG-Mehrfachversicherung berücksichtigt."
+      },
+      "neufog_active": {
+        "title": "NeuFö 2 Abgabenbefreiung anwendbar",
+        "detail": "Erstgründung spart Firmenbuch-, Stempelgebühren und Lohnnebenkosten."
+      },
+      "eu_uid_u15": {
+        "title": "UID über Formular U 15 nötig",
+        "detail": "Bei B2B-EU-Leistungen auch als Kleinunternehmer UID beantragen."
+      },
+      "uid_valid": {
+        "title": "Österreichische UID hinterlegt",
+        "detail": "Format ATU + 8 Ziffern erfolgreich verifiziert."
+      },
+      "uid_invalid": {
+        "title": "UID-Format prüfen",
+        "detail": "Österreichische UID muss mit ATU gefolgt von 8 Ziffern beginnen."
+      }
+    }
   }
 }

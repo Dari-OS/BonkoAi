@@ -1,5 +1,6 @@
 import 'i18next';
 import type commonDe from './resources/de-AT/common.json';
+import type landingDe from './resources/de-AT/landing.json';
 import type workspaceDe from './resources/de-AT/workspace.json';
 import type workflowDe from './resources/de-AT/workflow.json';
 import type glossaryDe from './resources/de-AT/glossary.json';
@@ -15,6 +16,7 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       common: typeof commonDe;
+      landing: typeof landingDe;
       workspace: typeof workspaceDe;
       workflow: typeof workflowDe;
       glossary: typeof glossaryDe;

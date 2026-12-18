@@ -130,7 +130,9 @@ async fn main() -> anyhow::Result<()> {
     let ids: Vec<&String> = graphs.keys().collect();
     tracing::info!("graphs: {ids:?}");
     tracing::info!("accounts in {db}; company creation graph: {creation_graph:?}");
-    let mut server = Server::new(graphs, accounts, factory).graph_router(router);
+    let mut server = Server::new(graphs, accounts, factory)
+        .graph_router(router)
+        .gmail_from_env()?;
     if let Some(id) = creation_graph {
         server = server.creation_graph(id);
     }

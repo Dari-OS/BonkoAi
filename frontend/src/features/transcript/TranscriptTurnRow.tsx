@@ -202,12 +202,12 @@ export const TranscriptTurnRow = React.memo(function TranscriptTurnRow({
 
   const containerSurfaceClass =
     item.status === 'failed'
-      ? 'ml-auto max-w-[min(100%,64ch)] border-status-blocked-fg/55 bg-status-blocked-bg text-status-blocked-fg'
+      ? 'ml-auto max-w-[min(100%,64ch)] rounded-2xl border border-status-blocked-fg/45 bg-status-blocked-bg px-4 py-3 text-status-blocked-fg'
       : item.role === 'user'
-        ? 'ml-auto max-w-[min(100%,64ch)] border-accent-primary/35 bg-surface-card text-text-primary'
+        ? 'ml-auto max-w-[min(100%,64ch)] rounded-2xl border border-border-subtle/85 bg-surface-rail px-4 py-3 text-text-primary'
         : item.role === 'system'
-          ? 'mx-auto max-w-[min(100%,66ch)] border-border-subtle bg-surface-rail text-text-secondary'
-          : 'mr-auto max-w-[min(100%,70ch)] border-border-subtle bg-surface-card text-text-primary';
+          ? 'mx-auto max-w-[min(100%,66ch)] rounded-xl border border-border-subtle bg-surface-rail/60 px-3.5 py-2.5 text-text-secondary'
+          : 'mr-auto max-w-[min(100%,70ch)] border border-transparent bg-transparent px-1 py-2 text-text-primary';
 
   const statusBadge =
     item.status === 'optimistic'
@@ -224,7 +224,7 @@ export const TranscriptTurnRow = React.memo(function TranscriptTurnRow({
     <article
       data-testid={`transcript-item-${item.itemId}`}
       aria-label={`${roleLabel} (${modalityLabel})`}
-      className={cn('w-full rounded-[10px] border px-4 py-3', containerSurfaceClass, className)}
+      className={cn('w-full', containerSurfaceClass, className)}
     >
       <header className="flex flex-wrap items-center gap-2 text-xs">
         <span
