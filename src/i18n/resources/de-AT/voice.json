@@ -1,0 +1,32 @@
+{
+  "turnStates": {
+    "disabled": "Sprachkanal inaktiv",
+    "idle": "Bereit",
+    "listening": "Hört zu",
+    "thinking": "Denkt nach",
+    "toolExecuting": "Prüft Gründungsdaten",
+    "speaking": "Spricht",
+    "interrupted": "Unterbrochen"
+  },
+  "controls": {
+    "micMute": "Mikrofon stummschalten",
+    "micUnmute": "Mikrofon aktivieren",
+    "micMutedNotice": "Mikrofon ist stummgeschaltet",
+    "modeVad": "Automatisch (VAD)",
+    "modePtt": "Push-to-Talk",
+    "modeToggleAria": "Sprachaktivierung umschalten",
+    "pttHoldLabel": "Zum Sprechen gedrückt halten",
+    "pttHoldHint": "Leertaste gedrückt halten",
+    "pttActiveLabel": "Aufnahme aktiv",
+    "interruptButton": "Antwort stoppen",
+    "interruptHint": "Esc",
+    "visualizerAria": "Audio-Pegelanzeige für Mikrofon und Assistenz",
+    "visualizerReducedMotionLabel": "Statische Pegelanzeige (reduzierte Bewegung aktiv)"
+  },
+  "status": {
+    "hardwareLost": "Mikrofon getrennt. Systemstandard wird gesucht.",
+    "audioLocked": "Audioausgabe ist noch gesperrt.",
+    "bargeInMuted": "Wiedergabe durch Ihre Spracheingabe gestoppt.",
+    "waitingForSpeaker": "Warte auf Audioausgabe"
+  }
+}

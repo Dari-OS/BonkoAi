@@ -1,0 +1,137 @@
+{
+  "connection": {
+    "PERMISSION_DENIED": {
+      "title": "Microphone or camera access denied",
+      "description": "Your browser blocked access to the recording device.",
+      "recovery": "Allow device access in the browser address bar or continue in text mode."
+    },
+    "PERMISSION_DISMISSED": {
+      "title": "Permission prompt dismissed",
+      "description": "The microphone or camera prompt was closed without granting access.",
+      "recovery": "Trigger the permission request again or switch to text mode."
+    },
+    "PERMISSION_BLOCKED_BY_SYSTEM": {
+      "title": "Device blocked by operating system",
+      "description": "System privacy settings currently prevent the browser from using your microphone or camera.",
+      "recovery": "Enable browser access in your OS privacy settings and reload the page."
+    },
+    "DEVICE_NOT_FOUND": {
+      "title": "No input device detected",
+      "description": "No usable microphone or camera was found.",
+      "recovery": "Connect an input device or continue in text mode."
+    },
+    "DEVICE_IN_USE": {
+      "title": "Device is busy in another app",
+      "description": "Your microphone or camera is currently held by another application.",
+      "recovery": "Close other video or call software and retry."
+    },
+    "TOKEN_EXPIRED": {
+      "title": "Session token expired",
+      "description": "The short-lived room access token has expired.",
+      "recovery": "A fresh token will be requested automatically. Click Retry if needed."
+    },
+    "TOKEN_FETCH_FAILED": {
+      "title": "Could not start session",
+      "description": "Failed to retrieve session credentials from the backend.",
+      "recovery": "Check your network connection and retry."
+    },
+    "NETWORK_OFFLINE": {
+      "title": "You are offline",
+      "description": "No active network connection is available.",
+      "recovery": "Reconnect to the internet; the session will attempt recovery automatically."
+    },
+    "WEBSOCKET_CLOSED": {
+      "title": "Signaling connection closed",
+      "description": "The real-time signaling channel disconnected unexpectedly.",
+      "recovery": "Click Reconnect to resume your session."
+    },
+    "ICE_CONNECTION_FAILED": {
+      "title": "Media network path blocked",
+      "description": "A firewall or restrictive network blocked WebRTC audio/video traffic.",
+      "recovery": "Switch networks or continue in text mode."
+    },
+    "ROOM_CONNECTION_TIMEOUT": {
+      "title": "Connection timed out",
+      "description": "The real-time media server did not respond in time.",
+      "recovery": "Try connecting again in a few seconds."
+    },
+    "SERVER_SHUTDOWN": {
+      "title": "Session closed by server",
+      "description": "The session host closed this room.",
+      "recovery": "Start a new session to continue."
+    },
+    "SESSION_EXPIRED": {
+      "title": "Session expired",
+      "description": "This session exceeded its maximum lifetime.",
+      "recovery": "Start a new session with your saved founding data."
+    },
+    "AUDIO_PLAYBACK_BLOCKED": {
+      "title": "Audio playback blocked",
+      "description": "Your browser prevented automatic spoken playback without a user click.",
+      "recovery": "Click Enable audio in the top banner."
+    },
+    "SCREEN_SHARE_NOT_SUPPORTED": {
+      "title": "Screen sharing unavailable",
+      "description": "This browser does not support screen capture.",
+      "recovery": "Use the camera instead to share letters or forms."
+    },
+    "SCREEN_SHARE_CANCELLED": {
+      "title": "Screen sharing cancelled",
+      "description": "No window or browser tab was chosen.",
+      "recovery": "You can restart screen sharing at any time."
+    },
+    "UNKNOWN_TRANSPORT_ERROR": {
+      "title": "Unexpected connection error",
+      "description": "An unknown error occurred on the real-time channel.",
+      "recovery": "Reconnect or continue in text mode."
+    }
+  },
+  "api": {
+    "UNAUTHORIZED": {
+      "title": "Unauthorized",
+      "description": "The session request was rejected due to missing authorization.",
+      "recovery": "Reload the page and start a fresh session."
+    },
+    "TOKEN_EXPIRED": {
+      "title": "Access token expired",
+      "description": "The session token is no longer valid.",
+      "recovery": "Retry to obtain a refreshed session token."
+    },
+    "SESSION_NOT_FOUND": {
+      "title": "Session not found",
+      "description": "This session ID no longer exists on the server.",
+      "recovery": "Start a new session."
+    },
+    "SESSION_EXPIRED": {
+      "title": "Session expired",
+      "description": "This session has already expired on the server.",
+      "recovery": "Start a new session."
+    },
+    "RATE_LIMITED": {
+      "title": "Too many requests",
+      "description": "Requests were sent too quickly.",
+      "recovery": "Wait briefly and try again."
+    },
+    "CAPABILITY_UNAVAILABLE": {
+      "title": "Capability unavailable",
+      "description": "One of the requested media capabilities is not currently available.",
+      "recovery": "Switch to text mode or retry shortly."
+    },
+    "INVALID_REQUEST": {
+      "title": "Invalid request",
+      "description": "The submitted session parameters were rejected.",
+      "recovery": "Verify your inputs and retry."
+    },
+    "INTERNAL_ERROR": {
+      "title": "Server error",
+      "description": "An unexpected error occurred on the backend.",
+      "recovery": "Try again in a few seconds."
+    }
+  },
+  "validation": {
+    "malformedPayload": "An incoming event did not match the protocol schema and was ignored.",
+    "occVersionConflict": "The founding plan changed concurrently. Loaded the authoritative server state.",
+    "invalidDate": "Please enter a valid date in YYYY-MM-DD format.",
+    "negativeAmount": "Amounts cannot be negative."
+  }
+}

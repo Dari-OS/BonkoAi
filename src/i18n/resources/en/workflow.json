@@ -1,0 +1,200 @@
+{
+  "tracker": {
+    "title": "Founding plan",
+    "phaseProgress": "{{completed}} of {{total}} steps complete",
+    "pendingAuthoritiesTitle": "Pending authorities ({{count}})",
+    "pendingAuthoritiesEmpty": "No pending authority procedures right now.",
+    "blockingBadge": "Blocking",
+    "nonBlockingBadge": "In progress (non-blocking)",
+    "referenceLabel": "Reference / number: {{ref}}",
+    "markReceived": "Mark notice received",
+    "markSubmitted": "Mark submitted",
+    "verifyDocumentCamera": "Check letter via camera",
+    "verifyDocumentScreen": "Check notice via screen",
+    "openPortal": "Official portal",
+    "skipReasonPrefix": "Skipped:",
+    "aiNotePrefix": "Note:",
+    "lastUpdatedBy": {
+      "agent": "Assistant",
+      "user": "Manual",
+      "system": "System"
+    }
+  },
+  "phases": {
+    "0": {
+      "index": "00",
+      "title": "Preparation & Access",
+      "summary": "Verify ID Austria full function and NeuFö 2 eligibility before filing."
+    },
+    "1": {
+      "index": "01",
+      "title": "Activity & Trade Filing",
+      "summary": "Classify GewO trade vs. Neuer Selbstständiger and file via GISA / USP."
+    },
+    "2": {
+      "index": "02",
+      "title": "Social Insurance (SVS)",
+      "summary": "Mandatory SVS coverage, Kleinunternehmer exemption, and 1-month deadline."
+    },
+    "3": {
+      "index": "03",
+      "title": "Tax Office & VAT",
+      "summary": "FinanzOnline Databox, Verf 24 questionnaire, UID number, and eZustellung."
+    },
+    "4": {
+      "index": "04",
+      "title": "Optional Modules",
+      "summary": "Employee onboarding (ÖGK / ELDA) and commercial register (Firmenbuch e.U.)."
+    }
+  },
+  "statuses": {
+    "action_required": "Action needed",
+    "active": "In progress",
+    "completed": "Completed",
+    "async_waiting": "Authority running",
+    "blocked_waiting": "Blocked (awaiting ruling)",
+    "skipped_by_branch": "Skipped",
+    "optional_inactive": "Optional"
+  },
+  "authorities": {
+    "ID_AUSTRIA_LPD_BH": "ID Austria (LPD / Finanzamt / Municipality)",
+    "WKO": "Austrian Economic Chamber (WKO Gründerservice)",
+    "GISA_BH": "Trade Authority (GISA / District Authority)",
+    "SVS": "Social Insurance for Self-Employed (SVS)",
+    "FINANZAMT": "Austrian Tax Office (Finanzamt Österreich)",
+    "USP": "Business Service Portal (USP)",
+    "OEGK_ELDA": "ÖGK / ELDA",
+    "FIRMENBUCH": "Commercial Register Court (Firmenbuch)"
+  },
+  "steps": {
+    "id_austria_setup": {
+      "title": "Activate ID Austria (full function)",
+      "summary": "Required in the ID Austria app for USP eGründung, GISA-Express, and qualified electronic signatures.",
+      "portalLabel": "ID Austria portal",
+      "detailAt": "Austrian citizens can complete initial registration at a municipality, LPD, or Finanzamt.",
+      "detailNonAt": "Non-Austrian citizens generally register first-time at Landespolizeidirektion (LPD) or Finanzamt Österreich."
+    },
+    "neufog_neufoe2": {
+      "title": "Check NeuFöG declaration (NeuFö 2)",
+      "summary": "Waives e.U. Firmenbuch court fees, permit stamp duties, and 12 months of employer payroll taxes if obtained before filing.",
+      "portalLabel": "WKO Gründerservice"
+    },
+    "activity_classification": {
+      "title": "Classify planned activity",
+      "summary": "Determine whether your activity is a free trade, regulated trade, § 95 security-checked trade, Neuer Selbstständiger, or liberal profession.",
+      "portalLabel": "USP founding guide"
+    },
+    "qualification_proof": {
+      "title": "Prepare qualification proof",
+      "summary": "For regulated trades, gather certificates, work-experience records, or an individual qualification ruling before filing.",
+      "portalLabel": "GISA / WKO info"
+    },
+    "gewerbeanmeldung_gisa": {
+      "title": "Register trade via GISA / USP",
+      "summary": "Fee-free online registration via USP eGründung (GISA-Express) or at the local district authority.",
+      "portalLabel": "Open USP / GISA"
+    },
+    "svs_registration": {
+      "title": "SVS registration & exemption check",
+      "summary": "Report within 1 month of starting business and check whether the SVS Kleinunternehmer exemption applies.",
+      "portalLabel": "SVS portal"
+    },
+    "finanzonline_databox_setup": {
+      "title": "Set up FinanzOnline & Databox",
+      "summary": "Link login with ID Austria and enable email notifications for official Databox deliveries.",
+      "portalLabel": "Open FinanzOnline"
+    },
+    "finanzamt_verf24": {
+      "title": "Submit opening form Verf 24",
+      "summary": "Submit electronically via FinanzOnline or USP eGründung within 1 month of commencing operations.",
+      "portalLabel": "FinanzOnline (Verf 24)"
+    },
+    "uid_and_ezustellung": {
+      "title": "Check UID number & Mein Postkorb",
+      "summary": "Request a VAT ID (UID) for standard taxation or EU services, and activate eZustellung in USP.",
+      "portalLabel": "USP Mein Postkorb"
+    },
+    "finanzamt_clarification": {
+      "title": "Respond to Finanzamt clarification",
+      "summary": "Provide requested business evidence (office lease, contracts, or business concept) before the deadline.",
+      "portalLabel": "FinanzOnline Databox"
+    },
+    "oegk_elda_employees": {
+      "title": "Employer account & ELDA (ÖGK)",
+      "summary": "Obtain an ÖGK Dienstgeberkontonummer and file employee registration via ELDA before the first workday.",
+      "portalLabel": "ELDA portal"
+    },
+    "firmenbuch_eu": {
+      "title": "Commercial Register entry (e.U.)",
+      "summary": "Optional for registering a fantasy business name, or mandatory above statutory UGB revenue thresholds.",
+      "portalLabel": "USP Firmenbuch"
+    }
+  },
+  "skipReasons": {
+    "idAustriaAlreadyFull": "ID Austria full function is already active.",
+    "notFirstTimeFounder": "NeuFöG applies only to genuine first-time founders without relevant prior business ownership.",
+    "noQualificationNeededForFreeTrade": "A free trade (Freies Gewerbe) requires no statutory qualification proof.",
+    "noGisaForNeuerSelbststaendiger": "Neue Selbstständige operate outside GewO and do not register in GISA.",
+    "noGisaForFreierBeruf": "Liberal professions are governed by professional chambers rather than GISA.",
+    "noUidRequiredForDomesticKleinunternehmer": "Domestic Kleinunternehmer without EU cross-border services do not require a UID number.",
+    "noClarificationRequested": "No Finanzamt Ergänzungsersuchen is currently pending.",
+    "noEmployeesPlanned": "ÖGK and ELDA registration is not needed when no employees are planned.",
+    "noFantasyNameRequested": "Firmenbuch registration is not needed without a fantasy name and below UGB revenue thresholds."
+  },
+  "waitDocuments": {
+    "idAustriaActivation": "ID Austria activation and authority confirmation",
+    "gisaExtract": "GISA extract with GISA-Zahl",
+    "section95Bescheid": "Legally binding § 95 GewO determination notice",
+    "svsWelcomeAndAssessment": "SVS confirmation and provisional contribution notice",
+    "finanzamtSteuernummer": "Tax number (Steuernummer) in FinanzOnline Databox",
+    "uidBescheid": "UID assignment notice (ATU number)",
+    "finanzamtClarificationNotice": "Resolution of Ergänzungsersuchen",
+    "oegkDienstgeberkontonummer": "ÖGK employer account number (Dienstgeberkontonummer)",
+    "firmenbuchRegistration": "Commercial Register ruling and FN number"
+  },
+  "waitBlocks": {
+    "noneNonBlocking": "You may continue operating while this authority processes your filing.",
+    "blocksWorkUntilSection95Rechtskraft": "Under § 95 GewO, starting work is prohibited until the approval notice becomes legally binding.",
+    "blocksWorkUntilQualificationApproved": "Work cannot start until the qualification proof is complete or officially approved.",
+    "blocksInvoicesOver400UntilUid": "Standard VAT invoices above {{amount}} gross require an issued UID number.",
+    "blocksEmployeeOnboardingUntilElda": "Employees cannot start work before ELDA registration is submitted."
+  },
+  "capabilities": {
+    "work": {
+      "notYetClassificationMissing": "Classify your planned business activity first.",
+      "notYetGisaPending": "Trade registration in GISA has not been submitted yet.",
+      "blockedSection95": "Work is blocked until the § 95 GewO ruling becomes legally binding.",
+      "blockedMissingQualification": "Work is blocked until required qualification proof is complete or approved.",
+      "allowedFreeOrStandard340": "Allowed immediately upon complete trade filing (§ 340 Abs. 1 GewO).",
+      "allowedNeuerSelbststaendiger": "Allowed immediately without trade license (report to SVS and Finanzamt within 1 month).",
+      "allowedFreierBeruf": "Allowed once applicable professional chamber requirements are met.",
+      "allowedSection95Approved": "Allowed now that the § 95 GewO ruling is legally binding."
+    },
+    "invoices": {
+      "notYetCannotWorkYet": "Invoicing is available once business operations are legally permitted.",
+      "limitedUpTo400NoUid": "Without a UID under standard VAT, only small-amount invoices (Kleinbetragsrechnung) up to {{limit}} gross are permitted.",
+      "fullKleinunternehmer": "Fully permitted without VAT up to {{threshold}} gross (10% tolerance {{tolerance}}).",
+      "fullRegelbesteuerungWithUid": "Fully permitted with VAT and your assigned UID number.",
+      "fullWithSteuernummer": "Fully permitted with your Steuernummer under the Kleinunternehmer exemption."
+    }
+  },
+  "deadlines": {
+    "svs1m": "SVS registration (1 month from start date)",
+    "finanzamtVerf241m": "Finanzamt Verf 24 (1 month from start date)"
+  },
+  "warnings": {
+    "idAustriaRebrandedJune2025": "Since 20 June 2025, the official ID Austria app replaced the former Digitales Amt app.",
+    "idAustriaNonAtLpdFinanzamt": "For non-Austrian citizens, initial ID Austria registration usually takes place at LPD or Finanzamt, not a local municipality.",
+    "neufoe2TimingBeforeFiling": "NeuFö 2 must be completed before or at the time of filing; it cannot be claimed retroactively.",
+    "section95WaitBeforeWork": "Important: § 95 GewO trades may not begin operating until the official ruling is legally binding.",
+    "ustToleranceBand": "Your projected gross revenue sits in the 10% tolerance band between {{threshold}} and {{tolerance}}: VAT exemption holds this year but ends next year.",
+    "ustToleranceExceeded": "Exceeding {{tolerance}} gross ends the Kleinunternehmer VAT exemption immediately during the current year.",
+    "svsKleinunternehmerExemption": "Below {{turnover}} turnover and {{profit}} annual profit, you may apply for SVS health and pension exemption. Mandatory accident insurance ({{accidentMonthly}}/month or {{accidentQuarterly}}/quarter) still applies.",
+    "svsAsvgMehrfachversicherung": "With concurrent ASVG employment, SVS checks whether self-employed profit stays below the annual marginal limit (based on {{geringfuegigkeitMonthly}}/month).",
+    "b2bRecipientUidThreshold": "For VAT-taxable B2B invoices exceeding {{threshold}} gross, you must also include the recipient's UID number.",
+    "euAcquisitionThreshold": "EU intra-community acquisitions over {{threshold}} or B2B EU services require a UID (Form U 15) even as a Kleinunternehmer.",
+    "firmenbuchMandatoryThresholds": "Commercial Register entry (e.U.) becomes mandatory after exceeding {{twoYear}} revenue in two consecutive years or {{singleYear}} in one year.",
+    "eldaBeforeFirstWorkday": "Employees must be registered via ELDA before starting work (minimum emergency notice requires full filing within {{emergencyDays}} days).",
+    "icsExportReminder": "Export your 1-month SVS and Verf 24 statutory deadlines to your calendar."
+  }
+}

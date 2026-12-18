@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #FAF9F6;
+  --surface-rail: #F2F0EB;
+  --surface-card: #FFFFFF;
+  --text-primary: #1B1A18;
+  --text-secondary: #54524D;
+  --border-control: #7A766E;
+  --border-subtle: #DFDCD4;
+  --accent-primary: #164A73;
+  --accent-primary-hover: #103A5C;
+  --accent-cta-fg: #FFFFFF;
+  --focus-ring: #164A73;
+  --status-allowed-fg: #14532D;
+  --status-allowed-bg: #ECFDF3;
+  --status-async-wait-fg: #854D0E;
+  --status-async-wait-bg: #FEFCE8;
+  --status-blocked-fg: #991B1B;
+  --status-blocked-bg: #FEF2F2;
+  --shadow-elevated: 0 8px 24px rgba(27, 26, 24, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #131518;
+  --surface-rail: #1A1D22;
+  --surface-card: #21252C;
+  --text-primary: #F3F2EE;
+  --text-secondary: #B4B7BE;
+  --border-control: #757D8A;
+  --border-subtle: #2F3540;
+  --accent-primary: #79BDF2;
+  --accent-primary-hover: #97CCF6;
+  --accent-cta-fg: #0E1A24;
+  --focus-ring: #79BDF2;
+  --status-allowed-fg: #86EFAC;
+  --status-allowed-bg: #132A1E;
+  --status-async-wait-fg: #FCD34D;
+  --status-async-wait-bg: #2B2210;
+  --status-blocked-fg: #FCA5A5;
+  --status-blocked-bg: #331719;
+  --shadow-elevated: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-rail: var(--surface-rail);
+  --color-surface-card: var(--surface-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-control: var(--border-control);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-hover: var(--accent-primary-hover);
+  --color-accent-cta-fg: var(--accent-cta-fg);
+  --color-focus-ring: var(--focus-ring);
+  --color-status-allowed-fg: var(--status-allowed-fg);
+  --color-status-allowed-bg: var(--status-allowed-bg);
+  --color-status-async-wait-fg: var(--status-async-wait-fg);
+  --color-status-async-wait-bg: var(--status-async-wait-bg);
+  --color-status-blocked-fg: var(--status-blocked-fg);
+  --color-status-blocked-bg: var(--status-blocked-bg);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    caret-color: var(--accent-primary);
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--accent-cta-fg);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.de-compound-wrap {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

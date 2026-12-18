@@ -1,0 +1,46 @@
+{
+  "permissionsPreflight": {
+    "title": "Mikrofon und Kamera freigeben",
+    "description": "Für die Sprach- und Dokumentenberatung benötigt der Browser Zugriff auf Ihr Mikrofon (und optional die Kamera).",
+    "micLabel": "Mikrofon für direkte Sprachfragen",
+    "cameraLabel": "Kamera für Briefe und Bescheide (optional)",
+    "textOnlyOption": "Im Textmodus fortfahren",
+    "grantAndConnect": "Freigeben und verbinden",
+    "browserBlockedTitle": "Zugriff im Browser blockiert",
+    "osBlockedMacOsHint": "Prüfen Sie auch die Systemeinstellungen unter Datenschutz und Sicherheit für Mikrofon und Bildschirmaufnahme.",
+    "firefoxHint": "Wählen Sie im Browser-Dialog die gewünschte Audioquelle aus oder starten Sie im Textmodus."
+  },
+  "idleWarning": {
+    "title": "Sitzung wegen Inaktivität pausiert bald",
+    "description": "Ohne Aktivität wird die Echtzeitverbindung in {{seconds}} Sekunden getrennt. Ihr Gründungsplan und Verlauf bleiben gespeichert.",
+    "extendSession": "Sitzung verlängern",
+    "endNow": "Sitzung beenden"
+  },
+  "reconnect": {
+    "title": "Verbindung wird wiederhergestellt",
+    "description": "Versuch {{attempt}} läuft. Fehlende Nachrichten werden automatisch nachgeladen.",
+    "retryNow": "Sofort neu verbinden",
+    "endSession": "Sitzung beenden"
+  },
+  "fatalError": {
+    "title": "Verbindung konnte nicht gehalten werden",
+    "retry": "Erneut verbinden",
+    "continueTextOnly": "Im Textmodus fortfahren",
+    "resetSession": "Sitzung zurücksetzen"
+  },
+  "sessionEnded": {
+    "title": "Sitzung beendet",
+    "reasonIdleTimeout": "Die Sitzung wurde nach Ablauf der Inaktivitätsfrist automatisch getrennt.",
+    "reasonMaxDuration": "Die maximale Sitzungsdauer wurde erreicht.",
+    "reasonServerShutdown": "Der Sitzungsdienst wird gewartet. Sie können eine neue Sitzung starten.",
+    "reasonUserEnded": "Sie haben die Sitzung beendet.",
+    "startNewSession": "Neue Sitzung starten",
+    "exportPlan": "Fristen exportieren (.ics)"
+  },
+  "endConfirm": {
+    "title": "Sitzung wirklich beenden?",
+    "description": "Die Sprach- und Bildverbindung wird geschlossen. Ihren bisherigen Plan können Sie später über das Fallprofil fortsetzen.",
+    "confirmEnd": "Ja, beenden",
+    "stayConnected": "Verbunden bleiben"
+  }
+}

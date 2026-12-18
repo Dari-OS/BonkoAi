@@ -1,0 +1,170 @@
+{
+  "topBar": {
+    "brandTitle": "Bonko",
+    "brandContext": "Gründungsakt Einzelunternehmen (AT)",
+    "caseProfileButton": "Fallprofil",
+    "settingsButton": "Einstellungen",
+    "mobileMenuButton": "Menü",
+    "localeSwitchAria": "Sprache wählen",
+    "themeSwitchAria": "Farbschema umschalten",
+    "localeDeLabel": "DE-AT",
+    "localeEnLabel": "EN",
+    "themeLightLabel": "Hell",
+    "themeDarkLabel": "Dunkel"
+  },
+  "capabilityStrip": {
+    "sectionAria": "Aktueller Rechtsstatus und Fristen",
+    "workLabel": "Arbeiten",
+    "workAllowed": "Zulässig",
+    "workNotYet": "Noch nicht",
+    "workBlocked95": "Gesperrt (§ 95 GewO)",
+    "invoicesLabel": "Rechnungen",
+    "invoicesFull": "Uneingeschränkt",
+    "invoicesLimited400": "Bis {{amount}} brutto",
+    "invoicesNotYet": "Noch nicht",
+    "deadlinesLabel": "Fristen",
+    "noActiveDeadlines": "Keine laufende Frist",
+    "deadlineSvsLabel": "SVS",
+    "deadlineFinanzamtLabel": "Verf 24",
+    "tapForDetails": "Details anzeigen"
+  },
+  "banners": {
+    "audioUnlockTitle": "Sprachausgabe im Browser blockiert",
+    "audioUnlockBody": "Ihr Browser benötigt einen Klick, um die Audioausgabe für diese Sitzung freizugeben.",
+    "audioUnlockAction": "Ton aktivieren",
+    "returnSessionTitle": "Willkommen zurück im Gründungsakt",
+    "returnSessionBody": "Es warten {{count}} offene Behördenrückmeldungen. Prüfen Sie, ob bereits Schreiben eingelangt sind.",
+    "returnSessionOpenTracker": "Offene Behörden prüfen",
+    "returnSessionDismiss": "Hinweis schließen",
+    "reconnectTitle": "Verbindung unterbrochen",
+    "reconnectBody": "Automatische Wiederverbindung läuft (Versuch {{attempt}}). Ihr Entwurf bleibt erhalten.",
+    "reconnectNow": "Jetzt verbinden",
+    "offlineNotice": "Keine Internetverbindung erkannt."
+  },
+  "mobileTabs": {
+    "assistantTab": "Assistenz",
+    "planTab": "Gründungsplan ({{count}})",
+    "trackerSheetTrigger": "{{phaseLabel}} | {{count}} offene Fristen"
+  },
+  "transcript": {
+    "feedAria": "Gesprächsverlauf",
+    "emptyTitle": "Gründung Ihres Einzelunternehmens starten",
+    "emptyDescription": "Beschreiben Sie Ihre geplante Tätigkeit, prüfen Sie Ihre ID Austria oder teilen Sie ein Behördenformular per Bildschirm oder Kamera.",
+    "emptyActionSpeak": "Mit Sprache starten",
+    "emptyActionType": "Tätigkeit eintippen",
+    "emptyActionProfile": "Fallprofil ausfüllen",
+    "roleUser": "Sie",
+    "roleAssistant": "Assistenz",
+    "roleSystem": "System",
+    "modalityText": "Text",
+    "modalityVoice": "Sprache",
+    "modalityMultimodal": "Multimodal",
+    "statusOptimistic": "Wird gesendet",
+    "statusInterim": "Live-Erkennung",
+    "statusStreaming": "Antwortet",
+    "statusInterrupted": "Unterbrochen",
+    "statusFailed": "Senden fehlgeschlagen",
+    "retrySend": "Erneut senden",
+    "interruptedMarker": "(unterbrochen)",
+    "scrollToLatest": "Zum neuesten Beitrag",
+    "newMessagesAvailable": "{{count}} neue Nachrichten",
+    "interimLabel": "Sie sprechen gerade",
+    "attachmentLabel": "{{source}} ({{width}}x{{height}})"
+  },
+  "tools": {
+    "statusRunning": "Läuft",
+    "statusSucceeded": "Aktualisiert",
+    "statusFailed": "Fehlgeschlagen",
+    "undoAction": "Rückgängig",
+    "undoneLabel": "Rückgängig gemacht",
+    "affectedSteps": "Schritte: {{steps}}",
+    "names": {
+      "update_workflow_facts": "Falldaten aktualisiert",
+      "update_workflow_step": "Verfahrensschritt aktualisiert",
+      "lookup_gisa_trade": "Gewerbeart geprüft",
+      "check_kleinunternehmer_rule": "Kleinunternehmergrenze geprüft",
+      "analyze_shared_screen": "Geteilten Bildschirm ausgewertet",
+      "verify_authority_document": "Behördendokument geprüft",
+      "fallback": "Werkzeug: {{toolName}}"
+    }
+  },
+  "factProposal": {
+    "title": "Abweichender Wert aus dem Gespräch",
+    "description": "Sie haben das Feld {{factLabel}} manuell gesperrt. Soll der vorgeschlagene Wert übernommen werden?",
+    "currentValue": "Aktueller Wert",
+    "proposedValue": "Vorschlag",
+    "accept": "Übernehmen",
+    "keepLocked": "Gesperrten Wert behalten",
+    "lockedBadge": "Manuell fixiert"
+  },
+  "composer": {
+    "inputLabel": "Nachricht an die Gründungsassistenz",
+    "inputPlaceholder": "Frage stellen oder Tätigkeit beschreiben (z. B. IT-Beratung, Kleinunternehmer)...",
+    "sendButton": "Senden",
+    "sendWithInterrupt": "Senden und unterbrechen",
+    "characterCount": "{{count}} Zeichen",
+    "shortcutsHint": "Enter zum Senden, Leertaste gedrückt halten für Push-to-Talk, Esc zum Unterbrechen"
+  },
+  "caseProfile": {
+    "title": "Fallprofil & Rechtsannahmen",
+    "description": "Manuelle Änderungen aktualisieren Ihre Berechtigungen und Pflichtfristen sofort und werden vor automatischem Überschreiben geschützt.",
+    "lockedFactBadge": "Fixiert",
+    "unlockFact": "Sperre aufheben",
+    "lockFact": "Wert fixieren",
+    "previewDiffTitle": "Auswirkung der Änderungen",
+    "noChanges": "Keine ungespeicherten Änderungen.",
+    "applyChanges": "Änderungen übernehmen",
+    "exportCalendarIcs": "Fristen als Kalender (.ics) exportieren",
+    "exportCalendarDescription": "Erzeugt lokale Kalendereinträge für Ihre 1-Monats-Fristen bei SVS und Finanzamt (Verf 24).",
+    "fields": {
+      "businessStartDate": "Geplanter Tätigkeitsbeginn",
+      "citizenshipGroup": "Staatsbürgerschaft",
+      "idAustriaStatus": "ID Austria Status",
+      "isFirstTimeFounder": "Erstgründung (NeuFöG)",
+      "useUspEgruendungBundle": "USP eGründung nutzen",
+      "activityDescription": "Tätigkeitsbeschreibung",
+      "tradeCategory": "Tätigkeitskategorie",
+      "qualificationProof": "Befähigungsnachweis",
+      "expectedAnnualGrossRevenueEur": "Erwarteter Jahresumsatz brutto (EUR)",
+      "expectedAnnualProfitEur": "Erwarteter Jahresgewinn (EUR)",
+      "isAlsoEmployedAsvg": "Parallele ASVG-Anstellung",
+      "vatRegime": "Umsatzsteuer-Regelung",
+      "hasEuCrossBorderServices": "EU-Leistungen (B2B / Erwerb)",
+      "finanzamtRequestedClarification": "Ergänzungsersuchen erhalten",
+      "plansEmployees": "Mitarbeitende geplant",
+      "wantsFantasyName": "Fantasiename im Firmenbuch (e.U.)"
+    },
+    "options": {
+      "citizenshipGroup": {
+        "unknown": "Noch offen",
+        "at": "Österreichische Staatsbürgerschaft",
+        "non_at": "Nicht-österreichische Staatsbürgerschaft"
+      },
+      "idAustriaStatus": {
+        "unknown": "Noch offen",
+        "full": "Vollfunktion aktiv",
+        "basic": "Basisfunktion (Upgrade nötig)",
+        "none": "Noch keine ID Austria"
+      },
+      "tradeCategory": {
+        "unknown": "Noch nicht eingestuft",
+        "freies_gewerbe": "Freies Gewerbe",
+        "reglementiertes_gewerbe_standard": "Reglementiertes Gewerbe (Standard)",
+        "zuverlaessigkeitsgewerbe_95": "Zuverlässigkeitsgewerbe (§ 95 GewO)",
+        "neuer_selbststaendiger": "Neuer Selbstständiger (ohne GewO)",
+        "freier_beruf": "Freier Beruf (Kammerberuf)"
+      },
+      "qualificationProof": {
+        "unknown": "Noch offen",
+        "available": "Liegt vollständig vor",
+        "missing": "Fehlt oder individuelle Prüfung nötig",
+        "not_applicable": "Nicht erforderlich"
+      },
+      "vatRegime": {
+        "unknown": "Noch offen",
+        "kleinunternehmer": "Kleinunternehmerregelung (USt-befreit)",
+        "regelbesteuerung": "Regelbesteuerung (mit USt & Vorsteuer)"
+      }
+    }
+  }
+}

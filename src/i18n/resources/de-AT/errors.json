@@ -1,0 +1,137 @@
+{
+  "connection": {
+    "PERMISSION_DENIED": {
+      "title": "Mikrofon- oder Kamerazugriff verweigert",
+      "description": "Der Browser hat den Zugriff auf das Aufnahmegerät blockiert.",
+      "recovery": "Erlauben Sie den Zugriff in der Adressleiste Ihres Browsers oder fahren Sie im Textmodus fort."
+    },
+    "PERMISSION_DISMISSED": {
+      "title": "Berechtigungsabfrage geschlossen",
+      "description": "Die Anfrage für Mikrofon oder Kamera wurde ohne Entscheidung geschlossen.",
+      "recovery": "Starten Sie die Freigabe erneut oder nutzen Sie vorerst den Textmodus."
+    },
+    "PERMISSION_BLOCKED_BY_SYSTEM": {
+      "title": "Gerätezugriff vom Betriebssystem gesperrt",
+      "description": "Das Betriebssystem untersagt dem Browser derzeit die Nutzung von Mikrofon oder Kamera.",
+      "recovery": "Geben Sie den Browser in den Systemeinstellungen (Datenschutz) frei und laden Sie die Seite neu."
+    },
+    "DEVICE_NOT_FOUND": {
+      "title": "Kein Eingabegerät gefunden",
+      "description": "Es wurde kein nutzbares Mikrofon oder keine Kamera erkannt.",
+      "recovery": "Schließen Sie ein Gerät an oder wechseln Sie in den Textmodus."
+    },
+    "DEVICE_IN_USE": {
+      "title": "Gerät wird bereits verwendet",
+      "description": "Mikrofon oder Kamera sind durch eine andere Anwendung belegt.",
+      "recovery": "Schließen Sie laufende Videokonferenz-Apps und versuchen Sie es erneut."
+    },
+    "TOKEN_EXPIRED": {
+      "title": "Sitzungstoken abgelaufen",
+      "description": "Die kurzlebige Verbindungsfreigabe ist abgelaufen.",
+      "recovery": "Ein neues Token wird automatisch angefordert. Klicken Sie bei Bedarf auf Erneut verbinden."
+    },
+    "TOKEN_FETCH_FAILED": {
+      "title": "Sitzungsstart fehlgeschlagen",
+      "description": "Die Sitzungsdaten konnten nicht vom Server abgerufen werden.",
+      "recovery": "Prüfen Sie Ihre Netzwerkverbindung und versuchen Sie es erneut."
+    },
+    "NETWORK_OFFLINE": {
+      "title": "Gerät ist offline",
+      "description": "Derzeit besteht keine aktive Internetverbindung.",
+      "recovery": "Sobald das Netz wieder verfügbar ist, stellt die Anwendung die Verbindung wieder her."
+    },
+    "WEBSOCKET_CLOSED": {
+      "title": "Signalisierung unterbrochen",
+      "description": "Die Echtzeitverbindung zum Sitzungsraum wurde geschlossen.",
+      "recovery": "Klicken Sie auf Erneut verbinden, um die Sitzung nahtlos fortzusetzen."
+    },
+    "ICE_CONNECTION_FAILED": {
+      "title": "Audio- oder Video-Netzwerkpfad blockiert",
+      "description": "Firewall oder Netzwerk verhindern eine direkte Medienverbindung.",
+      "recovery": "Wechseln Sie das Netzwerk oder nutzen Sie den Textmodus."
+    },
+    "ROOM_CONNECTION_TIMEOUT": {
+      "title": "Zeitüberschreitung beim Verbindungsaufbau",
+      "description": "Der Medienserver hat nicht rechtzeitig geantwortet.",
+      "recovery": "Versuchen Sie es in wenigen Sekunden erneut."
+    },
+    "SERVER_SHUTDOWN": {
+      "title": "Sitzung vom Server beendet",
+      "description": "Der Sitzungsserver hat den Raum geschlossen.",
+      "recovery": "Starten Sie eine neue Sitzung, um weiterzuarbeiten."
+    },
+    "SESSION_EXPIRED": {
+      "title": "Sitzung abgelaufen",
+      "description": "Die Sitzung hat das Zeitlimit überschritten.",
+      "recovery": "Starten Sie eine neue Sitzung mit Ihren bisherigen Gründungsdaten."
+    },
+    "AUDIO_PLAYBACK_BLOCKED": {
+      "title": "Audioausgabe blockiert",
+      "description": "Ihr Browser verhindert die automatische Wiedergabe ohne direkten Klick.",
+      "recovery": "Klicken Sie auf Ton aktivieren in der oberen Leiste."
+    },
+    "SCREEN_SHARE_NOT_SUPPORTED": {
+      "title": "Bildschirmfreigabe nicht verfügbar",
+      "description": "Dieser Browser bietet keine Bildschirmfreigabe.",
+      "recovery": "Nutzen Sie die Kamera, um Schreiben oder Formulare zu zeigen."
+    },
+    "SCREEN_SHARE_CANCELLED": {
+      "title": "Bildschirmfreigabe abgebrochen",
+      "description": "Es wurde kein Fenster oder Tab ausgewählt.",
+      "recovery": "Sie können die Freigabe jederzeit erneut starten."
+    },
+    "UNKNOWN_TRANSPORT_ERROR": {
+      "title": "Unerwarteter Verbindungsfehler",
+      "description": "Bei der Echtzeitverbindung ist ein unbekannter Fehler aufgetreten.",
+      "recovery": "Verbinden Sie sich erneut oder setzen Sie die Sitzung im Textmodus fort."
+    }
+  },
+  "api": {
+    "UNAUTHORIZED": {
+      "title": "Nicht autorisiert",
+      "description": "Die Sitzungsanfrage wurde mangels gültiger Berechtigung abgewiesen.",
+      "recovery": "Laden Sie die Seite neu und starten Sie eine frische Sitzung."
+    },
+    "TOKEN_EXPIRED": {
+      "title": "Zugriffstoken abgelaufen",
+      "description": "Das Sitzungstoken ist nicht mehr gültig.",
+      "recovery": "Fordern Sie über Erneut versuchen ein frisches Token an."
+    },
+    "SESSION_NOT_FOUND": {
+      "title": "Sitzung nicht gefunden",
+      "description": "Die angegebene Sitzungs-ID existiert am Server nicht mehr.",
+      "recovery": "Starten Sie eine neue Sitzung."
+    },
+    "SESSION_EXPIRED": {
+      "title": "Sitzung abgelaufen",
+      "description": "Diese Sitzung ist am Server bereits abgelaufen.",
+      "recovery": "Starten Sie eine neue Sitzung."
+    },
+    "RATE_LIMITED": {
+      "title": "Zu viele Anfragen",
+      "description": "Es wurden zu viele Sitzungsanfragen in kurzer Zeit gesendet.",
+      "recovery": "Warten Sie einen Moment und versuchen Sie es danach erneut."
+    },
+    "CAPABILITY_UNAVAILABLE": {
+      "title": "Funktion derzeit nicht verfügbar",
+      "description": "Eine angeforderte Medienfunktion steht momentan nicht bereit.",
+      "recovery": "Wechseln Sie auf Textmodus oder versuchen Sie es später erneut."
+    },
+    "INVALID_REQUEST": {
+      "title": "Ungültige Anfrage",
+      "description": "Die übermittelten Sitzungsparameter wurden nicht akzeptiert.",
+      "recovery": "Prüfen Sie Ihre Eingaben und versuchen Sie es erneut."
+    },
+    "INTERNAL_ERROR": {
+      "title": "Serverfehler",
+      "description": "Auf der Gegenseite ist ein technischer Fehler aufgetreten.",
+      "recovery": "Versuchen Sie es in wenigen Sekunden erneut."
+    }
+  },
+  "validation": {
+    "malformedPayload": "Eine eingehende Nachricht entsprach nicht dem Protokoll und wurde ignoriert.",
+    "occVersionConflict": "Der Gründungsplan wurde zwischenzeitlich aktualisiert. Die aktuelle Server-Version wurde geladen.",
+    "invalidDate": "Bitte ein gültiges Datum im Format JJJJ-MM-TT eingeben.",
+    "negativeAmount": "Beträge dürfen nicht negativ sein."
+  }
+}

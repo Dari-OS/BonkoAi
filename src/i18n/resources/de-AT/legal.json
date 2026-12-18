@@ -1,0 +1,21 @@
+{
+  "disclaimerTitle": "Rechtlicher Hinweis (Stand {{lastVerifiedDate}})",
+  "disclaimerBody": "Die dargestellten Fristen und Grenzwerte basieren auf der österreichischen Rechtslage für das Jahr {{effectiveYear}} und dienen der strukturierten Orientierung. Sie ersetzen keine individuelle Steuerberatung oder Rechtsberatung.",
+  "noBindingTaxLegalAdvice": "Verbindliche Auskünfte zu Einstufung, Steuerwahl und Sozialversicherung erteilen WKO Gründerservice, Steuerberatung, SVS und Finanzamt.",
+  "officialPortalsOnlyTitle": "Nur offizielle Behördenportale nutzen",
+  "officialPortalsOnlyBody": "Geben Sie Gründungsdaten ausschließlich auf geprüften Domains (.gv.at, svs.at, gruenderservice.at, elda.at) ein. Für die Anmeldung eines freien Gewerbes im GISA fällt keine staatliche Anmeldegebühr an.",
+  "bmfPhishingWarningTitle": "Schutz vor FinanzOnline-Phishing",
+  "bmfPhishingWarningBody": "Das Finanzamt und FinanzOnline fordern niemals per SMS oder E-Mail-Link zur Eingabe von Zugangsdaten, TANs oder Zahlungsdaten auf. Öffnen Sie finanzonline.bmf.gv.at immer direkt im Browser.",
+  "idAustriaSecurityTip": "Pausieren Sie die Bildschirmfreigabe vor der Eingabe von ID Austria Codes, Passwörtern oder Bankdaten.",
+  "statutoryCitations": {
+    "gewo340": "§ 340 Abs. 1 GewO (sofortige Ausübung bei vollständiger Anmeldung)",
+    "gewo95": "§ 95 GewO (Zuverlässigkeitsgewerbe mit Bescheidvorbehalt)",
+    "ustgKleinunternehmer": "§ 6 Abs. 1 Z 27 UStG (Kleinunternehmerregelung)",
+    "ustgKleinbetragsrechnung": "§ 11 Abs. 6 UStG (Kleinbetragsrechnung)",
+    "gsvgSvs": "GSVG (SVS Pflichtversicherung und Ausnahmegrenzen)",
+    "baoVerf24": "§ 120, § 121 BAO (Anzeigepflicht binnen 1 Monat, Verf 24)",
+    "asvgElda": "§ 33 ASVG (ELDA Anmeldung vor Arbeitsantritt)",
+    "ugbFirmenbuch": "§ 189 UGB (Rechnungslegungspflicht und Firmenbuchgrenzen)"
+  },
+  "portalUrlsLabel": "Offizielle Stellen und Portale"
+}

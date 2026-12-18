@@ -1,0 +1,33 @@
+{
+  "title": "Einstellungen",
+  "description": "Sprache, Darstellung sowie Audio- und Videogeräte für diese Sitzung konfigurieren.",
+  "language": {
+    "label": "Sprache der Oberfläche",
+    "deAtOption": "Deutsch (Österreich)",
+    "enOption": "Englisch (mit österreichischen Fachbegriffen)",
+    "syncVoiceLabel": "Sprachausgabe der Assistenz mitwechseln",
+    "syncVoiceDescription": "Passt die gesprochene Antwortsprache automatisch an die gewählte Oberfläche an."
+  },
+  "appearance": {
+    "label": "Erscheinungsbild",
+    "lightOption": "Hell (Papier & Tinte)",
+    "darkOption": "Dunkel (Schiefer)",
+    "systemOption": "Systemeinstellung"
+  },
+  "audio": {
+    "micSelectLabel": "Mikrofon",
+    "speakerSelectLabel": "Lautsprecher / Ausgabe",
+    "speakerChangeButton": "Ausgabegerät wählen",
+    "speakerUnsupportedNotice": "Die Auswahl des Lautsprechers wird von diesem Browser direkt über das System gesteuert.",
+    "voiceModeLabel": "Eingabemodus für Sprache",
+    "vadOption": "Automatische Spracherkennung (VAD)",
+    "pttOption": "Push-to-Talk (Leertaste halten)",
+    "noDevicesFound": "Keine Audiogeräte gefunden",
+    "defaultDevice": "Systemstandard"
+  },
+  "video": {
+    "cameraSelectLabel": "Kamera",
+    "fpsInfoLabel": "Optimierte Textübertragung mit maximal {{fps}} Bildern/Sekunde",
+    "noCameraFound": "Keine Kamera erkannt"
+  }
+}
