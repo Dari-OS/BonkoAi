@@ -5,15 +5,16 @@
 //! moves on by calling the `next_step` tool; the run ends when the model
 //! answers at a final step.
 //!
+//! The model defaults to Grok on xAI ([`model::DEFAULT_MODEL`], key from
+//! `XAI_API_KEY`); pass any rig model to [`GraphAgent::builder`] to use another.
+//!
 //! ```no_run
 //! use bonko_agent::GraphAgent;
 //! use bonko_graph::Graph;
 //! use bonko_tools::{ReadFile, RunJs, WebSearch};
-//! use rig_core::providers::anthropic::{self, Anthropic};
 //!
 //! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
-//! let model = Anthropic::from_env()?.completion(anthropic::CLAUDE_OPUS_5_5);
-//! let agent = GraphAgent::builder(model, Graph::from_path("flow.json")?)
+//! let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
 //!     .tool(ReadFile::new(".")?)
 //!     .tool(WebSearch::brave_from_env()?)
 //!     .tool(RunJs::new())
@@ -26,6 +27,7 @@
 //! ```
 
 pub mod hook;
+pub mod model;
 pub mod next_step;
 pub mod prompt;
 
@@ -41,6 +43,7 @@ use rig_core::tool::Tool;
 
 pub use bonko_graph;
 pub use hook::StepHook;
+pub use model::{DEFAULT_MODEL, default_model};
 pub use next_step::NextStep;
 pub use prompt::DEFAULT_PREAMBLE;
 
@@ -170,6 +173,12 @@ pub struct GraphAgent {
 }
 
 impl GraphAgent {
+    /// Start building an agent for `graph` on the default model: Grok
+    /// ([`DEFAULT_MODEL`], or the id in `BONKO_MODEL`), keyed from `XAI_API_KEY`.
+    pub fn grok(graph: Graph) -> Result<GraphAgentBuilder, rig_core::client::env::EnvError> {
+        Ok(Self::builder(default_model()?, graph))
+    }
+
     /// Start building an agent for `graph` on `model`.
     pub fn builder(model: impl Into<DynModel<Completion>>, graph: Graph) -> GraphAgentBuilder {
         GraphAgentBuilder {
