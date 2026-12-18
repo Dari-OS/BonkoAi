@@ -6,8 +6,8 @@ import {
   SessionMachineProvider,
   useSessionActorRef,
   useTurnTakingState,
-  type SessionStoreSinks,
 } from '@/machines/SessionMachineContext';
+import type { SessionStoreSinks } from '@/machines/sessionSystemMachine';
 import { useMediaStore } from '@/stores/mediaStore';
 import { useUiStore } from '@/stores/uiStore';
 import { VoiceControls } from '../VoiceControls';

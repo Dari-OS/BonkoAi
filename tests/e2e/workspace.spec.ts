@@ -213,9 +213,9 @@ test.describe('Desktop workspace (1440x900)', () => {
     await expect(capabilityInvoices).toContainText(/400/);
 
     await capabilityInvoices.click();
-    await expect(page.getByRole('dialog').or(page.locator('[data-radix-popper-content-wrapper]'))).toContainText(
-      /400/,
-    );
+    await expect(
+      page.getByTestId('capability-popover-invoices').or(page.getByRole('dialog')).first(),
+    ).toContainText(/400/);
     await page.keyboard.press('Escape');
   });
 
@@ -310,8 +310,14 @@ test.describe('Desktop workspace (1440x900)', () => {
   }) => {
     await startMockSession(page);
 
-    const screenBtn = page.getByTestId('video-mode-screen').first();
-    const cameraBtn = page.getByTestId('video-mode-camera').first();
+    const screenBtn = page
+      .getByTestId('video-mode-screen')
+      .or(page.getByTestId('vision-trigger-screen'))
+      .first();
+    const cameraBtn = page
+      .getByTestId('video-mode-camera')
+      .or(page.getByTestId('vision-trigger-camera'))
+      .first();
 
     if ((await screenBtn.isVisible()) && (await screenBtn.isEnabled())) {
       await screenBtn.click();
@@ -345,7 +351,11 @@ test.describe('Desktop workspace (1440x900)', () => {
     await injectFault(page, 'ai_observing_screen');
     await expect(page.getByTestId('video-ai-observing-badge')).toBeVisible();
 
-    await page.getByTestId('video-mode-off').first().click();
+    await page
+      .getByTestId('video-mode-off')
+      .or(page.getByTestId('vision-trigger-off'))
+      .first()
+      .click();
     await expect(videoStage).toBeHidden();
   });
 
@@ -470,8 +480,28 @@ test.describe('Mobile workspace (390x844)', () => {
     await expect(assistantTab).toBeVisible();
     await expect(workflowTab).toBeVisible();
 
+    const optionalVisibleTopBarTestIds = [
+      'start-session-btn',
+      'settings-trigger',
+      'case-profile-trigger',
+      'locale-toggle',
+      'theme-toggle',
+    ];
+    for (const testId of optionalVisibleTopBarTestIds) {
+      const btn = page.getByTestId(testId);
+      if (await btn.isVisible()) {
+        const box = await btn.boundingBox();
+        if (box) {
+          expect(box.height, `${testId} touch target height`).toBeGreaterThanOrEqual(44);
+        }
+      }
+    }
+
+    await startMockSession(page);
+
     const composerInput = page.getByTestId('text-composer-input');
     await expect(composerInput).toBeVisible();
+    await expect(composerInput).toBeEnabled();
     await composerInput.fill('Mobiler Entwurf bleibt erhalten');
 
     // Assert zero horizontal overflow on Assistant tab
@@ -496,23 +526,6 @@ test.describe('Mobile workspace (390x844)', () => {
       expect(box, `Expected bounding box for ${testId}`).not.toBeNull();
       if (box) {
         expect(box.height, `${testId} touch target height`).toBeGreaterThanOrEqual(44);
-      }
-    }
-
-    const optionalVisibleTopBarTestIds = [
-      'start-session-btn',
-      'settings-trigger',
-      'case-profile-trigger',
-      'locale-toggle',
-      'theme-toggle',
-    ];
-    for (const testId of optionalVisibleTopBarTestIds) {
-      const btn = page.getByTestId(testId);
-      if (await btn.isVisible()) {
-        const box = await btn.boundingBox();
-        if (box) {
-          expect(box.height, `${testId} touch target height`).toBeGreaterThanOrEqual(44);
-        }
       }
     }
 

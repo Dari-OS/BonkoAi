@@ -1257,7 +1257,7 @@ export class MockRealtimeSessionAdapter implements RealtimeSessionAdapter {
     }
 
     const tracked = this.findTrackedItemForInterrupt(targetTurnId, targetItemId);
-    if (!tracked) {
+    if (!tracked || tracked.status === 'interrupted') {
       return;
     }
 

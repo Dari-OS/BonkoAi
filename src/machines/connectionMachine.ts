@@ -385,7 +385,11 @@ export const connectionMachine = setup({
       if (event.type !== 'TRANSPORT_ERROR') {
         return false;
       }
-      if (event.code === 'SESSION_EXPIRED' || event.code === 'SERVER_SHUTDOWN') {
+      if (
+        event.code === 'SESSION_EXPIRED' ||
+        event.code === 'SERVER_SHUTDOWN' ||
+        isPermissionOrDeviceError(event.code)
+      ) {
         return true;
       }
       if (event.code === 'TOKEN_EXPIRED') {

@@ -126,7 +126,7 @@ export function VisionTriggerControl({
       title={!effectiveScreenSupported ? t('errors.screenShareUnsupported') : undefined}
     >
       <Monitor size={16} weight="regular" aria-hidden="true" />
-      <span className="hidden sm:inline">{t('modes.screen')}</span>
+      <span className="sr-only sm:not-sr-only">{t('modes.screen')}</span>
     </Button>
   );
 
@@ -146,7 +146,7 @@ export function VisionTriggerControl({
         onClick={() => triggerMode('camera')}
       >
         <Camera size={16} weight="regular" aria-hidden="true" />
-        <span className="hidden sm:inline">{t('modes.camera')}</span>
+        <span className="sr-only sm:not-sr-only">{t('modes.camera')}</span>
       </Button>
 
       {!effectiveScreenSupported ? (

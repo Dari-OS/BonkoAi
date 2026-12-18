@@ -329,11 +329,11 @@ export function TopBar({
             variant="outline"
             size="sm"
             onClick={handleToggleLocale}
-            aria-label={tWorkspace('topBar.localeSwitchAria')}
             aria-pressed={currentLocale === 'en'}
             className="min-h-11 min-[700px]:min-h-8 px-2.5"
           >
             <Translate size={15} weight="regular" aria-hidden="true" />
+            <span className="sr-only">{tWorkspace('topBar.localeSwitchAria')}: </span>
             <span className="inline-flex items-center gap-1 font-mono text-xs">
               <span
                 className={cn(
@@ -365,7 +365,6 @@ export function TopBar({
             variant="outline"
             size="sm"
             onClick={handleToggleTheme}
-            aria-label={tWorkspace('topBar.themeSwitchAria')}
             aria-pressed={resolvedTheme === 'dark'}
             className="min-h-11 min-[700px]:min-h-8"
           >
@@ -378,6 +377,10 @@ export function TopBar({
               {resolvedTheme === 'dark'
                 ? tWorkspace('topBar.themeLightLabel')
                 : tWorkspace('topBar.themeDarkLabel')}
+            </span>
+            <span className="sr-only">
+              {' '}
+              ({tWorkspace('topBar.themeSwitchAria')})
             </span>
           </Button>
 

@@ -1,139 +1,673 @@
-import { Moon, Sun, Translate } from '@phosphor-icons/react';
+import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AppLocale } from '@/i18n';
-import rules2026 from '@/config/rules/at-einzelunternehmen-2026.json';
+import { useShallow } from 'zustand/react/shallow';
+import { TooltipProvider } from '@/components/ui';
 import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  TooltipProvider,
-} from '@/components/ui';
-import { ThemeProvider, useTheme } from './providers/ThemeProvider';
+  AT_EINZELUNTERNEHMEN_2026_RULES,
+  type WorkflowStepId,
+} from '@/domain/einzelunternehmen';
+import { SessionModalsHost, type SessionSummaryReason } from '@/features/session-modals';
+import { SettingsSheet } from '@/features/settings';
+import { TextComposerInput, UnifiedTranscriptFeed } from '@/features/transcript';
+import { VideoStage, VisionTriggerControl } from '@/features/video';
+import { MultimodalComposerBar } from '@/features/voice';
+import {
+  CaseProfileDrawer,
+  ProcessTrackerRail,
+  createWorkflowIcsSummaryMap,
+  downloadIcsFile,
+} from '@/features/workflow';
+import { WorkspaceShell } from '@/features/workspace';
+import type { AppLocale } from '@/i18n';
+import {
+  useConnectionContext,
+  useConnectionStatus,
+  useIdleWarningState,
+  useSessionActorRef,
+} from '@/machines';
+import {
+  useMediaStore,
+  useUiStore,
+  useWorkflowStore,
+  type MediaDeviceKind,
+  type VideoMode,
+} from '@/stores';
+import {
+  ServiceProvider,
+  canLoadMocks,
+  useLastFrameMeta,
+  useServices,
+  type MockController,
+} from './providers/ServiceProvider';
+import { ThemeProvider } from './providers/ThemeProvider';
 
-function FoundationShell() {
-  const { t, i18n } = useTranslation(['common', 'workspace', 'legal', 'workflow']);
-  const { resolvedTheme, toggleLightDark } = useTheme();
-  const currentLocale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
+const LazyMockDevToolsDrawer = canLoadMocks
+  ? React.lazy(() =>
+      import('@/mocks/MockDevToolsDrawer').then((mod) => ({
+        default: mod.MockDevToolsDrawer,
+      })),
+    )
+  : null;
 
-  const switchLocale = (nextLocale: AppLocale) => {
-    void i18n.changeLanguage(nextLocale);
-  };
+function MockDevToolsHost({
+  mockController,
+  locale,
+  isConnected,
+  open,
+  onOpenChange,
+}: {
+  readonly mockController: MockController;
+  readonly locale: AppLocale;
+  readonly isConnected: boolean;
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+}) {
+  const [playerState, setPlayerState] = React.useState(() =>
+    mockController.getPlayerState(),
+  );
+  const [latencyMs, setLatencyMs] = React.useState(() =>
+    mockController.getLatencyMs(),
+  );
+
+  React.useEffect(() => {
+    return mockController.subscribePlayerState(setPlayerState);
+  }, [mockController]);
+
+  if (!LazyMockDevToolsDrawer) {
+    return null;
+  }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-canvas text-text-primary">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-accent-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-cta-fg"
-      >
-        {t('common:skipToContent')}
-      </a>
+    <React.Suspense fallback={null}>
+      <LazyMockDevToolsDrawer
+        scenarios={mockController.scenarios}
+        activeScenarioId={playerState.scenarioId}
+        activeLocale={locale}
+        playerStatus={playerState.status}
+        currentStepIndex={playerState.currentStepIndex}
+        speed={playerState.speed}
+        latencyMs={latencyMs}
+        isConnected={isConnected}
+        open={open}
+        onOpenChange={onOpenChange}
+        onRunScenario={(scenarioId, runLocale) =>
+          mockController.runScenario(scenarioId, runLocale)
+        }
+        onPauseScenario={() => mockController.pauseScenario()}
+        onResumeScenario={() => mockController.resumeScenario()}
+        onStopScenario={() => mockController.stopScenario()}
+        onJumpToStep={(stepIndex) => mockController.jumpToStep(stepIndex)}
+        onJumpToEnd={() => mockController.jumpToEnd()}
+        onSpeedChange={(speed) => mockController.setSpeed(speed)}
+        onLatencyChange={(nextLatency) => {
+          setLatencyMs(nextLatency);
+          mockController.setLatencyMs(nextLatency);
+        }}
+        onInjectFault={(faultId) => {
+          if (faultId === 'idle_warning_10s' || faultId === 'permission_denied') {
+            onOpenChange(false);
+          }
+          mockController.injectFault(faultId);
+        }}
+      />
+    </React.Suspense>
+  );
+}
 
-      <header className="border-b border-border-subtle bg-surface-rail px-4 py-3">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="text-base font-bold tracking-tight text-text-primary">
-              {t('workspace:topBar.brandTitle')}
-            </span>
-            <span className="text-sm text-text-secondary">
-              {t('workspace:topBar.brandContext')}
-            </span>
-          </div>
+function resolveSummaryReason(
+  disconnectReason: string | null,
+): SessionSummaryReason {
+  if (disconnectReason === 'idle_timeout') {
+    return 'idle_timeout';
+  }
+  if (disconnectReason === 'max_duration') {
+    return 'max_duration';
+  }
+  if (disconnectReason === 'server_shutdown') {
+    return 'server_shutdown';
+  }
+  return 'user_ended';
+}
 
-          <div className="flex items-center gap-2">
-            <div
-              role="group"
-              aria-label={t('workspace:topBar.localeSwitchAria')}
-              className="inline-flex items-center rounded-lg border border-border-subtle bg-surface-card p-0.5"
-            >
-              <Button
-                size="sm"
-                variant={currentLocale === 'de-AT' ? 'primary' : 'ghost'}
-                onClick={() => switchLocale('de-AT')}
-                aria-pressed={currentLocale === 'de-AT'}
-              >
-                <Translate size={15} weight="regular" aria-hidden="true" />
-                {t('workspace:topBar.localeDeLabel')}
-              </Button>
-              <Button
-                size="sm"
-                variant={currentLocale === 'en' ? 'primary' : 'ghost'}
-                onClick={() => switchLocale('en')}
-                aria-pressed={currentLocale === 'en'}
-              >
-                {t('workspace:topBar.localeEnLabel')}
-              </Button>
-            </div>
+function WorkspaceController() {
+  const { t, i18n } = useTranslation(['workflow', 'workspace']);
+  const {
+    realtimeAdapter,
+    audioAnalyser,
+    remoteAudioPlayer,
+    mediaDeviceService,
+    videoFrameController,
+    useMocks,
+    mockController,
+  } = useServices();
+  const lastFrameMeta = useLastFrameMeta();
 
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={toggleLightDark}
-              aria-label={t('workspace:topBar.themeSwitchAria')}
-            >
-              {resolvedTheme === 'dark' ? (
-                <Sun size={16} weight="bold" aria-hidden="true" />
-              ) : (
-                <Moon size={16} weight="bold" aria-hidden="true" />
-              )}
-              <span>
-                {resolvedTheme === 'dark'
-                  ? t('workspace:topBar.themeLightLabel')
-                  : t('workspace:topBar.themeDarkLabel')}
-              </span>
-            </Button>
-          </div>
-        </div>
-      </header>
+  const sessionActor = useSessionActorRef();
+  const connectionStatus = useConnectionStatus();
+  const connectionContext = useConnectionContext();
+  const idleWarning = useIdleWarningState();
+  const isConnected = connectionStatus === 'connected';
 
-      <main id="main-content" tabIndex={-1} className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-8">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
-            {t('common:appName')}
-          </h1>
-          <p className="max-w-[68ch] text-base leading-relaxed text-text-secondary de-compound-wrap">
-            {t('workspace:transcript.emptyDescription')}
-          </p>
-        </div>
+  const {
+    locale,
+    videoStageMode,
+    caseProfileOpen,
+    settingsOpen,
+    setVideoStageMode,
+    setCaseProfileOpen,
+    setSettingsOpen,
+  } = useUiStore(
+    useShallow((state) => ({
+      locale: state.locale,
+      videoStageMode: state.videoStageMode,
+      caseProfileOpen: state.caseProfileOpen,
+      settingsOpen: state.settingsOpen,
+      setVideoStageMode: state.setVideoStageMode,
+      setCaseProfileOpen: state.setCaseProfileOpen,
+      setSettingsOpen: state.setSettingsOpen,
+    })),
+  );
 
-        <Card>
-          <CardHeader>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <CardTitle>{t('workflow:tracker.title')}</CardTitle>
-              <Badge variant="accent" className="font-mono">
-                {rules2026.jurisdiction} {rules2026.effectiveYear}
-              </Badge>
-            </div>
-            <CardDescription>{t('workflow:phases.0.summary')}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            <Badge variant="allowed">{t('workflow:statuses.completed')}</Badge>
-            <Badge variant="async">{t('workflow:statuses.async_waiting')}</Badge>
-            <Badge variant="blocked">{t('workflow:statuses.blocked_waiting')}</Badge>
-          </CardContent>
-        </Card>
+  const {
+    videoMode,
+    videoPaused,
+    targetFps,
+    aiObserving,
+    localVideoStream,
+    screenShareSupported,
+    videoInputs,
+    selectedDeviceIds,
+    hardwareWarningKey,
+    setVideoMode,
+    setVideoPaused,
+    setAiObserving,
+    setHardwareWarning,
+    selectDevice,
+  } = useMediaStore(
+    useShallow((state) => ({
+      videoMode: state.videoMode,
+      videoPaused: state.videoPaused,
+      targetFps: state.targetFps,
+      aiObserving: state.aiObserving,
+      localVideoStream: state.localVideoStream,
+      screenShareSupported: state.screenShareSupported,
+      videoInputs: state.videoInputs,
+      selectedDeviceIds: state.selectedDeviceIds,
+      hardwareWarningKey: state.hardwareWarningKey,
+      setVideoMode: state.setVideoMode,
+      setVideoPaused: state.setVideoPaused,
+      setAiObserving: state.setAiObserving,
+      setHardwareWarning: state.setHardwareWarning,
+      selectDevice: state.selectDevice,
+    })),
+  );
 
-        <Alert variant="neutral">
-          <div>
-            <AlertTitle>
-              {t('legal:disclaimerTitle', { lastVerifiedDate: rules2026.lastVerifiedDate })}
-            </AlertTitle>
-            <AlertDescription>
-              {t('legal:disclaimerBody', {
-                lastVerifiedDate: rules2026.lastVerifiedDate,
-                effectiveYear: rules2026.effectiveYear,
-              })}
-            </AlertDescription>
-          </div>
-        </Alert>
-      </main>
-    </div>
+  const { activeDeadlines, applyOptimisticStepAcknowledge } = useWorkflowStore(
+    useShallow((state) => ({
+      activeDeadlines: state.legalStatus.activeDeadlines,
+      applyOptimisticStepAcknowledge: state.applyOptimisticStepAcknowledge,
+    })),
+  );
+
+  const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
+  const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
+
+  const activeLocale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
+
+  const handleLocaleChanged = React.useCallback(
+    (nextLocale: AppLocale, syncVoiceLanguage: boolean) => {
+      if (isConnected) {
+        sessionActor.send({
+          type: 'SEND_CONTROL',
+          control: {
+            type: 'session.locale_changed',
+            payload: {
+              uiLocale: nextLocale,
+              syncVoiceLanguage,
+            },
+          },
+        });
+      }
+    },
+    [isConnected, sessionActor],
+  );
+
+  const handleExportIcs = React.useCallback(() => {
+    const summaryLabels = createWorkflowIcsSummaryMap(
+      AT_EINZELUNTERNEHMEN_2026_RULES,
+      {
+        svsSummary: t('workflow:deadlines.svs1m'),
+        finanzamtSummary: t('workflow:deadlines.finanzamtVerf241m'),
+      },
+    );
+    downloadIcsFile({
+      deadlines: activeDeadlines,
+      locale: activeLocale,
+      calendarName: t('workflow:tracker.title'),
+      summaryLabels,
+      alarmDescription: t('workspace:caseProfile.exportCalendarDescription'),
+    });
+  }, [activeDeadlines, activeLocale, t]);
+
+  const handleSelectVideoMode = React.useCallback(
+    async (nextMode: VideoMode) => {
+      if (nextMode === 'off') {
+        setDocumentReviewOpen(false);
+        setVideoMode('off');
+        setAiObserving({
+          observing: false,
+          source: 'none',
+          lastProcessedFrameSeq: null,
+        });
+        setVideoStageMode('collapsed');
+        await videoFrameController.stop();
+
+        if (isConnected) {
+          try {
+            await realtimeAdapter.setCameraEnabled(false);
+            await realtimeAdapter.setScreenShareEnabled(false);
+          } catch {
+            // Ignore teardown rejections when turning video off.
+          }
+          sessionActor.send({
+            type: 'SEND_CONTROL',
+            control: {
+              type: 'video.state_changed',
+              payload: {
+                mode: 'off',
+                paused: false,
+                targetFps: 0,
+                width: 0,
+                height: 0,
+                reason: 'user_action',
+              },
+            },
+          });
+        }
+        return;
+      }
+
+      if (videoStageMode === 'collapsed') {
+        setVideoStageMode('pip');
+      }
+
+      if (isConnected) {
+        try {
+          if (nextMode === 'camera') {
+            await realtimeAdapter.setCameraEnabled(
+              true,
+              selectedDeviceIds.videoinput ?? undefined,
+            );
+          } else {
+            await realtimeAdapter.setScreenShareEnabled(true, {
+              maxFps: 2,
+              contentHint: 'text',
+            });
+          }
+
+          const activeStream = realtimeAdapter.getLocalVideoStream();
+          const videoTrack = activeStream?.getVideoTracks?.()[0];
+          const settings = videoTrack?.getSettings?.();
+
+          sessionActor.send({
+            type: 'SEND_CONTROL',
+            control: {
+              type: 'video.state_changed',
+              payload: {
+                mode: nextMode,
+                paused: false,
+                targetFps: 2,
+                width: settings?.width ?? 1280,
+                height: settings?.height ?? 720,
+                reason: 'user_action',
+              },
+            },
+          });
+        } catch {
+          if (!realtimeAdapter.getLocalVideoStream()) {
+            setVideoMode('off');
+            setAiObserving({
+              observing: false,
+              source: 'none',
+              lastProcessedFrameSeq: null,
+            });
+            if (!documentReviewOpen) {
+              setVideoStageMode('collapsed');
+            }
+          }
+        }
+        return;
+      }
+
+      try {
+        const stream =
+          nextMode === 'camera'
+            ? await videoFrameController.startCamera({
+                deviceId: selectedDeviceIds.videoinput ?? undefined,
+              })
+            : await videoFrameController.startScreenShare({
+                maxFps: 2,
+                contentHint: 'text',
+              });
+        useMediaStore.getState().setLocalVideoStream(stream);
+        setVideoMode(nextMode, { paused: false, targetFps: 2 });
+        setAiObserving({
+          observing: true,
+          source: nextMode,
+          lastProcessedFrameSeq: aiObserving.lastProcessedFrameSeq,
+        });
+      } catch {
+        setVideoMode('off');
+      }
+    },
+    [
+      aiObserving.lastProcessedFrameSeq,
+      documentReviewOpen,
+      isConnected,
+      realtimeAdapter,
+      selectedDeviceIds.videoinput,
+      sessionActor,
+      setAiObserving,
+      setVideoMode,
+      setVideoStageMode,
+      videoFrameController,
+      videoStageMode,
+    ],
+  );
+
+  const handleToggleVideoPause = React.useCallback(async () => {
+    if (videoMode === 'off') {
+      return;
+    }
+    const nextPaused = !videoPaused;
+    setVideoPaused(nextPaused);
+    setAiObserving({
+      observing: !nextPaused,
+      source: nextPaused ? 'none' : videoMode,
+      lastProcessedFrameSeq: aiObserving.lastProcessedFrameSeq,
+    });
+    videoFrameController.pauseVision(nextPaused);
+
+    if (isConnected) {
+      await realtimeAdapter.setVisionPaused(nextPaused);
+      sessionActor.send({
+        type: 'SEND_CONTROL',
+        control: {
+          type: 'video.state_changed',
+          payload: {
+            mode: videoMode,
+            paused: nextPaused,
+            targetFps: nextPaused ? 0 : 2,
+            width: 1280,
+            height: 720,
+            reason: nextPaused ? 'privacy_pause' : 'user_action',
+          },
+        },
+      });
+    }
+  }, [
+    aiObserving.lastProcessedFrameSeq,
+    isConnected,
+    realtimeAdapter,
+    sessionActor,
+    setAiObserving,
+    setVideoPaused,
+    videoFrameController,
+    videoMode,
+    videoPaused,
+  ]);
+
+  const handleSwitchCamera = React.useCallback(
+    async (deviceId: string) => {
+      selectDevice('videoinput', deviceId);
+      if (isConnected && videoMode === 'camera') {
+        await realtimeAdapter.switchDevice('videoinput', deviceId);
+      }
+    },
+    [isConnected, realtimeAdapter, selectDevice, videoMode],
+  );
+
+  const handleSendCurrentFrame = React.useCallback(async () => {
+    if (videoMode === 'off' || videoPaused) {
+      return;
+    }
+    const activeStream = realtimeAdapter.getLocalVideoStream() ?? localVideoStream;
+    const activeTrack = activeStream?.getVideoTracks?.()[0];
+    if (activeTrack && videoFrameController.getActiveTrack() !== activeTrack) {
+      await videoFrameController.attachExternalTrack(activeTrack, videoMode, {
+        stopTrackOnDispose: false,
+      });
+    }
+    const captured = await videoFrameController.captureNow();
+    if (captured && isConnected) {
+      await realtimeAdapter.sendFrame(captured.blob, captured.metadata);
+    }
+  }, [
+    isConnected,
+    localVideoStream,
+    realtimeAdapter,
+    videoFrameController,
+    videoMode,
+    videoPaused,
+  ]);
+
+  const handleMarkStepReceived = React.useCallback(
+    (stepId: WorkflowStepId, referenceNumber?: string) => {
+      const submittedAt = new Date().toISOString();
+      const intent = applyOptimisticStepAcknowledge({
+        stepId,
+        targetStatus: 'completed',
+        referenceNumber,
+        submittedAt,
+      });
+      if (isConnected) {
+        sessionActor.send({
+          type: 'SEND_CONTROL',
+          control: {
+            type: 'workflow.step_acknowledge',
+            payload: {
+              mutationId: intent.mutationId,
+              baseVersion: intent.baseVersion,
+              stepId: intent.stepId,
+              targetStatus: intent.targetStatus,
+              ...(intent.referenceNumber !== undefined
+                ? { referenceNumber: intent.referenceNumber }
+                : {}),
+              ...(intent.submittedAt !== undefined
+                ? { submittedAt: intent.submittedAt }
+                : {}),
+            },
+          },
+        });
+      }
+    },
+    [applyOptimisticStepAcknowledge, isConnected, sessionActor],
+  );
+
+  const handleRequestDocumentVerify = React.useCallback(
+    (stepId: WorkflowStepId, source: 'camera' | 'screen') => {
+      setDocumentReviewOpen(true);
+      setVideoStageMode('split');
+      if (isConnected) {
+        sessionActor.send({
+          type: 'SEND_CONTROL',
+          control: {
+            type: 'workflow.verify_document_intent',
+            payload: { stepId, source },
+          },
+        });
+      }
+      void handleSelectVideoMode(source);
+    },
+    [handleSelectVideoMode, isConnected, sessionActor, setVideoStageMode],
+  );
+
+  const handleSwitchDevice = React.useCallback(
+    async (kind: MediaDeviceKind, deviceId: string) => {
+      selectDevice(kind, deviceId);
+      if (kind === 'audiooutput') {
+        await remoteAudioPlayer.setOutputDevice(deviceId);
+      }
+      if (isConnected) {
+        await realtimeAdapter.switchDevice(kind, deviceId);
+      }
+    },
+    [isConnected, realtimeAdapter, remoteAudioPlayer, selectDevice],
+  );
+
+  const handleSelectNativeSpeaker = React.useCallback(async () => {
+    const selected = await remoteAudioPlayer.selectOutputDeviceNative();
+    if (selected?.deviceId && isConnected) {
+      await realtimeAdapter.switchDevice('audiooutput', selected.deviceId);
+    }
+    return selected;
+  }, [isConnected, realtimeAdapter, remoteAudioPlayer]);
+
+  const handleRequestDevicePermissions = React.useCallback(async () => {
+    const result = await mediaDeviceService.requestMediaAccess({
+      audio: true,
+      video: true,
+    });
+    if (result.ok) {
+      result.release();
+    }
+  }, [mediaDeviceService]);
+
+  const handleMicToggle = React.useCallback(
+    (muted: boolean) => {
+      if (isConnected) {
+        void realtimeAdapter.setMicEnabled(
+          !muted,
+          selectedDeviceIds.audioinput ?? undefined,
+        );
+      }
+    },
+    [isConnected, realtimeAdapter, selectedDeviceIds.audioinput],
+  );
+
+  const sessionBlockingModalOpen =
+    connectionStatus === 'requestingPermissions' ||
+    connectionStatus === 'error' ||
+    (isConnected && (idleWarning.isWarning || idleWarning.isExtending));
+
+  React.useEffect(() => {
+    if (sessionBlockingModalOpen && devDrawerOpen) {
+      setDevDrawerOpen(false);
+    }
+  }, [devDrawerOpen, sessionBlockingModalOpen]);
+
+  const anyModalOpen =
+    caseProfileOpen ||
+    settingsOpen ||
+    devDrawerOpen ||
+    sessionBlockingModalOpen;
+
+  return (
+    <WorkspaceShell
+      onLocaleChanged={handleLocaleChanged}
+      onOpenCaseProfile={() => setCaseProfileOpen(true)}
+      onOpenSettings={() => setSettingsOpen(true)}
+      trackerSlot={
+        <ProcessTrackerRail
+          onOpenCaseProfile={() => setCaseProfileOpen(true)}
+          onMarkStepReceived={handleMarkStepReceived}
+          onRequestDocumentVerify={handleRequestDocumentVerify}
+        />
+      }
+      transcriptSlot={
+        <UnifiedTranscriptFeed
+          onOpenCaseProfile={() => setCaseProfileOpen(true)}
+        />
+      }
+      videoSlot={
+        <VideoStage
+          videoMode={videoMode}
+          videoPaused={videoPaused}
+          stageMode={videoStageMode}
+          documentReviewOpen={documentReviewOpen}
+          localVideoStream={localVideoStream}
+          targetFps={targetFps}
+          aiObserving={aiObserving}
+          screenShareSupported={screenShareSupported}
+          videoInputs={videoInputs}
+          selectedCameraId={selectedDeviceIds.videoinput}
+          hardwareWarningKey={hardwareWarningKey}
+          lastFrameMeta={lastFrameMeta}
+          onSelectMode={handleSelectVideoMode}
+          onTogglePause={handleToggleVideoPause}
+          onSwitchCamera={handleSwitchCamera}
+          onStageModeChange={setVideoStageMode}
+          onSendCurrentFrame={handleSendCurrentFrame}
+          onStopSharing={() => handleSelectVideoMode('off')}
+          onDismissWarning={() => setHardwareWarning(null)}
+        />
+      }
+      composerSlot={
+        <MultimodalComposerBar
+          analyserService={audioAnalyser}
+          modalOpen={anyModalOpen}
+          onMicToggle={handleMicToggle}
+          textInputSlot={
+            <TextComposerInput
+              attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
+            />
+          }
+          visionTriggerSlot={
+            <VisionTriggerControl
+              videoMode={videoMode}
+              videoPaused={videoPaused}
+              screenShareSupported={screenShareSupported}
+              aiObserving={aiObserving}
+              onSelectMode={handleSelectVideoMode}
+            />
+          }
+        />
+      }
+      modalsSlot={
+        <SessionModalsHost
+          summaryReason={resolveSummaryReason(connectionContext.disconnectReason)}
+          onExportPlan={handleExportIcs}
+        />
+      }
+      settingsSlot={
+        <SettingsSheet
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          onLocaleChanged={handleLocaleChanged}
+          onSwitchDevice={handleSwitchDevice}
+          onSelectNativeSpeaker={handleSelectNativeSpeaker}
+          onRequestPermissions={handleRequestDevicePermissions}
+        />
+      }
+      profileDrawerSlot={
+        <CaseProfileDrawer
+          open={caseProfileOpen}
+          onOpenChange={setCaseProfileOpen}
+          onFactOverrideCommitted={(intent) => {
+            if (isConnected) {
+              sessionActor.send({
+                type: 'SEND_CONTROL',
+                control: {
+                  type: 'workflow.fact_override',
+                  payload: intent,
+                },
+              });
+            }
+          }}
+        />
+      }
+      devDrawerSlot={
+        canLoadMocks && useMocks && mockController ? (
+          <MockDevToolsHost
+            mockController={mockController}
+            locale={locale}
+            isConnected={isConnected}
+            open={devDrawerOpen}
+            onOpenChange={setDevDrawerOpen}
+          />
+        ) : null
+      }
+    />
   );
 }
 
@@ -141,7 +675,9 @@ export function App() {
   return (
     <ThemeProvider>
       <TooltipProvider delayDuration={250}>
-        <FoundationShell />
+        <ServiceProvider>
+          <WorkspaceController />
+        </ServiceProvider>
       </TooltipProvider>
     </ThemeProvider>
   );

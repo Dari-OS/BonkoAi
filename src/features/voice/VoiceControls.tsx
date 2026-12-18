@@ -308,7 +308,6 @@ export function VoiceControls({
         variant={isPttMode ? 'primary' : 'outline'}
         data-testid="ptt-toggle-btn"
         aria-pressed={isPttMode}
-        aria-label={t('controls.modeToggleAria')}
         onClick={handleToggleMode}
         className="min-h-11 min-w-11 shrink-0 px-3"
       >
@@ -318,6 +317,7 @@ export function VoiceControls({
           <Waveform size={16} weight="bold" aria-hidden="true" />
         )}
         <span>{isPttMode ? t('controls.modePtt') : t('controls.modeVad')}</span>
+        <span className="sr-only"> ({t('controls.modeToggleAria')})</span>
       </Button>
 
       {isPttMode ? (
@@ -388,7 +388,7 @@ export function VoiceControls({
         variant={canInterrupt ? 'danger' : 'outline'}
         data-testid="interrupt-btn"
         disabled={!canInterrupt}
-        aria-label={t('controls.interruptButton')}
+        aria-keyshortcuts="Escape"
         onClick={() => handleInterrupt('manual_button')}
         className="min-h-11 min-w-11 shrink-0 px-3"
       >
