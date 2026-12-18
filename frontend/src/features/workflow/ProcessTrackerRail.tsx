@@ -25,7 +25,6 @@ export interface ProcessTrackerRailProps {
   ) => void;
   readonly onMarkStepReceived?: (stepId: WorkflowStepId, referenceNumber?: string) => void;
   readonly onOpenCaseProfile?: () => void;
-  readonly onReopenSetup?: () => void;
   readonly onIcsExported?: (icsContent: string) => void;
   readonly useSessionContext?: boolean;
   readonly nowMs?: number;
@@ -36,7 +35,6 @@ function ConnectedSessionTrackerRail({
   onRequestDocumentVerify,
   onMarkStepReceived,
   onOpenCaseProfile,
-  onReopenSetup,
   onIcsExported,
   nowMs,
   className,
@@ -101,7 +99,6 @@ function ConnectedSessionTrackerRail({
       onMarkStepReceived={handleMarkReceived}
       onRequestDocumentVerify={handleVerifyDoc}
       onOpenCaseProfile={onOpenCaseProfile}
-      onReopenSetup={onReopenSetup}
       onIcsExported={onIcsExported}
       nowMs={nowMs}
       className={className}
@@ -113,12 +110,11 @@ function BaseProcessTrackerRail({
   onRequestDocumentVerify,
   onMarkStepReceived,
   onOpenCaseProfile,
-  onReopenSetup,
   onIcsExported,
   nowMs,
   className,
 }: ProcessTrackerRailProps) {
-  const { t, i18n } = useTranslation(['workflow', 'workspace', 'common', 'landing']);
+  const { t, i18n } = useTranslation(['workflow', 'workspace', 'common']);
   const locale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
 
   const steps = useWorkflowStore((state) => state.steps);
@@ -184,16 +180,16 @@ function BaseProcessTrackerRail({
       data-testid="process-tracker"
       aria-label={t('workflow:tracker.title')}
       className={cn(
-        'flex flex-col gap-3.5 bg-surface-rail p-3.5 text-text-primary',
+        'flex flex-col gap-3.5 text-text-primary',
         className,
       )}
     >
-      <div className="flex flex-col gap-2.5 border-b border-border-subtle pb-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold leading-snug text-text-primary de-compound-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+        <div className="min-w-0">
+          <h2 className="text-sm font-semibold leading-snug text-text-primary de-compound-wrap">
             {t('workflow:tracker.title')}
           </h2>
-          <p className="shrink-0 font-mono text-xs tabular-nums text-text-secondary">
+          <p className="font-mono text-xs tabular-nums text-text-secondary">
             {t('workflow:tracker.phaseProgress', {
               completed: completedSteps,
               total: totalSteps,
@@ -201,29 +197,16 @@ function BaseProcessTrackerRail({
           </p>
         </div>
 
-        <div className={cn('grid gap-2', onReopenSetup ? 'grid-cols-2' : 'grid-cols-1')}>
-          {onReopenSetup ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={onReopenSetup}
-              data-testid="tracker-reopen-setup-btn"
-              className="justify-center border border-border-subtle bg-surface-canvas/70 text-text-secondary hover:text-text-primary"
-            >
-              {t('landing:nav.startSetup')}
-            </Button>
-          ) : null}
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleOpenProfile}
-            data-testid="tracker-case-profile-btn"
-            className="justify-center border-border-subtle bg-surface-canvas"
-          >
-            <SlidersHorizontal size={14} weight="regular" aria-hidden="true" />
-            {t('workspace:topBar.caseProfileButton')}
-          </Button>
-        </div>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={handleOpenProfile}
+          data-testid="tracker-case-profile-btn"
+          className="border-border-subtle bg-surface-canvas"
+        >
+          <SlidersHorizontal size={14} weight="regular" aria-hidden="true" />
+          {t('workspace:topBar.caseProfileButton')}
+        </Button>
       </div>
 
       <PendingAuthoritiesTray

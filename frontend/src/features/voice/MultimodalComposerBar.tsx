@@ -79,7 +79,7 @@ export function MultimodalComposerBar({
         className,
       )}
     >
-      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2.5 rounded-2xl border border-border-subtle bg-surface-card p-2.5 shadow-[var(--shadow-composer)] sm:p-3">
+      <div className="mx-auto flex w-full max-w-[72ch] min-w-0 flex-col gap-2 rounded-2xl border border-border-subtle bg-surface-card p-3 shadow-[var(--shadow-composer)] transition-colors duration-150 focus-within:border-accent-primary/50">
         {hardwareWarningText ? (
           <Alert variant="async" className="py-1.5 px-2.5 text-xs">
             <WarningCircle size={15} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -89,24 +89,29 @@ export function MultimodalComposerBar({
           </Alert>
         ) : null}
 
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <AiTurnStateIndicator />
-          <AudioVisualizerCanvas
-            analyserService={analyserService}
-            turnState={turnState}
-            connectionStatus={connectionStatus}
-            micMuted={micMuted}
-            className="min-w-[96px] flex-1 basis-28 sm:max-w-[180px]"
-          />
-          <VoiceControls onHold={onHold} modalOpen={modalOpen} onMicToggle={onMicToggle} />
-          {visionTriggerSlot ? (
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              {visionTriggerSlot}
-            </div>
-          ) : null}
-        </div>
-
         <div className="min-w-0 w-full">{textInputSlot}</div>
+
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle/75 pt-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <VoiceControls onHold={onHold} modalOpen={modalOpen} onMicToggle={onMicToggle} />
+            {visionTriggerSlot ? (
+              <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                {visionTriggerSlot}
+              </div>
+            ) : null}
+          </div>
+
+          <div className="flex min-w-0 items-center gap-2">
+            <AiTurnStateIndicator />
+            <AudioVisualizerCanvas
+              analyserService={analyserService}
+              turnState={turnState}
+              connectionStatus={connectionStatus}
+              micMuted={micMuted}
+              className="w-24 sm:w-32"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

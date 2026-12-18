@@ -1,4 +1,4 @@
-import { ArrowRight, ChatText, Microphone, SlidersHorizontal } from '@phosphor-icons/react';
+import { ArrowRight, Buildings, ChatText, Microphone, SlidersHorizontal } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '@/stores/uiStore';
 import { Badge, Button, cn } from '@/components/ui';
@@ -8,6 +8,7 @@ export interface FirstRunEmptyStateProps {
   readonly onFocusComposer?: () => void;
   readonly onSendStarterPrompt?: (promptText: string) => void;
   readonly onOpenCaseProfile?: () => void;
+  readonly onOpenImportCompany?: () => void;
   readonly className?: string;
 }
 
@@ -16,9 +17,18 @@ export function FirstRunEmptyState({
   onFocusComposer,
   onSendStarterPrompt,
   onOpenCaseProfile,
+  onOpenImportCompany,
   className,
 }: FirstRunEmptyStateProps) {
   const { t } = useTranslation(['workspace', 'workflow']);
+
+  const handleOpenProfile = () => {
+    if (onOpenCaseProfile) {
+      onOpenCaseProfile();
+      return;
+    }
+    useUiStore.getState().setCaseProfileOpen(true);
+  };
 
   const handleFocusComposer = () => {
     if (onFocusComposer) {
@@ -31,14 +41,6 @@ export function FirstRunEmptyState({
       );
       input?.focus();
     }
-  };
-
-  const handleOpenProfile = () => {
-    if (onOpenCaseProfile) {
-      onOpenCaseProfile();
-      return;
-    }
-    useUiStore.getState().setCaseProfileOpen(true);
   };
 
   const handleStarterPrompt = (promptText: string) => {
@@ -118,6 +120,20 @@ export function FirstRunEmptyState({
           <SlidersHorizontal size={16} weight="regular" aria-hidden="true" />
           <span>{t('workspace:transcript.emptyActionProfile')}</span>
         </Button>
+
+        {onOpenImportCompany ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="md"
+            data-testid="empty-open-import-btn"
+            onClick={onOpenImportCompany}
+            className="rounded-lg text-text-secondary hover:text-text-primary"
+          >
+            <Buildings size={16} weight="regular" aria-hidden="true" />
+            <span>{t('workspace:companies.importCompany')}</span>
+          </Button>
+        ) : null}
       </div>
 
       <div className="border-t border-border-subtle pt-5">

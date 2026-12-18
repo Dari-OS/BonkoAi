@@ -9,6 +9,7 @@ import {
   SidebarSimple,
   Sun,
   Translate,
+  UserCircle,
 } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
@@ -27,7 +28,7 @@ import {
   useConnectionStatus,
   useSessionActorRef,
 } from '@/machines';
-import { useUiStore, useWorkflowStore } from '@/stores';
+import { useCompanyStore, useUiStore, useWorkflowStore } from '@/stores';
 import { ConnectionStatusPill } from './ConnectionStatusPill';
 import { LegalCapabilityStrip } from './LegalCapabilityStrip';
 
@@ -56,6 +57,8 @@ export interface TopBarProps {
   readonly onEndSession?: () => void;
   readonly onOpenCaseProfile?: () => void;
   readonly onOpenSettings?: () => void;
+  readonly onOpenAuth?: () => void;
+  readonly authUsername?: string | null;
   readonly onLocaleChanged?: (locale: AppLocale, syncVoice: boolean) => void;
   readonly nowMs?: number;
   readonly className?: string;
@@ -71,6 +74,8 @@ export function TopBar({
   onEndSession,
   onOpenCaseProfile,
   onOpenSettings,
+  onOpenAuth,
+  authUsername,
   onLocaleChanged,
   nowMs,
   className,
@@ -113,6 +118,10 @@ export function TopBar({
       activeDeadlines: state.legalStatus.activeDeadlines,
     })),
   );
+
+  const companies = useCompanyStore((s) => s.companies);
+  const activeCompanyId = useCompanyStore((s) => s.activeCompanyId);
+  const activeCompany = companies.find((c) => c.companyId === activeCompanyId);
 
   const currentLocale: AppLocale = i18n.language === 'en' ? 'en' : 'de-AT';
   const isSessionInactive =
@@ -264,6 +273,14 @@ export function TopBar({
             <span className="hidden min-[1600px]:inline text-xs font-medium text-text-secondary">
               {tWorkspace('topBar.brandContext')}
             </span>
+            {activeCompany ? (
+              <span
+                data-testid="topbar-active-company"
+                className="hidden min-[900px]:inline-flex max-w-[180px] items-center truncate rounded-full border border-border-subtle bg-surface-rail px-2.5 py-0.5 text-xs font-medium text-text-primary"
+              >
+                {activeCompany.name}
+              </span>
+            ) : null}
           </div>
 
           {isTablet ? (
@@ -417,6 +434,22 @@ export function TopBar({
               {tWorkspace('topBar.settingsButton')}
             </span>
           </Button>
+
+          {onOpenAuth ? (
+            <Button
+              type="button"
+              data-testid="bonko-auth-trigger"
+              variant="ghost"
+              size="sm"
+              onClick={onOpenAuth}
+              className="min-h-11 min-[700px]:min-h-8 text-text-secondary hover:text-text-primary"
+            >
+              <UserCircle size={16} weight="regular" aria-hidden="true" />
+              <span className="max-w-28 truncate">
+                {authUsername ? `@${authUsername}` : 'Sign in'}
+              </span>
+            </Button>
+          ) : null}
         </div>
       </div>
     </header>

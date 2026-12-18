@@ -6,22 +6,22 @@ import { useUiStore } from '@/stores';
 import { LandingPage } from '../LandingPage';
 
 function renderLanding(props?: Partial<React.ComponentProps<typeof LandingPage>>) {
-  const onStartSetup = vi.fn();
   const onOpenWorkspace = vi.fn();
+  const onImportCompany = vi.fn();
   const onLocaleChanged = vi.fn();
 
   const view = render(
     <ThemeProvider defaultPreference="light">
       <LandingPage
-        onStartSetup={onStartSetup}
         onOpenWorkspace={onOpenWorkspace}
+        onImportCompany={onImportCompany}
         onLocaleChanged={onLocaleChanged}
         {...props}
       />
     </ThemeProvider>,
   );
 
-  return { ...view, onStartSetup, onOpenWorkspace, onLocaleChanged };
+  return { ...view, onOpenWorkspace, onImportCompany, onLocaleChanged };
 }
 
 describe('LandingPage', () => {
@@ -30,26 +30,26 @@ describe('LandingPage', () => {
     await i18n.changeLanguage('de-AT');
   });
 
-  it('renders clean hero, five-node Austrian founding route, and triggers navigation actions', () => {
-    const { onStartSetup, onOpenWorkspace } = renderLanding();
+  it('renders Financial Folio hero, sample audit card, and triggers workspace or import navigation', () => {
+    const { onOpenWorkspace, onImportCompany } = renderLanding();
 
     expect(screen.getByTestId('landing-page')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Dein Einzelunternehmen in Österreich, Schritt für Schritt.',
+      'Dein KI-Partner für das Einzelunternehmen und den laufenden Finanzcheck.',
     );
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
-
-    fireEvent.click(screen.getByTestId('landing-start-setup-btn'));
-    expect(onStartSetup).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(5);
 
     fireEvent.click(screen.getByTestId('landing-open-workspace-btn'));
     expect(onOpenWorkspace).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId('landing-import-company-btn'));
+    expect(onImportCompany).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByTestId('landing-open-workspace-nav'));
     expect(onOpenWorkspace).toHaveBeenCalledTimes(2);
   });
 
-  it('toggles locale between de-AT and en and updates store + i18n', () => {
+  it('toggles locale between de-AT and en cleanly', () => {
     const { onLocaleChanged } = renderLanding();
 
     fireEvent.click(screen.getByTestId('landing-locale-toggle'));
@@ -57,7 +57,7 @@ describe('LandingPage', () => {
     expect(useUiStore.getState().locale).toBe('en');
     expect(onLocaleChanged).toHaveBeenCalledWith('en', expect.any(Boolean));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Found your Austrian Einzelunternehmen, step by step.',
+      'Your AI partner for Austrian sole proprietorships and ongoing financial audit.',
     );
   });
 });

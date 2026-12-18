@@ -134,7 +134,7 @@ export function TextComposerInput({
           data-testid="text-composer-input"
           onChange={(event) => setComposerDraft(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-h-11 max-h-36 resize-y py-2.5 leading-snug"
+          className="min-h-11 max-h-36 resize-y border-0 bg-transparent px-1 py-2 leading-snug focus-visible:outline-none"
         />
 
         <Button
@@ -144,7 +144,7 @@ export function TextComposerInput({
           disabled={!canSubmit}
           aria-label={sendLabel}
           data-testid="text-composer-send"
-          className="shrink-0"
+          className="shrink-0 rounded-xl"
         >
           {isAiActive ? (
             <StopCircle size={16} weight="bold" aria-hidden="true" />

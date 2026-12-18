@@ -20,6 +20,7 @@ export interface UnifiedTranscriptFeedProps {
   readonly onFocusComposer?: () => void;
   readonly onSendStarterPrompt?: (promptText: string) => void;
   readonly onOpenCaseProfile?: () => void;
+  readonly onOpenImportCompany?: () => void;
   readonly onRetryFailedItem?: (item: TranscriptItem) => void;
   readonly onUndoToolCall?: (
     toolCall: ToolCallBadge,
@@ -54,6 +55,7 @@ export function UnifiedTranscriptFeed({
   onFocusComposer,
   onSendStarterPrompt,
   onOpenCaseProfile,
+  onOpenImportCompany,
   onRetryFailedItem,
   onUndoToolCall,
   onFactProposalResolved,
@@ -311,6 +313,7 @@ export function UnifiedTranscriptFeed({
               onFocusComposer={handleFocusComposer}
               onSendStarterPrompt={handleStarterPrompt}
               onOpenCaseProfile={onOpenCaseProfile}
+              onOpenImportCompany={onOpenImportCompany}
             />
           ) : (
             orderedIds.map((itemId) => (

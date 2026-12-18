@@ -1,18 +1,33 @@
 {
   "nav": {
     "brand": "Bonko",
-    "overview": "Übersicht",
-    "startSetup": "Gründung starten",
+    "overview": "Workspace öffnen",
+    "importCompany": "Unternehmen importieren",
     "localeDe": "DE",
     "localeEn": "EN",
     "toggleLocaleAria": "Sprache wechseln",
     "toggleThemeAria": "Farbmodus wechseln"
   },
   "hero": {
-    "headline": "Dein Einzelunternehmen in Österreich, Schritt für Schritt.",
-    "subtitle": "Kläre zuerst deine Situation in fünf ruhigen Fragen. Danach arbeitest du in einer klaren Übersicht mit Text, Sprache und Dokumentenprüfung durch USP, GISA, SVS und FinanzOnline.",
-    "primaryCta": "Gründung starten",
-    "secondaryCta": "Direkt zur Übersicht"
+    "headline": "Dein KI-Partner für das Einzelunternehmen und den laufenden Finanzcheck.",
+    "subtitle": "Sprich oder chatte direkt mit Bonko. Der Assistent richtet dein neues Unternehmen im Gespräch ein oder prüft ein bestehendes auf Dokumente, Kleinunternehmergrenzen und Behördenfristen.",
+    "primaryCta": "Workspace öffnen",
+    "secondaryCta": "Bestehendes Unternehmen importieren"
+  },
+  "preview": {
+    "title": "Gründungsakt & Finanzcheck",
+    "companySample": "Atelier Donau e.U. (Beispielansicht)",
+    "statusLabel": "Audit-Status",
+    "statusScore": "92 / 100",
+    "thresholdLabel": "Kleinunternehmergrenze 2026",
+    "thresholdValue": "€ 42.000 / € 55.000",
+    "agentLine": "GISA-Einreichung ist vollständig. Nächster Schritt: Verf 24 in FinanzOnline binnen 30 Tagen übermitteln.",
+    "docGisa": "GISA-Auszug § 340 GewO",
+    "docGisaState": "Vorhanden",
+    "docSvs": "SVS Ausnahmeantrag (§ 4 Abs. 1 Z 7 GSVG)",
+    "docSvsState": "Frist aktiv",
+    "docTax": "FinanzOnline Verf 24",
+    "docTaxState": "Entwurf bereit"
   },
   "route": {
     "ariaLabel": "Gründungsablauf für Einzelunternehmen in Österreich",
@@ -45,131 +60,25 @@
     }
   },
   "editorial": {
-    "sectionAria": "Wie Bonko den Gründungsprozess begleitet",
-    "leadTitle": "Erst orientieren, dann sauber abarbeiten.",
-    "leadBody": "Statt dutzender verstreuter Formulare passt sich dein Plan exakt an Gewerbeart, ID Austria Status und erwarteten Umsatz nach österreichischer Rechtslage 2026 an.",
+    "sectionAria": "Wie Bonko deinen Unternehmensakt führt",
+    "leadTitle": "Ein Gespräch ersetzt den Formular-Dschungel.",
+    "leadBody": "Statt durch statische Fragebögen zu klicken, erfasst der Assistent deine Fakten direkt per Sprache, Text oder Kamera und hält Dokumente sowie Finanzkennzahlen laufend aktuell.",
     "pillars": {
       "setup": {
-        "title": "Fünf klare Vorfragen",
-        "body": "Gewerbekategorie, Staatsbürgerschaft für ID Austria, NeuFö 2 und Umsatzschwelle werden vorab festgelegt. Überflüssige Behördenwege werden sauber ausgeblendet."
+        "title": "Gründung durch den KI-Assistenten",
+        "body": "Schildere dein Vorhaben im Chat oder per Stimme. Bonko klärt Gewerbeart, ID Austria, NeuFö 2 und Pflichtfristen automatisch im Hintergrund."
       },
       "multimodal": {
-        "title": "Text, Sprache und Bildschirmansicht",
-        "body": "Wechsle jederzeit zwischen Tippen, Sprechen und geteilter Dokumentansicht, wenn du Bescheide von GISA, SVS oder FinanzOnline prüfst."
+        "title": "Bestehende Unternehmen nahtlos importieren",
+        "body": "Übernehme GISA-Zahl, Steuernummer, UID und Umsatzdaten bestehender Betriebe, wechsle dauerhaft zwischen mehreren Firmen und behalte jedes Dokument griffbereit."
       },
       "waits": {
-        "title": "Wartezeiten ohne Blockade",
-        "body": "Nicht blockierende Wartezeiten laufen parallel weiter, während harte Fristen wie SVS und Verf 24 sowie deine Arbeits- und Rechnungsrechte sichtbar bleiben."
+        "title": "Finanzcheck & Dokumenten-Tresor inklusive",
+        "body": "Kleinunternehmer-Toleranz bis € 60.500, SVS-Grenzen, Behördenbescheide und Entwürfe liegen direkt neben dem Gespräch bereit."
       }
     }
   },
   "footer": {
     "disclaimer": "Orientierungshilfe auf Basis öffentlicher österreichischer Stellen (USP, WKO, SVS, BMF), Stand 2026. Keine rechtsverbindliche Steuer- oder Rechtsberatung."
-  },
-  "setup": {
-    "backToLanding": "Zur Startseite",
-    "skipToWorkspace": "Überspringen zur Übersicht",
-    "stepCounter": "Schritt {{current}} von {{total}}",
-    "next": "Weiter",
-    "back": "Zurück",
-    "finishToOverview": "Zur Übersicht",
-    "finishWithVoice": "Übersicht mit Sprachassistent starten",
-    "steps": {
-      "activity": {
-        "title": "Was möchtest du gründen?",
-        "subtitle": "Deine Tätigkeitsart bestimmt, ob eine Gewerbeanmeldung und ein Befähigungsnachweis nötig sind.",
-        "descriptionLabel": "Kurze Beschreibung deiner Tätigkeit (optional)",
-        "descriptionPlaceholder": "z. B. Softwareentwicklung, Grafikdesign, Unternehmensberatung",
-        "options": {
-          "freies_gewerbe": {
-            "title": "Freies Gewerbe",
-            "hint": "Kein Befähigungsnachweis nötig. Nach § 340 Abs. 1 GewO ab Anmeldung aktiv."
-          },
-          "reglementiertes_gewerbe_standard": {
-            "title": "Reglementiertes Gewerbe",
-            "hint": "Befähigungsnachweis erforderlich (z. B. Meisterprüfung, Studium oder Praxis)."
-          },
-          "zuverlaessigkeitsgewerbe_95": {
-            "title": "§ 95 Zuverlässigkeitsgewerbe",
-            "hint": "Start erst nach rechtskräftigem Feststellungsbescheid (z. B. Baumeister, Sicherheit)."
-          },
-          "neuer_selbststaendiger": {
-            "title": "Neuer Selbstständiger / Freier Beruf",
-            "hint": "Keine Gewerbeanmeldung bei BH oder Magistrat nötig (z. B. Autor, Vortragende, Arzt)."
-          }
-        }
-      },
-      "idAustria": {
-        "title": "Wie ist dein ID Austria Status?",
-        "subtitle": "Mit ID Austria Vollfunktion erledigst du USP eGründung und FinanzOnline direkt digital.",
-        "statusLabel": "ID Austria Status",
-        "citizenshipLabel": "Staatsbürgerschaft für die Registrierungsstelle",
-        "options": {
-          "full": {
-            "title": "ID Austria Vollfunktion aktiv",
-            "hint": "Direkter Login bei usp.gv.at und FinanzOnline möglich."
-          },
-          "basic": {
-            "title": "Nur Basisfunktion vorhanden",
-            "hint": "Aufwertung auf Vollfunktion nötig, um rechtsgültig zu signieren."
-          },
-          "none": {
-            "title": "Noch keine ID Austria",
-            "hint": "Behördlicher Vor-Ort-Termin oder alternative Anmeldung vor Ort nötig."
-          }
-        },
-        "citizenship": {
-          "at": {
-            "title": "Österreichische Staatsbürgerschaft",
-            "hint": "Aktivierung bei Gemeinde, Magistrat, BH oder Online-Upgrade."
-          },
-          "non_at": {
-            "title": "EU / EWR oder Drittstaat",
-            "hint": "Erstregistrierung erfolgt bei Landespolizeidirektion (LPD) oder Finanzamt."
-          }
-        }
-      },
-      "founderStart": {
-        "title": "Erstgründung und Startdatum",
-        "subtitle": "Als Neugründer sparst du mit NeuFö 2 Abgaben und Lohnnebenkosten.",
-        "firstTimeLabel": "Ist das deine erste Unternehmensgründung in dieser Branche?",
-        "firstTimeYes": "Ja, Erstgründung (NeuFö 2 prüfen)",
-        "firstTimeNo": "Nein, bereits früher selbstständig gewesen",
-        "startDateLabel": "Geplantes Startdatum (optional, für 30-Tage-Fristen)",
-        "startDateHint": "Setzt automatisch die gesetzliche 1-Monats-Frist für SVS und Verf 24."
-      },
-      "revenueTax": {
-        "title": "Erwarteter Umsatz und Steuerwahl",
-        "subtitle": "Entscheidend für die Kleinunternehmerregelung 2026 bis € 55.000 brutto und deine SVS-Einstufung.",
-        "revenueOptions": {
-          "kleinunternehmer": {
-            "title": "Bis € 55.000 Jahresumsatz brutto",
-            "hint": "USt-befreite Kleinunternehmerregelung (10 % Toleranz bis € 60.500)."
-          },
-          "regelbesteuerung": {
-            "title": "Über € 55.000 oder freiwillig USt-pflichtig",
-            "hint": "Regelbesteuerung mit Vorsteuerabzug, UID-Nummer und USP e-Zustellung."
-          }
-        },
-        "employedAsvg": {
-          "title": "Zusätzlich unselbstständig angestellt (ASVG)",
-          "hint": "Wichtig für SVS-Mehrfachversicherung und eventuelle Differenzvorschreibung."
-        },
-        "euCrossBorder": {
-          "title": "EU-Auslandsleistungen (B2B / Reverse Charge)",
-          "hint": "Erfordert eine UID-Nummer via Formular U 15 auch bei Kleinunternehmern."
-        }
-      },
-      "summary": {
-        "title": "Dein Gründungsplan steht",
-        "subtitle": "Die Übersicht ist auf deine Angaben abgestimmt. Du kannst jedes Detail jederzeit direkt anpassen.",
-        "workLabel": "Arbeitsberechtigung nach aktuellem Stand",
-        "invoicesLabel": "Rechnungslegung",
-        "activeStepsLabel": "Relevante Schritte",
-        "skippedStepsLabel": "Übersprungene Schritte",
-        "stepsCount": "{{count}} Schritte",
-        "readyNote": "Du kannst in der Übersicht direkt mit dem Assistenten sprechen, schreiben oder Dokumente prüfen."
-      }
-    }
   }
 }
