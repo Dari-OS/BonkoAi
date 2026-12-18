@@ -5,10 +5,12 @@
 //! bonko --graph research "How tall is the Eiffel Tower in feet?"
 //! bonko --graph research                        # type the task at the prompt
 //! bonko --json --graph research "..."           # raw frames, one per line
+//! bonko -g research -f report.md "Summarize it" # attach a text file
 //! ```
 //!
-//! After an answer, type a follow-up at the `>` prompt. Ctrl-C cancels a
-//! run in progress and quits when idle; Ctrl-D quits.
+//! After an answer, type a follow-up at the `>` prompt; `/attach PATH`
+//! attaches a file to the next message. Ctrl-C cancels a run in progress
+//! and quits when idle; Ctrl-D quits.
 
 use std::io::Write as _;
 
@@ -19,14 +21,17 @@ use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio_tungstenite::tungstenite::Message;
 
 const USAGE: &str = "\
-usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [TASK...]
-       bonko [--url ...] graphs";
+usage: bonko [--url ws://127.0.0.1:8787/ws] [--graph ID] [--json] [--file PATH]... [TASK...]
+       bonko [--url ...] graphs
+
+At the prompt, `/attach PATH` attaches a text file to the next message.";
 
 struct Args {
     url: String,
     graph: Option<String>,
     json: bool,
     list: bool,
+    files: Vec<String>,
     task: String,
 }
 
@@ -36,6 +41,7 @@ fn parse_args() -> anyhow::Result<Args> {
         graph: None,
         json: false,
         list: false,
+        files: Vec::new(),
         task: String::new(),
     };
     let mut words = Vec::new();
@@ -45,6 +51,7 @@ fn parse_args() -> anyhow::Result<Args> {
             "--url" => args.url = it.next().context(USAGE)?,
             "--graph" | "-g" => args.graph = Some(it.next().context(USAGE)?),
             "--json" => args.json = true,
+            "--file" | "-f" => args.files.push(it.next().context(USAGE)?),
             "-h" | "--help" => {
                 println!("{USAGE}");
                 std::process::exit(0);
@@ -60,6 +67,12 @@ fn parse_args() -> anyhow::Result<Args> {
 
 /// `GET path` on the server behind `ws_url`; the response body.
 async fn http_get(ws_url: &str, path: &str) -> anyhow::Result<String> {
+    http(ws_url, "GET", path, &[]).await
+}
+
+/// A `method path` request with `body` to the server behind `ws_url`; the
+/// response body of a 2xx answer.
+async fn http(ws_url: &str, method: &str, path: &str, body: &[u8]) -> anyhow::Result<String> {
     let rest = ws_url
         .strip_prefix("ws://")
         .context("only ws:// URLs are supported")?;
@@ -69,18 +82,78 @@ async fn http_get(ws_url: &str, path: &str) -> anyhow::Result<String> {
         .with_context(|| format!("connecting to {host}; is bonko-server running?"))?;
     stream
         .write_all(
-            format!("GET {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n").as_bytes(),
+            format!(
+                "{method} {path} HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\
+                 Content-Length: {}\r\n\r\n",
+                body.len()
+            )
+            .as_bytes(),
         )
         .await?;
+    stream.write_all(body).await?;
     let mut response = String::new();
     stream.read_to_string(&mut response).await?;
     let (head, body) = response
         .split_once("\r\n\r\n")
         .context("malformed HTTP response")?;
-    if !head.starts_with("HTTP/1.1 200") {
-        bail!("{}", head.lines().next().unwrap_or(head));
+    let status = head.lines().next().unwrap_or(head);
+    if !status.starts_with("HTTP/1.1 2") {
+        let detail = body.trim();
+        if detail.is_empty() {
+            bail!("{status}");
+        }
+        bail!("{status}: {detail}");
     }
     Ok(body.to_owned())
+}
+
+/// Uploads the file at `path`; its document id.
+async fn upload(url: &str, path: &str) -> anyhow::Result<String> {
+    let bytes = tokio::fs::read(path)
+        .await
+        .with_context(|| format!("reading {path}"))?;
+    let name = std::path::Path::new(path)
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "document".to_owned());
+    let body = http(
+        url,
+        "POST",
+        &format!("/documents?name={}", encode(&name)),
+        &bytes,
+    )
+    .await
+    .with_context(|| format!("uploading {path}"))?;
+    let up: Value = serde_json::from_str(&body)?;
+    let id = up["id"].as_str().context("malformed upload answer")?;
+    eprintln!(
+        "attached {} ({} bytes)",
+        up["name"].as_str().unwrap_or(&name),
+        up["bytes"]
+    );
+    Ok(id.to_owned())
+}
+
+/// Percent-encodes `s` for a URL query value.
+fn encode(s: &str) -> String {
+    let mut out = String::new();
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+/// A `message` frame for `text` with `documents` attached.
+fn message(text: &str, documents: &[String]) -> Message {
+    if documents.is_empty() {
+        self::text(json!({ "type": "message", "text": text }))
+    } else {
+        self::text(json!({ "type": "message", "text": text, "documents": documents }))
+    }
 }
 
 async fn graphs(url: &str) -> anyhow::Result<Vec<Value>> {
@@ -131,10 +204,18 @@ async fn main() -> anyhow::Result<()> {
         }
     }
 
+    // Documents for the next message, and those of the message in flight
+    // (attached again if its run fails, so a retry keeps them).
+    let mut pending = Vec::new();
+    for path in &args.files {
+        pending.push(upload(&args.url, path).await?);
+    }
+    let mut in_flight = Vec::new();
+
     let mut running = false;
     if !args.task.trim().is_empty() {
-        ws.send(text(json!({ "type": "message", "text": args.task })))
-            .await?;
+        ws.send(message(&args.task, &pending)).await?;
+        in_flight = std::mem::take(&mut pending);
         running = true;
     } else {
         out.prompt();
@@ -146,18 +227,43 @@ async fn main() -> anyhow::Result<()> {
             frame = next_frame(&mut ws) => {
                 let frame = frame?;
                 out.frame(&frame);
-                if matches!(frame["type"].as_str(), Some("run_finished" | "run_failed")) {
-                    running = false;
-                    out.prompt();
+                match frame["type"].as_str() {
+                    Some("run_finished") => {
+                        in_flight.clear();
+                        running = false;
+                        out.prompt();
+                    }
+                    // `error` answers a refused message: no run started.
+                    Some("run_failed" | "error") if running => {
+                        if frame["code"] != "unknown_document" {
+                            pending.append(&mut in_flight);
+                        }
+                        in_flight.clear();
+                        running = false;
+                        out.prompt();
+                    }
+                    _ => {}
                 }
             }
             line = lines.next_line(), if !running => {
                 let Some(line) = line? else { break };
-                if line.trim().is_empty() {
+                let line = line.trim();
+                if line.is_empty() {
                     out.prompt();
                     continue;
                 }
-                ws.send(text(json!({ "type": "message", "text": line }))).await?;
+                if let Some(path) = line.strip_prefix("/attach") {
+                    let path = path.trim();
+                    if path.is_empty() {
+                        eprintln!("usage: /attach PATH");
+                    } else if let Err(e) = upload(&args.url, path).await.map(|id| pending.push(id)) {
+                        eprintln!("[{e:#}]");
+                    }
+                    out.prompt();
+                    continue;
+                }
+                ws.send(message(line, &pending)).await?;
+                in_flight = std::mem::take(&mut pending);
                 running = true;
             }
             _ = tokio::signal::ctrl_c() => {

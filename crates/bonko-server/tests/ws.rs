@@ -25,18 +25,22 @@ type Reply = Option<AssistantContent>;
 #[derive(Clone, Default)]
 struct Scripted {
     replies: Arc<Mutex<VecDeque<Reply>>>,
+    /// Every request the model got, as `Debug` text.
+    seen: Arc<Mutex<Vec<String>>>,
 }
 
 impl Scripted {
     fn new(replies: Vec<Reply>) -> Self {
         Self {
             replies: Arc::new(Mutex::new(replies.into())),
+            seen: Arc::default(),
         }
     }
 }
 
 impl Transport<MockScript> for Scripted {
-    fn send(&self, _request: CompletionRequest, _exchange: Exchange) -> Opening<MockFrame> {
+    fn send(&self, request: CompletionRequest, _exchange: Exchange) -> Opening<MockFrame> {
+        self.seen.lock().unwrap().push(format!("{request:?}"));
         let Some(reply) = self.replies.lock().unwrap().pop_front() else {
             return Opening::failed(ProviderError::Provider("script ran out of replies".into()));
         };
@@ -86,7 +90,10 @@ fn graph() -> Graph {
 }
 
 async fn serve(replies: Vec<Reply>, origins: Vec<String>) -> String {
-    let script = Scripted::new(replies);
+    serve_scripted(Scripted::new(replies), origins).await
+}
+
+async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
     let graphs = BTreeMap::from([("demo".to_owned(), graph())]);
     let app = Server::new(graphs, move |g: &Graph| {
         let model = Model::new(MockScript::new("scripted"), script.clone());
@@ -313,4 +320,89 @@ async fn http_routes() {
     assert!(graphs.contains(r#""title":"Gather""#), "{graphs}");
     assert!(get("/graphs/demo").await.contains(r#""start":"gather""#));
     assert!(get("/graphs/nope").await.starts_with("HTTP/1.1 404"));
+}
+
+/// A raw HTTP/1.1 request; the whole response.
+async fn http(addr: &str, method: &str, path: &str, headers: &str, body: &[u8]) -> String {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let mut s = TcpStream::connect(addr).await.unwrap();
+    let head = format!(
+        "{method} {path} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n{headers}Content-Length: {}\r\n\r\n",
+        body.len()
+    );
+    s.write_all(head.as_bytes()).await.unwrap();
+    s.write_all(body).await.unwrap();
+    let mut out = String::new();
+    s.read_to_string(&mut out).await.unwrap();
+    out
+}
+
+fn body_json(response: &str) -> Value {
+    serde_json::from_str(response.split_once("\r\n\r\n").unwrap().1).unwrap()
+}
+
+#[tokio::test]
+async fn uploaded_documents_reach_the_model() {
+    let script = Scripted::new(vec![
+        call("1", "next_step", json!({ "to": "answer" })),
+        text("It says hello."),
+    ]);
+    let addr = serve_scripted(script.clone(), Vec::new()).await;
+
+    let up = http(
+        &addr,
+        "POST",
+        "/documents?name=notes%2Fgreeting.txt",
+        "",
+        "hello from the file".as_bytes(),
+    )
+    .await;
+    assert!(up.starts_with("HTTP/1.1 201"), "{up}");
+    let up = body_json(&up);
+    assert_eq!(up["name"], "greeting.txt");
+    assert_eq!(up["bytes"], 19);
+    let id = up["id"].as_str().unwrap().to_owned();
+
+    let mut c = Client::connect(&addr).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    assert_eq!(c.recv().await["type"], "ready");
+
+    c.send(json!({ "type": "message", "text": "What does it say?", "documents": ["doc_nope"] }))
+        .await;
+    let err = c.recv().await;
+    assert_eq!(err["code"], "unknown_document", "{err}");
+
+    c.send(json!({ "type": "message", "text": "What does it say?", "documents": [id] }))
+        .await;
+    let frames = c.until("run_finished").await;
+    assert_eq!(frames.last().unwrap()["answer"], "It says hello.");
+    let first = script.seen.lock().unwrap()[0].clone();
+    assert!(first.contains("hello from the file"), "{first}");
+    assert!(first.contains("greeting.txt"), "{first}");
+
+    let gone = http(&addr, "DELETE", &format!("/documents/{id}"), "", b"").await;
+    assert!(gone.starts_with("HTTP/1.1 204"), "{gone}");
+    let again = http(&addr, "DELETE", &format!("/documents/{id}"), "", b"").await;
+    assert!(again.starts_with("HTTP/1.1 404"), "{again}");
+}
+
+#[tokio::test]
+async fn bad_uploads_are_refused() {
+    let addr = serve(Vec::new(), Vec::new()).await;
+    let empty = http(&addr, "POST", "/documents?name=a", "", b"").await;
+    assert!(empty.starts_with("HTTP/1.1 400"), "{empty}");
+    let binary = http(&addr, "POST", "/documents?name=a", "", &[0xff, 0x00, 0xfe]).await;
+    assert!(binary.starts_with("HTTP/1.1 415"), "{binary}");
+    let big = vec![b'a'; 1024 * 1024 + 1];
+    let big = http(&addr, "POST", "/documents?name=a", "", &big).await;
+    assert!(big.starts_with("HTTP/1.1 413"), "{big}");
+    let foreign = http(
+        &addr,
+        "POST",
+        "/documents?name=a",
+        "Origin: https://evil.example\r\n",
+        b"x",
+    )
+    .await;
+    assert!(foreign.starts_with("HTTP/1.1 403"), "{foreign}");
 }

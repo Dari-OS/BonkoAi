@@ -20,6 +20,7 @@ anyhow.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 rig-agent.workspace = true
+uuid = { version = "1", features = ["v4"] }
 
 
 [dev-dependencies]

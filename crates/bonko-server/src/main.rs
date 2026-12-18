@@ -8,12 +8,14 @@
 //! - `BONKO_FILES`: root folder for `read_file`, default `.`.
 //! - `BONKO_ALLOWED_ORIGINS`: comma-separated browser origins; default loopback only.
 //! - `BONKO_MAX_SESSIONS`: most open connections, default 8.
+//! - `BONKO_MAX_DOCUMENT_BYTES`: largest uploaded document, default 1 MiB.
 
 use std::net::SocketAddr;
 
 use anyhow::{Context, bail};
 use bonko_agent::GraphAgent;
 use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
+use bonko_server::documents::Limits;
 use bonko_server::{Server, SessionAgent, load_graphs};
 use futures::FutureExt;
 
@@ -73,12 +75,18 @@ async fn main() -> anyhow::Result<()> {
         Some(v) => v.parse().context("BONKO_MAX_SESSIONS")?,
         None => 8,
     };
+    let mut limits = Limits::default();
+    if let Some(v) = env("BONKO_MAX_DOCUMENT_BYTES") {
+        limits.max_document = v.parse().context("BONKO_MAX_DOCUMENT_BYTES")?;
+        limits.max_total = limits.max_total.max(limits.max_document);
+    }
 
     let ids: Vec<&String> = graphs.keys().collect();
     tracing::info!("graphs: {ids:?}");
     let app = Server::new(graphs, factory)
         .allowed_origins(origins)
         .max_sessions(max_sessions)
+        .document_limits(limits)
         .router();
 
     let listener = tokio::net::TcpListener::bind(addr).await?;
