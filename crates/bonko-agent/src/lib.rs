@@ -5,17 +5,18 @@
 //! moves on by calling the `next_step` tool; the run ends when the model
 //! answers at a final step.
 //!
+//! The model defaults to Grok on xAI ([`model::DEFAULT_MODEL`], key from
+//! `XAI_API_KEY`); pass any rig model to [`GraphAgent::builder`] to use another.
+//!
 //! ```no_run
 //! use bonko_agent::GraphAgent;
 //! use bonko_graph::Graph;
 //! use bonko_tools::{ReadFile, RunJs, WebSearch};
-//! use rig_core::providers::anthropic::{self, Anthropic};
 //!
 //! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
-//! let model = Anthropic::from_env()?.completion(anthropic::CLAUDE_OPUS_5_5);
-//! let agent = GraphAgent::builder(model, Graph::from_path("flow.json")?)
+//! let agent = GraphAgent::grok(Graph::from_path("flow.json")?)?
 //!     .tool(ReadFile::new(".")?)
-//!     .tool(WebSearch::brave_from_env()?)
+//!     .tool(WebSearch::from_env()?)
 //!     .tool(RunJs::new())
 //!     .build()?;
 //!
@@ -25,12 +26,17 @@
 //! # }
 //! ```
 
+pub mod event;
 pub mod hook;
+pub mod model;
 pub mod next_step;
 pub mod prompt;
+pub mod reenter;
+pub mod session;
+pub mod state;
 
 use std::collections::BTreeSet;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 
 use bonko_graph::Graph;
 use rig_agent::AgentBuilder;
@@ -40,15 +46,23 @@ use rig_core::operation::Completion;
 use rig_core::tool::Tool;
 
 pub use bonko_graph;
+pub use event::RunEvent;
 pub use hook::StepHook;
+pub use model::{DEFAULT_MODEL, default_model};
 pub use next_step::NextStep;
 pub use prompt::DEFAULT_PREAMBLE;
+pub use reenter::ReenterStep;
+pub use session::{RunItem, RunStream, Session};
+pub use state::{RunState, SharedState};
 
 #[cfg(feature = "all-tools")]
 pub use bonko_tools;
 
 /// Name of the tool that moves the run to the next step.
 pub const NEXT_STEP: &str = "next_step";
+
+/// Name of the tool that takes a follow-up back into the graph.
+pub const REENTER_STEP: &str = "reenter_step";
 
 type AddTool = Arc<dyn Fn(AgentBuilder) -> AgentBuilder + Send + Sync>;
 
@@ -63,8 +77,9 @@ pub enum BuildError {
         /// The unregistered tool.
         tool: String,
     },
-    /// Two tools share a name, or a tool is named `next_step`.
-    #[error("tool name `{0}` is used twice (`next_step` is reserved)")]
+    /// Two tools share a name, or a tool is named `next_step` or
+    /// `reenter_step`.
+    #[error("tool name `{0}` is used twice (`next_step` and `reenter_step` are reserved)")]
     DuplicateTool(String),
 }
 
@@ -93,7 +108,11 @@ pub struct RunOutput {
     /// The model's final answer, given at a final step.
     pub answer: String,
     /// Every step visited, in order, from the start step to the final one.
+    /// In a [`Session`] it includes the steps of earlier runs.
     pub path: Vec<String>,
+    /// For a follow-up: the step the model went back to, or `None` when it
+    /// answered from the conversation. `None` for a first run.
+    pub reentered: Option<String>,
     /// The full rig response: transcript, usage, per-call details.
     pub response: rig_agent::run::PromptResponse,
 }
@@ -140,7 +159,7 @@ impl GraphAgentBuilder {
 
     /// Check the tools against the graph and build the agent.
     pub fn build(self) -> Result<GraphAgent, BuildError> {
-        let mut seen = BTreeSet::from([NEXT_STEP]);
+        let mut seen = BTreeSet::from([NEXT_STEP, REENTER_STEP]);
         for name in &self.tool_names {
             if !seen.insert(name.as_str()) {
                 return Err(BuildError::DuplicateTool(name.clone()));
@@ -170,6 +189,12 @@ pub struct GraphAgent {
 }
 
 impl GraphAgent {
+    /// Start building an agent for `graph` on the default model: Grok
+    /// ([`DEFAULT_MODEL`], or the id in `BONKO_MODEL`), keyed from `XAI_API_KEY`.
+    pub fn grok(graph: Graph) -> Result<GraphAgentBuilder, rig_core::client::env::EnvError> {
+        Ok(Self::builder(default_model()?, graph))
+    }
+
     /// Start building an agent for `graph` on `model`.
     pub fn builder(model: impl Into<DynModel<Completion>>, graph: Graph) -> GraphAgentBuilder {
         GraphAgentBuilder {
@@ -189,40 +214,26 @@ impl GraphAgent {
 
     /// Run the graph from its start step with `prompt` as the task.
     pub async fn run(&self, prompt: impl Into<String>) -> Result<RunOutput, RunError> {
-        let cfg = &self.inner;
-        let walk = Arc::new(Mutex::new(cfg.graph.walk()));
+        self.session().send(prompt).finish().await
+    }
 
+    /// A new conversation: its first message walks the graph from the start
+    /// step, later ones are follow-ups (see [`Session`]).
+    pub fn session(&self) -> Session {
+        Session::new(self.clone())
+    }
+
+    /// The rig agent for one run over `state`, with every tool registered.
+    fn rig_agent(&self, state: SharedState) -> rig_agent::Agent {
+        let cfg = &self.inner;
         let mut builder = AgentBuilder::new(cfg.model.clone()).preamble(cfg.preamble.clone());
         for add in &cfg.tools {
             builder = add(builder);
         }
-        let agent = builder.tool(NextStep::new(walk.clone())).build();
-        let hook = StepHook::new(walk.clone(), cfg.preamble.clone(), cfg.tool_names.clone());
-
-        let prompt: String = prompt.into();
-        let response = agent
-            .prompt(prompt)
-            .max_turns(cfg.max_turns)
-            .add_hook(hook)
-            .await?;
-
-        let (step, path, done) = {
-            let w = walk.lock().unwrap_or_else(|p| p.into_inner());
-            (
-                w.current_id().to_owned(),
-                w.path().to_vec(),
-                w.current().is_terminal(),
-            )
-        };
-        let answer = response.output();
-        if !done {
-            return Err(RunError::Unfinished { step, path, answer });
-        }
-        Ok(RunOutput {
-            answer,
-            path,
-            response,
-        })
+        builder
+            .tool(NextStep::new(state.clone()))
+            .tool(ReenterStep::new(state))
+            .build()
     }
 }
 

@@ -23,7 +23,8 @@ pub struct SearchResult {
 pub type SearchFuture<'a> =
     Pin<Box<dyn Future<Output = Result<Vec<SearchResult>, WebSearchError>> + Send + 'a>>;
 
-/// A web search provider. Implement it to use a provider other than Brave.
+/// A web search provider. [`TavilySearch`] is the default; [`BraveSearch`] is also built in.
+/// Implement it to use another provider.
 pub trait SearchBackend: Send + Sync {
     /// Search for `query`, returning at most `count` results.
     fn search<'a>(&'a self, query: &'a str, count: usize) -> SearchFuture<'a>;
@@ -46,6 +47,100 @@ pub enum WebSearchError {
         /// Start of the response body.
         body: String,
     },
+}
+
+/// The Tavily Search API (<https://api.tavily.com>), the default backend.
+#[derive(Clone)]
+pub struct TavilySearch {
+    api_key: String,
+    client: reqwest::Client,
+    endpoint: String,
+}
+
+impl std::fmt::Debug for TavilySearch {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TavilySearch")
+            .field("endpoint", &self.endpoint)
+            .finish_non_exhaustive()
+    }
+}
+
+impl TavilySearch {
+    /// Environment variable [`from_env`](Self::from_env) reads.
+    pub const KEY_ENV: &'static str = "TAVILY_API_KEY";
+
+    /// A client with `api_key`.
+    pub fn new(api_key: impl Into<String>) -> Self {
+        Self {
+            api_key: api_key.into(),
+            client: reqwest::Client::new(),
+            endpoint: "https://api.tavily.com/search".to_owned(),
+        }
+    }
+
+    /// A client with the key from `TAVILY_API_KEY`.
+    pub fn from_env() -> Result<Self, WebSearchError> {
+        std::env::var(Self::KEY_ENV)
+            .map(Self::new)
+            .map_err(|_| WebSearchError::MissingKey(Self::KEY_ENV))
+    }
+
+    /// Send requests to another endpoint, for tests or a proxy.
+    pub fn with_endpoint(mut self, endpoint: impl Into<String>) -> Self {
+        self.endpoint = endpoint.into();
+        self
+    }
+}
+
+#[derive(Deserialize)]
+struct TavilyResponse {
+    #[serde(default)]
+    results: Vec<TavilyHit>,
+}
+
+#[derive(Deserialize)]
+struct TavilyHit {
+    title: String,
+    url: String,
+    #[serde(default)]
+    content: String,
+}
+
+impl SearchBackend for TavilySearch {
+    fn search<'a>(&'a self, query: &'a str, count: usize) -> SearchFuture<'a> {
+        Box::pin(async move {
+            let response = self
+                .client
+                .post(&self.endpoint)
+                .bearer_auth(&self.api_key)
+                .json(&json!({ "query": query, "max_results": count }))
+                .send()
+                .await
+                .map_err(|e| WebSearchError::Http(e.to_string()))?;
+            let status = response.status();
+            if !status.is_success() {
+                let body = response.text().await.unwrap_or_default();
+                return Err(WebSearchError::Status {
+                    status: status.as_u16(),
+                    body: crate::truncate(body, 500),
+                });
+            }
+            let parsed: TavilyResponse = response
+                .json()
+                .await
+                .map_err(|e| WebSearchError::Http(e.to_string()))?;
+            Ok(parsed
+                .results
+                .into_iter()
+                .take(count)
+                .map(|h| SearchResult {
+                    title: h.title,
+                    url: h.url,
+                    snippet: h.content,
+                })
+                .collect())
+        })
+    }
 }
 
 /// The Brave Search API (<https://api.search.brave.com>).
@@ -189,6 +284,16 @@ impl WebSearch {
         }
     }
 
+    /// The tool over the default backend, Tavily, keyed from `TAVILY_API_KEY`.
+    pub fn from_env() -> Result<Self, WebSearchError> {
+        Self::tavily_from_env()
+    }
+
+    /// The tool over Tavily Search, keyed from `TAVILY_API_KEY`.
+    pub fn tavily_from_env() -> Result<Self, WebSearchError> {
+        Ok(Self::new(TavilySearch::from_env()?))
+    }
+
     /// The tool over Brave Search, keyed from `BRAVE_SEARCH_API_KEY`.
     pub fn brave_from_env() -> Result<Self, WebSearchError> {
         Ok(Self::new(BraveSearch::from_env()?))
@@ -288,6 +393,17 @@ mod tests {
     #[test]
     fn strips_highlight_tags() {
         assert_eq!(strip_tags("a <strong>b</strong> c"), "a b c");
+    }
+
+    #[tokio::test]
+    #[ignore = "calls the Tavily API; needs TAVILY_API_KEY"]
+    async fn tavily_live() {
+        let out = TavilySearch::from_env()
+            .unwrap()
+            .search("rust programming language", 3)
+            .await
+            .unwrap();
+        assert!(!out.is_empty() && out.len() <= 3);
     }
 
     #[tokio::test]

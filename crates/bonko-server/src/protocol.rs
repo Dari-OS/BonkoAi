@@ -1,0 +1,161 @@
+//! The WebSocket protocol: JSON text frames tagged by `type`.
+
+use bonko_agent::bonko_graph::GraphSpec;
+use bonko_agent::{RunError, RunEvent, RunOutput};
+use rig_agent::run::PromptError;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+/// Protocol version sent in `ready`.
+pub const PROTOCOL_VERSION: u32 = 1;
+
+/// A frame from the client.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum ClientMsg {
+    /// Open a conversation on graph `graph`, replacing any open one.
+    Start {
+        /// A graph id from `GET /graphs`.
+        graph: String,
+    },
+    /// The first task, or a follow-up once a run finished.
+    Message {
+        /// The user's text.
+        text: String,
+    },
+    /// Stop the run in progress. (A struct variant, so unknown fields are refused.)
+    Cancel {},
+}
+
+/// A frame from the server, other than a run's progress events (see
+/// [`event_frame`]).
+#[derive(Debug, Clone, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum ServerMsg {
+    /// A conversation is open on `graph`.
+    Ready {
+        /// The graph's id.
+        graph: String,
+        /// The graph as written, for drawing it.
+        spec: GraphSpec,
+        /// [`PROTOCOL_VERSION`].
+        protocol: u32,
+    },
+    /// A `message` started run number `run`.
+    RunStarted {
+        /// Run number within this connection, from 1.
+        run: u64,
+        /// Whether the run answers a follow-up.
+        follow_up: bool,
+    },
+    /// The run finished with an answer.
+    RunFinished {
+        /// The run.
+        run: u64,
+        /// The final answer.
+        answer: String,
+        /// Every step visited in this conversation.
+        path: Vec<String>,
+        /// The step a follow-up went back to; `null` if it answered from
+        /// context, and for a first run.
+        reentered: Option<String>,
+        /// Token usage of this run.
+        usage: Value,
+    },
+    /// The run ended without an answer. The message is not kept in the
+    /// conversation; send it again to retry.
+    RunFailed {
+        /// The run.
+        run: u64,
+        /// See [`failure_code`].
+        code: &'static str,
+        /// Human-readable reason.
+        message: String,
+    },
+    /// The client's frame was refused. The connection stays open.
+    Error {
+        /// `bad_message`, `unknown_graph`, `not_started`, `busy`, `idle`
+        /// or `agent_unavailable`.
+        code: &'static str,
+        /// Human-readable reason.
+        message: String,
+    },
+}
+
+impl ServerMsg {
+    /// An `error` frame.
+    pub fn error(code: &'static str, message: impl Into<String>) -> Self {
+        Self::Error {
+            code,
+            message: message.into(),
+        }
+    }
+
+    /// The `run_finished` frame for `out`.
+    pub fn finished(run: u64, out: &RunOutput) -> Self {
+        Self::RunFinished {
+            run,
+            answer: out.answer.clone(),
+            path: out.path.clone(),
+            reentered: out.reentered.clone(),
+            usage: serde_json::to_value(out.response.usage()).unwrap_or(Value::Null),
+        }
+    }
+
+    /// The `run_failed` frame for `err`.
+    pub fn failed(run: u64, err: &RunError) -> Self {
+        Self::RunFailed {
+            run,
+            code: failure_code(err),
+            message: err.to_string(),
+        }
+    }
+}
+
+/// `run_failed` codes: `unfinished` (ended away from a final step),
+/// `max_turns` (the run's model-call budget is spent), `stopped` (a step used
+/// its `max_turns`), `cancelled` (the client sent `cancel`), `model` (the
+/// model provider or a tool failed).
+pub fn failure_code(err: &RunError) -> &'static str {
+    match err {
+        RunError::Unfinished { .. } => "unfinished",
+        RunError::Prompt(PromptError::MaxTurns { .. }) => "max_turns",
+        RunError::Prompt(PromptError::Cancelled { .. }) => "stopped",
+        RunError::Prompt(_) => "model",
+    }
+}
+
+/// A run's progress event as a frame: the event's fields plus `run`.
+pub fn event_frame(run: u64, event: &RunEvent) -> Value {
+    let mut value = serde_json::to_value(event).unwrap_or(Value::Null);
+    if let Value::Object(fields) = &mut value {
+        fields.insert("run".to_owned(), run.into());
+    }
+    value
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn parses_client_frames() {
+        let start: ClientMsg =
+            serde_json::from_value(json!({ "type": "start", "graph": "g" })).unwrap();
+        assert_eq!(start, ClientMsg::Start { graph: "g".into() });
+        let cancel: ClientMsg = serde_json::from_value(json!({ "type": "cancel" })).unwrap();
+        assert_eq!(cancel, ClientMsg::Cancel {});
+        assert!(serde_json::from_value::<ClientMsg>(json!({ "type": "message" })).is_err());
+        assert!(serde_json::from_value::<ClientMsg>(json!({ "type": "cancel", "x": 1 })).is_err());
+    }
+
+    #[test]
+    fn event_frames_carry_the_run() {
+        let frame = event_frame(3, &RunEvent::TextDelta { text: "a".into() });
+        assert_eq!(
+            frame,
+            json!({ "type": "text_delta", "text": "a", "run": 3 })
+        );
+    }
+}

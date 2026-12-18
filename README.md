@@ -105,3 +105,10 @@ Bonkoai offers guidance and drafts only. Austrian tax advice is a reserved profe
 The spoken demo script is in [DEMO.md](DEMO.md).
 
 Public repo name: `bonkoai`. Local checkout directory: `bankoai`.
+
+## Custom text harness
+
+The `crates/` workspace includes the Grok graph agent, Tavily tools, researched founding graph, WebSocket server, and CLI from `main`. This owns text AI; the Mazed worker owns voice and vision.
+See [the harness documentation](docs/CUSTOM_HARNESS.md) for its API, protocol, and setup. When running both stacks, set `BONKO_ADDR=127.0.0.1:8789` and point clients to `ws://127.0.0.1:8789/ws`; port 8787 belongs to the deterministic voice engine.
+
+The checked-in local hackathon configuration includes the shared Mazed event key and LiveKit development credentials at the owner's explicit request. Replace them with your own credentials for other environments.

@@ -190,3 +190,42 @@ fn spec_round_trips() {
     let again = Graph::from_json(&serde_json::to_string(g.spec()).unwrap()).unwrap();
     assert_eq!(g, again);
 }
+
+#[test]
+fn reenter_jumps_to_any_step() {
+    let g = linear();
+    let mut w = g.walk();
+    w.advance("b").unwrap();
+    w.advance("c").unwrap();
+    w.record_turn();
+    w.reenter("a").unwrap();
+    assert_eq!(w.current_id(), "a");
+    assert_eq!(w.path(), ["a", "b", "c", "a"]);
+    assert_eq!(w.turns_in_step(), 0);
+}
+
+#[test]
+fn reenter_refuses_unknown_step() {
+    let g = linear();
+    let mut w = g.walk();
+    let err = w.reenter("zzz").unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        "`zzz` is not a step of this graph. Steps: a, b, c"
+    );
+    assert_eq!(w.path(), ["a"]);
+}
+
+#[test]
+fn resume_continues_a_path() {
+    let g = linear();
+    let path = ["a", "b", "c"].map(String::from);
+    let w = g.resume(&path).unwrap();
+    assert_eq!(w.current_id(), "c");
+    assert_eq!(w.path(), path);
+    assert_eq!(g.resume(&[]).unwrap().path(), ["a"]);
+    assert!(matches!(
+        g.resume(&["a".to_owned(), "nope".to_owned()]),
+        Err(TransitionError::UnknownStep { .. })
+    ));
+}

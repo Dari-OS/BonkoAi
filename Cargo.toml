@@ -11,6 +11,7 @@ license = "MIT"
 [workspace.dependencies]
 bonko-graph = { path = "crates/bonko-graph" }
 bonko-tools = { path = "crates/bonko-tools", default-features = false }
+bonko-agent = { path = "crates/bonko-agent" }
 rig-core = { version = "0.47", features = ["reqwest"] }
 rig-agent = "0.47"
 serde = { version = "1", features = ["derive"] }
@@ -23,3 +24,7 @@ rquickjs = "0.15"
 futures = "0.3"
 anyhow = "1"
 tempfile = "3"
+axum = { version = "0.8", features = ["ws"] }
+tokio-tungstenite = "0.29"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

@@ -1,25 +1,24 @@
 //! The `next_step` tool: move the run to one of the current step's next steps.
 
-use std::sync::{Arc, Mutex};
-
-use bonko_graph::{TransitionError, Walk};
+use bonko_graph::TransitionError;
 use rig_core::tool::{Tool, ToolContext, ToolErrorKind, ToolExecutionError};
 use serde::Deserialize;
 use serde_json::json;
 
+use crate::state::SharedState;
 use crate::{NEXT_STEP, prompt};
 
-/// Moves the shared [`Walk`] along one edge. A refused move leaves the walk
+/// Moves the run's shared [`Walk`](bonko_graph::Walk) along one edge. A refused move leaves the walk
 /// where it was and tells the model which ids are valid.
 #[derive(Clone)]
 pub struct NextStep {
-    walk: Arc<Mutex<Walk>>,
+    state: SharedState,
 }
 
 impl NextStep {
-    /// The tool over `walk`, shared with the run's hook.
-    pub fn new(walk: Arc<Mutex<Walk>>) -> Self {
-        Self { walk }
+    /// The tool over `state`, shared with the run's hook.
+    pub fn new(state: SharedState) -> Self {
+        Self { state }
     }
 }
 
@@ -90,11 +89,11 @@ impl From<NextStepError> for ToolExecutionError {
 impl NextStep {
     /// Move to `to`, returning the new step's prompt section.
     pub fn go(&self, to: &str) -> Result<String, NextStepError> {
-        let mut walk = self.walk.lock().map_err(|_| NextStepError::Poisoned)?;
-        walk.advance(to)?;
+        let mut state = self.state.lock().map_err(|_| NextStepError::Poisoned)?;
+        state.walk.advance(to)?;
         Ok(format!(
             "Moved to step `{to}`.\n\n{}",
-            prompt::render_step(&walk)
+            prompt::render_step(&state.walk)
         ))
     }
 }
@@ -102,17 +101,19 @@ impl NextStep {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::RunState;
     use bonko_graph::Graph;
+    use std::sync::{Arc, Mutex};
 
-    fn tool() -> (NextStep, Arc<Mutex<Walk>>) {
+    fn tool() -> (NextStep, SharedState) {
         let g = Graph::from_json(
             r#"{ "start": "a", "steps": {
                 "a": { "title": "A", "instructions": "x", "next": [{ "to": "b", "when": "done" }] },
                 "b": { "title": "B", "instructions": "Finish up." } } }"#,
         )
         .unwrap();
-        let walk = Arc::new(Mutex::new(g.walk()));
-        (NextStep::new(walk.clone()), walk)
+        let state = Arc::new(Mutex::new(RunState::walking(g.walk())));
+        (NextStep::new(state.clone()), state)
     }
 
     async fn go(t: &NextStep, to: &str) -> Result<String, ToolExecutionError> {
@@ -131,7 +132,7 @@ mod tests {
         let (t, walk) = tool();
         let out = go(&t, "b").await.unwrap();
         assert!(out.contains("Finish up."));
-        assert_eq!(walk.lock().unwrap().current_id(), "b");
+        assert_eq!(walk.lock().unwrap().walk.current_id(), "b");
     }
 
     #[tokio::test]
@@ -139,6 +140,6 @@ mod tests {
         let (t, walk) = tool();
         let err = go(&t, "zzz").await.unwrap_err().to_string();
         assert!(err.contains("Valid next steps: b"), "{err}");
-        assert_eq!(walk.lock().unwrap().current_id(), "a");
+        assert_eq!(walk.lock().unwrap().walk.current_id(), "a");
     }
 }

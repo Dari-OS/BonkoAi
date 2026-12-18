@@ -1,0 +1,92 @@
+//! `bonko-server`: the WebSocket API with Grok and the four bundled tools.
+//!
+//! Environment:
+//! - `XAI_API_KEY` (model), `TAVILY_API_KEY` (web_search); `BONKO_MODEL` picks another Grok model.
+//! - `BONKO_ADDR`: listen address, default `127.0.0.1:8787`. Only loopback
+//!   addresses are accepted, unless `BONKO_ALLOW_REMOTE=1`.
+//! - `BONKO_GRAPHS`: folder of graph files, default `graphs`.
+//! - `BONKO_FILES`: root folder for `read_file`, default `.`.
+//! - `BONKO_ALLOWED_ORIGINS`: comma-separated browser origins; default loopback only.
+//! - `BONKO_MAX_SESSIONS`: most open connections, default 8.
+
+use std::net::SocketAddr;
+
+use anyhow::{Context, bail};
+use bonko_agent::GraphAgent;
+use bonko_agent::bonko_tools::{Browser, ReadFile, RunJs, WebSearch};
+use bonko_server::{Server, SessionAgent, load_graphs};
+use futures::FutureExt;
+
+fn env(name: &str) -> Option<String> {
+    std::env::var(name).ok().filter(|v| !v.trim().is_empty())
+}
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()),
+        )
+        .init();
+
+    let addr: SocketAddr = env("BONKO_ADDR")
+        .unwrap_or_else(|| "127.0.0.1:8787".to_owned())
+        .parse()
+        .context("BONKO_ADDR must be host:port with an IP host")?;
+    if !addr.ip().is_loopback() && env("BONKO_ALLOW_REMOTE").as_deref() != Some("1") {
+        bail!(
+            "{addr} is reachable from other machines and the API has no authentication; \
+             set BONKO_ALLOW_REMOTE=1 to allow it"
+        );
+    }
+
+    let graphs_dir = env("BONKO_GRAPHS").unwrap_or_else(|| "graphs".to_owned());
+    let graphs = load_graphs(&graphs_dir)?;
+    if graphs.is_empty() {
+        bail!("no graph files (*.json) in {graphs_dir}");
+    }
+
+    let model = bonko_agent::default_model().context("XAI_API_KEY")?;
+    let search = WebSearch::from_env().context("TAVILY_API_KEY")?;
+    let files = ReadFile::new(env("BONKO_FILES").unwrap_or_else(|| ".".to_owned()))
+        .context("BONKO_FILES")?;
+
+    let factory = move |graph: &bonko_agent::bonko_graph::Graph| {
+        // One browser tab per conversation, closed when it ends.
+        let browser = Browser::default();
+        let agent = GraphAgent::builder(model.clone(), graph.clone())
+            .tool(files.clone())
+            .tool(search.clone())
+            .tool(browser.clone())
+            .tool(RunJs::new())
+            .build()?;
+        Ok(SessionAgent {
+            agent,
+            close: Some(async move { browser.close().await }.boxed()),
+        })
+    };
+
+    let origins: Vec<String> = env("BONKO_ALLOWED_ORIGINS")
+        .map(|v| v.split(',').map(|o| o.trim().to_owned()).collect())
+        .unwrap_or_default();
+    let max_sessions = match env("BONKO_MAX_SESSIONS") {
+        Some(v) => v.parse().context("BONKO_MAX_SESSIONS")?,
+        None => 8,
+    };
+
+    let ids: Vec<&String> = graphs.keys().collect();
+    tracing::info!("graphs: {ids:?}");
+    let app = Server::new(graphs, factory)
+        .allowed_origins(origins)
+        .max_sessions(max_sessions)
+        .router();
+
+    let listener = tokio::net::TcpListener::bind(addr).await?;
+    tracing::info!("listening on ws://{addr}/ws");
+    axum::serve(listener, app)
+        .with_graceful_shutdown(async {
+            let _ = tokio::signal::ctrl_c().await;
+        })
+        .await?;
+    Ok(())
+}
