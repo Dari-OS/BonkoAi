@@ -146,6 +146,18 @@ bundled tools. Validate any graph file with `cargo run -p bonko-graph --example 
   - `gastronomie_eroeffnung.json`: opening a café, restaurant or snack bar
   - `betriebsuebergabe.json`: handing over or selling the business, including death of the owner
   - `insolvenz_einzelunternehmer.json`: financial distress and insolvency (not legal advice)
+- `graphs/e1_aus_belegen.json`: works from attached documents (receipts and invoices as PDF or
+  photo, bank exports as UTF-8 CSV) and produces the E1a/E1 (and U1) values for tax year 2026,
+  ready to type into FinanzOnline; it files nothing. When documents are missing it ends at an
+  `…_unterlagen_anfordern` step that lists them and names the step to re-enter on the
+  follow-up. Kennzahlen are from the 2025 forms until the 2026 ones are published.
+
+```sh
+# with bonko-server running (see below):
+cargo run -p bonko-cli -- --graph e1_aus_belegen \
+  -f rechnungen_2026.pdf -f konto_2026.csv -f beleg_laptop.jpg \
+  "Bitte E1a für 2026 vorbereiten, Webdesign in Wien, Kleinunternehmer."
+```
 
 ```sh
 BONKO_GRAPH=graphs/gruendung_einzelunternehmen.json cargo run -p bonko-agent --example research -- \
