@@ -1,0 +1,27 @@
+[package]
+name = "bonko-server"
+description = "WebSocket API for BonkoAi graph agents"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bonko-server"
+path = "src/main.rs"
+
+[dependencies]
+bonko-agent.workspace = true
+axum.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+rig-agent.workspace = true
+
+
+[dev-dependencies]
+rig-core = { workspace = true, features = ["test-utils"] }
+tokio-tungstenite.workspace = true

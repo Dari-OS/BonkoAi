@@ -228,6 +228,31 @@ impl Graph {
             turns_in_step: 0,
         }
     }
+
+    /// A walk that continues an earlier one: positioned at the last step of
+    /// `path`, with `path` as the steps visited so far. An empty `path` gives
+    /// a fresh walk. Fails if `path` names a step this graph does not have.
+    pub fn resume(&self, path: &[String]) -> Result<Walk, TransitionError> {
+        let Some(last) = path.last() else {
+            return Ok(self.walk());
+        };
+        if let Some(unknown) = path.iter().find(|id| !self.spec.steps.contains_key(*id)) {
+            return Err(self.unknown_step(unknown));
+        }
+        Ok(Walk {
+            graph: self.clone(),
+            current: last.clone(),
+            path: path.to_vec(),
+            turns_in_step: 0,
+        })
+    }
+
+    fn unknown_step(&self, to: &str) -> TransitionError {
+        TransitionError::UnknownStep {
+            to: to.to_owned(),
+            known: self.spec.steps.keys().cloned().collect(),
+        }
+    }
 }
 
 fn validate(spec: &GraphSpec) -> Result<(), GraphError> {
@@ -353,6 +378,14 @@ pub enum TransitionError {
         /// The current step's next steps.
         allowed: Vec<String>,
     },
+    /// `to` is not a step of the graph.
+    #[error("`{to}` is not a step of this graph. Steps: {}", .known.join(", "))]
+    UnknownStep {
+        /// The requested step.
+        to: String,
+        /// Every step id of the graph.
+        known: Vec<String>,
+    },
 }
 
 /// A run's position in a graph: the current step and the steps visited.
@@ -412,6 +445,18 @@ impl Walk {
                 to: to.to_owned(),
                 allowed: step.next.iter().map(|t| t.to.clone()).collect(),
             });
+        }
+        self.current = to.to_owned();
+        self.path.push(self.current.clone());
+        self.turns_in_step = 0;
+        Ok(self.current())
+    }
+
+    /// Jump to any step of the graph, whether or not an edge leads there.
+    /// Used to take a finished run back into the graph for a follow-up.
+    pub fn reenter(&mut self, to: &str) -> Result<&Step, TransitionError> {
+        if self.graph.step(to).is_none() {
+            return Err(self.graph.unknown_step(to));
         }
         self.current = to.to_owned();
         self.path.push(self.current.clone());

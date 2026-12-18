@@ -1,8 +1,5 @@
 //! The run hook that shows the model its current step and narrows its tools.
 
-use std::sync::{Arc, Mutex};
-
-use bonko_graph::Walk;
 use rig_agent::agent::{
     AgentHook, CompletionCallAction, CompletionCallEvent, HookContext, ModelTurnAction,
     ModelTurnFinished,
@@ -10,35 +7,51 @@ use rig_agent::agent::{
 use rig_agent::run::patch::RequestPatch;
 use rig_core::message::AssistantContent;
 
-use crate::{NEXT_STEP, prompt};
+use crate::state::SharedState;
+use crate::{NEXT_STEP, REENTER_STEP, prompt};
 
 /// Before every model call: replaces the system prompt with the base
 /// preamble plus the current step, advertises only the step's tools (and
 /// `next_step` unless the step is final), and enforces the step's
 /// `max_turns`. After every model turn: sends a plain-text answer back with
 /// a reminder if the run is not at a final step yet.
+///
+/// While a follow-up rests at the earlier final step, the system prompt asks
+/// the model to answer from context or re-enter the graph, only
+/// `reenter_step` is offered, and a plain answer ends the run.
 pub struct StepHook {
-    walk: Arc<Mutex<Walk>>,
+    state: SharedState,
     preamble: String,
     /// Registered tool names, excluding `next_step`, in registration order.
     tools: Vec<String>,
 }
 
 impl StepHook {
-    /// A hook over `walk` with `preamble` and the registered `tools`.
-    pub fn new(walk: Arc<Mutex<Walk>>, preamble: String, tools: Vec<String>) -> Self {
+    /// A hook over `state` with `preamble` and the registered `tools`.
+    pub fn new(state: SharedState, preamble: String, tools: Vec<String>) -> Self {
         Self {
-            walk,
+            state,
             preamble,
             tools,
         }
     }
 
     fn turn_patch(&self) -> Result<RequestPatch, String> {
-        let mut walk = self
-            .walk
+        let mut state = self
+            .state
             .lock()
             .map_err(|_| "run state is unavailable".to_owned())?;
+        if state.resting {
+            let system = format!(
+                "{}\n\n{}",
+                self.preamble.trim_end(),
+                prompt::render_followup(&state.walk)
+            );
+            return Ok(RequestPatch::new()
+                .preamble(system)
+                .active_tools(vec![REENTER_STEP.to_owned()]));
+        }
+        let walk = &mut state.walk;
         let turns = walk.record_turn();
         let step = walk.current();
         if let Some(max) = step.max_turns
@@ -65,7 +78,7 @@ impl StepHook {
         let system = format!(
             "{}\n\n{}",
             self.preamble.trim_end(),
-            prompt::render_step(&walk)
+            prompt::render_step(walk)
         );
         Ok(RequestPatch::new().preamble(system).active_tools(active))
     }
@@ -99,12 +112,13 @@ impl AgentHook for StepHook {
         if called_tool {
             return ModelTurnAction::continue_run();
         }
-        let Ok(walk) = self.walk.lock() else {
+        let Ok(state) = self.state.lock() else {
             return ModelTurnAction::Stop("run state is unavailable".to_owned());
         };
-        if walk.current().is_terminal() {
+        if state.can_finish() {
             return ModelTurnAction::continue_run();
         }
+        let walk = &state.walk;
         let ids: Vec<&str> = walk.current().next.iter().map(|t| t.to.as_str()).collect();
         ModelTurnAction::retry_with_feedback(format!(
             "You are at step `{}`, which is not a final step, so the task is not finished. Keep \

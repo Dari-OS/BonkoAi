@@ -1,8 +1,10 @@
 //! The text the model sees about the graph.
 
-use bonko_graph::Walk;
+use std::collections::{BTreeSet, VecDeque};
 
-use crate::NEXT_STEP;
+use bonko_graph::{Graph, Walk};
+
+use crate::{NEXT_STEP, REENTER_STEP};
 
 /// Default system prompt placed before the step section.
 pub const DEFAULT_PREAMBLE: &str = "\
@@ -54,6 +56,54 @@ pub fn render_step(walk: &Walk) -> String {
     out
 }
 
+/// The section shown instead of the current step while a follow-up rests at
+/// the final step the earlier work ended at.
+pub fn render_followup(walk: &Walk) -> String {
+    let id = walk.current_id();
+    let mut out = format!(
+        "# Follow-up\n\n\
+         The task was finished at step `{id}` ({}). Steps so far: {}.\n\n\
+         The user has sent a follow-up message. Decide how to handle it:\n\
+         - If you can answer it from the conversation so far (a question about the result, \
+         a clarification, a rewording), answer it directly as plain text without calling a tool.\n\
+         - If it changes facts the earlier work relied on, or asks for work that was not done, \
+         call `{REENTER_STEP}` with the id of the earliest step that has to be redone. You then \
+         work through the steps from there as before, until a final step.\n\n\
+         ## Steps\n\n",
+        walk.current().title,
+        walk.path().join(" → ")
+    );
+    for step_id in steps_in_order(walk.graph()) {
+        let title = walk
+            .graph()
+            .step(step_id)
+            .map(|s| s.title.as_str())
+            .unwrap_or("");
+        out.push_str(&format!("- `{step_id}` ({title})\n"));
+    }
+    out
+}
+
+/// Step ids in the order a walk from the start meets them (breadth first).
+fn steps_in_order(graph: &Graph) -> Vec<&str> {
+    let mut seen = BTreeSet::from([graph.start()]);
+    let mut queue = VecDeque::from([graph.start()]);
+    let mut order = Vec::new();
+    while let Some(id) = queue.pop_front() {
+        order.push(id);
+        for t in graph
+            .step(id)
+            .map(|s| s.next.as_slice())
+            .unwrap_or_default()
+        {
+            if seen.insert(t.to.as_str()) {
+                queue.push_back(t.to.as_str());
+            }
+        }
+    }
+    order
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -86,5 +136,18 @@ mod tests {
         assert!(text.contains("This is a final step"));
         assert!(!text.contains("## Next steps"));
         assert!(text.contains("Steps so far: a → b"));
+    }
+
+    #[test]
+    fn followup_lists_steps_in_walk_order() {
+        let mut walk = graph().walk();
+        walk.advance("b").unwrap();
+        let text = render_followup(&walk);
+        assert!(text.contains("finished at step `b` (Answer)"));
+        assert!(text.contains("Steps so far: a → b"));
+        assert!(text.contains("call `reenter_step`"));
+        let a = text.find("- `a` (Gather)").unwrap();
+        let b = text.find("- `b` (Answer)").unwrap();
+        assert!(a < b);
     }
 }
