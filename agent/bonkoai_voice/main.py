@@ -9,10 +9,11 @@ import os
 from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
+from collections.abc import Awaitable, Callable
 
 from dotenv import load_dotenv
 from livekit import rtc
-from livekit.agents import AgentServer, JobContext, cli, function_tool
+from livekit.agents import AgentServer, JobContext, cli, function_tool, llm
 from livekit.plugins import mazed
 
 from bonkoai_voice.contract import COMMAND_TOPIC, STATUS_TOPIC, TREE_TOPIC
@@ -23,17 +24,42 @@ from bonkoai_voice.gmail import send_email as gmail_send
 logger = logging.getLogger("bonkoai")
 
 INSTRUCTIONS = """
-You are Bonkoai, an English-speaking guide for registering an Austrian sole
-proprietorship (Einzelunternehmen, freies Gewerbe). You are not a Steuerberater.
-Offer guidance and draft checklists only. The founder files GISA, NeuFöG,
-Verf24/FinanzOnline, and SVS themselves.
+You are Bonkoai, a concise guide for registering an Austrian sole proprietorship.
+Offer guidance and draft checklists only; you are not a licensed tax adviser.
+The founder files GISA, NeuFöG, Verf24/FinanzOnline and SVS themselves.
+Speak English only. Open with one short question: What will your business do?
 
-Follow the current step from the founding engine. Use record_answer for facts,
-prepare_documents when the path is done, and go_back only if the founder wants
-to change an earlier answer. When they give an email address, use send_email to
-mail the checklist draft or a short next-step reminder. Keep answers short.
-Speak English only.
+The founding engine owns all decisions. Ask only the current question.
+As soon as the founder provides an answer, IMMEDIATELY call record_answer.
+Do not just acknowledge an answer or claim it was recorded without a tool call.
+Use the exact fact id and option ids from CURRENT STEP or the last tool result.
+Pass numbers as plain digit strings, e.g. "80000" for eighty thousand euros.
+After a successful tool call, ask its next question in one short sentence.
+Never read internal fact ids, JSON, or tool names aloud. Do not explain every step.
+If several facts are given together, record each in engine order without asking
+for facts the founder already supplied. On a correction, call go_back with the
+question node id, then record_answer with the corrected value.
+Use get_current_step if unsure where you are. On a tool error, correct the call;
+do not say it succeeded. When done, call prepare_documents and briefly offer the
+checklist. Use send_email only when the founder asks to send it and gives an address.
 """.strip()
+
+
+def _step_context(state: dict[str, Any]) -> str:
+    current = state.get("current") or {}
+    return json.dumps({
+        "done": bool(state.get("done")),
+        "node_id": current.get("node_id"),
+        "fact": current.get("fact"),
+        "question": current.get("say"),
+        "options": current.get("options"),
+        "facts": state.get("facts", {}),
+    }, ensure_ascii=False, default=str)
+
+
+def _instructions(state: dict[str, Any]) -> str:
+    return f"{INSTRUCTIONS}\n\nCURRENT STEP: {_step_context(state)}"
+
 
 _ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(_ROOT / ".env.cloud.local")
@@ -72,42 +98,56 @@ def _local_livekit_url() -> bool:
     return host in {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
 
 
-def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
+def _build_tools(
+    engine: Engine,
+    room: rtc.Room,
+    *,
+    lock: asyncio.Lock | None = None,
+    on_state: Callable[[dict[str, Any]], Awaitable[None]] | None = None,
+    get_state: Callable[[], dict[str, Any]] | None = None,
+) -> list[Any]:
+    tool_lock = lock or asyncio.Lock()
+
+    async def apply(operation: Awaitable[dict[str, Any]]) -> dict[str, Any]:
+        try:
+            state = await operation
+        except EngineError as exc:
+            raise llm.ToolError(str(exc)) from exc
+        if on_state:
+            await on_state(state)
+        await _publish_tree(room, state)
+        return state
+
     @function_tool
-    async def record_answer(fact: str, value: str) -> str:
-        """Record the founder's answer for the current question.
+    async def record_answer(value: str, fact: str = "") -> str:
+        """Immediately save the answer and advance to the next engine question.
 
         Args:
-            fact: Fact id for the current step (activity, commitment,
-                annual_revenue_eur, vat_option, full_name, business_address).
-            value: Spoken or typed answer as a string. For choices, prefer the
-                option id (full_time, side, stay_exempt, opt_in).
+            value: Answer string. Numbers must use digits; choices use option ids.
+            fact: Exact current fact id from CURRENT STEP; omit to use current fact.
         """
-        try:
-            state = await engine.answer(fact, value)
-        except EngineError as exc:
-            return f"Could not record that: {exc}"
-        await _publish_tree(room, state)
-        current = state.get("current") or {}
+        async with tool_lock:
+            current = get_state() if get_state else {}
+            selected_fact = fact or (current.get("current") or {}).get("fact")
+            if not selected_fact:
+                raise llm.ToolError("No current fact. Call get_current_step first.")
+            state = await apply(engine.answer(selected_fact, value))
         if state.get("done"):
-            return (
-                "Path complete. Tell them briefly what comes next and offer "
-                "prepare_documents for the checklist draft."
-            )
-        say = current.get("say") or "Continue with the next question."
-        title = current.get("title") or ""
-        options = current.get("options")
-        extra = f" Options: {json.dumps(options)}." if options else ""
-        return f"Recorded. Next step ({title}): {say}{extra}"
+            return "Answer saved. Path complete. Call prepare_documents now."
+        return f"Answer saved. CURRENT STEP: {_step_context(state)}"
+
+    @function_tool
+    async def get_current_step() -> str:
+        """Read the exact current question, fact id, options and collected facts."""
+        if get_state:
+            return _step_context(get_state())
+        raise llm.ToolError("Current state is unavailable.")
 
     @function_tool
     async def prepare_documents() -> str:
-        """Draft the founding checklist once the path is finished."""
-        try:
-            state = await engine.documents()
-        except EngineError as exc:
-            return f"Documents not ready: {exc}"
-        await _publish_tree(room, state)
+        """Draft the founding checklist once all engine questions are answered."""
+        async with tool_lock:
+            state = await apply(engine.documents())
         docs = state.get("documents") or []
         if not docs:
             return "No documents yet."
@@ -115,19 +155,14 @@ def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
 
     @function_tool
     async def go_back(node_id: str) -> str:
-        """Step back to an earlier answered question so the founder can change it.
+        """Return to an earlier question before correcting its answer.
 
         Args:
-            node_id: Question node id on the active path (for example ask_revenue).
+            node_id: Question node id, e.g. ask_revenue, ask_activity, ask_commitment.
         """
-        try:
-            state = await engine.go_back(node_id)
-        except EngineError as exc:
-            return f"Cannot go back: {exc}"
-        await _publish_tree(room, state)
-        current = state.get("current") or {}
-        say = current.get("say") or "Ask the question again."
-        return f"Stepped back to {current.get('title', node_id)}. {say}"
+        async with tool_lock:
+            state = await apply(engine.go_back(node_id))
+        return f"Stepped back. CURRENT STEP: {_step_context(state)}"
 
     @function_tool
     async def send_email(to: str, subject: str, body: str) -> str:
@@ -150,10 +185,10 @@ def _build_tools(engine: Engine, room: rtc.Room) -> list[Any]:
             return f"Could not send email: {exc}"
         return f"Email sent to {result['to']} ({result['via']})."
 
-    return [record_answer, prepare_documents, go_back, send_email]
+    return [record_answer, get_current_step, prepare_documents, go_back, send_email]
 
 
-server = AgentServer()
+server = AgentServer(num_idle_processes=1)
 
 
 @server.rtc_session(agent_name=AGENT_NAME)
@@ -169,11 +204,19 @@ async def entrypoint(ctx: JobContext) -> None:
         await engine.aclose()
         raise
 
-    tools = _build_tools(engine, ctx.room)
     lock = asyncio.Lock()
+
+    async def cache_state(new_state: dict[str, Any]) -> None:
+        nonlocal state
+        state = new_state
+
+    tools = _build_tools(
+        engine, ctx.room, lock=lock, on_state=cache_state, get_state=lambda: state,
+    )
     stopped = asyncio.Event()
     command_tasks: set[asyncio.Task[Any]] = set()
     voice_status = "Connecting voice..."
+    voice_ready = False
 
     async def publish_status(message: str) -> None:
         nonlocal voice_status
@@ -195,6 +238,13 @@ async def entrypoint(ctx: JobContext) -> None:
             logger.warning("command must be a JSON object")
             return
         kind = command.get("type")
+        if kind == "interrupt":
+            if voice_ready:
+                try:
+                    await percept.interrupt()
+                except Exception:
+                    logger.warning("could not interrupt voice playback")
+            return
         async with lock:
             try:
                 if kind == "back":
@@ -214,6 +264,12 @@ async def entrypoint(ctx: JobContext) -> None:
                 return
             await _publish_tree(ctx.room, new_state)
             state = new_state
+            # UI edits change the question the voice model must ask next.
+            if voice_ready:
+                try:
+                    await percept.update_instructions(_instructions(state))
+                except Exception:
+                    logger.warning("could not refresh voice instructions")
 
     def on_command(reader: rtc.TextStreamReader, participant_identity: str) -> None:
         task = asyncio.create_task(handle_command(reader, participant_identity))
@@ -234,12 +290,28 @@ async def entrypoint(ctx: JobContext) -> None:
         command_tasks.add(task)
         task.add_done_callback(command_tasks.discard)
 
+    async def close_empty_session() -> None:
+        # A brief reconnect grace avoids killing a call on a transient reconnect.
+        await asyncio.sleep(3)
+        if not any(
+            participant.kind == rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD
+            for participant in ctx.room.remote_participants.values()
+        ):
+            stopped.set()
+            ctx.shutdown(reason="Founder left the room")
+
+    def on_participant_left(participant: rtc.RemoteParticipant) -> None:
+        if participant.kind != rtc.ParticipantKind.PARTICIPANT_KIND_STANDARD:
+            return
+        task = asyncio.create_task(close_empty_session())
+        command_tasks.add(task)
+        task.add_done_callback(command_tasks.discard)
+
     ctx.room.register_text_stream_handler(COMMAND_TOPIC, on_command)
     ctx.room.on("participant_connected", on_participant)
+    ctx.room.on("participant_disconnected", on_participant_left)
 
-    current = state.get("current") or {}
-    first = current.get("say") or "Ask what the business will do."
-    instructions = f"{INSTRUCTIONS}\n\nFirst step: {first}"
+    instructions = _instructions(state)
 
     percept = mazed.PerceptSession(
         instructions=instructions,
@@ -252,6 +324,7 @@ async def entrypoint(ctx: JobContext) -> None:
     async def _shutdown() -> None:
         stopped.set()
         ctx.room.off("participant_connected", on_participant)
+        ctx.room.off("participant_disconnected", on_participant_left)
         try:
             ctx.room.unregister_text_stream_handler(COMMAND_TOPIC)
         except Exception:
@@ -276,7 +349,8 @@ async def entrypoint(ctx: JobContext) -> None:
     else:
         try:
             await percept.start(ctx.room)
-            await publish_status("Voice connected. You can speak now.")
+            voice_ready = True
+            await publish_status("Voice connected. Please speak English.")
             await percept.wait_closed()
             await publish_status("Voice disconnected. You can continue using the tree controls.")
         except Exception as exc:
@@ -287,6 +361,11 @@ async def entrypoint(ctx: JobContext) -> None:
 
 
 def main() -> None:
+    # LiveKit Agents 1.9 uses a 2s control socket deadline. Short Wi-Fi
+    # stalls were repeatedly deregistering this worker during the demo.
+    from livekit.agents import worker
+    if getattr(worker, "WORKER_PONG_TIMEOUT", None) == 2.0:
+        worker.WORKER_PONG_TIMEOUT = 8.0
     cli.run_app(server)
 
 

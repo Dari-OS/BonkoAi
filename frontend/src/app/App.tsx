@@ -540,7 +540,10 @@ function WorkspaceController() {
         void realtimeAdapter.setMicEnabled(
           !muted,
           selectedDeviceIds.audioinput ?? undefined,
-        );
+        ).catch(() => {
+          useMediaStore.getState().setMicMuted(true);
+          useMediaStore.getState().setHardwareWarning('voice:status.hardwareLost');
+        });
       }
     },
     [isConnected, realtimeAdapter, selectedDeviceIds.audioinput],

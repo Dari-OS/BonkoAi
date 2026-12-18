@@ -49,6 +49,7 @@ import {
 import { FoundingSessionSchema, useFoundingStore } from '@/stores/foundingStore';
 
 export interface LiveKitSessionAdapterDeps {
+  readonly initiallyEnableMic?: () => boolean;
   readonly roomFactory?: (options: RoomOptions) => Room;
   readonly roomOptions?: RoomOptions;
   readonly videoController?: VideoFrameController;
@@ -137,6 +138,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
   private emittedDisconnectForRoom = false;
   private programmaticVideoStop = false;
   private reconnectAttempt = 0;
+  private micOperation: Promise<void> = Promise.resolve();
 
   constructor(deps: LiveKitSessionAdapterDeps = {}) {
     this.deps = deps;
@@ -179,7 +181,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       this.emit('connected', { roomName: room.name || params.roomName });
     };
 
-    this.roomEventCleanup = this.bindRoomEvents(room, params.roomName, emitConnectedOnce);
+    this.roomEventCleanup = this.bindRoomEvents(room, params.roomName, emitConnectedOnce, params.sessionId);
     useFoundingStore.setState({ session: null, status: 'Connecting to Bonkoai…', sendCommand: null });
     // The Python worker uses LiveKit text streams rather than the older wire envelopes.
     if (typeof room.registerTextStreamHandler === 'function') {
@@ -226,7 +228,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       }
 
       if (params.enableMic) {
-        await this.setMicEnabled(true, params.micDeviceId);
+        await this.setMicEnabled(this.deps.initiallyEnableMic?.() ?? true, params.micDeviceId);
       }
     } catch (error) {
       const mapped = mapLiveKitError(error, 'connect');
@@ -280,6 +282,15 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
 
   async setMicEnabled(enabled: boolean, deviceId?: string): Promise<void> {
     const room = this.requireRoom();
+    const operation = this.micOperation.then(async () => {
+      if (this.room !== room || this.expectedDisconnect) return;
+      await this.applyMicEnabled(room, enabled, deviceId);
+    });
+    this.micOperation = operation.catch(() => undefined);
+    return operation;
+  }
+
+  private async applyMicEnabled(room: Room, enabled: boolean, deviceId?: string): Promise<void> {
 
     if (!enabled) {
       if (this.localAudioTrack) {
@@ -291,6 +302,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       return;
     }
 
+    let capturedTrack: LocalAudioTrack | null = null;
     try {
       if (this.localAudioTrack && !this.localAudioTrack.isStopped) {
         if (deviceId) {
@@ -309,16 +321,27 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
         autoGainControl: true,
         ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
       });
+      capturedTrack = track;
+      if (this.room !== room || this.expectedDisconnect) {
+        track.stop();
+        return;
+      }
 
       await room.localParticipant.publishTrack(track, {
         source: Track.Source.Microphone,
       });
+      if (this.room !== room || this.expectedDisconnect) {
+        await room.localParticipant.unpublishTrack(track, true);
+        track.stop();
+        return;
+      }
 
       this.localAudioTrack = track;
       this.localAudioStream = wrapTrackInMediaStream(track.mediaStreamTrack);
       this.bindLocalAudioEnded(track);
       this.emit('localAudioTrackChanged', { stream: this.localAudioStream, muted: false });
     } catch (error) {
+      if (capturedTrack && this.localAudioTrack !== capturedTrack) capturedTrack.stop();
       this.emit('connectionError', mapMediaDeviceError(error, 'mic'));
       throw error;
     }
@@ -534,6 +557,14 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
 
   async publishControl(event: ClientControlEvent): Promise<void> {
     const room = this.requireRoom();
+    if (event.type === 'turn.interrupt') {
+      await room.localParticipant.sendText(JSON.stringify({ type: 'interrupt' }), { topic: 'bonkoai.command' });
+      return;
+    }
+    if (event.type === 'mic.ptt_start' || event.type === 'mic.ptt_end') {
+      await this.setMicEnabled(event.type === 'mic.ptt_start');
+      return;
+    }
     if (event.type === 'text.send') {
       const current = useFoundingStore.getState().session?.current;
       if (current?.fact) {
@@ -654,7 +685,29 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     return this.room;
   }
 
-  private bindRoomEvents(room: Room, fallbackRoomName: string, onConnected: () => void): () => void {
+  private bindRoomEvents(room: Room, fallbackRoomName: string, onConnected: () => void, sessionId: string): () => void {
+    let speechSeq = 0;
+    let userSpeaking = false;
+    let assistantSpeaking = false;
+    let userTurnId = '';
+    let assistantTurnId = '';
+    const handleActiveSpeakersChanged = (speakers: Participant[]): void => {
+      const localActive = speakers.some((speaker) => speaker === room.localParticipant);
+      const remoteActive = speakers.some((speaker) => speaker !== room.localParticipant && speaker.kind === ParticipantKind.AGENT);
+      const envelope = () => ({ protocolVersion: '1.0' as const, sessionId, eventId: `media-${sessionId}-${++speechSeq}`, seq: speechSeq, sentAtMs: Date.now() });
+      if (localActive !== userSpeaking) {
+        userSpeaking = localActive;
+        if (localActive) userTurnId = `user-media-${Date.now()}`;
+        this.emit('controlEvent', localActive
+          ? { ...envelope(), type: 'vad.speech_started', payload: { turnId: userTurnId } }
+          : { ...envelope(), type: 'vad.speech_ended', payload: { turnId: userTurnId, hasTranscript: false } });
+      }
+      if (remoteActive !== assistantSpeaking) {
+        assistantSpeaking = remoteActive;
+        if (remoteActive) assistantTurnId = `assistant-media-${Date.now()}`;
+        this.emit('controlEvent', { ...envelope(), type: 'agent.turn_state', payload: { turnId: assistantTurnId, state: remoteActive ? 'speaking' : 'idle' } });
+      }
+    };
     const handleConnected = (): void => {
       this.reconnectAttempt = 0;
       onConnected();
@@ -796,6 +849,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
     room.on(RoomEvent.TrackUnmuted, handleTrackUnmuted);
     room.on(RoomEvent.MediaDevicesError, handleMediaDevicesError);
     room.on(RoomEvent.DataReceived, handleDataReceived);
+    room.on(RoomEvent.ActiveSpeakersChanged, handleActiveSpeakersChanged);
 
     return () => {
       room.off(RoomEvent.Connected, handleConnected);
@@ -810,6 +864,7 @@ export class LiveKitSessionAdapter implements RealtimeSessionAdapter {
       room.off(RoomEvent.TrackUnmuted, handleTrackUnmuted);
       room.off(RoomEvent.MediaDevicesError, handleMediaDevicesError);
       room.off(RoomEvent.DataReceived, handleDataReceived);
+      room.off(RoomEvent.ActiveSpeakersChanged, handleActiveSpeakersChanged);
     };
   }
 

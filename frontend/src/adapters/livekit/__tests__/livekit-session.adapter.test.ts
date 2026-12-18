@@ -210,6 +210,52 @@ describe('LiveKitSessionAdapter', () => {
     expect(handlers.size).toBe(0);
   });
 
+  it('gates PTT on the actual track and serializes mute after microphone capture', async () => {
+    const room = createFakeRoom();
+    const track = makeFakeLocalTrack(Track.Kind.Audio, 'ptt') as LocalAudioTrack;
+    const adapter = new LiveKitSessionAdapter({ roomFactory: () => room as unknown as Room, createAudioTrack: async () => track, initiallyEnableMic: () => false });
+    await adapter.connect({ sessionId: 'live', wsUrl: 'ws://localhost', token: 'test', roomName: 'r', participantIdentity: 'p', enableMic: true });
+    expect(room.localParticipant.publishTrack).not.toHaveBeenCalled();
+    const event = { protocolVersion: PROTOCOL_VERSION, sessionId: 'live', commandId: 'ptt', clientSeq: 1, sentAtMs: 1 };
+    await Promise.all([
+      adapter.publishControl({ ...event, type: 'mic.ptt_start', payload: { clientTurnId: 't' } }),
+      adapter.publishControl({ ...event, type: 'mic.ptt_end', payload: { clientTurnId: 't', holdDurationMs: 300 } }),
+    ]);
+    expect(room.localParticipant.publishTrack).toHaveBeenCalledTimes(1);
+    expect(track.isMuted).toBe(true);
+    await adapter.publishControl({ ...event, type: 'mic.ptt_start', payload: { clientTurnId: 't2' } });
+    expect(track.isMuted).toBe(false);
+    await adapter.disconnect();
+  });
+
+  it('stops a microphone captured after disconnect without publishing it', async () => {
+    const room = createFakeRoom();
+    const track = makeFakeLocalTrack(Track.Kind.Audio, 'late') as LocalAudioTrack;
+    let resolveCapture!: (track: LocalAudioTrack) => void;
+    const adapter = new LiveKitSessionAdapter({ roomFactory: () => room as unknown as Room, createAudioTrack: () => new Promise((resolve) => { resolveCapture = resolve; }) });
+    await adapter.connect({ sessionId: 'live', wsUrl: 'ws://localhost', token: 'test', roomName: 'r', participantIdentity: 'p' });
+    const enable = adapter.setMicEnabled(true);
+    await Promise.resolve();
+    await adapter.disconnect();
+    resolveCapture(track);
+    await enable;
+    expect(track.stop).toHaveBeenCalled();
+    expect(room.localParticipant.publishTrack).not.toHaveBeenCalled();
+  });
+
+  it('uses LiveKit active speakers for VAD and assistant playback state', async () => {
+    const room = createFakeRoom();
+    const adapter = new LiveKitSessionAdapter({ roomFactory: () => room as unknown as Room });
+    const events: string[] = [];
+    adapter.on('controlEvent', (event) => events.push(event.type === 'agent.turn_state' ? event.payload.state : event.type));
+    await adapter.connect({ sessionId: 'live', wsUrl: 'ws://localhost', token: 'test', roomName: 'r', participantIdentity: 'p' });
+    room.emit(RoomEvent.ActiveSpeakersChanged, [room.localParticipant]);
+    room.emit(RoomEvent.ActiveSpeakersChanged, [...room.remoteParticipants.values()]);
+    room.emit(RoomEvent.ActiveSpeakersChanged, []);
+    expect(events).toEqual(['vad.speech_started', 'vad.speech_ended', 'speaking', 'idle']);
+    await adapter.disconnect();
+  });
+
   it('connects, unlocks autoplay, handles remote audio tracks, and disconnects cleanly', async () => {
     const fakeRoom = createFakeRoom();
     const adapter = new LiveKitSessionAdapter({

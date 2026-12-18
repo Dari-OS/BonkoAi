@@ -11,6 +11,7 @@ Optional: GMAIL_FROM (defaults to GMAIL_USER).
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import os
 import smtplib
@@ -72,7 +73,7 @@ def _build_message(to: str, subject: str, body: str) -> EmailMessage:
 def _send_smtp(msg: EmailMessage, password: str) -> None:
     user = _user()
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context) as smtp:
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, context=context, timeout=10) as smtp:
         smtp.login(user, password)
         smtp.send_message(msg)
 
@@ -129,7 +130,7 @@ async def send_email(to: str, subject: str, body: str) -> dict[str, Any]:
     app_password = (os.environ.get("GMAIL_APP_PASSWORD") or "").strip()
     if app_password:
         try:
-            _send_smtp(msg, app_password)
+            await asyncio.to_thread(_send_smtp, msg, app_password)
         except smtplib.SMTPException as exc:
             raise GmailError(f"SMTP send failed: {exc}") from exc
         except OSError as exc:

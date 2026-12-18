@@ -6,6 +6,7 @@ import { RoomAgentDispatch, RoomConfiguration } from '@livekit/protocol'
 import { AccessToken } from 'livekit-server-sdk'
 import { readLiveKitConfig } from './config.mjs'
 import { handleSessionApi } from './session-api.mjs'
+import { inspectLocalRequest, setLocalCors } from './request-security.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const webRoot = path.resolve(__dirname, '..')
@@ -17,14 +18,10 @@ loadEnv({ path: path.join(webRoot, '.env'), processEnv: startupEnv, quiet: true 
 const PORT = Number(process.env.TOKEN_PORT || startupEnv.TOKEN_PORT || 8788)
 const AGENT_NAME = process.env.LIVEKIT_AGENT_NAME || startupEnv.LIVEKIT_AGENT_NAME || 'bonkoai'
 
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-}
 
 function sendJson(res, status, body) {
-  cors(res)
+  res.setHeader('Cache-Control', 'no-store')
+  res.setHeader('X-Content-Type-Options', 'nosniff')
   const payload = JSON.stringify(body)
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -91,10 +88,15 @@ async function mintToken({ room, identity, name }) {
 
 const server = http.createServer(async (req, res) => {
   try {
+    const access = inspectLocalRequest(req, PORT)
+    if (!access.allowed) {
+      sendJson(res, 403, { error: 'Only the local Bonkoai frontend may access this service.' })
+      return
+    }
+    setLocalCors(res, access.origin)
     const method = (req.method || 'GET').toUpperCase()
 
     if (method === 'OPTIONS') {
-      cors(res)
       res.writeHead(204)
       res.end()
       return

@@ -20,11 +20,11 @@ export function FoundingSessionPanel() {
   return (
     <section className="h-full overflow-y-auto p-5 space-y-5" aria-label="Live founding session">
       <header><h2 className="text-xl font-semibold">Your founding session</h2>
-        <p className="text-sm text-text-secondary">Speak with Bonkoai, or answer the current question below.</p></header>
+        <p className="text-sm text-text-secondary">Speak English with Bonkoai or use the controls below.</p></header>
       {status && <p role="status" className="rounded border p-3 text-sm">{status}</p>}
       {!session && <p className="text-text-secondary">Start the session to connect with the voice assistant.</p>}
       {current && <article className="rounded-lg border p-4 space-y-3" key={current.node_id}>
-        <h3 className="font-semibold">{current.title}</h3><p>{current.say}</p>
+        <h3 className="font-semibold">{current.title}</h3><p>{current.fact === 'activity' ? 'What will your business do? For example, “I design websites for local shops.”' : current.say}</p>
         {current.help && <p className="text-sm text-text-secondary">{current.help}</p>}
         {current.fact && (current.options?.length ? <div className="flex flex-wrap gap-2">
           {current.options.map((option) => <Button key={option.id} disabled={!sendCommand || busy} onClick={() => void send({ type: 'answer', fact: current.fact!, value: option.id })}>{option.label}</Button>)}

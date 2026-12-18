@@ -557,6 +557,7 @@ export function ServiceProvider({
         });
         realtimeAdapter = new LiveKitSessionAdapter({
           videoController: videoFrameController,
+          initiallyEnableMic: () => useUiStore.getState().voiceInputMode !== 'ptt',
         });
       }
 
@@ -832,6 +833,9 @@ export function ServiceProvider({
         resumeAudioContext: async () => {
           await ensureAudioContextRunning();
           await remoteAudioPlayer.unlockPlayback();
+          if (remoteAudioPlayer.isPlaybackBlocked()) {
+            throw new Error('Audio playback is still blocked by the browser.');
+          }
         },
         ...(mockController
           ? {

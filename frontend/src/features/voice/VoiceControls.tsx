@@ -134,9 +134,10 @@ export function VoiceControls({
     const clientTurnId = `ptt-${startedAtMs}`;
     pttActiveRef.current = { startedAtMs, clientTurnId };
     setIsPttPressed(true);
+    setMicMuted(false);
     sessionActor.send({ type: 'LOCAL_USER_ACTIVITY' });
     sessionActor.send({ type: 'PTT_START', clientTurnId });
-  }, [isConnected, sessionActor, turnState]);
+  }, [isConnected, sessionActor, setMicMuted, turnState]);
 
   const stopPtt = React.useCallback(() => {
     const active = pttActiveRef.current;
@@ -145,13 +146,14 @@ export function VoiceControls({
     }
     pttActiveRef.current = null;
     setIsPttPressed(false);
+    setMicMuted(true);
     const holdDurationMs = Math.max(0, Date.now() - active.startedAtMs);
     sessionActor.send({
       type: 'PTT_END',
       clientTurnId: active.clientTurnId,
       holdDurationMs,
     });
-  }, [sessionActor]);
+  }, [sessionActor, setMicMuted]);
 
   const handleToggleMute = React.useCallback(() => {
     const nextMuted = !micMuted;
@@ -174,10 +176,20 @@ export function VoiceControls({
     if (isPttMode) {
       stopPtt();
       setVoiceInputMode('vad');
+      setMicMuted(false);
+      onMicToggle?.(false);
       return;
     }
     setVoiceInputMode('ptt');
-  }, [isPttMode, setVoiceInputMode, stopPtt]);
+    setMicMuted(true);
+  }, [isPttMode, onMicToggle, setMicMuted, setVoiceInputMode, stopPtt]);
+
+  React.useEffect(() => {
+    if (isConnected && isPttMode) {
+      setMicMuted(true);
+      onMicToggle?.(true);
+    }
+  }, [isConnected, isPttMode, onMicToggle, setMicMuted]);
 
   const handleInterrupt = React.useCallback(
     (trigger: 'manual_button' | 'keyboard_shortcut') => {
@@ -290,6 +302,7 @@ export function VoiceControls({
         variant={micMuted ? 'danger' : 'outline'}
         data-testid="mic-mute-btn"
         aria-pressed={micMuted}
+        disabled={isPttMode}
         aria-label={micMuted ? t('controls.micUnmute') : t('controls.micMute')}
         title={micMuted ? t('controls.micMutedNotice') : t('controls.micMute')}
         onClick={handleToggleMute}
