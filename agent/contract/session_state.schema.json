@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bonkoai.local/session_state.schema.json",
+  "title": "SessionState",
+  "description": "One snapshot of a user's founding path. The Rust engine returns this from every session route. The voice agent publishes the same object on LiveKit text topic bonkoai.tree.",
+  "type": "object",
+  "required": ["session_id", "done", "facts", "current", "nodes", "dormant", "documents"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "done": {
+      "type": "boolean",
+      "description": "True when the active path has no further question."
+    },
+    "facts": {
+      "type": "object",
+      "description": "Facts on the active path only. Dormant answers are not included.",
+      "additionalProperties": true
+    },
+    "current": {
+      "oneOf": [{ "$ref": "#/$defs/step" }, { "type": "null" }]
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Active path from the root, in order. parent_id links each node to the previous one.",
+      "items": { "$ref": "#/$defs/treeNode" }
+    },
+    "dormant": {
+      "type": "array",
+      "description": "Nodes that were on the path before a backtrack and are not on it now. Keep them visible and faded; their parent_id is the branch point.",
+      "items": { "$ref": "#/$defs/treeNode" }
+    },
+    "documents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/document" }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["node_id", "kind", "title", "say"],
+      "properties": {
+        "node_id": { "type": "string" },
+        "kind": { "enum": ["question", "info"] },
+        "title": { "type": "string" },
+        "say": { "type": "string", "description": "What the voice agent should convey next. It paraphrases; it does not read this verbatim." },
+        "fact": { "type": ["string", "null"] },
+        "value_type": { "enum": ["text", "number", "choice", null] },
+        "options": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        },
+        "previous_value": { "description": "Set when the user stepped back onto an answered question." },
+        "help": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "url"],
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "treeNode": {
+      "type": "object",
+      "required": ["id", "title", "kind", "status", "parent_id"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": { "enum": ["question", "decision", "info"] },
+        "status": { "enum": ["answered", "current", "dormant"] },
+        "parent_id": { "type": ["string", "null"] },
+        "fact": { "type": ["string", "null"] },
+        "value": {}
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["id", "title", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "url": { "type": ["string", "null"], "description": "Download URL once the Rust engine renders a file. Null in the mock." }
+      }
+    }
+  }
+}
