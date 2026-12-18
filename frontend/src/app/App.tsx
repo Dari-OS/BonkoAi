@@ -248,7 +248,7 @@ function WorkspaceController() {
     }, 80);
     return () => window.clearInterval(timer);
   }, [audioAnalyser, isConnected, muted, useMocks]);
-  const [speakerStatus, setSpeakerStatus] = React.useState("");
+  const [speakerStatus, setSpeakerStatus] = React.useState<'' | 'active' | 'blocked'>('');
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
 
@@ -736,25 +736,31 @@ function WorkspaceController() {
             useMocks ? <TextComposerInput
               attachedFrameSeq={lastFrameMeta?.frameSeq ?? undefined}
             /> : <div className="flex flex-wrap items-center gap-2 text-xs">
-              <select aria-label="Mikrofon / Microphone" className="max-w-56 rounded border bg-surface-rail p-2"
+              <select aria-label={t('advisor.audio.microphone')} className="max-w-56 rounded-lg border border-border-control bg-surface-card px-2.5 py-1.5 text-text-primary"
                 value={selectedDeviceIds.audioinput ?? 'default'}
                 onChange={event => {
                   void audioAnalyser.ensureAudioContextRunning();
                   void handleSwitchDevice('audioinput', event.target.value)
-                    .catch(error => setMicError(error instanceof Error ? error.message : 'Microphone unavailable'));
+                    .catch(error => setMicError(error instanceof Error ? error.message : t('advisor.audio.micUnavailable')));
                 }}>
-                {!inputs.some(d => d.deviceId === 'default') && <option value="default">System-Mikrofon</option>}
+                {!inputs.some(d => d.deviceId === 'default') && <option value="default">{t('advisor.audio.systemMicrophone')}</option>}
                 {inputs.filter(d => d.deviceId).map(d => <option key={d.deviceId} value={d.deviceId}>{d.label}</option>)}
               </select>
-              {isConnected && !muted && <meter ref={meter} aria-label="Mic level" min={0} max={1} className="w-24" />}
+              {isConnected && !muted && <meter ref={meter} aria-label={t('advisor.audio.micLevel')} min={0} max={1} className="w-24" />}
               {micError && <span role="alert">{micError}</span>}
-              <button type="button" className="rounded border px-3 py-2" onClick={() => {
+              <button type="button" className="rounded-lg border border-border-control bg-surface-card px-3 py-1.5 text-text-primary hover:bg-surface-rail" onClick={() => {
                 void remoteAudioPlayer.testSpeaker().then(
-                  () => setSpeakerStatus('System audio active · Systemausgabe aktiv'),
-                  () => setSpeakerStatus('Audio blocked · Audio blockiert'),
+                  () => setSpeakerStatus('active'),
+                  () => setSpeakerStatus('blocked'),
                 );
-              }}>Test sound / Ton testen</button>
-              <span role="status">{speakerStatus}</span>
+              }}>{t('advisor.audio.testSound')}</button>
+              <span role="status">
+                {speakerStatus === 'active'
+                  ? t('advisor.audio.speakerActive')
+                  : speakerStatus === 'blocked'
+                    ? t('advisor.audio.speakerBlocked')
+                    : null}
+              </span>
             </div>
           }
           visionTriggerSlot={

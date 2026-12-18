@@ -71,7 +71,13 @@ export class BonkoApiError extends Error {
 
 export type BonkoClientFrame =
   | { readonly type: 'start'; readonly graph: string }
-  | { readonly type: 'message'; readonly text: string; readonly documents?: readonly string[] }
+  | {
+      readonly type: 'message';
+      readonly text: string;
+      readonly documents?: readonly string[];
+      /** Approves the action a `run_paused` with `confirm` asked about. */
+      readonly approve?: boolean;
+    }
   | { readonly type: 'cancel' };
 
 export type BonkoServerFrame =
@@ -130,6 +136,8 @@ export type BonkoServerFrame =
       readonly type: 'run_paused';
       readonly run: number;
       readonly question: string;
+      /** The question asks the user to approve an action. */
+      readonly confirm?: boolean;
       readonly path: readonly string[];
       readonly requested_documents?: readonly string[];
     }
@@ -146,6 +154,7 @@ export type BonkoServerFrame =
       readonly run: number;
       readonly code: string;
       readonly message: string;
+      readonly resumable?: boolean;
     }
   | {
       readonly type: 'error';

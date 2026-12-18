@@ -9,11 +9,14 @@ export interface ProjectedPhaseInfo {
   readonly value?: string;
 }
 
-const PHASES: ReadonlyArray<{
+export interface GraphSection {
   readonly index: number;
   readonly prefix: string;
   readonly title: string;
-}> = [
+}
+
+/** The founding graph's sections, used until a graph spec arrives. */
+const PHASES: readonly GraphSection[] = [
   { index: 0, prefix: 's0_', title: 'Preparation & ID Austria' },
   { index: 1, prefix: 's1_', title: 'Activity & Trade Licence' },
   { index: 2, prefix: 's2_', title: 'Social Insurance (SVS)' },
@@ -21,12 +24,52 @@ const PHASES: ReadonlyArray<{
   { index: 4, prefix: 's4_', title: 'Optional Modules & Checklist' },
 ];
 
-export function projectStepToPhase(stepId: string | null | undefined): number {
-  if (!stepId) {
-    return 0;
+const SECTION_ID = /^s(\d+)_/;
+
+/**
+ * The sections of a graph spec (`{steps: {s0_start: {title}, s1_…}}`), one per
+ * `sN_` step-id prefix, titled after their `sN_start` step (the part before a
+ * colon, which names the topic). Falls back to the founding graph's sections
+ * when the spec has no such steps.
+ */
+export function graphSectionsFromSpec(spec: unknown): readonly GraphSection[] {
+  const steps =
+    spec && typeof spec === 'object' && 'steps' in spec
+      ? (spec as { steps?: unknown }).steps
+      : null;
+  if (!steps || typeof steps !== 'object') {
+    return PHASES;
   }
-  const found = PHASES.find((phase) => stepId.startsWith(phase.prefix));
-  return found ? found.index : 0;
+  const entries = Object.entries(steps as Record<string, { title?: unknown } | null>);
+  const indexes = new Set<number>();
+  for (const [id] of entries) {
+    const match = SECTION_ID.exec(id);
+    if (match) indexes.add(Number(match[1]));
+  }
+  if (indexes.size === 0) {
+    return PHASES;
+  }
+  const byId = new Map(entries);
+  return [...indexes]
+    .sort((a, b) => a - b)
+    .map((index) => {
+      const prefix = `s${index}_`;
+      const start = byId.get(`${prefix}start`) ?? entries.find(([id]) => id.startsWith(prefix))?.[1];
+      const raw = typeof start?.title === 'string' ? start.title : '';
+      const title = (raw.split(':')[0] ?? '').trim() || raw || `${index}`;
+      return { index, prefix, title };
+    });
+}
+
+export function projectStepToPhase(
+  stepId: string | null | undefined,
+  sections: readonly GraphSection[] = PHASES,
+): number {
+  if (!stepId) {
+    return sections[0]?.index ?? 0;
+  }
+  const found = sections.find((phase) => stepId.startsWith(phase.prefix));
+  return found ? found.index : (sections[0]?.index ?? 0);
 }
 
 export function projectGraphPathToPhases(
@@ -34,12 +77,13 @@ export function projectGraphPathToPhases(
   currentStepId: string | null,
   currentStepTitle: string,
   done: boolean,
+  sections: readonly GraphSection[] = PHASES,
 ): { readonly activePhase: number; readonly nodes: readonly ProjectedPhaseInfo[] } {
   const effectiveId = currentStepId ?? (path.length > 0 ? path[path.length - 1] : null);
-  const activePhase = projectStepToPhase(effectiveId);
-  const visitedPhases = new Set(path.map((step) => projectStepToPhase(step)));
+  const activePhase = projectStepToPhase(effectiveId, sections);
+  const visitedPhases = new Set(path.map((step) => projectStepToPhase(step, sections)));
 
-  const nodes: ProjectedPhaseInfo[] = PHASES.map((phase) => {
+  const nodes: ProjectedPhaseInfo[] = sections.map((phase) => {
     const visited = visitedPhases.has(phase.index);
     const isCurrent = phase.index === activePhase && !done;
     let status: 'answered' | 'current' | 'pending';

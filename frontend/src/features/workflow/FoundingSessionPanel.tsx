@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import Markdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useTranslation } from 'react-i18next';
 import { detectDocumentRequestFromQuestion } from '@/adapters/bonko';
 import { Alert, AlertDescription, Badge, Button, Input, cn } from '@/components/ui';
 import { useBonkoStore } from '@/stores/bonkoStore';
@@ -43,26 +44,30 @@ const MARKDOWN_COMPONENTS: Components = {
   ),
 };
 
-const COMPANY_FIELD_LABELS: ReadonlyArray<{ readonly key: string; readonly label: string }> = [
-  { key: 'name', label: 'Business name' },
-  { key: 'owner', label: 'Owner' },
-  { key: 'legal_form', label: 'Legal form' },
-  { key: 'stage', label: 'Stage' },
-  { key: 'activity', label: 'Activity' },
-  { key: 'trade', label: 'Trade wording' },
-  { key: 'trade_kind', label: 'Trade kind' },
-  { key: 'industry', label: 'Industry' },
-  { key: 'founded_on', label: 'Start date' },
-  { key: 'address', label: 'Address' },
-  { key: 'state', label: 'Federal state' },
-  { key: 'insurance', label: 'Insurance (SVS)' },
-  { key: 'tax_number', label: 'Tax number' },
-  { key: 'vat_id', label: 'VAT ID (UID)' },
-  { key: 'small_business', label: 'Kleinunternehmer' },
-  { key: 'register_number', label: 'Firmenbuch' },
-  { key: 'gisa_number', label: 'GISA number' },
-  { key: 'employees', label: 'Employees' },
-];
+const COMPANY_FIELD_KEYS = [
+  'name',
+  'owner',
+  'legal_form',
+  'stage',
+  'activity',
+  'trade',
+  'trade_kind',
+  'industry',
+  'founded_on',
+  'address',
+  'state',
+  'insurance',
+  'tax_number',
+  'vat_id',
+  'small_business',
+  'register_number',
+  'gisa_number',
+  'employees',
+] as const;
+
+/** The graph whose sections match the translated founding phases. */
+const FOUNDING_GRAPH_ID = 'gruendung_einzelunternehmen';
+const FOUNDING_PHASE_KEYS = ['0', '1', '2', '3', '4'] as const;
 
 type ReviewProps = {
   current: NonNullable<FoundingSession['current']>;
@@ -137,6 +142,7 @@ function VoiceAnswerReview({ current, review, sendCommand }: ReviewProps) {
 }
 
 function BonkoGuidedSessionPanel() {
+  const { t } = useTranslation('workflow');
   const session = useFoundingStore((s) => s.session)!;
   const email = useFoundingStore((s) => s.email);
   const status = useFoundingStore((s) => s.status);
@@ -157,6 +163,7 @@ function BonkoGuidedSessionPanel() {
   const startDirectSession = useBonkoStore((s) => s.startDirectSession);
   const setAuthModalOpen = useBonkoStore((s) => s.setAuthModalOpen);
   const bonkoCompany = useBonkoStore((s) => s.company);
+  const awaitingConfirm = useBonkoStore((s) => s.awaitingConfirm);
 
   const [answer, setAnswer] = useState('');
   const [busy, setBusy] = useState(false);
@@ -167,7 +174,7 @@ function BonkoGuidedSessionPanel() {
   const isRunning = Boolean(session.running || bonkoRunning);
   const currentGraphId = session.graph_id ?? selectedGraphId;
   const activeGraphTitle =
-    graphs.find((g) => g.id === currentGraphId)?.title ?? 'Austrian Sole Proprietorship Guide';
+    graphs.find((g) => g.id === currentGraphId)?.title ?? t('advisor.panel.defaultGraphTitle');
 
   const requestedDocuments = current
     ? detectDocumentRequestFromQuestion(current.say, current.requested_documents)
@@ -196,22 +203,23 @@ function BonkoGuidedSessionPanel() {
         await sendCommand({ type: 'start_graph', graph: nextGraphId });
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not switch workflow.');
+      setError(err instanceof Error ? err.message : t('advisor.panel.switchFailed'));
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const submitAnswer = async (approve: boolean) => {
     const trimmed = answer.trim();
     const docIds = pendingUploads.map((d) => d.id);
-    if (!trimmed && docIds.length === 0) return;
-    const effectiveText = trimmed || 'Hier sind die angeforderten Unterlagen.';
+    if (!approve && !trimmed && docIds.length === 0) return;
+    const effectiveText =
+      trimmed ||
+      (approve ? t('advisor.panel.approveMessage') : 'Hier sind die angeforderten Unterlagen.');
 
     setBusy(true);
     setError(null);
     try {
       if (directWsConnected || !sendCommand) {
-        await sendDirectMessage(effectiveText, docIds);
+        await sendDirectMessage(effectiveText, docIds, approve ? { approve: true } : undefined);
       } else {
         await sendCommand({
           type: 'message',
@@ -223,13 +231,18 @@ function BonkoGuidedSessionPanel() {
       setAnswer('');
       setAttachOpen(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not send message.');
+      setError(err instanceof Error ? err.message : t('advisor.panel.sendFailed'));
     } finally {
       setBusy(false);
     }
   };
 
-  const visibleCompanyFacts = COMPANY_FIELD_LABELS.filter(({ key }) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void submitAnswer(false);
+  };
+
+  const visibleCompanyFacts = COMPANY_FIELD_KEYS.filter((key) => {
     const val = companyData?.[key];
     return val !== null && val !== undefined && val !== '';
   });
@@ -237,20 +250,20 @@ function BonkoGuidedSessionPanel() {
   return (
     <section
       className="h-full overflow-y-auto p-5 space-y-5"
-      aria-label="Live founding session"
+      aria-label={t('advisor.panel.sessionLabel')}
       data-testid="bonko-guided-session"
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xl font-semibold text-text-primary">{activeGraphTitle}</h2>
           <p className="text-sm text-text-secondary">
-            {session.active_step_title || 'Your advisor leads step by step and asks when input or files are needed.'}
+            {session.active_step_title || t('advisor.panel.defaultStepSubtitle')}
           </p>
         </div>
 
         {graphs.length > 1 ? (
           <select
-            aria-label="Select workflow"
+            aria-label={t('advisor.panel.selectWorkflow')}
             data-testid="bonko-workflow-select"
             disabled={isRunning || busy}
             value={currentGraphId}
@@ -269,10 +282,10 @@ function BonkoGuidedSessionPanel() {
       {session.awaiting_auth ? (
         <Alert variant="accent" data-testid="bonko-awaiting-auth">
           <AlertDescription className="flex flex-wrap items-center justify-between gap-3 w-full">
-            <span>Sign in so your advisor can open a persisted session.</span>
+            <span>{t('advisor.panel.signInPrompt')}</span>
             <Button size="sm" variant="primary" onClick={() => setAuthModalOpen(true)}>
               <SignIn size={15} weight="bold" aria-hidden="true" />
-              Sign in
+              {t('advisor.panel.signIn')}
             </Button>
           </AlertDescription>
         </Alert>
@@ -280,14 +293,14 @@ function BonkoGuidedSessionPanel() {
 
       {email?.type === 'draft' ? (
         <article className="rounded-xl border border-border-subtle bg-surface-card p-4 space-y-2 break-words">
-          <h3 className="font-semibold text-text-primary">Email draft · Not sent</h3>
-          <p className="text-sm text-text-secondary">To {email.to}</p>
+          <h3 className="font-semibold text-text-primary">{t('advisor.panel.emailDraftTitle')}</h3>
+          <p className="text-sm text-text-secondary">{t('advisor.panel.emailTo', { to: email.to })}</p>
           <strong className="block text-sm">{email.subject}</strong>
           <p className="whitespace-pre-wrap text-sm">{email.body}</p>
-          <p className="text-xs text-text-secondary">Say “Send it” to confirm or tell Bonko what to change.</p>
+          <p className="text-xs text-text-secondary">{t('advisor.panel.emailConfirmHint')}</p>
         </article>
       ) : null}
-      {email?.type === 'sent' ? <p role="status">Email sent to {email.to}</p> : null}
+      {email?.type === 'sent' ? <p role="status">{t('advisor.panel.emailSent', { to: email.to })}</p> : null}
 
       {isRunning ? (
         <div
@@ -299,7 +312,7 @@ function BonkoGuidedSessionPanel() {
             <div className="flex items-center gap-2.5 min-w-0">
               <CircleNotch size={18} weight="bold" className="animate-spin text-accent-primary shrink-0" aria-hidden="true" />
               <span className="text-sm font-medium text-text-primary truncate">
-                {session.active_tool ?? activeTool ?? status ?? 'Working on your step…'}
+                {session.active_tool ?? activeTool ?? status ?? t('advisor.panel.workingOnStep')}
               </span>
             </div>
             <Button
@@ -310,7 +323,7 @@ function BonkoGuidedSessionPanel() {
               data-testid="bonko-cancel-run-btn"
             >
               <StopCircle size={15} weight="bold" aria-hidden="true" />
-              Cancel
+              {t('advisor.panel.cancel')}
             </Button>
           </div>
           {streamingText ? (
@@ -345,7 +358,7 @@ function BonkoGuidedSessionPanel() {
               onClick={() => setAttachOpen((prev) => !prev)}
             >
               <Paperclip size={15} weight="bold" aria-hidden="true" />
-              <span>{showUploadCard ? 'Hide upload' : 'Attach document'}</span>
+              <span>{showUploadCard ? t('advisor.panel.hideUpload') : t('advisor.panel.attachDocument')}</span>
             </Button>
           </div>
 
@@ -362,29 +375,48 @@ function BonkoGuidedSessionPanel() {
             />
           ) : null}
 
-          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-2 sm:flex-row">
+          {awaitingConfirm && !isRunning ? (
+            <p className="text-sm text-text-secondary" data-testid="bonko-confirm-hint">
+              {t('advisor.panel.confirmHint')}
+            </p>
+          ) : null}
+
+          <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
             <Input
               aria-label={session.active_step_title || current.title}
               data-testid="bonko-answer-input"
               placeholder={
                 pendingUploads.length > 0
-                  ? 'Optional note for these documents…'
-                  : 'Type your answer…'
+                  ? t('advisor.panel.notePlaceholder')
+                  : t('advisor.panel.answerPlaceholder')
               }
               value={answer}
               disabled={isRunning || busy}
               onChange={(e) => setAnswer(e.target.value)}
             />
+            {awaitingConfirm ? (
+              <Button
+                type="button"
+                variant="primary"
+                data-testid="bonko-approve-btn"
+                disabled={isRunning || busy}
+                className="shrink-0"
+                onClick={() => void submitAnswer(true)}
+              >
+                <CheckCircle size={16} weight="bold" aria-hidden="true" />
+                {t('advisor.panel.approve')}
+              </Button>
+            ) : null}
             <Button
               type="submit"
-              variant="primary"
+              variant={awaitingConfirm ? 'outline' : 'primary'}
               data-testid="bonko-answer-submit"
               disabled={isRunning || busy || (!answer.trim() && pendingUploads.length === 0)}
               className="shrink-0"
             >
               {pendingUploads.length > 0
-                ? `Send with ${pendingUploads.length} file${pendingUploads.length === 1 ? '' : 's'}`
-                : 'Answer'}
+                ? t('advisor.panel.sendWithFiles', { count: pendingUploads.length })
+                : t('advisor.panel.answer')}
             </Button>
           </form>
         </article>
@@ -399,7 +431,7 @@ function BonkoGuidedSessionPanel() {
             <div className="flex items-center gap-2">
               <CheckCircle size={20} weight="duotone" className="text-status-allowed-fg" aria-hidden="true" />
               <h3 className="text-base font-semibold text-text-primary">
-                {session.documents[0]?.title ?? 'Personal Guide & Checklist'}
+                {session.documents[0]?.title ?? t('advisor.status.resultTitle')}
               </h3>
             </div>
             <Button
@@ -409,7 +441,7 @@ function BonkoGuidedSessionPanel() {
               onClick={() => setAttachOpen((prev) => !prev)}
             >
               <Paperclip size={15} weight="bold" aria-hidden="true" />
-              <span>Attach document</span>
+              <span>{t('advisor.panel.attachDocument')}</span>
             </Button>
           </div>
 
@@ -423,11 +455,11 @@ function BonkoGuidedSessionPanel() {
             <DocumentUploadCard disabled={isRunning || busy} />
           ) : null}
 
-          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-2 pt-2 border-t border-border-subtle sm:flex-row">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-2 pt-2 border-t border-border-subtle sm:flex-row">
             <Input
-              aria-label="Ask a follow-up question"
+              aria-label={t('advisor.panel.followUpLabel')}
               data-testid="bonko-followup-input"
-              placeholder="Ask a follow-up or adjust a detail…"
+              placeholder={t('advisor.panel.followUpPlaceholder')}
               value={answer}
               disabled={isRunning || busy}
               onChange={(e) => setAnswer(e.target.value)}
@@ -438,7 +470,7 @@ function BonkoGuidedSessionPanel() {
               disabled={isRunning || busy || (!answer.trim() && pendingUploads.length === 0)}
               className="shrink-0"
             >
-              Send follow-up
+              {t('advisor.panel.sendFollowUp')}
             </Button>
           </form>
         </article>
@@ -455,15 +487,19 @@ function BonkoGuidedSessionPanel() {
           data-testid="bonko-company-facts"
           className="rounded-xl border border-border-subtle bg-surface-rail/60 p-4 space-y-2.5"
         >
-          <h3 className="text-sm font-semibold text-text-primary">Saved company facts</h3>
+          <h3 className="text-sm font-semibold text-text-primary">{t('advisor.panel.savedFacts')}</h3>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2 text-xs">
-            {visibleCompanyFacts.map(({ key, label }) => {
+            {visibleCompanyFacts.map((key) => {
               const raw = companyData[key];
               const formatted =
-                typeof raw === 'boolean' ? (raw ? 'Yes' : 'No') : String(raw);
+                typeof raw === 'boolean'
+                  ? raw
+                    ? t('advisor.panel.yes')
+                    : t('advisor.panel.no')
+                  : String(raw);
               return (
                 <div key={key} className="flex justify-between gap-2 border-b border-border-subtle/60 pb-1">
-                  <dt className="text-text-secondary">{label}</dt>
+                  <dt className="text-text-secondary">{t(`advisor.fields.${key}`)}</dt>
                   <dd className="text-right font-medium text-text-primary">{formatted}</dd>
                 </div>
               );
@@ -475,7 +511,7 @@ function BonkoGuidedSessionPanel() {
       {turns.length > 1 ? (
         <details className="rounded-xl border border-border-subtle bg-surface-rail/40 p-4">
           <summary className="cursor-pointer text-xs font-semibold text-text-secondary">
-            Previous turns ({turns.length})
+            {t('advisor.panel.previousTurns', { count: turns.length })}
           </summary>
           <div className="mt-3 space-y-3">
             {turns.map((turn) => (
@@ -489,7 +525,11 @@ function BonkoGuidedSessionPanel() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2 font-semibold text-text-secondary">
-                  <span>{turn.role === 'user' ? 'You' : turn.stepTitle || 'Advisor'}</span>
+                  <span>
+                    {turn.role === 'user'
+                      ? t('advisor.panel.you')
+                      : turn.stepTitle || t('advisor.status.advisor')}
+                  </span>
                 </div>
                 {turn.documents && turn.documents.length > 0 ? (
                   <div className="flex flex-wrap gap-1 pb-1">
@@ -515,6 +555,7 @@ function BonkoGuidedSessionPanel() {
 }
 
 export function FoundingSessionPanel() {
+  const { t } = useTranslation('workflow');
   const session = useFoundingStore((s) => s.session);
   const email = useFoundingStore((s) => s.email);
   const status = useFoundingStore((s) => s.status);
@@ -553,24 +594,24 @@ export function FoundingSessionPanel() {
     try {
       await startDirectSession(selectedGraphId);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not start guided session.');
+      setError(err instanceof Error ? err.message : t('advisor.panel.startFailed'));
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <section className="h-full overflow-y-auto p-5 space-y-5" aria-label="Live founding session">
-      <header><h2 className="text-xl font-semibold">Your founding session</h2>
-        <p className="text-sm text-text-secondary">Speak English with Bonkoai or use the controls below.</p></header>
+    <section className="h-full overflow-y-auto p-5 space-y-5" aria-label={t('advisor.panel.sessionLabel')}>
+      <header><h2 className="text-xl font-semibold">{t('advisor.panel.sessionTitle')}</h2>
+        <p className="text-sm text-text-secondary">{t('advisor.panel.sessionSubtitle')}</p></header>
       {status && <p role="status" className="rounded border p-3 text-sm">{status}</p>}
       {email?.type === 'draft' && <article className="rounded border p-4 space-y-2 break-words">
-        <h3 className="font-semibold">Email draft · Not sent</h3>
-        <p>To {email.to}</p><strong>{email.subject}</strong>
+        <h3 className="font-semibold">{t('advisor.panel.emailDraftTitle')}</h3>
+        <p>{t('advisor.panel.emailTo', { to: email.to })}</p><strong>{email.subject}</strong>
         <p className="whitespace-pre-wrap">{email.body}</p>
-        <p>Say “Send it” to confirm or tell Bonko what to change.</p>
+        <p>{t('advisor.panel.emailConfirmHint')}</p>
       </article>}
-      {email?.type === 'sent' && <p role="status">Email sent to {email.to}</p>}
+      {email?.type === 'sent' && <p role="status">{t('advisor.panel.emailSent', { to: email.to })}</p>}
 
       {!session && authStatus === 'authenticated' && (
         <article
@@ -579,16 +620,18 @@ export function FoundingSessionPanel() {
         >
           <div>
             <h3 className="text-base font-semibold text-text-primary">
-              Ready when you are{user ? `, @${user.username}` : ''}
+              {user
+                ? t('advisor.panel.readyTitleUser', { username: user.username })
+                : t('advisor.panel.readyTitle')}
             </h3>
             <p className="text-sm text-text-secondary mt-1">
-              Bonkoai will walk you through the Austrian requirements step by step and ask for documents when needed.
+              {t('advisor.panel.readyBody')}
             </p>
           </div>
           {graphs.length > 0 && (
             <div className="space-y-1.5">
               <label htmlFor="bonko-start-graph" className="block text-xs font-semibold text-text-primary">
-                Topic
+                {t('advisor.panel.topic')}
               </label>
               <select
                 id="bonko-start-graph"
@@ -615,7 +658,7 @@ export function FoundingSessionPanel() {
               onClick={() => void handleStartDirect()}
             >
               <Play size={16} weight="fill" aria-hidden="true" />
-              {busy ? 'Starting…' : 'Start guided advisor'}
+              {busy ? t('advisor.panel.starting') : t('advisor.panel.startAdvisor')}
             </Button>
           </div>
         </article>
@@ -626,10 +669,8 @@ export function FoundingSessionPanel() {
           data-testid="bonko-signin-card"
           className="rounded-xl border border-border-subtle bg-surface-card p-5 space-y-3"
         >
-          <h3 className="text-base font-semibold text-text-primary">Sign in to start</h3>
-          <p className="text-sm text-text-secondary">
-            Sign in or create an account to launch the guided advisor and save your company profile and documents.
-          </p>
+          <h3 className="text-base font-semibold text-text-primary">{t('advisor.panel.signInTitle')}</h3>
+          <p className="text-sm text-text-secondary">{t('advisor.panel.signInBody')}</p>
           <Button
             type="button"
             variant="primary"
@@ -637,20 +678,20 @@ export function FoundingSessionPanel() {
             onClick={() => setAuthModalOpen(true)}
           >
             <SignIn size={16} weight="bold" aria-hidden="true" />
-            Sign in / Create account
+            {t('advisor.panel.signInButton')}
           </Button>
         </article>
       )}
 
       {!session && authStatus !== 'authenticated' && !serverReachable && (
         <div className="space-y-2">
-          <p className="text-text-secondary">Start the session to connect with the voice assistant.</p>
+          <p className="text-text-secondary">{t('advisor.panel.offlineHint')}</p>
           <button
             type="button"
             onClick={() => setAuthModalOpen(true)}
             className="text-xs font-medium text-accent-primary underline underline-offset-2"
           >
-            Sign in to Bonkoai backend
+            {t('advisor.panel.offlineSignIn')}
           </button>
         </div>
       )}
@@ -676,23 +717,27 @@ export function FoundingSessionPanel() {
 }
 
 export function FoundingPathRail() {
+  const { t } = useTranslation('workflow');
   const session = useFoundingStore((s) => s.session);
   const sendCommand = useFoundingStore((s) => s.sendCommand);
   const [error, setError] = useState<string | null>(null);
 
   if (session?.engine === 'bonko') {
     return (
-      <section className="p-4 space-y-4 overflow-y-auto h-full" aria-label="Founding phases" data-testid="bonko-phase-rail">
+      <section className="p-4 space-y-4 overflow-y-auto h-full" aria-label={t('advisor.rail.phasesLabel')} data-testid="bonko-phase-rail">
         <div>
-          <h2 className="font-semibold text-text-primary">Your founding phases</h2>
-          <p className="text-xs text-text-secondary mt-0.5">
-            Guided internally step by step — no manual routing required.
-          </p>
+          <h2 className="font-semibold text-text-primary">{t('advisor.rail.phasesTitle')}</h2>
+          <p className="text-xs text-text-secondary mt-0.5">{t('advisor.rail.phasesSubtitle')}</p>
         </div>
         <ol className="space-y-2.5">
           {session.nodes.map((node, index) => {
             const isCurrent = node.status === 'current';
             const isCompleted = node.status === 'answered';
+            const phaseKey = FOUNDING_PHASE_KEYS[index];
+            const title =
+              session.graph_id === FOUNDING_GRAPH_ID && phaseKey && session.nodes.length === FOUNDING_PHASE_KEYS.length
+                ? t(`phases.${phaseKey}.title`)
+                : node.title;
             return (
               <li
                 key={node.id}
@@ -709,10 +754,14 @@ export function FoundingPathRail() {
                     {String(index).padStart(2, '0')}
                   </span>
                   <Badge variant={isCompleted ? 'allowed' : isCurrent ? 'accent' : 'neutral'}>
-                    {isCompleted ? 'Done' : isCurrent ? 'In progress' : 'Upcoming'}
+                    {isCompleted
+                      ? t('advisor.rail.done')
+                      : isCurrent
+                        ? t('advisor.rail.inProgress')
+                        : t('advisor.rail.upcoming')}
                   </Badge>
                 </div>
-                <span className="block font-semibold text-text-primary mt-1">{node.title}</span>
+                <span className="block font-semibold text-text-primary mt-1">{title}</span>
                 {typeof node.value === 'string' && node.value ? (
                   <span className="block text-xs text-text-secondary mt-1">{node.value}</span>
                 ) : null}
@@ -724,8 +773,8 @@ export function FoundingPathRail() {
     );
   }
 
-  return <section className="p-4 space-y-4 overflow-y-auto h-full" aria-label="Founding decision tree"><h2 className="font-semibold">Your founding path</h2>
-    {!session && <p className="text-sm text-text-secondary">The active path and abandoned branches appear here when the session starts.</p>}
+  return <section className="p-4 space-y-4 overflow-y-auto h-full" aria-label={t('advisor.rail.pathTitle')}><h2 className="font-semibold">{t('advisor.rail.pathTitle')}</h2>
+    {!session && <p className="text-sm text-text-secondary">{t('advisor.rail.pathEmpty')}</p>}
     <ol className="space-y-2">{session?.nodes.map((node) => <li key={node.id} className="rounded border p-3 text-sm"><button className="text-left w-full disabled:cursor-default" disabled={!sendCommand || node.status !== 'answered'} onClick={() => { setError(null);
         if (session.voice_review) useFoundingStore.setState({ session: { ...session, voice_review: undefined } });
         void sendCommand?.({ type: 'back', node_id: node.id }).catch((err) => setError(String(err))); }}><span className="block font-medium">{node.title}</span><span className="text-text-secondary">{node.status}{node.value != null ? ` · ${String(node.value)}` : ''}</span>{node.status === 'answered' && <span className="block text-xs mt-1">Return to this step</span>}</button></li>)}</ol>
