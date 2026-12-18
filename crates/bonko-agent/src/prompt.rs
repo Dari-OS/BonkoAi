@@ -117,6 +117,34 @@ pub fn render_needs_confirmation(tool: &str) -> String {
     )
 }
 
+/// The note shown once a step has used its `max` model calls.
+pub fn render_overrun(max: usize, terminal: bool) -> String {
+    if terminal {
+        format!(
+            "## Time to finish\n\nThis step has used its {max} model calls. Give your final answer \
+             now, as plain text, with what you have.\n"
+        )
+    } else {
+        format!(
+            "## Time to move on\n\nThis step has used its {max} model calls. Stop researching: \
+             call `{NEXT_STEP}` now with the step that fits best on what you know, noting any \
+             open point for later. Only if the choice depends on something only the user can \
+             say, call `{ASK_USER}` instead.\n"
+        )
+    }
+}
+
+/// The note shown at a step an earlier run stopped at before it was done.
+pub fn render_resumed(reason: &str) -> String {
+    format!(
+        "## Continuing after an interruption\n\nAn earlier attempt at this step stopped before it \
+         was done ({}). What it found is in the conversation above. Continue this step from where \
+         it stopped, without repeating work already done, and take the user's latest message \
+         into account.\n",
+        reason.trim()
+    )
+}
+
 /// The section shown instead of the current step while a follow-up rests at
 /// the final step the earlier work ended at.
 pub fn render_followup(walk: &Walk) -> String {

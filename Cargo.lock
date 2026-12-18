@@ -263,9 +263,11 @@ name = "bonko-agent"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "axum",
  "bonko-graph",
  "bonko-tools",
  "futures",
+ "http",
  "rig-agent",
  "rig-core",
  "schemars",
@@ -273,6 +275,7 @@ dependencies = [
  "serde_json",
  "thiserror",
  "tokio",
+ "tracing",
 ]
 
 [[package]]

@@ -523,7 +523,8 @@ async fn main() -> anyhow::Result<()> {
                     }
                     // `error` answers a refused message: no run started.
                     Some("run_failed" | "error") if running => {
-                        if frame["code"] != "unknown_document" {
+                        // A kept run's documents are in the conversation already.
+                        if frame["code"] != "unknown_document" && frame["resumable"] != true {
                             pending.append(&mut in_flight);
                         }
                         in_flight.clear();
@@ -635,6 +636,8 @@ impl Printer {
                 self.streamed = false;
                 if f["answer"] == true {
                     eprintln!("(answer)");
+                } else if f["resuming"] == true {
+                    eprintln!("(continuing where the last run stopped)");
                 } else if f["follow_up"] == true {
                     eprintln!("(follow-up)");
                 }
@@ -686,6 +689,11 @@ impl Printer {
                     eprintln!("[paused at {}; type your answer]", last_step(f));
                 }
             }
+            "run_failed" if f["resumable"] == true => eprintln!(
+                "\n[run stopped ({}): {}]\n[its work is kept: send a message, such as \"weiter\", to continue]",
+                s("code"),
+                s("message")
+            ),
             "run_failed" => eprintln!("\n[run failed ({}): {}]", s("code"), s("message")),
             "error" => eprintln!("[error ({}): {}]", s("code"), s("message")),
             _ => {}

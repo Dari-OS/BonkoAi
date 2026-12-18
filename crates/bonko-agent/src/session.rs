@@ -28,6 +28,9 @@ struct Conversation {
     /// The step at which the user approved a confirmation, while the walk
     /// is still there.
     approved: Option<String>,
+    /// Why the last run stopped before finishing, at `path`'s last step:
+    /// the next message continues there.
+    interrupted: Option<String>,
 }
 
 /// Why [`Session::approve`] refused.
@@ -46,6 +49,12 @@ pub enum ApproveError {
 /// `reenter_step` to go back to the step it chooses and walks the graph from
 /// there to a final step.
 ///
+/// A run that fails after doing some work (its model-call budget or a step's
+/// limit ran out, the model called a tool it may not use, or it ended away
+/// from a final step) is kept too: the next message continues at the step
+/// where it stopped ([`Session::is_resuming`]). A run that fails before the
+/// model provider answers, or that the caller cancels by dropping its
+/// stream, is not kept.
 /// A question with `confirm` set asks the user to approve an action; answer
 /// it with [`approve`](Self::approve) to approve, or with
 /// [`send`](Self::send) to decline or correct it in words.
@@ -74,7 +83,21 @@ impl Session {
     /// Whether the next message is a follow-up to a finished run.
     pub fn is_follow_up(&self) -> bool {
         let conversation = self.conversation();
-        !conversation.path.is_empty() && conversation.question.is_none()
+        !conversation.path.is_empty()
+            && conversation.question.is_none()
+            && conversation.interrupted.is_none()
+    }
+
+    /// Why the last run stopped before finishing, if it was kept: the next
+    /// message continues at the step where it stopped.
+    pub fn interrupted(&self) -> Option<String> {
+        self.conversation().interrupted.clone()
+    }
+
+    /// Whether the next message continues a run that stopped before
+    /// finishing.
+    pub fn is_resuming(&self) -> bool {
+        self.conversation().interrupted.is_some()
     }
 
     /// The question the last run paused on: the next message answers it.
@@ -131,15 +154,20 @@ impl Session {
             history,
             path,
             question,
+            interrupted,
             approved,
         } = self.conversation().clone();
         let history_len = history.len();
 
         let mut pending = VecDeque::new();
-        let resumed = question.and_then(|q| cfg.graph.resume(&path).ok().zip(Some(q)));
-        let state = if let Some((walk, question)) = resumed {
+        let answered = question.and_then(|q| cfg.graph.resume(&path).ok().zip(Some(q)));
+        let resumed = interrupted.and_then(|r| cfg.graph.resume(&path).ok().zip(Some(r)));
+        let state = if let Some((walk, question)) = answered {
             pending.push_back(step_event(&walk));
             RunState::answering(walk, question, approved, approves)
+        } else if let Some((walk, reason)) = resumed {
+            pending.push_back(step_event(&walk));
+            RunState::resuming(walk, reason)
         } else if path.is_empty() {
             let walk = cfg.graph.walk();
             pending.push_back(step_event(&walk));
@@ -260,13 +288,6 @@ impl RunStream {
         let state = lock(&self.state);
         let path = state.walk.path().to_vec();
         let answer = response.output();
-        if !state.can_finish() {
-            return Err(RunError::Unfinished {
-                step: state.walk.current_id().to_owned(),
-                path,
-                answer,
-            });
-        }
         let mut conversation = self.conversation.lock().unwrap_or_else(|p| p.into_inner());
         conversation
             .history
@@ -274,6 +295,16 @@ impl RunStream {
         conversation.path.clone_from(&path);
         conversation.question = None;
         conversation.approved = None;
+        if !state.can_finish() {
+            let error = RunError::Unfinished {
+                step: state.walk.current_id().to_owned(),
+                path,
+                answer,
+            };
+            conversation.interrupted = Some(error.to_string());
+            return Err(error);
+        }
+        conversation.interrupted = None;
         Ok(RunOutput {
             answer,
             question: None,
@@ -284,12 +315,22 @@ impl RunStream {
     }
 
     /// The run stopped. If it called `ask_user`, that is a pause: keep its
-    /// history and return the question. Otherwise it failed.
+    /// history and return the question. Otherwise it failed; if the error
+    /// carries the run's history, keep that so the next message continues
+    /// where it stopped.
     #[allow(clippy::result_large_err)] // `RunError` is the crate's error type.
     fn stopped(&self, error: PromptError) -> Result<RunOutput, RunError> {
         let state = lock(&self.state);
         let (Some(question), PromptError::Cancelled { chat_history, .. }) = (&state.asked, &error)
         else {
+            if let Some(history) = run_history(&error).filter(|h| h.len() > self.history_len) {
+                let mut conversation = self.conversation.lock().unwrap_or_else(|p| p.into_inner());
+                conversation.history = history.to_vec();
+                conversation.path = state.walk.path().to_vec();
+                conversation.question = None;
+                conversation.approved = None;
+                conversation.interrupted = Some(error.to_string());
+            }
             return Err(RunError::Prompt(error));
         };
         let path = state.walk.path().to_vec();
@@ -302,6 +343,7 @@ impl RunStream {
         conversation.history.clone_from(chat_history);
         conversation.path.clone_from(&path);
         conversation.question = Some(question.clone());
+        conversation.interrupted = None;
         conversation.approved = state.approved.clone();
         Ok(RunOutput {
             answer: question.text.clone(),
@@ -353,6 +395,18 @@ fn step_event(walk: &bonko_graph::Walk) -> RunEvent {
         id: walk.current_id().to_owned(),
         title: walk.current().title.clone(),
         path: walk.path().to_vec(),
+    }
+}
+
+/// The history a failed run's error carries: everything up to the failure,
+/// the conversation before the run included.
+fn run_history(error: &PromptError) -> Option<&[Message]> {
+    match error {
+        PromptError::MaxTurns { chat_history, .. }
+        | PromptError::Cancelled { chat_history, .. }
+        | PromptError::OutputSchemaMismatch { chat_history, .. }
+        | PromptError::UnknownToolCall { chat_history, .. } => Some(chat_history),
+        _ => None,
     }
 }
 
