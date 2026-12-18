@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import i18n from '@/i18n';
 import { useBonkoStore } from '@/stores/bonkoStore';
 import { FoundingSessionSchema, useFoundingStore } from '@/stores/foundingStore';
 import { FoundingPathRail, FoundingSessionPanel } from '../FoundingSessionPanel';
@@ -123,7 +124,7 @@ it('renders Protocol v4 confirm approval bar and hides workflow selector so auto
   await Promise.resolve();
   expect(sendCommand).toHaveBeenCalledExactlyOnceWith({
     type: 'message',
-    text: 'Approved',
+    text: i18n.t('workflow:advisor.panel.approveMessage'),
     approve: true,
   });
 });

@@ -161,6 +161,7 @@ export type BonkoServerFrame =
       readonly run: number;
       readonly code: string;
       readonly message: string;
+      readonly resumable?: boolean;
     }
   | {
       readonly type: 'error';

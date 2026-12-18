@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   companyProfileToWorkflowFacts,
   detectDocumentRequestFromQuestion,
+  graphSectionsFromSpec,
   projectGraphPathToPhases,
   projectStepToPhase,
   workflowFactsToCompanyPatch,
@@ -109,5 +110,33 @@ describe('company-mapper', () => {
     ).toEqual(['Gewerbeschein / GISA-Auszug', 'Kontoauszug (CSV/PDF)']);
 
     expect(detectDocumentRequestFromQuestion('Wie hoch ist dein erwarteter Umsatz?')).toEqual([]);
+  });
+
+  it('takes the phases from the graph spec, including sections past s4', () => {
+    const sections = graphSectionsFromSpec({
+      steps: {
+        s0_start: { title: 'Ausgangslage erfassen: Grund und Eckdaten' },
+        s0_weiter: { title: 'Weiter' },
+        s1_start: { title: 'Mitarbeiter erfassen' },
+        s5_start: { title: 'Zeitplan: Fristen' },
+        s5_fertig: { title: 'Fertig' },
+      },
+    });
+    expect(sections.map((s) => [s.index, s.title])).toEqual([
+      [0, 'Ausgangslage erfassen'],
+      [1, 'Mitarbeiter erfassen'],
+      [5, 'Zeitplan'],
+    ]);
+
+    const projected = projectGraphPathToPhases(
+      ['s0_start', 's1_start', 's5_start'],
+      's5_start',
+      'Zeitplan: Fristen',
+      false,
+      sections,
+    );
+    expect(projected.activePhase).toBe(5);
+    expect(projected.nodes.map((n) => n.status)).toEqual(['answered', 'answered', 'current']);
+    expect(graphSectionsFromSpec(null)).toHaveLength(5);
   });
 });

@@ -5,7 +5,9 @@ import {
   BonkoWsClient,
   companyProfileToWorkflowFacts,
   detectDocumentRequestFromQuestion,
+  graphSectionsFromSpec,
   projectGraphPathToPhases,
+  type GraphSection,
   workflowFactsToCompanyPatch,
   type BonkoGraphSummary,
   type BonkoServerFrame,
@@ -13,6 +15,7 @@ import {
   type CompanyProfile,
   type UploadedDocument,
 } from '@/adapters/bonko';
+import i18n from '@/i18n';
 import { DEFAULT_EINZELUNTERNEHMEN_FACTS, type EinzelunternehmenFacts } from '@/domain/einzelunternehmen';
 import { useFoundingStore, type FoundingSession } from './foundingStore';
 import { useUiStore } from './uiStore';
@@ -130,6 +133,8 @@ export interface BonkoState {
   readonly activeStepTitle: string;
   readonly path: readonly string[];
   readonly streamingText: string;
+  /** Sections of the open graph, for the phase rail. */
+  readonly graphSections: readonly GraphSection[];
   readonly sessionError: string | null;
   readonly turns: readonly BonkoConversationTurn[];
   readonly pendingUploads: readonly UploadedDocument[];
@@ -184,27 +189,25 @@ function writeStoredToken(token: string | null): void {
   }
 }
 
+const TOOL_STATUS_KEYS: Readonly<Record<string, string>> = {
+  web_search: 'webSearch',
+  browser: 'browser',
+  run_js: 'runJs',
+  read_file: 'readFile',
+  update_company_profile: 'updateCompanyProfile',
+  ask_user: 'askUser',
+  next_step: 'nextStep',
+  reenter_step: 'reenterStep',
+};
+
+function statusText(key: string, options?: Record<string, unknown>): string {
+  const translate = i18n.t as unknown as (k: string, o?: Record<string, unknown>) => string;
+  return translate(`workflow:advisor.status.${key}`, options);
+}
+
 function humanizeToolName(name: string): string {
-  switch (name) {
-    case 'web_search':
-      return 'Searching official Austrian sources…';
-    case 'browser':
-      return 'Reading official portal page…';
-    case 'run_js':
-      return 'Calculating figures…';
-    case 'read_file':
-      return 'Reading workspace reference…';
-    case 'update_company_profile':
-      return 'Saving facts to your company profile…';
-    case 'ask_user':
-      return 'Preparing next question…';
-    case 'next_step':
-      return 'Advancing workflow…';
-    case 'reenter_step':
-      return 'Re-evaluating earlier step…';
-    default:
-      return `Running ${name}…`;
-  }
+  const key = TOOL_STATUS_KEYS[name];
+  return key ? statusText(`tools.${key}`) : statusText('tools.other', { name });
 }
 
 function isProfileEmpty(profile: CompanyProfile | null): boolean {
@@ -271,6 +274,10 @@ function mergeCompanyIntoWorkflowStore(company: CompanyProfile): void {
 }
 
 let activeWsClient: BonkoWsClient | null = null;
+/** Where the current model turn's text starts in `streamingText`. */
+let turnTextStart = 0;
+/** A tool call or step change ended the last model turn's text. */
+let turnBoundaryPending = false;
 let advisorStartPromise: Promise<void> | null = null;
 let turnCounter = 0;
 
@@ -302,6 +309,7 @@ function buildProjectedFoundingSession(params: {
     params.activeStepId,
     params.activeStepTitle,
     params.done,
+    useBonkoStore.getState().graphSections,
   );
   const companyFacts: Record<string, unknown> = {};
   if (params.company) {
@@ -320,7 +328,7 @@ function buildProjectedFoundingSession(params: {
     facts: companyFacts,
     company: params.company ? { ...params.company } : {},
     active_phase: activePhase,
-    active_step_title: params.activeStepTitle || nodes[activePhase]?.title || '',
+    active_step_title: params.activeStepTitle || nodes.find((n) => n.phaseIndex === activePhase)?.title || '',
     running: params.running,
     active_tool: params.activeTool,
     last_answer: params.lastAnswer,
@@ -329,10 +337,8 @@ function buildProjectedFoundingSession(params: {
       ? null
       : {
           node_id: `phase-${activePhase}`,
-          title: params.activeStepTitle || nodes[activePhase]?.title || 'Advisor',
-          say:
-            params.question ??
-            'Tell me briefly about your planned business so we can start.',
+          title: params.activeStepTitle || nodes.find((n) => n.phaseIndex === activePhase)?.title || statusText('advisor'),
+          say: params.question ?? statusText('defaultQuestion'),
           fact: 'response',
           value_type: 'text',
           options: null,
@@ -352,7 +358,7 @@ function buildProjectedFoundingSession(params: {
         ? [
             {
               id: 'bonko-result',
-              title: 'Personal Guide & Checklist',
+              title: statusText('resultTitle'),
               summary: params.lastAnswer,
             },
           ]
@@ -384,6 +390,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
   activeStepTitle: '',
   path: [],
   streamingText: '',
+  graphSections: graphSectionsFromSpec(null),
   sessionError: null,
   turns: [],
   pendingUploads: [],
@@ -656,6 +663,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                 directWsConnected: true,
                 selectedGraphId: resolvedGraph,
                 company: frame.company,
+                graphSections: graphSectionsFromSpec(frame.spec),
                 path: [],
                 activeStepId: null,
                 activeStepTitle: '',
@@ -663,7 +671,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               });
               mergeCompanyIntoWorkflowStore(frame.company);
               useFoundingStore.setState({
-                status: 'Connected to advisor.',
+                status: statusText('connected'),
                 session: buildProjectedFoundingSession({
                   graphId: resolvedGraph,
                   company: frame.company,
@@ -675,7 +683,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                   requestedDocuments: [],
                   done: false,
                   running: true,
-                  activeTool: 'Starting workflow…',
+                  activeTool: statusText('starting'),
                   lastAnswer: null,
                 }),
                 sendCommand: async (command) => {
@@ -701,6 +709,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
             case 'graph_chosen': {
               set((s) => ({
                 selectedGraphId: frame.graph,
+                graphSections: graphSectionsFromSpec(frame.spec),
                 activeStepId: null,
                 activeStepTitle: frame.title,
                 path: [],
@@ -716,7 +725,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               }));
               const prev = useFoundingStore.getState().session;
               useFoundingStore.setState({
-                status: frame.reason || frame.title || 'Opening workflow…',
+                status: frame.reason || frame.title || statusText('opening'),
                 session: buildProjectedFoundingSession({
                   graphId: frame.graph,
                   company: get().company,
@@ -735,6 +744,8 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               break;
             }
             case 'run_started': {
+              turnTextStart = 0;
+              turnBoundaryPending = false;
               set((s) => ({
                 running: true,
                 streamingText: '',
@@ -746,13 +757,14 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               const currentSession = useFoundingStore.getState().session;
               if (currentSession) {
                 useFoundingStore.setState({
-                  status: 'Advisor is thinking…',
+                  status: statusText('thinking'),
                   session: { ...currentSession, running: true },
                 });
               }
               break;
             }
             case 'step': {
+              turnBoundaryPending = true;
               set((s) => ({
                 activeStepId: frame.id,
                 activeStepTitle: frame.title,
@@ -787,15 +799,29 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               break;
             }
             case 'text_delta': {
-              set((s) => ({ streamingText: s.streamingText + frame.text }));
+              set((s) => {
+                let text = s.streamingText;
+                if (turnBoundaryPending) {
+                  // A new model turn: keep it apart from the last turn's text.
+                  turnBoundaryPending = false;
+                  turnTextStart = text.length;
+                  if (text.trim()) text += '\n\n';
+                }
+                return { streamingText: text + frame.text };
+              });
               break;
             }
             case 'retry': {
-              set({ streamingText: '' });
+              // Only the rejected turn's text is provisional.
+              set((s) => ({ streamingText: s.streamingText.slice(0, turnTextStart) }));
+              turnBoundaryPending = true;
               break;
             }
             case 'tool_start': {
+              turnBoundaryPending = true;
               if (!HIDDEN_TRACE_TOOLS.has(frame.name)) {
+                // The text so far moves into the trace, so the next turn starts afresh.
+                turnTextStart = 0;
                 set((s) => {
                   // Text the agent wrote before reaching for a tool is its reasoning, not the answer.
                   const thought = s.streamingText.trim();
@@ -867,7 +893,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               const prev = useFoundingStore.getState().session;
               if (prev) {
                 useFoundingStore.setState({
-                  status: get().activeStepTitle || 'Working…',
+                  status: get().activeStepTitle || statusText('working'),
                   session: { ...prev, active_tool: null },
                 });
               }
@@ -906,10 +932,10 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               });
               useFoundingStore.setState({
                 status: needsConfirm
-                  ? 'Confirmation required before taking action.'
+                  ? statusText('waitingConfirm')
                   : requestedDocs.length > 0
-                    ? 'Waiting for requested documents or your answer.'
-                    : 'Waiting for your answer.',
+                    ? statusText('waitingDocuments')
+                    : statusText('waitingAnswer'),
                 session: buildProjectedFoundingSession({
                   graphId: state.selectedGraphId,
                   company: get().company,
@@ -950,7 +976,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
                 runStartedAt: null,
               });
               useFoundingStore.setState({
-                status: 'Checklist ready.',
+                status: statusText('finished'),
                 session: buildProjectedFoundingSession({
                   graphId: state.selectedGraphId,
                   company: get().company,
@@ -987,7 +1013,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
               if (prev) {
                 useFoundingStore.setState({
                   status:
-                    frame.code === 'cancelled' ? 'Run cancelled.' : frame.message,
+                    frame.code === 'cancelled' ? statusText('cancelled') : frame.message,
                   session: { ...prev, running: false, active_tool: null },
                 });
               }
@@ -1138,6 +1164,7 @@ export const useBonkoStore: UseBoundStore<StoreApi<BonkoState>> = create<BonkoSt
       activeStepTitle: '',
       path: [],
       streamingText: '',
+      graphSections: graphSectionsFromSpec(null),
       sessionError: null,
       turns: [],
       pendingUploads: [],

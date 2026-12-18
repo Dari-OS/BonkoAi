@@ -292,7 +292,7 @@ function WorkspaceController() {
     }, 80);
     return () => window.clearInterval(timer);
   }, [audioAnalyser, isConnected, muted, useMocks]);
-  const [speakerStatus, setSpeakerStatus] = React.useState("");
+  const [speakerStatus, setSpeakerStatus] = React.useState<'' | 'active' | 'blocked'>('');
   const [documentReviewOpen, setDocumentReviewOpen] = React.useState(false);
   const [devDrawerOpen, setDevDrawerOpen] = React.useState(false);
 
@@ -749,18 +749,18 @@ function WorkspaceController() {
           textInputSlot={
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <select
-                aria-label="Mikrofon / Microphone"
+                aria-label={t('advisor.audio.microphone')}
                 className="max-w-56 rounded-lg border border-border-subtle bg-surface-rail p-2"
                 value={selectedDeviceIds.audioinput ?? 'default'}
                 onChange={(event) => {
                   void audioAnalyser.ensureAudioContextRunning();
                   void handleSwitchDevice('audioinput', event.target.value).catch((error) =>
-                    setMicError(error instanceof Error ? error.message : 'Microphone unavailable'),
+                    setMicError(error instanceof Error ? error.message : t('advisor.audio.micUnavailable')),
                   );
                 }}
               >
                 {!inputs.some((d) => d.deviceId === 'default') && (
-                  <option value="default">System-Mikrofon</option>
+                  <option value="default">{t('advisor.audio.systemMicrophone')}</option>
                 )}
                 {inputs
                   .filter((d) => d.deviceId)
@@ -771,7 +771,7 @@ function WorkspaceController() {
                   ))}
               </select>
               {isConnected && !muted && (
-                <meter ref={meter} aria-label="Mic level" min={0} max={1} className="w-24" />
+                <meter ref={meter} aria-label={t('advisor.audio.micLevel')} min={0} max={1} className="w-24" />
               )}
               {micError && <span role="alert">{micError}</span>}
               <button
@@ -779,14 +779,20 @@ function WorkspaceController() {
                 className="rounded-lg border border-border-subtle px-3 py-2"
                 onClick={() => {
                   void remoteAudioPlayer.testSpeaker().then(
-                    () => setSpeakerStatus('System audio active · Systemausgabe aktiv'),
-                    () => setSpeakerStatus('Audio blocked · Audio blockiert'),
+                    () => setSpeakerStatus('active'),
+                    () => setSpeakerStatus('blocked'),
                   );
                 }}
               >
-                Test sound / Ton testen
+                {t('advisor.audio.testSound')}
               </button>
-              <span role="status">{speakerStatus}</span>
+              <span role="status">
+                {speakerStatus === 'active'
+                  ? t('advisor.audio.speakerActive')
+                  : speakerStatus === 'blocked'
+                    ? t('advisor.audio.speakerBlocked')
+                    : null}
+              </span>
             </div>
           }
           visionTriggerSlot={

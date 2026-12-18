@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useBonkoStore } from '@/stores/bonkoStore';
 import { useFoundingStore } from '@/stores/foundingStore';
+import i18n from '@/i18n';
 
 class FakeWebSocket {
   static readonly CONNECTING = 0;
@@ -113,7 +114,7 @@ describe('useBonkoStore Protocol v4', () => {
 
     const session = useFoundingStore.getState().session;
     expect(session?.current?.confirm).toBe(true);
-    expect(useFoundingStore.getState().status).toBe('Confirmation required before taking action.');
+    expect(useFoundingStore.getState().status).toBe(i18n.t('workflow:advisor.status.waitingConfirm'));
 
     await useBonkoStore.getState().sendDirectMessage('Approved', [], { approve: true });
     expect(JSON.parse(ws.sent[2])).toEqual({
