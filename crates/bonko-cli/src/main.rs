@@ -15,8 +15,11 @@
 //! When the agent asks something (a line starting with `?`), type the answer
 //! at the `>` prompt and the run continues where it paused. After an answer,
 //! type a follow-up there; `/attach PATH` attaches a file to the next
-//! message (also to an answer, when the question asks for a document). Ctrl-C cancels a run in progress
-//! and quits when idle; Ctrl-D quits.
+//! message (also to an answer, when the question asks for a document).
+//! When it asks for a confirmation (before filling in a form for you),
+//! typing `ja` approves; anything else declines and goes to the agent as
+//! your answer. Ctrl-C cancels a run in progress and quits when idle;
+//! Ctrl-D quits.
 //!
 //! The session token from `register` or `login` is kept per server in
 //! `$XDG_CONFIG_HOME/bonko/sessions.json` (or `~/.config/...`), readable by
@@ -211,11 +214,28 @@ fn encode(s: &str) -> String {
 
 /// A `message` frame for `text` with `documents` attached.
 fn message(text: &str, documents: &[String]) -> Message {
-    if documents.is_empty() {
-        self::text(json!({ "type": "message", "text": text }))
-    } else {
-        self::text(json!({ "type": "message", "text": text, "documents": documents }))
+    self::text(message_frame(text, documents, false))
+}
+
+fn message_frame(text: &str, documents: &[String], approve: bool) -> Value {
+    let mut frame = json!({ "type": "message", "text": text });
+    if !documents.is_empty() {
+        frame["documents"] = json!(documents);
     }
+    if approve {
+        frame["approve"] = json!(true);
+    }
+    frame
+}
+
+/// Whether `line` approves a confirmation: a plain yes and nothing else, so
+/// a correction ("ja, aber …") is sent as an answer that declines.
+fn approves(line: &str) -> bool {
+    let word = line.trim().trim_end_matches(['.', '!']).to_lowercase();
+    matches!(
+        word.as_str(),
+        "j" | "ja" | "y" | "yes" | "ok" | "okay" | "passt" | "bestätigt" | "approve"
+    )
 }
 
 async fn graphs(url: &str) -> anyhow::Result<Vec<Value>> {
@@ -477,6 +497,8 @@ async fn main() -> anyhow::Result<()> {
         out.prompt();
     }
 
+    // Whether the agent waits for a confirmation.
+    let mut confirming = false;
     let mut lines = BufReader::new(tokio::io::stdin()).lines();
     loop {
         tokio::select! {
@@ -485,6 +507,7 @@ async fn main() -> anyhow::Result<()> {
                 out.frame(&frame);
                 match frame["type"].as_str() {
                     Some("run_finished" | "run_paused") => {
+                        confirming = frame["type"] == "run_paused" && frame["confirm"] == true;
                         in_flight.clear();
                         running = false;
                         out.prompt();
@@ -518,7 +541,9 @@ async fn main() -> anyhow::Result<()> {
                     out.prompt();
                     continue;
                 }
-                ws.send(message(line, &pending)).await?;
+                let approve = confirming && approves(line);
+                ws.send(text(message_frame(line, &pending, approve))).await?;
+                confirming = false;
                 in_flight = std::mem::take(&mut pending);
                 running = true;
             }
@@ -633,7 +658,15 @@ impl Printer {
                     println!();
                 }
                 println!("\n? {}", s("question"));
-                eprintln!("[paused at {}; type your answer]", last_step(f));
+                if f["confirm"] == true {
+                    eprintln!(
+                        "[paused at {}: type `ja` to approve; anything else declines and is sent as \
+                         your answer, e.g. a correction]",
+                        last_step(f)
+                    );
+                } else {
+                    eprintln!("[paused at {}; type your answer]", last_step(f));
+                }
             }
             "run_failed" => eprintln!("\n[run failed ({}): {}]", s("code"), s("message")),
             "error" => eprintln!("[error ({}): {}]", s("code"), s("message")),
@@ -656,4 +689,27 @@ fn cut(s: &str, max: usize) -> String {
     }
     let short: String = s.chars().take(max).collect();
     format!("{short}…")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_plain_yes_approves() {
+        for yes in ["ja", "Ja.", "y", "OK!", "passt"] {
+            assert!(approves(yes), "{yes}");
+        }
+        for no in ["nein", "ja, aber die Adresse ist falsch", "", "jein"] {
+            assert!(!approves(no), "{no}");
+        }
+        assert_eq!(
+            message_frame("ja", &[], true),
+            json!({ "type": "message", "text": "ja", "approve": true })
+        );
+        assert_eq!(
+            message_frame("x", &["doc_1".into()], false),
+            json!({ "type": "message", "text": "x", "documents": ["doc_1"] })
+        );
+    }
 }

@@ -1,13 +1,14 @@
 //! The WebSocket API against a scripted model.
 
 use std::collections::{BTreeMap, VecDeque};
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bonko_agent::GraphAgent;
 use bonko_agent::bonko_graph::Graph;
-use bonko_server::Server;
 use bonko_server::accounts::Accounts;
+use bonko_server::{ConversationEnv, Server};
 use futures::{SinkExt, StreamExt, stream};
 use rig_agent::completion::{CompletionRequest, CompletionResponse, Usage};
 use rig_core::driver::{Exchange, Model, Opened, Opening, Transport};
@@ -97,9 +98,17 @@ async fn serve(replies: Vec<Reply>, origins: Vec<String>) -> String {
 /// Serves graphs `demo` (which founds the company) and `other`, both
 /// [`graph`].
 async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
+    serve_full(script, origins).await.0
+}
+
+/// As [`serve_scripted`], also returning each conversation's file folder.
+async fn serve_full(script: Scripted, origins: Vec<String>) -> (String, Arc<Mutex<Vec<PathBuf>>>) {
     let graphs = BTreeMap::from([("demo".to_owned(), graph()), ("other".to_owned(), graph())]);
     let accounts = Accounts::in_memory().unwrap();
-    let app = Server::new(graphs, accounts, move |g: &Graph| {
+    let dirs: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    let seen = dirs.clone();
+    let app = Server::new(graphs, accounts, move |g: &Graph, env: &ConversationEnv| {
+        seen.lock().unwrap().push(env.files.clone());
         let model = Model::new(MockScript::new("scripted"), script.clone());
         Ok(GraphAgent::builder(model, g.clone()).into())
     })
@@ -109,7 +118,7 @@ async fn serve_scripted(script: Scripted, origins: Vec<String>) -> String {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
     tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-    format!("127.0.0.1:{}", addr.port())
+    (format!("127.0.0.1:{}", addr.port()), dirs)
 }
 
 struct Client(WebSocketStream<MaybeTlsStream<TcpStream>>);
@@ -300,6 +309,77 @@ async fn a_question_pauses_the_run_and_the_answer_resumes_it() {
     let done = frames.last().unwrap();
     assert_eq!(done["answer"], "Vienna.");
     assert_eq!(done["path"], json!(["gather", "answer"]));
+}
+
+#[tokio::test]
+async fn confirmations_are_approved_explicitly_and_files_wait_for_upload() {
+    let script = Scripted::new(vec![
+        call(
+            "1",
+            "ask_user",
+            json!({ "question": "Upload vertrag.pdf?", "confirm": true }),
+        ),
+        call("2", "ask_user", json!({ "question": "Please log in." })),
+        call("3", "next_step", json!({ "to": "answer" })),
+        text("Uploaded."),
+    ]);
+    let (addr, dirs) = serve_full(script, Vec::new()).await;
+    let token = register(&addr, "ada").await;
+    let up = http(
+        &addr,
+        "POST",
+        "/documents?name=vertrag.txt",
+        &auth(&token),
+        b"Vertrag",
+    )
+    .await;
+    let id = body_json(&up)["id"].as_str().unwrap().to_owned();
+
+    let mut c = Client::connect(&addr, &token).await;
+    c.send(json!({ "type": "start", "graph": "demo" })).await;
+    c.until("ready").await;
+    let dir = dirs.lock().unwrap().last().unwrap().clone();
+    assert!(dir.is_dir());
+
+    // Nothing to approve yet.
+    c.send(json!({ "type": "message", "text": "ja", "approve": true }))
+        .await;
+    assert_eq!(c.recv().await["code"], "nothing_to_approve");
+
+    c.send(json!({ "type": "message", "text": "Lade den Vertrag hoch.", "documents": [id] }))
+        .await;
+    let paused = c.until("run_paused").await.pop().unwrap();
+    assert_eq!(paused["confirm"], true);
+    assert_eq!(
+        std::fs::read(dir.join("vertrag.txt")).unwrap(),
+        b"Vertrag",
+        "attached files wait in the conversation's folder"
+    );
+
+    c.send(json!({ "type": "message", "text": "Ja.", "approve": true }))
+        .await;
+    let frames = c.until("run_paused").await;
+    assert_eq!(frames[0]["answer"], true);
+    assert_eq!(frames.last().unwrap()["confirm"], false);
+
+    // A plain question can't be approved.
+    c.send(json!({ "type": "message", "text": "fertig", "approve": true }))
+        .await;
+    assert_eq!(c.recv().await["code"], "nothing_to_approve");
+    c.send(json!({ "type": "message", "text": "fertig" })).await;
+    let done = c.until("run_finished").await.pop().unwrap();
+    assert_eq!(done["answer"], "Uploaded.");
+
+    // Another conversation gets a new folder; the old one goes.
+    c.send(json!({ "type": "start", "graph": "other" })).await;
+    c.until("ready").await;
+    for _ in 0..50 {
+        if !dir.exists() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    assert!(!dir.exists(), "the folder is removed with its conversation");
 }
 
 #[tokio::test]

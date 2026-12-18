@@ -30,6 +30,7 @@ impl ReenterStep {
         state.walk.reenter(to)?;
         state.resting = false;
         state.reentered = Some(to.to_owned());
+        state.moved();
         Ok(format!(
             "Re-entered the task at step `{to}`.\n\n{}",
             prompt::render_step(&state.walk)

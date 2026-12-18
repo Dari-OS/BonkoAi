@@ -49,7 +49,7 @@ use rig_core::DynModel;
 use rig_core::operation::Completion;
 use rig_core::tool::Tool;
 
-pub use ask_user::AskUser;
+pub use ask_user::{AskUser, Question};
 
 pub use bonko_graph;
 pub use event::RunEvent;
@@ -60,7 +60,7 @@ pub use prompt::DEFAULT_PREAMBLE;
 pub use reenter::ReenterStep;
 /// rig's message types, for [`Session::send`] with images.
 pub use rig_core::message;
-pub use session::{RunItem, RunStream, Session};
+pub use session::{ApproveError, RunItem, RunStream, Session};
 pub use state::{RunState, SharedState};
 
 #[cfg(feature = "all-tools")]
@@ -76,6 +76,10 @@ pub const REENTER_STEP: &str = "reenter_step";
 pub const ASK_USER: &str = "ask_user";
 
 type AddTool = Arc<dyn Fn(AgentBuilder) -> AgentBuilder + Send + Sync>;
+
+/// Decides from a tool call's JSON arguments whether it needs the user's
+/// confirmation (see [`GraphAgentBuilder::needs_confirmation`]).
+pub type ConfirmFn = Arc<dyn Fn(&serde_json::Value) -> bool + Send + Sync>;
 
 /// Text read again before every model call and shown to the model after the
 /// preamble, such as facts about the user that may change during a run.
@@ -128,8 +132,9 @@ pub struct RunOutput {
     pub answer: String,
     /// Set when the run paused with `ask_user` instead of finishing: the
     /// question for the user. The session's next message is taken as the
-    /// answer and continues the run at the step in `path`'s last entry.
-    pub question: Option<String>,
+    /// answer and continues the run at the step in `path`'s last entry; for
+    /// a confirmation, [`Session::approve`] sends an approving one.
+    pub question: Option<Question>,
     /// Every step visited, in order, from the start step to the final one
     /// (or, for a paused run, to the step that asked).
     /// In a [`Session`] it includes the steps of earlier runs.
@@ -152,6 +157,8 @@ pub struct GraphAgentBuilder {
     /// Tools offered at every step, whatever the step's `tools` say.
     global_tools: Vec<String>,
     context: Option<ContextFn>,
+    /// Tools whose calls need the user's approval, and which calls.
+    confirm: Vec<(String, ConfirmFn)>,
     max_turns: usize,
 }
 
@@ -195,6 +202,23 @@ impl GraphAgentBuilder {
         F: Fn() -> BoxFuture<'static, Option<String>> + Send + Sync + 'static,
     {
         self.context = Some(Arc::new(context));
+        self
+    }
+
+    /// Let calls of the tool `name` for which `when` (given the call's JSON
+    /// arguments) is true run only after the user approved a confirmation
+    /// (an `ask_user` with `confirm`, answered with [`Session::approve`]) at
+    /// the current step. Other calls are refused, and the model is told to
+    /// ask first. Moving to another step ends the approval.
+    ///
+    /// ```ignore
+    /// builder.needs_confirmation("browser", Browser::changes_page)
+    /// ```
+    pub fn needs_confirmation<F>(mut self, name: &str, when: F) -> Self
+    where
+        F: Fn(&serde_json::Value) -> bool + Send + Sync + 'static,
+    {
+        self.confirm.push((name.to_owned(), Arc::new(when)));
         self
     }
 
@@ -252,6 +276,7 @@ impl GraphAgent {
             tool_names: Vec::new(),
             global_tools: Vec::new(),
             context: None,
+            confirm: Vec::new(),
             max_turns: 50,
         }
     }

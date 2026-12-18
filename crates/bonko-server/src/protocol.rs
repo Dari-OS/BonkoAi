@@ -28,6 +28,10 @@ pub enum ClientMsg {
         /// Ids from `POST /documents` whose text goes with this message.
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         documents: Vec<String>,
+        /// Approve the confirmation the last run paused on (a `run_paused`
+        /// with `confirm`). Only the user's explicit approval may set it.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        approve: bool,
     },
     /// Stop the run in progress. (A struct variant, so unknown fields are refused.)
     Cancel {},
@@ -81,6 +85,10 @@ pub enum ServerMsg {
         run: u64,
         /// The question for the user.
         question: String,
+        /// The question asks the user to approve an action: offer to
+        /// approve (a `message` with `approve: true`) or to answer in words,
+        /// which declines it.
+        confirm: bool,
         /// Every step visited in this conversation, ending with the step
         /// that asked.
         path: Vec<String>,
@@ -128,7 +136,8 @@ impl ServerMsg {
         if let Some(question) = &out.question {
             return Self::RunPaused {
                 run,
-                question: question.clone(),
+                question: question.text.clone(),
+                confirm: question.confirm,
                 path: out.path.clone(),
             };
         }
@@ -191,7 +200,8 @@ mod tests {
             msg,
             ClientMsg::Message {
                 text: "t".into(),
-                documents: vec!["doc_1".into()]
+                documents: vec!["doc_1".into()],
+                approve: false,
             }
         );
         let plain: ClientMsg =
@@ -200,9 +210,14 @@ mod tests {
             plain,
             ClientMsg::Message {
                 text: "t".into(),
-                documents: Vec::new()
+                documents: Vec::new(),
+                approve: false,
             }
         );
+        let yes: ClientMsg =
+            serde_json::from_value(json!({ "type": "message", "text": "ja", "approve": true }))
+                .unwrap();
+        assert!(matches!(yes, ClientMsg::Message { approve: true, .. }));
         let cancel: ClientMsg = serde_json::from_value(json!({ "type": "cancel" })).unwrap();
         assert_eq!(cancel, ClientMsg::Cancel {});
         assert!(serde_json::from_value::<ClientMsg>(json!({ "type": "message" })).is_err());

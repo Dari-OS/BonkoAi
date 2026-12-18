@@ -26,7 +26,7 @@ pub mod protocol;
 
 use std::collections::BTreeMap;
 use std::net::IpAddr;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
@@ -42,7 +42,7 @@ use axum::{Json, Router};
 use bonko_agent::bonko_graph::Graph;
 use bonko_agent::{GraphAgentBuilder, RunEvent, RunItem, RunStream, Session};
 use futures::future::BoxFuture;
-use futures::{SinkExt, StreamExt};
+use futures::{FutureExt, SinkExt, StreamExt};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -78,8 +78,18 @@ impl From<GraphAgentBuilder> for SessionAgent {
     }
 }
 
+/// What the server provides a conversation's agent.
+#[derive(Debug, Clone)]
+pub struct ConversationEnv {
+    /// A folder that holds the files the user attached in this
+    /// conversation, by their names, for a browser to upload. Removed when
+    /// the conversation ends.
+    pub files: PathBuf,
+}
+
 /// Builds the agent for a conversation on a graph.
-pub type AgentFactory = Arc<dyn Fn(&Graph) -> anyhow::Result<SessionAgent> + Send + Sync>;
+pub type AgentFactory =
+    Arc<dyn Fn(&Graph, &ConversationEnv) -> anyhow::Result<SessionAgent> + Send + Sync>;
 
 /// The server's graphs, agent factory and limits.
 #[derive(Clone)]
@@ -100,7 +110,10 @@ impl Server {
     pub fn new(
         graphs: BTreeMap<String, Graph>,
         accounts: Accounts,
-        factory: impl Fn(&Graph) -> anyhow::Result<SessionAgent> + Send + Sync + 'static,
+        factory: impl Fn(&Graph, &ConversationEnv) -> anyhow::Result<SessionAgent>
+        + Send
+        + Sync
+        + 'static,
     ) -> Self {
         Self {
             graphs: Arc::new(graphs),
@@ -612,7 +625,10 @@ async fn open_socket(
 /// An open conversation.
 struct Open {
     session: Session,
+    /// Runs the agent's cleanup and removes `files`.
     close: Option<BoxFuture<'static, ()>>,
+    /// Where attached documents are written for uploading.
+    files: PathBuf,
 }
 
 /// One WebSocket connection's state.
@@ -694,7 +710,11 @@ impl Connection {
         };
         let reply = match msg {
             ClientMsg::Start { graph } => self.start(&graph),
-            ClientMsg::Message { text, documents } => self.message(text, &documents),
+            ClientMsg::Message {
+                text,
+                documents,
+                approve,
+            } => self.message(text, &documents, approve),
             ClientMsg::Cancel {} => match self.run.take() {
                 Some((run, _stream)) => ServerMsg::RunFailed {
                     run,
@@ -718,13 +738,33 @@ impl Connection {
                 format!("no graph `{graph_id}`; graphs: {}", known.join(", ")),
             );
         };
-        let SessionAgent { agent, close } = match (self.server.factory)(graph) {
+        let files =
+            std::env::temp_dir().join(format!("bonko-files-{}", uuid::Uuid::new_v4().simple()));
+        if let Err(e) = std::fs::create_dir_all(&files) {
+            tracing::error!("creating {}: {e}", files.display());
+            return ServerMsg::error("agent_unavailable", "could not create the file folder");
+        }
+        let env = ConversationEnv {
+            files: files.clone(),
+        };
+        let SessionAgent { agent, close } = match (self.server.factory)(graph, &env) {
             Ok(agent) => agent,
             Err(e) => {
+                let _ = std::fs::remove_dir_all(&files);
                 tracing::error!("building the agent for {graph_id}: {e:#}");
                 return ServerMsg::error("agent_unavailable", format!("{e:#}"));
             }
         };
+        let dir = files.clone();
+        let close = Some(
+            async move {
+                if let Some(close) = close {
+                    close.await;
+                }
+                let _ = tokio::fs::remove_dir_all(dir).await;
+            }
+            .boxed(),
+        );
         let creating = self.server.creation_graph.as_deref() == Some(graph_id);
         let agent = match self.with_company(agent, creating).build() {
             Ok(agent) => agent,
@@ -750,6 +790,7 @@ impl Connection {
         self.open = Some(Open {
             session: agent.session(),
             close,
+            files,
         });
         ServerMsg::Ready {
             graph: graph_id.to_owned(),
@@ -780,7 +821,7 @@ impl Connection {
             })
     }
 
-    fn message(&mut self, text: String, documents: &[String]) -> ServerMsg {
+    fn message(&mut self, text: String, documents: &[String], approve: bool) -> ServerMsg {
         let Some(open) = &self.open else {
             return ServerMsg::error("not_started", "send `start` with a graph first");
         };
@@ -799,11 +840,31 @@ impl Connection {
                 );
             }
         };
-        self.runs += 1;
+        let pending = open.session.pending_question();
+        if approve && !pending.as_ref().is_some_and(|q| q.confirm) {
+            return ServerMsg::error(
+                "nothing_to_approve",
+                "the agent is not waiting for a confirmation; send the message without `approve`",
+            );
+        }
+        for doc in &docs {
+            if let Err(e) = std::fs::write(open.files.join(&doc.name), doc.file()) {
+                tracing::warn!("writing {} for upload: {e}", doc.name);
+            }
+        }
         let follow_up = open.session.is_follow_up();
-        let answer = open.session.pending_question().is_some();
+        let answer = pending.is_some();
         let prompt = message_with(&text, &docs);
-        self.run = Some((self.runs, open.session.send(prompt)));
+        let stream = if approve {
+            match open.session.approve(prompt) {
+                Ok(stream) => stream,
+                Err(e) => return ServerMsg::error("nothing_to_approve", e.to_string()),
+            }
+        } else {
+            open.session.send(prompt)
+        };
+        self.runs += 1;
+        self.run = Some((self.runs, stream));
         ServerMsg::RunStarted {
             run: self.runs,
             follow_up,

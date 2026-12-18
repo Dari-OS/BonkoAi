@@ -1,14 +1,15 @@
 //! The run hook that shows the model its current step and narrows its tools.
 
 use rig_agent::agent::{
-    AgentHook, CompletionCallAction, CompletionCallEvent, HookContext, ModelTurnAction,
-    ModelTurnFinished,
+    AgentHook, CompletionCallAction, CompletionCallEvent, DispatchAction, DispatchEvent,
+    HookContext, ModelTurnAction, ModelTurnFinished,
 };
 use rig_agent::run::patch::RequestPatch;
+use rig_core::error::{ErrorKind, ErrorReport};
 use rig_core::message::AssistantContent;
 
 use crate::state::SharedState;
-use crate::{ASK_USER, ContextFn, NEXT_STEP, REENTER_STEP, prompt};
+use crate::{ASK_USER, ConfirmFn, ContextFn, NEXT_STEP, REENTER_STEP, prompt};
 
 /// Why the hook stops a run that called `ask_user`; the session turns that
 /// stop into a paused [`RunOutput`](crate::RunOutput).
@@ -29,6 +30,9 @@ pub const PAUSED: &str = "paused for the user's answer";
 /// Global tools are offered at every step and while resting. Context text,
 /// if any, is fetched before every call and placed between the preamble and
 /// the step section.
+///
+/// Before every tool call: refuses a call that needs confirmation unless the
+/// user approved one at the current step.
 pub struct StepHook {
     state: SharedState,
     preamble: String,
@@ -37,6 +41,7 @@ pub struct StepHook {
     /// Tools offered whatever the step allows.
     global_tools: Vec<String>,
     context: Option<ContextFn>,
+    confirm: Vec<(String, ConfirmFn)>,
 }
 
 impl StepHook {
@@ -48,7 +53,34 @@ impl StepHook {
             tools,
             global_tools: Vec::new(),
             context: None,
+            confirm: Vec::new(),
         }
+    }
+
+    /// Tool calls that need the user's approval (see
+    /// [`GraphAgentBuilder::needs_confirmation`](crate::GraphAgentBuilder::needs_confirmation)).
+    pub fn confirm(mut self, confirm: Vec<(String, ConfirmFn)>) -> Self {
+        self.confirm = confirm;
+        self
+    }
+
+    /// Whether a call of `tool` with `args` (its JSON text) needs approval
+    /// that the run does not hold.
+    fn refuses(&self, tool: &str, args: &str) -> bool {
+        let rules: Vec<&ConfirmFn> = self
+            .confirm
+            .iter()
+            .filter(|(name, _)| name == tool)
+            .map(|(_, when)| when)
+            .collect();
+        if rules.is_empty() {
+            return false;
+        }
+        let args: serde_json::Value = serde_json::from_str(args).unwrap_or_default();
+        if !rules.iter().any(|when| when(&args)) {
+            return false;
+        }
+        !self.state.lock().map(|s| s.is_approved()).unwrap_or(false)
     }
 
     /// Tools to offer at every step, besides the step's own.
@@ -100,6 +132,7 @@ impl StepHook {
                 .active_tools(self.with_global(vec![REENTER_STEP.to_owned()])));
         }
         let answer = state.open_answer().map(prompt::render_answer);
+        let approved = state.is_approved();
         let walk = &mut state.walk;
         let turns = walk.record_turn();
         let step = walk.current();
@@ -130,6 +163,11 @@ impl StepHook {
         if let Some(answer) = answer {
             system.push('\n');
             system.push_str(&answer);
+        } else if approved {
+            system.push_str(
+                "\nThe user approved your confirmation at this step (see the conversation): do \
+                 what it listed, and nothing beyond it without a new confirmation.\n",
+            );
         }
         Ok(RequestPatch::new().preamble(system).active_tools(active))
     }
@@ -153,6 +191,19 @@ impl AgentHook for StepHook {
             Ok(patch) => CompletionCallAction::patch(patch),
             Err(reason) => CompletionCallAction::Stop(reason),
         }
+    }
+
+    async fn on_dispatch(&self, _ctx: &HookContext, event: DispatchEvent<'_>) -> DispatchAction {
+        let (Some(tool), Some(args)) = (event.tool_name(), event.tool_args()) else {
+            return DispatchAction::proceed();
+        };
+        if self.refuses(tool, args) {
+            return DispatchAction::deny(ErrorReport::new(
+                ErrorKind::Denied,
+                prompt::render_needs_confirmation(tool),
+            ));
+        }
+        DispatchAction::proceed()
     }
 
     async fn on_model_turn_finished(

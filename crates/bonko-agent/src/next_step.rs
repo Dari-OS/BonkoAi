@@ -91,7 +91,7 @@ impl NextStep {
     pub fn go(&self, to: &str) -> Result<String, NextStepError> {
         let mut state = self.state.lock().map_err(|_| NextStepError::Poisoned)?;
         state.walk.advance(to)?;
-        state.answering = None;
+        state.moved();
         Ok(format!(
             "Moved to step `{to}`.\n\n{}",
             prompt::render_step(&state.walk)
