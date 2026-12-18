@@ -36,6 +36,9 @@ pub struct RunState {
     /// need confirmation run only while the walk is at this step; moving on,
     /// re-entering or asking for a new confirmation clears it.
     pub approved: Option<String>,
+    /// Why an earlier run stopped before its step was done, and that step:
+    /// this run continues the work there.
+    pub resumed: Option<(String, String)>,
 }
 
 impl RunState {
@@ -48,6 +51,7 @@ impl RunState {
             asked: None,
             answering: None,
             approved: None,
+            resumed: None,
         }
     }
 
@@ -86,6 +90,16 @@ impl RunState {
         }
     }
 
+    /// A run that continues the step `walk` stands on, where an earlier run
+    /// stopped for `reason` before the step was done.
+    pub fn resuming(walk: Walk, reason: String) -> Self {
+        let step = walk.current_id().to_owned();
+        Self {
+            resumed: Some((step, reason)),
+            ..Self::walking(walk)
+        }
+    }
+
     /// Whether the run may end here: a follow-up that never re-entered, or
     /// any final step.
     pub fn can_finish(&self) -> bool {
@@ -109,6 +123,17 @@ impl RunState {
     pub fn moved(&mut self) {
         self.answering = None;
         self.approved = None;
+    }
+}
+
+impl RunState {
+    /// Why the earlier run stopped, while this run is still at the step it
+    /// stopped at.
+    pub fn open_resume(&self) -> Option<&str> {
+        self.resumed
+            .as_ref()
+            .filter(|(step, _)| step == self.walk.current_id())
+            .map(|(_, reason)| reason.as_str())
     }
 }
 

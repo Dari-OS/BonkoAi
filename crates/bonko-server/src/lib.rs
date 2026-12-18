@@ -795,6 +795,7 @@ impl Connection {
                     run,
                     code: "cancelled",
                     message: "the client cancelled the run".to_owned(),
+                    resumable: false,
                 },
                 None => ServerMsg::error("idle", "no run is in progress"),
             },
@@ -1014,6 +1015,7 @@ impl Connection {
         }
         let follow_up = open.session.is_follow_up();
         let answer = pending.is_some();
+        let resuming = open.session.is_resuming();
         let prompt = message_with(&text, &docs);
         let stream = if approve {
             match open.session.approve(prompt) {
@@ -1035,6 +1037,7 @@ impl Connection {
             run: self.runs,
             follow_up,
             answer,
+            resuming,
         }
     }
 
@@ -1081,6 +1084,8 @@ impl Connection {
             run: self.runs,
             follow_up,
             answer: false,
+            // A routed message is a follow-up, never the rest of a stopped run.
+            resuming: false,
         }
     }
 
@@ -1096,6 +1101,7 @@ impl Connection {
                 return vec![json(&ServerMsg::RunFailed {
                     run,
                     code: "routing",
+                    resumable: false,
                     message: e.to_string(),
                 })];
             }
@@ -1124,6 +1130,7 @@ impl Connection {
                     return vec![json(&ServerMsg::RunFailed {
                         run,
                         code: "routing",
+                        resumable: false,
                         message,
                     })];
                 }
@@ -1149,6 +1156,7 @@ impl Connection {
             return vec![json(&ServerMsg::RunFailed {
                 run,
                 code: "routing",
+                resumable: false,
                 message: "no conversation is open".to_owned(),
             })];
         };
@@ -1214,7 +1222,8 @@ impl Connection {
                     }
                     Err(e) => {
                         tracing::warn!("run {run} failed: {e}");
-                        ServerMsg::failed(run, e)
+                        let resumable = self.open.as_ref().is_some_and(|o| o.session.is_resuming());
+                        ServerMsg::failed(run, e, resumable)
                     }
                 };
                 vec![json(&msg)]
